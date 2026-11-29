@@ -4,6 +4,40 @@ All notable changes to PersianEval are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2026-11-29
+
+### Added
+
+- **Five-model leaderboard.** The weekly matrix was rebuilt around sub-2B models
+  (qwen2.5:0.5b/1.5b-instruct, llama3.2:1b, gemma2:2b) that genuinely fit the GitHub
+  CPU runner budget; the first complete run published a real five-model board
+  (GLM-4-Plus 82.5, qwen2.5:1.5b 71.2, gemma2:2b 65.0, qwen2.5:0.5b 45.0,
+  llama3.2:1b 26.2 — seed 202648). The 7-9B matrix never finished a weekly run;
+  the postmortems are documented in the workflow file.
+- **`--judge-model` flag and judge provenance.** `persianeval run` can score judge
+  tasks with a separate model (same provider class), and every result file records
+  the judge actually used in a new `judge_model` field — empty for exact/fuzzy
+  scoring, so a result states plainly whether an LLM was involved in its scoring.
+- **Leaderboard page 2.0.** Per-task score bars in every table cell, medal badges
+  for the top three, a "Submit your model" CTA, raw-results link, model×task
+  counters, OpenGraph/Twitter cards for shareable links, an inline SVG favicon,
+  and a footer naming the sampling protocol. Eight new generator tests.
+
+### Fixed
+
+- **Task-cell rendering bug (long-standing).** Table columns looked per-task scores
+  up by short labels (`"reading"`, `"culture"`) instead of `AbstractTask.name`, so
+  six of eight columns rendered dashes while the radar chart showed correct values.
+  `TASK_LABELS` now carries the task name as its key and a regression test fails if
+  the table and the radar ever disagree again.
+
+### Changed
+
+- README shows the corpus up front (one verbatim excerpt per task, both language
+  sections) and carries an honest, dated roadmap: score history via weekly archives,
+  an independent judge in the weekly workflow, sandboxed code scoring, a human
+  validation round, more tasks, and the v1.0 full-corpus rescore.
+
 ## [0.2.1] - 2026-11-25
 
 ### Added
@@ -112,6 +146,7 @@ Initial public release.
 - **Docs**: bilingual README/methodology/CONTRIBUTING, task-authoring guide,
   three ADRs, CITATION.cff, Code of Conduct.
 
+[0.3.0]: https://github.com/Abolfazlrwm/persianeval/releases/tag/v0.3.0
 [0.2.1]: https://github.com/Abolfazlrwm/persianeval/releases/tag/v0.2.1
 [0.2.0]: https://github.com/Abolfazlrwm/persianeval/releases/tag/v0.2.0
 [0.1.2]: https://github.com/Abolfazlrwm/persianeval/releases/tag/v0.1.2

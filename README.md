@@ -88,6 +88,8 @@ runners. The matrix intentionally sticks to sub-2B models (Qwen 2.5 0.5B/1.5B,
 Llama 3.2 1B, Gemma 2 2B) — the original 7-9B matrix never completed a weekly run
 inside the runner budget; the postmortems live as comments in the workflow file.
 
+![Live leaderboard — five real models compared across the eight tasks](docs/assets/leaderboard_preview.png)
+
 **Status: five real models published (2026-11-29).** GLM-4-Plus (Z.ai hosted API) leads
 at **82.5**; the first complete weekly CPU run of the Ollama matrix landed qwen2.5:1.5b
 at **71.2**, gemma2:2b at **65.0**, qwen2.5:0.5b at **45.0** and llama3.2:1b at **26.2**
@@ -169,7 +171,7 @@ PersianEval, please cite (see [`CITATION.cff`](CITATION.cff)):
   author = {PersianEval Contributors},
   year   = {2026},
   url    = {https://github.com/Abolfazlrwm/persianeval},
-  version= {v0.2.1}
+  version= {v0.3.0}
 }
 ```
 
@@ -243,6 +245,8 @@ results  : results/reasoning__demo.parquet
 مدل‌های زیر ۲ میلیارد پارامتر محدود است (Qwen 2.5 نیم‌میلیارد/یک‌ونیم‌میلیارد،
 Llama 3.2 یک‌میلیارد، Gemma 2 دو‌میلیارد) — ماتریس قبلی ۷ تا ۹ میلیاردی هیچ‌وقت یک
 اجرای هفتگی کامل را به پایان نرساند؛ شرح پس‌مورت‌ها به‌صورت کامنت داخل فایل ورک‌فلوست.
+
+![لیدربورد زنده — پنج مدل واقعی روی هشت تسک](docs/assets/leaderboard_preview.png)
 
 **وضعیت: پنج مدل واقعی منتشر شد (۲۰۲۶-۱۱-۲۹).** GLM-4-Plus (API میزبانی‌شدهٔ Z.ai) با
 **۸۲٫۵** صدرنشین است؛ نخستین اجرای هفتگیِ کاملِ CPU ماتریس Ollama این نتایج را زمین گذاشت:
