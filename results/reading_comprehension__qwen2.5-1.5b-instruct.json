@@ -1,0 +1,304 @@
+{
+  "schema_version": "1.0",
+  "run_id": "12e0cf522577",
+  "task": "reading_comprehension",
+  "model": "qwen2.5:1.5b-instruct",
+  "provider": "ollama",
+  "org": "Qwen",
+  "license": "Apache-2.0",
+  "seed": 202648,
+  "temperature": 0.0,
+  "max_tokens": 512,
+  "concurrency": 1,
+  "started_at": "2026-11-29T14:57:36+00:00",
+  "finished_at": "2026-11-29T14:58:38+00:00",
+  "n_items": 20,
+  "n_cached": 0,
+  "metrics": {
+    "accuracy": 0.7,
+    "mean_score": 0.8415,
+    "avg_latency_ms": 0.1
+  },
+  "items": [
+    {
+      "id": "reading_comprehension-0053",
+      "score": 1.0,
+      "passed": true,
+      "response": "ضحاک",
+      "expected": "ضحاک",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.1,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0072",
+      "score": 1.0,
+      "passed": true,
+      "response": "بوخارا",
+      "expected": "بوخارا",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.08,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0091",
+      "score": 1.0,
+      "passed": true,
+      "response": "بازار تهران",
+      "expected": "بازار تهران",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.1,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0103",
+      "score": 1.0,
+      "passed": true,
+      "response": "پناهگاه پرندگان مهاجر",
+      "expected": "پرندگان مهاجر",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.7647,
+        "contained": true
+      },
+      "latency_ms": 0.11,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0111",
+      "score": 1.0,
+      "passed": true,
+      "response": "۱۳۷۸",
+      "expected": "۱۳۷۸",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.07,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0114",
+      "score": 0.4545,
+      "passed": false,
+      "response": "تندرو",
+      "expected": "شبکهٔ اتوبوس تندرو",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.4545,
+        "contained": false
+      },
+      "latency_ms": 0.08,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0131",
+      "score": 1.0,
+      "passed": true,
+      "response": "روش معرق و معقلی",
+      "expected": "معرق و معقلی",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.8571,
+        "contained": true
+      },
+      "latency_ms": 0.1,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0243",
+      "score": 1.0,
+      "passed": true,
+      "response": "در دیدار با شمس تبریزی، جلال‌الدین محمد مولوی دگرگون شد.",
+      "expected": "شمس تبریزی",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.3175,
+        "contained": true
+      },
+      "latency_ms": 0.12,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0282",
+      "score": 0.4091,
+      "passed": false,
+      "response": "پناهگاه پرندگان تالاب انزلی است.",
+      "expected": "پرندگان مهاجر",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.4091,
+        "contained": false
+      },
+      "latency_ms": 0.13,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0291",
+      "score": 1.0,
+      "passed": true,
+      "response": "جنگل‌های هیرکانی گسترده‌اند در جنوب دریای خزر.",
+      "expected": "دریای خزر",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.3462,
+        "contained": true
+      },
+      "latency_ms": 0.09,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0321",
+      "score": 1.0,
+      "passed": true,
+      "response": "خوزستان",
+      "expected": "خوزستان",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.07,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0372",
+      "score": 1.0,
+      "passed": true,
+      "response": "به گودال عمیق و سایه‌دار یخچال.",
+      "expected": "گودال عمیق و سایه‌دار یخچال",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.9455,
+        "contained": true
+      },
+      "latency_ms": 0.13,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0412",
+      "score": 0.2857,
+      "passed": false,
+      "response": "ظرف",
+      "expected": "چرخ سفالگری",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.2857,
+        "contained": false
+      },
+      "latency_ms": 0.1,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0414",
+      "score": 1.0,
+      "passed": true,
+      "response": "رنگ‌های ویژهٔ سفال لالجین فیروزه‌ای و لاجوردی است.",
+      "expected": "فیروزه‌ای و لاجوردی",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.5625,
+        "contained": true
+      },
+      "latency_ms": 0.14,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0421",
+      "score": 1.0,
+      "passed": true,
+      "response": "چوبی",
+      "expected": "چوب",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.8571,
+        "contained": true
+      },
+      "latency_ms": 0.07,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0423",
+      "score": 0.5556,
+      "passed": false,
+      "response": "بندری",
+      "expected": "نجاتران بندری",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.5556,
+        "contained": false
+      },
+      "latency_ms": 0.08,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0424",
+      "score": 0.5,
+      "passed": false,
+      "response": "یونسکو",
+      "expected": "میراث جهانی یونسکو",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.5,
+        "contained": false
+      },
+      "latency_ms": 0.09,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0444",
+      "score": 1.0,
+      "passed": true,
+      "response": "مرشد با زدن ضرب و خواندن سرود، ورزشکاران را همراهی می‌کند.",
+      "expected": "با زدن ضرب و خواندن سرود",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.6076,
+        "contained": true
+      },
+      "latency_ms": 0.13,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0452",
+      "score": 0.625,
+      "passed": false,
+      "response": "جهانی‌ها",
+      "expected": "جام جهانی",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.625,
+        "contained": false
+      },
+      "latency_ms": 0.09,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0461",
+      "score": 1.0,
+      "passed": true,
+      "response": "گوشت کبابی و برنج سفید",
+      "expected": "گوشت کبابی و برنج سفید",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.09,
+      "cached": false
+    }
+  ]
+}

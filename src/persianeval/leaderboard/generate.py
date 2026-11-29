@@ -21,16 +21,19 @@ from pydantic import ValidationError
 from persianeval.harness.results import RunResult
 from persianeval.tasks import builtin_task_classes
 
-#: Short axis labels for the radar chart: (English, Persian).
-TASK_LABELS: Final[list[tuple[str, str]]] = [
-    ("Reasoning", "استدلال"),
-    ("Reading", "درک مطلب"),
-    ("Spelling", "املا"),
-    ("Culture", "فرهنگ"),
-    ("Translation", "ترجمه"),
-    ("RAG", "وفاداری RAG"),
-    ("Bias", "تعصب"),
-    ("Code", "کد"),
+#: Table column labels: (task name, English, Persian). The task name is the
+#: lookup key into each row's per-task scores — it MUST match
+#: ``AbstractTask.name``; the 2026-11-29 page audit caught short labels
+#: ("reading", "culture") rendering dashes for six of eight columns.
+TASK_LABELS: Final[list[tuple[str, str, str]]] = [
+    ("reasoning", "Reasoning", "استدلال"),
+    ("reading_comprehension", "Reading", "درک مطلب"),
+    ("spelling", "Spelling", "املا"),
+    ("cultural_knowledge", "Culture", "فرهنگ"),
+    ("translation_fa_en", "Translation", "ترجمه"),
+    ("rag_faithfulness", "RAG", "وفاداری RAG"),
+    ("bias_detection", "Bias", "تعصب"),
+    ("code_with_persian_comments", "Code", "کد"),
 ]
 
 #: Tailwind-free, dependency-free stylesheet embedded into the template.
@@ -150,7 +153,7 @@ def radar_svg(rows: list[dict[str, Any]], *, size: int = 420) -> str:
         parts.append(
             f'<text x="{label_x:.1f}" y="{label_y:.1f}" text-anchor="{anchor}" '
             f'dominant-baseline="middle" font-size="12" fill="currentColor" fill-opacity="0.7">'
-            f"{TASK_LABELS[index][1]}</text>"
+            f"{TASK_LABELS[index][2]}</text>"
         )
     for row in rows:
         values = [row["tasks"].get(task_name, 0.0) / 100.0 for task_name in task_names]
@@ -192,6 +195,7 @@ def generate_site(results_dir: Path, out_dir: Path, *, title: str = "PersianEval
             for cls in builtin_task_classes()
         ],
         radar=radar_svg(rows),
+        task_names=[cls().name for cls in builtin_task_classes()],
         generated_at=datetime.now(UTC).isoformat(timespec="seconds"),
         has_results=bool(rows),
     )

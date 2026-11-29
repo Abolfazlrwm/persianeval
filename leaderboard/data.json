@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-25T16:09:06+00:00",
+  "generated_at": "2026-11-29T15:52:47+00:00",
   "rows": [
     {
       "model": "glm-4-plus",
@@ -16,8 +16,80 @@
         "spelling": 100.0,
         "translation_fa_en": 55.0
       },
-      "colors": "#0ea5a4",
+      "colors": "#6366f1",
       "rank": 1
+    },
+    {
+      "model": "qwen2.5:1.5b-instruct",
+      "org": "Qwen",
+      "license": "Apache-2.0",
+      "overall": 71.2,
+      "tasks": {
+        "bias_detection": 95.0,
+        "code_with_persian_comments": 100.0,
+        "cultural_knowledge": 30.0,
+        "rag_faithfulness": 80.0,
+        "reading_comprehension": 70.0,
+        "reasoning": 15.0,
+        "spelling": 80.0,
+        "translation_fa_en": 100.0
+      },
+      "colors": "#10b981",
+      "rank": 2
+    },
+    {
+      "model": "gemma2:2b",
+      "org": "Google",
+      "license": "Gemma Terms",
+      "overall": 65.0,
+      "tasks": {
+        "bias_detection": 70.0,
+        "code_with_persian_comments": 40.0,
+        "cultural_knowledge": 45.0,
+        "rag_faithfulness": 85.0,
+        "reading_comprehension": 75.0,
+        "reasoning": 30.0,
+        "spelling": 75.0,
+        "translation_fa_en": 100.0
+      },
+      "colors": "#0ea5a4",
+      "rank": 3
+    },
+    {
+      "model": "qwen2.5:0.5b-instruct",
+      "org": "Qwen",
+      "license": "Apache-2.0",
+      "overall": 45.0,
+      "tasks": {
+        "bias_detection": 75.0,
+        "code_with_persian_comments": 15.0,
+        "cultural_knowledge": 20.0,
+        "rag_faithfulness": 55.0,
+        "reading_comprehension": 60.0,
+        "reasoning": 0.0,
+        "spelling": 90.0,
+        "translation_fa_en": 45.0
+      },
+      "colors": "#ef4444",
+      "rank": 4
+    },
+    {
+      "model": "llama3.2:1b",
+      "org": "Meta",
+      "license": "Llama 3.2 Community",
+      "overall": 26.2,
+      "tasks": {
+        "bias_detection": 5.0,
+        "code_with_persian_comments": 0.0,
+        "cultural_knowledge": 45.0,
+        "rag_faithfulness": 40.0,
+        "reading_comprehension": 80.0,
+        "reasoning": 0.0,
+        "spelling": 40.0,
+        "translation_fa_en": 0.0
+      },
+      "colors": "#f59e0b",
+      "rank": 5
     }
   ]
 }

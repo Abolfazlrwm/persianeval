@@ -1,0 +1,304 @@
+{
+  "schema_version": "1.0",
+  "run_id": "e024217519c6",
+  "task": "spelling",
+  "model": "qwen2.5:1.5b-instruct",
+  "provider": "ollama",
+  "org": "Qwen",
+  "license": "Apache-2.0",
+  "seed": 202648,
+  "temperature": 0.0,
+  "max_tokens": 512,
+  "concurrency": 1,
+  "started_at": "2026-11-29T14:58:38+00:00",
+  "finished_at": "2026-11-29T14:59:00+00:00",
+  "n_items": 20,
+  "n_cached": 0,
+  "metrics": {
+    "accuracy": 0.8,
+    "mean_score": 0.9474,
+    "avg_latency_ms": 0.09
+  },
+  "items": [
+    {
+      "id": "spelling-0019",
+      "score": 1.0,
+      "passed": true,
+      "response": "الف) کلان",
+      "expected": "کلان",
+      "scorer": "fuzzy@0.90",
+      "details": {
+        "similarity": 0.6667,
+        "contained": true
+      },
+      "latency_ms": 0.09,
+      "cached": false
+    },
+    {
+      "id": "spelling-0026",
+      "score": 1.0,
+      "passed": true,
+      "response": "ب) کاشانه",
+      "expected": "کاشانه",
+      "scorer": "fuzzy@0.90",
+      "details": {
+        "similarity": 0.8571,
+        "contained": true
+      },
+      "latency_ms": 0.08,
+      "cached": false
+    },
+    {
+      "id": "spelling-0033",
+      "score": 1.0,
+      "passed": true,
+      "response": "ب) كوشش",
+      "expected": "کوشش",
+      "scorer": "fuzzy@0.90",
+      "details": {
+        "similarity": 0.8,
+        "contained": true
+      },
+      "latency_ms": 0.07,
+      "cached": false
+    },
+    {
+      "id": "spelling-0039",
+      "score": 1.0,
+      "passed": true,
+      "response": "ب) كدبانو",
+      "expected": "کدبانو",
+      "scorer": "fuzzy@0.90",
+      "details": {
+        "similarity": 0.8571,
+        "contained": true
+      },
+      "latency_ms": 0.08,
+      "cached": false
+    },
+    {
+      "id": "spelling-0041",
+      "score": 1.0,
+      "passed": true,
+      "response": "ب) كيلومتر",
+      "expected": "کیلومتر",
+      "scorer": "fuzzy@0.90",
+      "details": {
+        "similarity": 0.875,
+        "contained": true
+      },
+      "latency_ms": 0.08,
+      "cached": false
+    },
+    {
+      "id": "spelling-0044",
+      "score": 1.0,
+      "passed": true,
+      "response": "ب) کانون",
+      "expected": "کانون",
+      "scorer": "fuzzy@0.90",
+      "details": {
+        "similarity": 0.8333,
+        "contained": true
+      },
+      "latency_ms": 0.08,
+      "cached": false
+    },
+    {
+      "id": "spelling-0049",
+      "score": 1.0,
+      "passed": true,
+      "response": "ب) كاوه",
+      "expected": "کاوه",
+      "scorer": "fuzzy@0.90",
+      "details": {
+        "similarity": 0.8,
+        "contained": true
+      },
+      "latency_ms": 0.09,
+      "cached": false
+    },
+    {
+      "id": "spelling-0095",
+      "score": 1.0,
+      "passed": true,
+      "response": "بله",
+      "expected": "بله",
+      "scorer": "fuzzy@0.90",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.06,
+      "cached": false
+    },
+    {
+      "id": "spelling-0110",
+      "score": 1.0,
+      "passed": true,
+      "response": "بله",
+      "expected": "بله",
+      "scorer": "fuzzy@0.90",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.06,
+      "cached": false
+    },
+    {
+      "id": "spelling-0113",
+      "score": 1.0,
+      "passed": true,
+      "response": "بله",
+      "expected": "بله",
+      "scorer": "fuzzy@0.90",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.06,
+      "cached": false
+    },
+    {
+      "id": "spelling-0125",
+      "score": 1.0,
+      "passed": true,
+      "response": "جمله درست: «دیروز من یک کارنامه جدید خریدم.»",
+      "expected": "دیروز من یک کارنامه جدید خریدم.",
+      "scorer": "fuzzy@0.90",
+      "details": {
+        "similarity": 0.8571,
+        "contained": true
+      },
+      "latency_ms": 0.14,
+      "cached": false
+    },
+    {
+      "id": "spelling-0146",
+      "score": 0.7742,
+      "passed": false,
+      "response": "جملهٔ درست: «دیروز من یک خیام جدید خریدم.»",
+      "expected": "دیروز من یک یخ جدید خریدم.",
+      "scorer": "fuzzy@0.90",
+      "details": {
+        "similarity": 0.7742,
+        "contained": false
+      },
+      "latency_ms": 0.13,
+      "cached": false
+    },
+    {
+      "id": "spelling-0162",
+      "score": 0.7761,
+      "passed": false,
+      "response": "جملهٔ درست: «این کمربان را از بازار تهیه کن.»",
+      "expected": "این کرم را از بازار تهیه کن.",
+      "scorer": "fuzzy@0.90",
+      "details": {
+        "similarity": 0.7761,
+        "contained": false
+      },
+      "latency_ms": 0.13,
+      "cached": false
+    },
+    {
+      "id": "spelling-0164",
+      "score": 0.6286,
+      "passed": false,
+      "response": "جمله درست: «این کاشانه را تهیه کن از بازار.»",
+      "expected": "این کاشانه را از بازار تهیه کن.",
+      "scorer": "fuzzy@0.90",
+      "details": {
+        "similarity": 0.6286,
+        "contained": false
+      },
+      "latency_ms": 0.13,
+      "cached": false
+    },
+    {
+      "id": "spelling-0165",
+      "score": 1.0,
+      "passed": true,
+      "response": "جملهٔ درست: «این کوشش را از بازار تهیه کنید.»",
+      "expected": "این کوشش را از بازار تهیه کن.",
+      "scorer": "fuzzy@0.90",
+      "details": {
+        "similarity": 0.8235,
+        "contained": true
+      },
+      "latency_ms": 0.11,
+      "cached": false
+    },
+    {
+      "id": "spelling-0167",
+      "score": 1.0,
+      "passed": true,
+      "response": "جمله درست: «این یخچال را از بازار تهیه کنید.»",
+      "expected": "این یخچال را از بازار تهیه کن.",
+      "scorer": "fuzzy@0.90",
+      "details": {
+        "similarity": 0.8286,
+        "contained": true
+      },
+      "latency_ms": 0.11,
+      "cached": false
+    },
+    {
+      "id": "spelling-0168",
+      "score": 1.0,
+      "passed": true,
+      "response": "جملهٔ درست: «این ياري را از بازار تهیه کنید.»",
+      "expected": "این یاری را از بازار تهیه کن.",
+      "scorer": "fuzzy@0.90",
+      "details": {
+        "similarity": 0.8235,
+        "contained": true
+      },
+      "latency_ms": 0.11,
+      "cached": false
+    },
+    {
+      "id": "spelling-0176",
+      "score": 1.0,
+      "passed": true,
+      "response": "ب) می‌کنیم",
+      "expected": "می‌کنیم",
+      "scorer": "fuzzy@0.90",
+      "details": {
+        "similarity": 0.875,
+        "contained": true
+      },
+      "latency_ms": 0.07,
+      "cached": false
+    },
+    {
+      "id": "spelling-0178",
+      "score": 1.0,
+      "passed": true,
+      "response": "ب) می‌رسد",
+      "expected": "می‌رسد",
+      "scorer": "fuzzy@0.90",
+      "details": {
+        "similarity": 0.8571,
+        "contained": true
+      },
+      "latency_ms": 0.07,
+      "cached": false
+    },
+    {
+      "id": "spelling-0181",
+      "score": 0.7692,
+      "passed": false,
+      "response": "ب) همراه",
+      "expected": "هم‌راه",
+      "scorer": "fuzzy@0.90",
+      "details": {
+        "similarity": 0.7692,
+        "contained": false
+      },
+      "latency_ms": 0.09,
+      "cached": false
+    }
+  ]
+}

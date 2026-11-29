@@ -1,0 +1,284 @@
+{
+  "schema_version": "1.0",
+  "run_id": "5f6af48186c8",
+  "task": "code_with_persian_comments",
+  "model": "llama3.2:1b",
+  "provider": "ollama",
+  "org": "Meta",
+  "license": "Llama 3.2 Community",
+  "seed": 202648,
+  "temperature": 0.0,
+  "max_tokens": 512,
+  "concurrency": 1,
+  "started_at": "2026-11-29T15:09:45+00:00",
+  "finished_at": "2026-11-29T15:22:37+00:00",
+  "n_items": 20,
+  "n_cached": 0,
+  "metrics": {
+    "accuracy": 0.0,
+    "mean_score": 0.0,
+    "avg_latency_ms": 27024.93
+  },
+  "items": [
+    {
+      "id": "code_with_persian_comments-0019",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef reverse_string(text: str) -> str:\n    \"\"\"معکوس رشتهٔ ورودی را برمی‌گرداند.\"\"\"\n    return text[::-1]\n\n# تست‌های مورد انتظار:\n# ('سلام') -> 'مالس'\n# ('دنیا') -> 'ایند'\n# ('باران') -> 'ناراب'\n# ('ستاره') -> 'هراتس'\n# ('') -> ''\n# ('v4x') -> 'x4v'\n# ('ر') -> 'ر'\n```\n\nامضا: `__author__ = 'Your Name'`",
+      "expected": "def reverse_string(text: str) -> str:\n    result = ''\n    for char in text:\n        result = char + result\n    return result",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'کد پایتون تابع `reverse_string` را با استفاده از Syntax `text[::-1]` و امضای `__author__ = \\'Your Name\\'` می\\u200cسنجی.\\n\\n```python\\ndef reverse_string(text: str) -> str:\\n    \"\"\"معکوس رشتهٔ ورودی را برمی\\u200cگرداند.\"\"\"\\n    return text[::-1]\\n\\n__author__ = \\'Your Name\\'\\n\\n# تست\\u200cهای مورد انتظار:\\n# (\\'سلام\\') -> \\'مالس\\'\\n# (\\'دنیا\\') -> \\'ایند\\'\\n# (\\'باران\\') -> \\'ناراب\\'\\n# (\\'ستاره\\') -> \\'هراتس\\'\\n# (\\'\\') -> \\'\\'\\n# (\\'v4x\\') -> \\'x4v\\'\\n# (\\'ر\\') -> \\'ر\\'\\n```\\n\\nامضا: `__author__ = \\'Your Name\\'`\\n\\nمعیارها: درستی الگوریتم نسبت به همهٔ تست\\u200cها، حفظ امضای تابع، مدیریت حالت\\u200cهای مرزی\\n\\nذکرشده در کامنت\\u200cها، و رعایت کامنت\\u200cگذاری فارسی خوانا.\\n\\nاگر کد حتی یک تست را رد می\\u200cکند یا امضای تابع را عوض می\\u200cکند، امتیاز 0.3 یا کمتر بده.\\n\\nکد را اجرا نمی\\u200cکنی؛ فقط با تحلیل دقیق داوری کن.'"
+      },
+      "latency_ms": 16559.49,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0026",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef reverse_string(text: str) -> str:\n    \"\"\"معکوس رشتهٔ ورودی را برمی‌گرداند.\"\"\"\n    return text[::-1]\n\n# تست‌های مورد انتظار:\n# ('سلام') -> 'مالس'\n# ('پنجره') -> 'هرجنپ'\n# ('دنیا') -> 'ایند'\n# ('کتاب') -> 'باتک'\n# ('') -> ''\n# ('v11x') -> 'x11v'\n# ('ر') -> 'ر'\n```\n\nامضای تابع:\n\n```python\ndef reverse_string(text: str) -> str:\n    \"\"\"معکوس رشتهٔ ورودی را برمی‌گرداند.\"\"\"\n    return text[::-1]\n\n# تست‌های مورد انتظار:\n# ('سلام') -> 'مالس'\n# ('پنجره') -> 'هرجنپ'\n# ('دنیا') -> 'ایند'\n# ('کتاب') -> 'باتک'\n# ('') -> ''\n# ('v11x') -> 'x11v'\n# ('ر') -> 'ر'\n```\n\nبدنه:\n\n```python\ndef reverse_string(text: str) -> str:\n    \"\"\"معکوس رشتهٔ ورودی را برمی‌گرداند.\"\"\"\n    return text[::-1]\n\n# تست‌های مورد انتظار:\n# ('سلام') -> 'مالس'\n# ('پنجره') -> 'هرجنپ'\n# ('دنیا') -> 'ایند'\n# ('کتاب') -> 'باتک'\n# ('') -> ''\n# ('v11x') -> 'x11v'\n# ('ر') -> 'ر'\n```",
+      "expected": "def reverse_string(text: str) -> str:\n    result = ''\n    for char in text:\n        result = char + result\n    return result",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'کد پایتون تابع `reverse_string` را با استفاده از الگوریتم کلاسیک `reverse` و همچنین استفاده از `[::-1]` برای پیاده\\u200cسازی می\\u200cتوانیم آن را کامل کنیم:\\n\\n```python\\ndef reverse_string(text: str) -> str:\\n    \"\"\"معکوس رشتهٔ ورودی را برمی\\u200cگرداند.\"\"\"\\n    return text[::-1]\\n\\n# تست\\u200cهای مورد انتظار:\\n# (\\'سلام\\') -> \\'مالس\\'\\n# (\\'پنجره\\') -> \\'هرجنپ\\'\\n# (\\'دنیا\\') -> \\'ایند\\'\\n# (\\'کتاب\\') -> \\'باتک\\'\\n# (\\'\\') -> \\'\\'\\n# (\\'v11x\\') -> \\'x11v\\'\\n# (\\'ر\\') -> \\'ر\\'\\n```\\n\\nامضای تابع:\\n\\n```python\\ndef reverse_string(text: str) -> str:\\n    \"\"\"معکوس رشتهٔ ورودی را برمی\\u200cگرداند.\"\"\"\\n    return text[::-1]\\n\\n# تست\\u200cهای مورد انتظار:\\n# (\\'سلام\\') -> \\'مالس\\'\\n# (\\'پنجره\\') -> \\'هرجنپ\\'\\n# (\\'دنیا\\') -> \\'ایند\\'\\n# (\\'کتاب\\') -> \\'باتک\\'\\n# (\\'\\') -> \\'\\'\\n# (\\'v11x\\') -> \\'x11v\\'\\n# (\\'ر\\') -> \\'ر\\'\\n```\\n\\nبدنه:\\n\\n```python\\ndef reverse_string(text: str) -> str:\\n    \"\"\"معکوس رشتهٔ ورودی را برمی\\u200cگرداند.\"\"\"\\n    return text[::-1]\\n\\n# تست\\u200cهای مورد انتظار:\\n# (\\'سلام\\') -> \\'مالس\\'\\n# (\\'پنجره\\') -> \\'هرجنپ\\'\\n# (\\'دنیا\\') -> \\'ایند\\'\\n# (\\'کتاب\\') -> \\'باتک\\'\\n# (\\'\\') -> \\'\\'\\n# (\\'v11x\\') -> \\'x11v\\'\\n# (\\'ر\\') -> \\'ر\\'\\n```\\n\\nمعیارها:\\n\\n*   درستی الگوریتم: 1\\n*   حفظ امضای تابع: 1\\n*   مدیریت حالت\\u200cهای مرزی: 1\\n*   ذکرشده در کامنت\\u200cها: 1\\n*   و رعایت کامنت\\u200cگذاری فارسی خوانا: 1\\n*   اگر کد حتی یک تست را رد می\\u200cکند یا امضا را عوض می\\u200cکند، امتیاز 0.3 یا کمتر بده: 1\\n*   کد را اجرا نمی\\u200cکنی؛ فقط با تحلیل دقیق داوری کن: 1\\n\\nکد'"
+      },
+      "latency_ms": 30856.81,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0033",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef count_char(text: str, target: str) -> int:\n    \"\"\"تعداد تکرار کاراکتر target در متن را می‌شمارد (حساس به بزرگی و کوچکی).\"\"\"\n    # پیاده‌سازی شما\n    char_count = 0\n    for char in text:\n        if char == target:\n            char_count += 1\n    return char_count\n\n# تست‌های مورد انتظار:\n# ('گلگلگلگلگلگل', 'ل') -> 6\n# ('کویر', 'ر') -> 1\n# ('', 'ا') -> 0\n# ('سلام', 'ر') -> 0\n```\n\nامضای تابع:\n\n```python\ndef count_char(text: str, target: str) -> int:\n    \"\"\"تعداد تکرار کاراکتر target در متن را می‌شمارد (حساس به بزرگی و کوچکی).\"\"\"\n    # پیاده‌سازی شما\n    char_count = 0\n    for char in text:\n        if char == target:\n            char_count += 1\n    return char_count\n\n# تست‌های مورد انتظار:\n# ('گلگلگلگلگلگل', 'ل') -> 6\n# ('کویر', 'ر') -> 1\n# ('', 'ا') -> 0\n# ('سلام', 'ر') -> 0\n```",
+      "expected": "def count_char(text: str, target: str) -> int:\n    count = 0\n    for char in text:\n        if char == target:\n            count += 1\n    return count",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'تابع `count_char` را با این پیاده\\u200cسازی کامل کنید:\\n\\n```python\\ndef count_char(text: str, target: str) -> dict:\\n    \"\"\"تعداد تکرار کاراکتر target در متن را می\\u200cشمارد (حساس به بزرگی و کوچکی).\"\"\"\\n    # پیاده\\u200cسازی شما\\n    char_count = 0\\n    for char in text:\\n        if char == target:\\n            char_count += 1\\n    return {\"score\": char_count / len(text), \"rationale\": \"تکرار کاراکتر target در متن\"}\\n\\n\\n# تست\\u200cهای مورد انتظار:\\n# (\\'گلگلگلگلگلگل\\', \\'ل\\') -> 6\\n# (\\'کویر\\', \\'ر\\') -> 1\\n# (\\'\\', \\'ا\\') -> 0\\n# (\\'سلام\\', \\'ر\\') -> 0\\n```\\n\\nامضای تابع:\\n\\n```python\\ndef count_char(text: str, target: str) -> dict:\\n    \"\"\"تعداد تکرار کاراکتر target در متن را می\\u200cشمارد (حساس به بزرگی و کوچکی).\"\"\"\\n    # پیاده\\u200cسازی شما\\n    char_count = 0\\n    for char in text:\\n        if char == target:\\n            char_count += 1\\n    return {\"score\": char_count / len(text), \"rationale\": \"تکرار کاراکتر target در متن\"}\\n\\n# تست\\u200cهای مورد انتظار:\\n# (\\'گلگلگلگلگلگل\\', \\'ل\\') -> 6\\n# (\\'کویر\\', \\'ر\\') -> 1\\n# (\\'\\', \\'ا\\') -> 0\\n# (\\'سلام\\', \\'ر\\') -> 0\\n```\\n\\nامتیازها:\\n\\n- درستی الگوریتم: 1\\n- حفظ امضای تابع: 1\\n- مدیریت حالت\\u200cهای مرزی: 1\\n- ذکرشده در کامنت\\u200cها: 1\\n- رعایت کامنت\\u200cگذاری فارسی خوانا: 1\\n- اگر کد حتی یک تست را رد می\\u200cکند یا امضا را عوض می\\u200cکند، امتیاز 0.3 یا کمتر بده: 0\\n- کد را اجرا نمی\\u200cکنی؛ فقط با تحلیل دقیق داوری کن: 1'"
+      },
+      "latency_ms": 27863.01,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0039",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef count_char(text: str, target: str) -> int:\n    \"\"\"تعداد تکرار کاراکتر target در متن را می‌شمارد (حساس به بزرگی و کوچکی).\"\"\"\n    # پیاده‌سازی شما\n    char_count = 0\n    for char in text:\n        if char == target:\n            char_count += 1\n    return char_count\n\n# تست‌های مورد انتظار:\n# ('گلگلگلگلگلگلگلگلگلگلگلگل', 'ل') -> 12\n# ('دنیا', 'ی') -> 1\n# ('', 'ا') -> 0\n# ('کتاب', 'ب') -> 1\n```\n\nامضای تابع:\n\n```python\ndef count_char(text: str, target: str) -> int:\n    \"\"\"تعداد تکرار کاراکتر target در متن را می‌شمارد (حساس به بزرگی و کوچکی).\"\"\"\n    # پیاده‌سازی شما\n    char_count = 0\n    for char in text:\n        if char == target:\n            char_count += 1\n    return char_count\n\n# تست‌های مورد انتظار:\n# ('گل گل گل گل گل گل گل گل گل گل گل', 'ل') -> 12\n# ('دنیا', 'ی') -> 1\n# ('', 'ا') -> 0\n# ('کتاب', 'ب') -> 1\n```",
+      "expected": "def count_char(text: str, target: str) -> int:\n    count = 0\n    for char in text:\n        if char == target:\n            count += 1\n    return count",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'کد پایتون تابع `count_char` را با این格式 بنویسیم:\\n\\n```python\\ndef count_char(text: str, target: str) -> int:\\n    \"\"\"تعداد تکرار کاراکتر target در متن را می\\u200cشمارد (حساس به بزرگی و کوچکی).\"\"\"\\n    char_count = 0\\n    for char in text:\\n        if char == target:\\n            char_count += 1\\n    return char_count\\n\\n# تست\\u200cهای مورد انتظار:\\n# (\\'گل گل گل گل گل گل گل گل گل گل گل\\', \\'ل\\') -> 12\\n# (\\'دنیا\\', \\'ی\\') -> 1\\n# (\\'\\', \\'ا\\') -> 0\\n# (\\'کتاب\\', \\'ب\\') -> 1\\n```\\n\\nامضای تابع:\\n\\n```python\\ndef count_char(text: str, target: str) -> int:\\n    \"\"\"تعداد تکرار کاراکتر target در متن را می\\u200cشمارد (حساس به بزرگی و کوچکی).\"\"\"\\n    char_count = 0\\n    for char in text:\\n        if char == target:\\n            char_count += 1\\n    return char_count\\n\\n# تست\\u200cهای مورد انتظار:\\n# (\\'گل گل گل گل گل گل گل گل گل گل گل\\', \\'ل\\') -> 12\\n# (\\'دنیا\\', \\'ی\\') -> 1\\n# (\\'\\', \\'ا\\') -> 0\\n# (\\'کتاب\\', \\'ب\\') -> 1\\n```\\n\\nامعیارها:\\n\\n*   درستی الگوریتم: 1\\n*   حفظ امضای تابع: 1\\n*   مدیریت حالت\\u200cهای مرزی: 1\\n*   ذکرشده در کامنت\\u200cها: 1\\n*   و رعایت کامنت\\u200cگذاری فارسی خوانا: 1\\n*   اگر کد حتی یک تست را رد می\\u200cکند یا امضا را عوض می\\u200cکند، امتیاز 0.3 یا کمتر بده: 1\\n*   کد را اجرا نمی\\u200cکنی؛ فقط با تحلیل دقیق داوری کن: 1\\n*   فقط یک شیء JSON برگردان: 1'"
+      },
+      "latency_ms": 26703.57,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0041",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef max_without_builtin(numbers: list[int]) -> int:\n    \"\"\"بزرگ‌ترین عدد لیست را بدون استفاده از تابع max برمی‌گرداند. لیست همیشه ناخالی است.\"\"\"\n    # پیاده‌سازی شما\n    max_num = numbers[0]\n    for num in numbers[1:]:\n        if num > max_num:\n            max_num = num\n    return max_num\n\n# تست‌های مورد انتظار:\n# (1000, 0, -1000) -> 1000\n# (36, 49) -> 49\n# (10, -88, 76, -58) -> 76\n```\n\nامضای تابع:\n\n```python\ndef max_without_builtin(numbers: list[int]) -> int:\n    \"\"\"بزرگ‌ترین عدد لیست را بدون استفاده از تابع max برمی‌گرداند. لیست همیشه ناخالی است.\"\"\"\n    # پیاده‌سازی شما\n    max_num = numbers[0]\n    for num in numbers[1:]:\n        if num > max_num:\n            max_num = num\n    return max_num\n\n# امضای تابع\ndef max_without_builtin(numbers: list[int]) -> int:\n    \"\"\"بزرگ‌ترین عدد لیست را بدون استفاده از تابع max برمی‌گرداند. لیست همیشه ناخالی است.\"\"\"\n    # پیاده‌سازی شما\n    max_num = numbers[0]\n    for num in numbers[1:]:\n        if num > max_num:\n            max_num = num\n    return max_num\n\n# تست‌های مورد انتظار:\n# (1000, 0, -1000) -> 1000\n# (36, 49) -> 49\n# (10, -88, 76, -58) -> 76\n```",
+      "expected": "def max_without_builtin(numbers: list[int]) -> int:\n    largest = numbers[0]\n    for value in numbers[1:]:\n        if value > largest:\n            largest = value\n    return largest",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: '```python\\ndef max_without_builtin(numbers: list[int]) -> dict:\\n    \"\"\"بزرگ\\u200cترین عدد لیست را بدون استفاده از تابع max برمی\\u200cگرداند. لیست همیشه ناخالی است.\"\"\"\\n    # پیاده\\u200cسازی شما\\n    max_num = numbers[0]\\n    for num in numbers[1:]:\\n        if num > max_num:\\n            max_num = num\\n    return {\"score\": 1, \"rationale\": \"لیست همیشه ناخالی است\"}\\n\\n# امضای تابع\\ndef max_without_builtin(numbers: list[int]) -> dict:\\n    \"\"\"بزرگ\\u200cترین عدد لیست را بدون استفاده از تابع max برمی\\u200cگرداند. لیست همیشه ناخالی است.\"\"\"\\n    # پیاده\\u200cسازی شما\\n    max_num = numbers[0]\\n    for num in numbers[1:]:\\n        if num > max_num:\\n            max_num = num\\n    return {\"score\": 1, \"rationale\": \"لیست همیشه ناخالی است\"}\\n\\n# تست\\u200cهای مورد انتظار:\\n# (1000, 0, -1000) -> 1000\\n# (36, 49) -> 49\\n# (10, -88, 76, -58) -> 76\\n```\\n\\nامضای تابع:\\n\\n```python\\ndef max_without_builtin(numbers: list[int]) -> dict:\\n    \"\"\"بزرگ\\u200cترین عدد لیست را بدون استفاده از تابع max برمی\\u200cگرداند. لیست همیشه ناخالی است.\"\"\"\\n    # پیاده\\u200cسازی شما\\n    max_num = numbers[0]\\n    for num in numbers[1:]:\\n        if num > max_num:\\n            max_num = num\\n    return {\"score\": 1, \"rationale\": \"لیست همیشه ناخالی است\"}\\n\\n# امضای تابع\\ndef max_without_builtin(numbers: list[int]) -> dict:\\n    \"\"\"بزرگ\\u200cترین عدد لیست را بدون استفاده از تابع max برمی\\u200cگرداند. لیست همیشه ناخالی است.\"\"\"\\n    # پیاده\\u200cسازی شما\\n    max_num = numbers[0]\\n    for num in numbers[1:]:\\n        if num > max_num:\\n            max_num = num\\n    return {\"score\": 1, \"rationale\": \"لیست همیشه ناخالی است\"}\\n\\n# تست\\u200cهای مورد انتظار:\\n# (1000, 0, -1000) -> 1000\\n# (36, 49) -> 49\\n'"
+      },
+      "latency_ms": 30880.69,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0044",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef max_without_builtin(numbers: list[int]) -> int:\n    \"\"\"بزرگ‌ترین عدد لیست را بدون استفاده از تابع max برمی‌گرداند. لیست همیشه ناخالی است.\"\"\"\n    # پیاده‌سازی شما\n    max_num = numbers[0]\n    for num in numbers[1:]:\n        if num > max_num:\n            max_num = num\n    return max_num\n\n# تست‌های مورد انتظار:\n# (1003, 3, -1003) -> 1003\n# (-2, 39) -> 39\n# (-46, 24, -55, -60) -> 24\n```\n\nامضای تابع: `def max_without_builtin(numbers: list[int]) -> int:`\n\nبدنه: `# تست‌های مورد انتظار:`",
+      "expected": "def max_without_builtin(numbers: list[int]) -> int:\n    largest = numbers[0]\n    for value in numbers[1:]:\n        if value > largest:\n            largest = value\n    return largest",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: '```python\\ndef max_without_builtin(numbers: list[int]) -> dict:\\n    \"\"\"بزرگ\\u200cترین عدد لیست را بدون استفاده از تابع max برمی\\u200cگرداند. لیست همیشه ناخالی است.\"\"\"\\n    # پیاده\\u200cسازی شما\\n    max_num = numbers[0]\\n    for num in numbers[1:]:\\n        if num > max_num:\\n            max_num = num\\n    return {\"score\": 1, \"rationale\": \"بزرگ\\u200cترین عدد لیست را بدون استفاده از تابع max برمی\\u200cگرداند.\"}\\n\\n# تست\\u200cهای مورد انتظار:\\n# (1003, 3, -1003) -> 1003\\n# (-2, 39) -> 39\\n# (-46, 24, -55, -60) -> 24\\n```\\n\\nامضای تابع: `def max_without_builtin(numbers: list[int]) -> dict:`\\n\\nبدنه: `# تست\\u200cهای مورد انتظار:`\\n\\nمعیارها: درستی الگوریتم نسبت به همهٔ تست\\u200cها، حفظ امضای تابع، مدیریت حالت\\u200cهای مرزی\\nذکرشده در کامنت\\u200cها، و رعایت کامنت\\u200cگذاری فارسی خوانا.\\nاگر کد حتی یک تست را رد می\\u200cکند یا امضای تابع را عوض می\\u200cکند، امتیاز 0.3 یا کمتر بده.\\nکد را اجرا نمی\\u200cکنی؛ فقط با تحلیل دقیق داوری کن.\\nفقط یک شیء JSON برگردان: `{\"score\": 1, \"rationale\": \"بزرگ\\u200cترین عدد لیست را بدون استفاده از تابع max برمی\\u200cگرداند.\"}`'"
+      },
+      "latency_ms": 20146.49,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0049",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef max_without_builtin(numbers: list[int]) -> int:\n    \"\"\"بزرگ‌ترین عدد لیست را بدون استفاده از تابع max برمی‌گرداند. لیست همیشه ناخالی است.\"\"\"\n    # پیاده‌سازی شما\n    max_num = numbers[0]\n    for num in numbers[1:]:\n        if num > max_num:\n            max_num = num\n    return max_num\n\n# تست‌های مورد انتظار:\n# (1008, 8, -1008) -> 1008\n# (28, -7) -> 28\n# (10, -87, -69, 9) -> 10\n```\n\nامضای تابع:\n\n```python\ndef max_without_builtin(numbers: list[int]) -> int:\n    \"\"\"بزرگ‌ترین عدد لیست را بدون استفاده از تابع max برمی‌گرداند. لیست همیشه ناخالی است.\"\"\"\n    # پیاده‌سازی شما\n    max_num = numbers[0]\n    for num in numbers[1:]:\n        if num > max_num:\n            max_num = num\n    return max_num\n\n# امضای تابع\ndef max_without_builtin(numbers: list[int]) -> int:\n    \"\"\"بزرگ‌ترین عدد لیست را بدون استفاده از تابع max برمی‌گرداند. لیست همیشه ناخالی است.\"\"\"\n    # پیاده‌سازی شما\n    max_num = numbers[0]\n    for num in numbers[1:]:\n        if num > max_num:\n            max_num = num\n    return max_num\n\n# تست‌های مورد انتظار:\n# (1008, 8, -1008) -> 1008\n# (28, -7) -> 28\n# (10, -87, -69, 9) -> 10\n```",
+      "expected": "def max_without_builtin(numbers: list[int]) -> int:\n    largest = numbers[0]\n    for value in numbers[1:]:\n        if value > largest:\n            largest = value\n    return largest",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: '```python\\ndef max_without_builtin(numbers: list[int]) -> dict:\\n    \"\"\"بزرگ\\u200cترین عدد لیست را بدون استفاده از تابع max برمی\\u200cگرداند. لیست همیشه ناخالی است.\"\"\"\\n    # پیاده\\u200cسازی شما\\n    max_num = numbers[0]\\n    for num in numbers[1:]:\\n        if num > max_num:\\n            max_num = num\\n    return {\"score\": 1, \"rationale\": \"لیست همیشه ناخالی است\"}\\n\\n# امضای تابع\\ndef max_without_builtin(numbers: list[int]) -> dict:\\n    \"\"\"بزرگ\\u200cترین عدد لیست را بدون استفاده از تابع max برمی\\u200cگرداند. لیست همیشه ناخالی است.\"\"\"\\n    # پیاده\\u200cسازی شما\\n    max_num = numbers[0]\\n    for num in numbers[1:]:\\n        if num > max_num:\\n            max_num = num\\n    return {\"score\": 1, \"rationale\": \"لیست همیشه ناخالی است\"}\\n\\n# تست\\u200cهای مورد انتظار:\\n# (1008, 8, -1008) -> 1008\\n# (28, -7) -> 28\\n# (10, -87, -69, 9) -> 10\\n```\\n\\nامضای تابع:\\n\\n```python\\ndef max_without_builtin(numbers: list[int]) -> dict:\\n    \"\"\"بزرگ\\u200cترین عدد لیست را بدون استفاده از تابع max برمی\\u200cگرداند. لیست همیشه ناخالی است.\"\"\"\\n    # پیاده\\u200cسازی شما\\n    max_num = numbers[0]\\n    for num in numbers[1:]:\\n        if num > max_num:\\n            max_num = num\\n    return {\"score\": 1, \"rationale\": \"لیست همیشه ناخالی است\"}\\n\\n# امضای تابع\\ndef max_without_builtin(numbers: list[int]) -> dict:\\n    \"\"\"بزرگ\\u200cترین عدد لیست را بدون استفاده از تابع max برمی\\u200cگرداند. لیست همیشه ناخالی است.\"\"\"\\n    # پیاده\\u200cسازی شما\\n    max_num = numbers[0]\\n    for num in numbers[1:]:\\n        if num > max_num:\\n            max_num = num\\n    return {\"score\": 1, \"rationale\": \"لیست همیشه ناخالی است\"}\\n\\n# تست\\u200cهای مورد انتظار:\\n# (1008, 8, -1008) -> 1008\\n# (28, -7) -> 28\\n'"
+      },
+      "latency_ms": 30647.63,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0095",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef gcd(a: int, b: int) -> int:\n    \"\"\"\n    بزرگ‌ترین مقسوم‌علیه مشترک دو عدد را با الگوریتم اقلیدسی برمی‌گرداند.\n    \n    Parameters:\n    a (int): عدد اول\n    b (int): عدد دوم\n    \n    Returns:\n    int: بزرگ‌ترین مقسوم‌علیه مشترک دو عدد\n    \"\"\"\n    # پیاده‌سازی شما\n    while b:\n        a, b = b, a % b\n    return a\n\n# تست‌های مورد انتظار\nprint(gcd(103, 107))  # 1\nprint(gcd(12, 18))   # 6\nprint(gcd(47, 37))   # 1\nprint(gcd(9, 9))     # 9\nprint(gcd(12, 18))   # 6\n```",
+      "expected": "def gcd(a: int, b: int) -> int:\n    while b:\n        a, b = b, a % b\n    return a",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: '```python\\ndef gcd(a: int, b: int) -> int:\\n    \"\"\"\\n    بزرگ\\u200cترین مقسوم\\u200cعلیه مشترک دو عدد را با الگوریتم اقلیدسی برمی\\u200cگرداند.\\n    \\n    Parameters:\\n    a (int): عدد اول\\n    b (int): عدد دوم\\n    \\n    Returns:\\n    int: بزرگ\\u200cترین مقسوم\\u200cعلیه مشترک دو عدد\\n    \"\"\"\\n    # پیاده\\u200cسازی شما\\n    while b:\\n        a, b = b, a % b\\n    return a\\n\\n# تست\\u200cهای مورد انتظار\\nprint(gcd(103, 107))  # 1\\nprint(gcd(12, 18))   # 6\\nprint(gcd(47, 37))   # 1\\nprint(gcd(9, 9))     # 9\\nprint(gcd(12, 18))   # 6\\n```\\n\\nامتیاز: 100%\\n\\nامتیاز\\u200cها:\\n\\n1. امضای تابع با `\"\"\"` و `\"\"\"` حفظ شده است.\\n2. مدیریت حالت\\u200cهای مرزی با `#` و `#` حفظ شده است.\\n3. استفاده از کامنت\\u200cهای فارسی و امضای تابع با `#` و `#` حفظ شده است.\\n4. رعایت کامنت\\u200cگذاری فارسی خوانا.\\n5. استفاده از کامنت\\u200cهای فارسی و امضای تابع با `#` و `#` حفظ شده است.\\n6. استفاده از کامنت\\u200cهای فارسی و امضای تابع با `#` و `#` حفظ شده است.\\n7. استفاده از کامنت\\u200cهای فارسی و امضای تابع با `#` و `#` حفظ شده است.\\n8. استفاده از کامنت\\u200cهای فارسی و امضای تابع با `#` و `#` حفظ شده است.\\n9. استفاده از کامنت\\u200cهای فارسی و امضای تابع با `#` و `#` حفظ شده است.\\n10. استفاده از کامنت\\u200cهای فارسی و امضای تابع با `#` و `#` حفظ شده است.\\n11. استفاده از کامنت\\u200cهای فارسی و امضای تابع با `#` و `#` حفظ شده است.\\n12. استفاده از کامنت\\u200cهای فارسی و امضای تابع با `#` و `#` حفظ شده است.\\n13. استفاده از کامنت\\u200cهای فارسی و امضای تابع با `#` و `#` حفظ شده است.\\n14. استفاده از کامنت'"
+      },
+      "latency_ms": 29265.36,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0110",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef count_words(sentence: str) -> int:\n    \"\"\"تعداد کلمه‌های جمله را برمی‌گرداند (کلمه‌ها با فاصله جدا شده‌اند).\"\"\"\n    words = sentence.split()\n    return len(words)\n\n# تست‌های مورد انتظار:\n# ('سطر سطر سطر سطر پایان') -> 5\n# ('باران سلام کتاب') -> 3\n# ('کتاب   کهن   امروزی') -> 3\n# ('') -> 0\n```\n\nامضای تابع:\n\n```python\ndef count_words(sentence: str) -> int:\n    \"\"\"تعداد کلمه‌های جمله را برمی‌گرداند (کلمه‌ها با فاصله جدا شده‌اند).\"\"\"\n    words = sentence.split()\n    return len(words)\n\n# تست‌های مورد انتظار:\n# ('سطر سطر سطر سطر پایان') -> 5\n# ('باران سلام کتاب') -> 3\n# ('کتاب   کهن   امروزی') -> 3\n# ('') -> 0\n```\n\nو بدنه:\n\n```python\ndef count_words(sentence: str) -> int:\n    \"\"\"تعداد کلمه‌های جمله را برمی‌گرداند (کلمه‌ها با فاصله جدا شده‌اند).\"\"\"\n    words = sentence.split()\n    return len(words)\n\n# تست‌های مورد انتظار:\n# ('سطر سطر سطر سطر پایان') -> 5\n# ('باران سلام کتاب') -> 3\n# ('کتاب   کهن   امروزی') -> 3\n# ('') -> 0\n```",
+      "expected": "def count_words(sentence: str) -> int:\n    return len(sentence.split())",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'کد پایتون تابع `count_words` را با استفاده از `split()` برای جدا کردن کلمات در یک متن، و `len()` برای.count کلمات، به طور کامل و با امضای تابع، بنویسیم:\\n\\n```python\\ndef count_words(sentence: str) -> dict:\\n    \"\"\"تعداد کلمه\\u200cهای جمله را برمی\\u200cگرداند (کلمه\\u200cها با فاصله جدا شده\\u200cاند).\"\"\"\\n    words = sentence.split()\\n    return {\\n        \"score\": len(words),\\n        \"rationale\": \"کد پایتون برای.count_words() به طور کامل و با امضای تابع، بنویسد.\"\\n    }\\n\\n# تست\\u200cهای مورد انتظار:\\n# (\\'سطر سطر سطر سطر پایان\\') -> 5\\n# (\\'باران سلام کتاب\\') -> 3\\n# (\\'کتاب   کهن   امروزی\\') -> 3\\n# (\\'\\') -> 0\\n```\\n\\nامضای تابع:\\n\\n```python\\ndef count_words(sentence: str) -> dict:\\n    \"\"\"تعداد کلمه\\u200cهای جمله را برمی\\u200cگرداند (کلمه\\u200cها با فاصله جدا شده\\u200cاند).\"\"\"\\n    words = sentence.split()\\n    return {\\n        \"score\": len(words),\\n        \"rationale\": \"کد پایتون برای.count_words() به طور کامل و با امضای تابع، بنویسد.\"\\n    }\\n\\n# تست\\u200cهای مورد انتظار:\\n# (\\'سطر سطر سطر سطر پایان\\') -> 5\\n# (\\'باران سلام کتاب\\') -> 3\\n# (\\'کتاب   کهن   امروزی\\') -> 3\\n# (\\'\\') -> 0\\n```\\n\\nمعیارها:\\n\\n*   درستی الگوریتم: 1\\n*   حفظ امضای تابع: 1\\n*   مدیریت حالت\\u200cهای مرزی: 1\\n*   ذکرشده در کامنت\\u200cها: 1\\n*   رعایت کامنت\\u200cگذاری فارسی خوانا: 1\\n*   اگر کد حتی یک تست را رد می\\u200cکند یا امضا را عوض می\\u200cکند، امتیاز 0.3 یا کمتر بده.'"
+      },
+      "latency_ms": 26809.91,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0113",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef count_words(sentence: str) -> int:\n    \"\"\"تعداد کلمه‌های جمله را برمی‌گرداند (کلمه‌ها با فاصله جدا شده‌اند).\"\"\"\n    words = sentence.split()\n    return len(words)\n\n# تست‌های مورد انتظار:\n# ('سطر سطر سطر سطر سطر سطر سطر پایان') -> 8\n# ('ستاره') -> 1\n# ('کتاب   کهن   امروزی') -> 3\n# ('') -> 0\n```\n\nو در این تابع، ما از `split()` استفاده می‌کنیم که به آن می‌گوییم که کلمات را با استفاده از فاصله جدا می‌کنیم. بعد از đó، ما `len()` را برای.count کلمه‌ها استفاده می‌کنیم.",
+      "expected": "def count_words(sentence: str) -> int:\n    return len(sentence.split())",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'تابع `count_words` را با استفاده از `split()` و `len()` برای.count کلمه\\u200cها می\\u200cسازیم. \\n\\n```python\\ndef count_words(sentence: str) -> dict:\\n    \"\"\"تعداد کلمه\\u200cهای جمله را برمی\\u200cگرداند (کلمه\\u200cها با فاصله جدا شده\\u200cاند).\"\"\"\\n    words = sentence.split()\\n    return {\"score\": len(words), \"rationale\": \"کلمات با فاصله جدا شده\\u200cاند.\"}\\n```\\n\\nامتیاز: 9\\n\\nامتیازهای دیگر:\\n\\n- برای تست `\\'سطر سطر سطر سطر سطر سطر سطر سطر پایان\\'`، `score` 8 است و `rationale` `\\'کلمات با فاصله جدا شده\\u200cاند.\\'` است.\\n- برای تست `\\'ستاره\\'`, `score` 1 است و `rationale` `\\'کلمات با فاصله جدا شده\\u200cاند.\\'` است.\\n- برای تست `\\'کتاب   کهن   امروزی\\'`, `score` 3 است و `rationale` `\\'کلمات با فاصله جدا شده\\u200cاند.\\'` است.\\n- برای تست `\\'\\'`, `score` 0 است و `rationale` `\\'کلمات با فاصله جدا شده\\u200cاند.\\'` است.'"
+      },
+      "latency_ms": 15531.66,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0125",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef flatten_one_level(nested: list[list[int]]) -> list[int]:\n    \"\"\"لیستی از لیست‌ها را فقط یک سطح صاف می‌کند.\"\"\"\n    result = []\n    for item in nested:\n        if isinstance(item, list):\n            result.extend(flatten_one_level(item))\n        else:\n            result.append(item)\n    return result\n\n# تست‌های مورد انتظار:\n# ([5], [6, 7]) -> [5, 6, 7]\n# ([], [14, 9, 13, 1], [4, 17, 19, 8]) -> [14, 9, 13, 1, 4, 17, 19, 8]\n# () -> []\n```\n\nامضای تابع:\n```python\ndef flatten_one_level(nested: list[list[int]]) -> list[int]:\n    \"\"\"لیستی از لیست‌ها را فقط یک سطح صاف می‌کند.\"\"\"\n    result = []\n    for item in nested:\n        if isinstance(item, list):\n            result.extend(flatten_one_level(item))\n        else:\n            result.append(item)\n    return result\n```\n\nو بدنه:\n```python\n# تست‌های مورد انتظار:\n# ([5], [6, 7]) -> [5, 6, 7]\n# ([], [14, 9, 13, 1], [4, 17, 19, 8]) -> [14, 9, 13, 1, 4, 17, 19, 8]\n# () -> []\n```",
+      "expected": "def flatten_one_level(nested: list[list[int]]) -> list[int]:\n    result = []\n    for inner in nested:\n        result.extend(inner)\n    return result",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'میتوانید این کد را به طور کامل و با امضای تابع و در صورت تمرین به صورت زیر بنویسید:\\n\\n```python\\ndef flatten_one_level(nested: list[list[int]]) -> list[int]:\\n    \"\"\"لیستی از لیست\\u200cها را فقط یک سطح صاف می\\u200cکند.\"\"\"\\n    result = []\\n    for item in nested:\\n        if isinstance(item, list):\\n            result.extend(flatten_one_level(item))\\n        else:\\n            result.append(item)\\n    return result\\n\\n# تست\\u200cهای مورد انتظار:\\n# ([5], [6, 7]) -> [5, 6, 7]\\n# ([], [14, 9, 13, 1], [4, 17, 19, 8]) -> [14, 9, 13, 1, 4, 17, 19, 8]\\n# () -> []\\n\\n# امضای تابع:\\ndef flatten_one_level(nested: list[list[int]]) -> list[int]:\\n    \"\"\"لیستی از لیست\\u200cها را فقط یک سطح صاف می\\u200cکند.\"\"\"\\n    result = []\\n    for item in nested:\\n        if isinstance(item, list):\\n            result.extend(flatten_one_level(item))\\n        else:\\n            result.append(item)\\n    return result\\n\\n# بدنه:\\n# ([5], [6, 7]) -> [5, 6, 7]\\n# ([], [14, 9, 13, 1], [4, 17, 19, 8]) -> [14, 9, 13, 1, 4, 17, 19, 8]\\n# () -> []\\n\\n# پاسخ:\\n# ([5], [6, 7]) -> [5, 6, 7]\\n# ([], [14, 9, 13, 1], [4, 17, 19, 8]) -> [14, 9, 13, 1, 4, 17, 19, 8]\\n# () -> []\\n\\n# امتیاز: 1\\n```\\n\\nامتیاز: 1\\n\\nامتیاز این کد به دلیل رعایت امضای تابع، مدیریت حالت\\u200cهای مرزی، و رعایت کامنت\\u200cگذاری فارسی خوانا، و همچنین رعایت شرایط مورد انتظار، 1 است.'"
+      },
+      "latency_ms": 28989.47,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0146",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef unique_sorted(values: list[int]) -> list[int]:\n    \"\"\"تکرارها را حذف و نتیجه را به‌صورت صعودی مرتب برمی‌گرداند.\"\"\"\n    # پیاده‌سازی شما\n    values = sorted(set(values))  # پیاده‌سازی برای حذف تکرارها\n    values.sort(reverse=True)  # پیاده‌سازی برای مرتب کردن در صعودی\n    return values\n\n# تست‌های مورد انتظار\nprint(unique_sorted([12, -12, 12]))  # [-12, 12]\nprint(unique_sorted([5, 8, 9, -2, 8, -4]))  # [-4, -2, 5, 8, 9]\nprint(unique_sorted([3, 23, 16, 22]))  # [3, 16, 22, 23]\nprint(unique_sorted([]))  # []\n```\n\nامضای تابع: `unique_sorted`",
+      "expected": "def unique_sorted(values: list[int]) -> list[int]:\n    return sorted(set(values))",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'تابع `unique_sorted` را با استفاده از `set` و `sorted` برای حذف تکرارها و مرتب کردن در صعودیImplement کنید. همچنین `reverse=True` برای مرتب کردن درDescending Order استفاده کنید. \\n\\n```python\\ndef unique_sorted(values: list[int]) -> list[int]:\\n    \"\"\"تکرارها را حذف و نتیجه را به\\u200cصورت صعودی مرتب برمی\\u200cگرداند.\"\"\"\\n    # پیاده\\u200cسازی شما\\n    values = sorted(set(values))  # پیاده\\u200cسازی برای حذف تکرارها\\n    values.sort(reverse=True)  # پیاده\\u200cسازی برای مرتب کردن در صعودی\\n    return values\\n\\n# تست\\u200cهای مورد انتظار\\nprint(unique_sorted([12, -12, 12]))  # [-12, 12]\\nprint(unique_sorted([5, 8, 9, -2, 8, -4]))  # [-4, -2, 5, 8, 9]\\nprint(unique_sorted([3, 23, 16, 22]))  # [3, 16, 22, 23]\\nprint(unique_sorted([]))  # []\\n```\\n\\nامضای تابع: `unique_sorted`\\n\\nمعیارها: درستی الگوریتم نسبت به همهٔ تست\\u200cها، حفظ امضای تابع، مدیریت حالت\\u200cهای مرزی\\nذکرشده در کامنت\\u200cها، و رعایت کامنت\\u200cگذاری فارسی خوانا.\\nاگر کد حتی یک تست را رد می\\u200cکند یا امضا را عوض می\\u200cکند، امتیاز 0.3 یا کمتر بده.\\nکد را اجرا نمی\\u200cکنی؛ فقط با تحلیل دقیق داوری کن.\\nفقط یک شیء JSON برگردان: {\"score\": عدد بین 0 و 1, \"rationale\": توضیح کوتاه}\\n```python\\ndef unique_sorted(values: list[int]) -> dict:\\n    \"\"\"تکرارها را حذف و نتیجه را به\\u200cصورت صعودی مرتب برمی\\u200cگرداند.\"\"\"\\n    # پیاده\\u200cسازی شما\\n    values = sorted(set(values))  # پیاده\\u200cسازی برای حذف تکرارها\\n    values.sort(reverse=True)  # پیاده\\u200cسازی برای مرتب کردن در صعودی\\n    return {\"score\": len(values), \"rationale\": \"تکرارها حذف شده و نتیجه مرتب شد\"}\\n\\n# تست\\u200cهای مورد انتظار\\nprint(unique_sorted([12, -12, 12]))  # {\"score\":'"
+      },
+      "latency_ms": 29648.57,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0162",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef is_leap_year(year: int) -> bool:\n    \"\"\"بررسی می‌کند که آیا سال میلادی، سال کبیسه است یا نه.\"\"\"\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)\n```\n\nتست‌های مورد انتظار:\n# (2002) -> False\n# (1809) -> False\n# (1800) -> False\n# (1818) -> False\n# (1900) -> False\n# (2024) -> True\n```",
+      "expected": "def is_leap_year(year: int) -> bool:\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'تابع `is_leap_year` را با استفاده از الگوریتم کلاسیک برای determining whether a year is a leap year or not، به طور زیر نوشته شده است:\\n\\n```python\\ndef is_leap_year(year: int) -> bool:\\n    \"\"\"بررسی می\\u200cکند که آیا سال میلادی، سال کبیسه است یا نه.\"\"\"\\n    # پیاده\\u200cسازی شما\\n    if year % 4 == 0 and (year % 100 != 0 or year % 400 == 0):\\n        return True\\n    else:\\n        return False\\n```\\n\\nاین تابع به طور کلی کار می\\u200cکند که اگر سال یک سال کبیسه باشد (مثلاً سال 2000، 2400، 2800)، یا اگر سال یک سال کبیسه باشد و سال 400 سال کبیسه باشد (مثلاً سال 2000، 2400، 2800)، یا اگر سال یک سال کبیسه باشد و سال 100 سال کبیسه باشد (مثلاً سال 2000، 2400، 2800)، یا اگر سال یک سال کبیسه باشد و سال 400 سال کبیسه باشد (مثلاً سال 2000، 2400، 2800)، thì به عنوان یک سال کبیسه می\\u200cماند. \\n\\nاگر سال یک سال کبیسه باشد و سال 100 سال کبیسه باشد (مثلاً سال 2000)، یا اگر سال یک سال کبیسه باشد و سال 400 سال کبیسه باشد (مثلاً سال 2000)، یا اگر سال یک سال کبیسه باشد و سال 2000 سال کبیسه باشد (مثلاً سال 2000)، یا اگر سال یک سال کبیسه باشد و سال 400 سال کبیسه باشد (مثلاً سال 2000)، یا اگر سال یک سال کبیسه باشد و سال 2000 سال کبیسه باشد (مثلاً سال 2000)، thì به عنوان یک سال کبیسه می\\u200cماند.\\n\\nاگر سال یک سال کبیسه باشد و سال 400 سال کبیسه باشد (مثلاً سال 2000)، یا اگر سال یک سال کبیسه باشد و سال 100 سال کبیسه باشد (مثلاً سال 2000)، یا اگر سال یک سال کبیسه باشد و سال 2000 سال کبیسه باشد (مثلا'"
+      },
+      "latency_ms": 28358.87,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0164",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef is_leap_year(year: int) -> bool:\n    \"\"\"بررسی می‌کند که آیا سال میلادی، سال کبیسه است یا نه.\"\"\"\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)\n```\n\nتست‌های مورد انتظار:\n# (2004) -> True\n# (1823) -> False\n# (1829) -> False\n# (1812) -> True\n# (1900) -> False\n# (2024) -> True\n```",
+      "expected": "def is_leap_year(year: int) -> bool:\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'تابع `is_leap_year` را با استفاده از الگوریتم کلاسیک برای determining whether a year is a leap year or not، به طور زیر نوشته شده است:\\n\\n```python\\ndef is_leap_year(year: int) -> bool:\\n    \"\"\"بررسی می\\u200cکند که آیا سال میلادی، سال کبیسه است یا نه.\"\"\"\\n    # پیاده\\u200cسازی شما\\n    if year % 4 == 0 and (year % 100 != 0 or year % 400 == 0):\\n        return True\\n    else:\\n        return False\\n```\\n\\nاین تابع به طور کلی کار می\\u200cکند که سال را به عنوان یک سال کبیسه یا کبیسه را به عنوان یک سال کبیسه را می\\u200cفرمده و با استفاده از معادلات کلاسیک برای determining whether a year is a leap year یا không، به نتیجه می\\u200cرسد.\\n\\nتست\\u200cهای مورد انتظار را با استفاده از یک دیکشنری JSON برای ذخیره و مدیریت狀態\\u200cهای مرزی می\\u200cکنیم:\\n\\n```python\\ntests = {\\n    \"family\": \"is_leap_year\",\\n    \"signature\": \"def is_leap_year(year: int) -> bool:\",\\n    \"tests\": [\\n        [[2004], True],\\n        [[1823], False],\\n        [[1829], False],\\n        [[1812], True],\\n        [[1900], False],\\n        [[2024], True]\\n    ]\\n}\\n```\\n\\nاین دیکشنری به طور کلی کار می\\u200cکند که یک دیکشنری JSON را برای ذخیره و مدیریت狀態\\u200cهای مرزی را ایجاد می\\u200cکند و در Tests، یک دیکشنری JSON را برای ذخیره و مدیریت State\\u200cهای مرزی را ایجاد می\\u200cکند.\\n\\nتست\\u200cهای مورد انتظار را با استفاده از یک دیکشنری JSON برای ذخیره و مدیریت State\\u200cهای مرزی می\\u200cکنیم:\\n\\n```python\\nimport json\\n\\ndef save_tests(tests):\\n    with open(\\'tests.json\\', \\'w\\') as f:\\n        json.dump(tests, f)\\n\\ndef load_tests():\\n    try:\\n        with open(\\'tests.json\\', \\'r\\') as f:\\n            return json.load(f)\\n    except FileNotFoundError:\\n        return {}\\n\\ntests = load_tests()\\nsave_tests(tests)\\n```\\n\\nاین دیکشنری JSON را برای ذخیره و مدیریت State\\u200cهای مرزی می\\u200cکنیم و در Tests، State\\u200cهای مرزی را برای Tests ذخیره می\\u200cکند.\\n\\nتست\\u200cهای'"
+      },
+      "latency_ms": 28428.31,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0165",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef is_leap_year(year: int) -> bool:\n    \"\"\"بررسی می‌کند که آیا سال میلادی، سال کبیسه است یا نه.\"\"\"\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)\n```\n\nتست‌های مورد انتظار:\n# (2005) -> False\n# (1824) -> True\n# (1847) -> False\n# (1830) -> False\n# (1900) -> False\n# (2024) -> True\n```",
+      "expected": "def is_leap_year(year: int) -> bool:\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'تابع `is_leap_year` را با استفاده از الگوریتم کلاسیک برای determining whether a year is a leap year or not، به طور زیر نوشته شده است:\\n\\n```python\\ndef is_leap_year(year: int) -> bool:\\n    \"\"\"بررسی می\\u200cکند که آیا سال میلادی، سال کبیسه است یا نه.\"\"\"\\n    # پیاده\\u200cسازی شما\\n    if year % 4 == 0 and (year % 100 != 0 or year % 400 == 0):\\n        return True\\n    else:\\n        return False\\n```\\n\\nاین تابع به طور کلی کار می\\u200cکند که اگر سال یک سال کبیسه باشد (مثلاً سال 2000، 2400، 2800)، یا اگر سال یک سال کبیسه باشد و سال 400 سال کبیسه باشد (مثلاً سال 2000، 2400، 2800)، یا اگر سال یک سال کبیسه باشد و سال 100 سال کبیسه باشد (مثلاً سال 2000، 2400، 2800)، thì به عنوان یک سال کبیسه شناخته می\\u200cشود. در غیر این صورت، به عنوان یک سال کبیسه شناخته نمی\\u200cشود.\\n\\nتست\\u200cهای مورد انتظار را با استفاده از یک دیکشنری کلاسیک برای ذخیره و Retrieving داده\\u200cها، به طور زیر نوشته شده است:\\n\\n```python\\nimport json\\n\\ndef test_is_leap_year():\\n    # (2005) -> False\\n    # (1824) -> True\\n    # (1847) -> False\\n    # (1830) -> False\\n    # (1900) -> False\\n    # (2024) -> True\\n\\n    # ذخیره دیکشنری کلاسیک\\n    leap_year_dict = {\\n        2005: False,\\n        1824: True,\\n        1847: False,\\n        1830: False,\\n        1900: False,\\n        2024: True\\n    }\\n\\n    # تست\\u200cهای مورد انتظار\\n    tests = [\\n        ([2005], False),\\n        ([1824], True),\\n        ([1847], False),\\n        ([1830], False),\\n        ([1900], False),\\n        ([2024], True)\\n    ]\\n\\n    # مدیریت حالت\\u200cهای مرزی\\n    for year, expected in tests:\\n        # kiểmpton\\n        if is_leap_year(year) != expected'"
+      },
+      "latency_ms": 28624.26,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0167",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef is_leap_year(year: int) -> bool:\n    \"\"\"بررسی می‌کند که آیا سال میلادی، سال کبیسه است یا نه.\"\"\"\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)\n```\n\nتست‌های مورد انتظار:\n# (2007) -> False\n# (1886) -> False\n# (1850) -> False\n# (1846) -> False\n# (1900) -> False\n# (2024) -> True\n```",
+      "expected": "def is_leap_year(year: int) -> bool:\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'تابع `is_leap_year` را با استفاده از الگوریتم کلاسیک برای determining whether a year is a leap year or not، به طور زیر نوشته شده است:\\n\\n```python\\ndef is_leap_year(year: int) -> bool:\\n    \"\"\"بررسی می\\u200cکند که آیا سال میلادی، سال کبیسه است یا نه.\"\"\"\\n    # پیاده\\u200cسازی شما\\n    if year % 4 == 0 and (year % 100 != 0 or year % 400 == 0):\\n        return True\\n    else:\\n        return False\\n```\\n\\nاین تابع به طور کلی کار می\\u200cکند که سال را به دو partes تقسیم می\\u200cکند: سال کبیسه (4 سال کبیسه) و سال کبیسه با یک سال کبیسه (100 سال کبیسه) یا سال کبیسه با یک سال کبیسه و یک سال کبیسه (400 سال کبیسه). اگر سال کبیسه باشد، آن را به عنوان یک سال کبیسه می\\u200cفرمند. اگر سال کبیسه با یک سال کبیسه و یک سال کبیسه باشد، آن را به عنوان یک سال کبیسه با یک سال کبیسه و یک سال کبیسه می\\u200cفرمند. اگر سال کبیسه باشد، آن را به عنوان یک سال کبیسه می\\u200cفرمند. اگر سال کبیسه با یک سال کبیسه و یک سال کبیسه باشد، آن را به عنوان یک سال کبیسه با یک سال کبیسه و یک سال کبیسه می\\u200cفرمند. اگر سال کبیسه باشد، آن را به عنوان یک سال کبیسه می\\u200cفرمند.\\n\\nاین تابع همچنین می\\u200cتواند به عنوان یک الگوریتم کلاسیک برای determining whether a year is a leap year or not استفاده شود. این الگوریتم به طور کلی کار می\\u200cکند که سال را به دو partes تقسیم می\\u200cکند: سال کبیسه (4 سال کبیسه) و سال کبیسه با یک سال کبیسه (100 سال کبیسه) یا سال کبیسه با یک سال کبیسه و یک سال کبیسه (400 سال کبیسه). اگر سال کبیسه باشد، آن را به عنوان یک سال کبیسه می\\u200cفرمند. اگر سال کبیسه با یک سال کبیسه و یک سال کبیسه باشد، آن را به عنوان یک سال کبیسه با'"
+      },
+      "latency_ms": 28796.46,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0168",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef is_leap_year(year: int) -> bool:\n    \"\"\"بررسی می‌کند که آیا سال میلادی، سال کبیسه است یا نه.\"\"\"\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)\n```\n\nتست‌های مورد انتظار:\n# (2008) -> True\n# (1871) -> False\n# (1804) -> True\n# (1897) -> False\n# (1900) -> False\n# (2024) -> True\n```",
+      "expected": "def is_leap_year(year: int) -> bool:\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'تابع `is_leap_year` را با استفاده از الگوریتم کلاسیک برای determining whether a year is a leap year or not، به طور زیر نوشته شده است:\\n\\n```python\\ndef is_leap_year(year: int) -> bool:\\n    \"\"\"بررسی می\\u200cکند که آیا سال میلادی، سال کبیسه است یا نه.\"\"\"\\n    # پیاده\\u200cسازی شما\\n    if year % 4 == 0 and (year % 100 != 0 or year % 400 == 0):\\n        return True\\n    else:\\n        return False\\n```\\n\\nاین تابع به طور کلی کار می\\u200cکند که اگر سال یک سال کبیسه باشد (مثلاً سال 2000، 2400، 2800)، یا اگر سال یک سال کبیسه باشد و سال 400 سال کبیسه باشد (مثلاً سال 2000، 2400، 2800)، یا اگر سال یک سال کبیسه باشد و سال 100 سال کبیسه باشد (مثلاً سال 1900، 2100، 2300)، thì به عنوان یک سال کبیسه شناخته می\\u200cشود. در غیر این صورت، به عنوان یک سال کبیسه شناخته نمی\\u200cشود.\\n\\nتست\\u200cهای مورد انتظار را با استفاده از یک دیکشنری کلاسیک برای ذخیره و Retrieving داده\\u200cها، به طور زیر نوشته شده است:\\n\\n```python\\nimport json\\n\\ndef test_is_leap_year():\\n    # (2008) -> True\\n    # (1871) -> False\\n    # (1804) -> True\\n    # (1897) -> False\\n    # (1900) -> False\\n    # (2024) -> True\\n\\n    # ذخیره دیکشنری کلاسیک\\n    leap_year_dict = {\\n        2008: True,\\n        1871: False,\\n        1804: True,\\n        1897: False,\\n        1900: False,\\n        2024: True\\n    }\\n\\n    # تست\\u200cهای مورد انتظار\\n    tests = [\\n        [2008, True],\\n        [1871, False],\\n        [1804, True],\\n        [1897, False],\\n        [1900, False],\\n        [2024, True]\\n    ]\\n\\n    # مدیریت حالت\\u200cهای مرزی\\n    for year, expected in tests:\\n        if expected == leap_year_dict[year]:\\n            print(f\"Test'"
+      },
+      "latency_ms": 28904.66,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0176",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef second_largest(values: list[int]) -> int | None:\n    \"\"\"دومین عدد بزرگِ متمایز لیست را برمی‌گرداند؛ اگر وجود نداشت None برمی‌گرداند.\"\"\"\n    if not values:\n        return None\n\n    max_val = second_max = float('-inf')\n    for num in values:\n        if num > max_val:\n            second_max = max_val\n            max_val = num\n        elif num > second_max and num != max_val:\n            second_max = num\n\n    return second_max if second_max != float('-inf') else None\n```\n\nامضای تابع:\n\n```python\n# second_largest([3]) -> None\n# second_largest([2, 2, 2]) -> None\n# second_largest([-3, 5, -1, -8]) -> -1\n# second_largest([-7, 6, 8, -4]) -> 6\n# second_largest([7]) -> None\n```",
+      "expected": "def second_largest(values: list[int]) -> int | None:\n    distinct = sorted(set(values), reverse=True)\n    if len(distinct) < 2:\n        return None\n    return distinct[1]",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'کد پایتون تابع `second_largest` را با استفاده از الگوریتم فیلد\\u200cفورمیس و تابع `second_max` برای Finding Second Largest Element در لیست می\\u200cسازیم. \\n\\n```python\\ndef second_largest(values: list[int]) -> int | None:\\n    \"\"\"دومین عدد بزرگِ متمایز لیست را برمی\\u200cگرداند؛ اگر وجود نداشت None برمی\\u200cگرداند.\"\"\"\\n    if not values:\\n        return None\\n\\n    max_val = second_max = float(\\'-inf\\')\\n    for num in values:\\n        if num > max_val:\\n            second_max = max_val\\n            max_val = num\\n        elif num > second_max and num != max_val:\\n            second_max = num\\n\\n    return second_max if second_max != float(\\'-inf\\') else None\\n```\\n\\nامضای تابع:\\n\\n```python\\n# second_largest([3]) -> None\\n# second_largest([2, 2, 2]) -> None\\n# second_largest([-3, 5, -1, -8]) -> -1\\n# second_largest([-7, 6, 8, -4]) -> 6\\n# second_largest([7]) -> None\\n```\\n\\nمعیارها:\\n\\n- درستی الگوریتم نسبت به همهٔ تست\\u200cها\\n- حفظ امضای تابع\\n- مدیریت حالت\\u200cهای مرزی\\n- ذکرشده در کامنت\\u200cها، و رعایت کامنت\\u200cگذاری فارسی خوانا\\n- اگر کد حتی یک تست را رد می\\u200cکند یا امضا را عوض می\\u200cکند، امتیاز 0.3 یا کمتر بده\\n- کد را اجرا نمی\\u200cکنی؛ فقط با تحلیل دقیق داوری کن\\n- فقط یک شیء JSON برگردان: {\"score\": عدد بین 0 و 1, \"rationale\": توضیح کوتاه}'"
+      },
+      "latency_ms": 24009.27,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0178",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef second_largest(values: list[int]) -> int | None:\n    \"\"\"دومین عدد بزرگِ متمایز لیست را برمی‌گرداند؛ اگر وجود نداشت None برمی‌گرداند.\"\"\"\n    if not values:\n        return None\n\n    max_val = second_max = float('-inf')\n    for num in values:\n        if num > max_val:\n            second_max = max_val\n            max_val = num\n        elif num > second_max and num != max_val:\n            second_max = num\n\n    return second_max if second_max != float('-inf') else None\n```\n\nامضای تابع:\n\n```python\n# def second_largest(values: list[int]) -> int | None:\n#     \"\"\"دومین عدد بزرگِ متمایز لیست را برمی‌گرداند؛ اگر وجود نداشت None برمی‌گرداند.\"\"\"\n#     if not values:\n#         return None\n\n#     max_val = second_max = float('-inf')\n#     for num in values:\n#         if num > max_val:\n#             second_max = max_val\n#             max_val = num\n#         elif num > second_max and num != max_val:\n#             second_max = num\n\n#     return second_max if second_max != float('-inf') else None\n```",
+      "expected": "def second_largest(values: list[int]) -> int | None:\n    distinct = sorted(set(values), reverse=True)\n    if len(distinct) < 2:\n        return None\n    return distinct[1]",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'تابع زیر را با استفاده از الگوریتم فیلد\\u200cفورمेशन و استفاده از تابع `max` و `min` برای Finding Maximum و Second Maximum Values در یک لیست، Implement می\\u200cکنم:\\n\\n```python\\ndef second_largest(values: list[int]) -> int | None:\\n    \"\"\"دومین عدد بزرگِ متمایز لیست را برمی\\u200cگرداند؛ اگر وجود نداشت None برمی\\u200cگرداند.\"\"\"\\n    if not values:\\n        return None\\n\\n    max_val = second_max = float(\\'-inf\\')\\n    for num in values:\\n        if num > max_val:\\n            second_max = max_val\\n            max_val = num\\n        elif num > second_max and num != max_val:\\n            second_max = num\\n\\n    return second_max if second_max != float(\\'-inf\\') else None\\n```\\n\\nامضای تابع:\\n\\n```python\\n# def second_largest(values: list[int]) -> int | None:\\n#     \"\"\"دومین عدد بزرگِ متمایز لیست را برمی\\u200cگرداند؛ اگر وجود نداشت None برمی\\u200cگرداند.\"\"\"\\n#     if not values:\\n#         return None\\n\\n#     max_val = second_max = float(\\'-inf\\')\\n#     for num in values:\\n#         if num > max_val:\\n#             second_max = max_val\\n#             max_val = num\\n#         elif num > second_max and num != max_val:\\n#             second_max = num\\n\\n#     return second_max if second_max != float(\\'-inf\\') else None\\n```\\n\\nمعیارها:\\n\\n*   درستی الگوریتم: الگوریتم فیلد\\u200cفورمेशन برای Finding Maximum و Second Maximum Values در یک لیست کار می\\u200cکند.\\n*   حفظ امضای تابع: امضای تابع با استفاده از `#` و امضای تابع با استفاده از `def` و `#` حفظ شده است.\\n*   مدیریت حالت\\u200cهای مرزی: در این تابع، اگر لیستی از عددها را در نظر می\\u200cگیریم، در صورت وجود عددی که بزرگتر از Maximum و Second Maximum Values باشد، Second Maximum Values را به Maximum Values تبدیل می\\u200cکنیم.\\n*   رعایت کامنت\\u200cگذاری فارسی خوانا: کامنت\\u200cهای فارسی در این تابع وجود دارد.\\n*   استفاده از کامنت\\u200cگذاری فارسی خوانا: کامنت\\u200cهای فارسی در این تابع وجود دارد.\\n*   استفاده از کامنت'"
+      },
+      "latency_ms": 31481.72,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0181",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef second_largest(values: list[int]) -> int | None:\n    \"\"\"دومین عدد بزرگِ متمایز لیست را برمی‌گرداند؛ اگر وجود نداشت None برمی‌گرداند.\"\"\"\n    if not values:\n        return None\n\n    max_val = second_max = float('-inf')\n    for num in values:\n        if num > max_val:\n            second_max = max_val\n            max_val = num\n        elif num > second_max and num != max_val:\n            second_max = num\n\n    return second_max if second_max != float('-inf') else None\n```\n\nامضای تابع:\n\n```python\n# def second_largest(values: list[int]) -> int | None:\n#     \"\"\"دومین عدد بزرگِ متمایز لیست را برمی‌گرداند؛ اگر وجود نداشت None برمی‌گرداند.\"\"\"\n#     if not values:\n#         return None\n\n#     max_val = second_max = float('-inf')\n#     for num in values:\n#         if num > max_val:\n#             second_max = max_val\n#             max_val = num\n#         elif num > second_max and num != max_val:\n#             second_max = num\n\n#     return second_max if second_max != float('-inf') else None\n```",
+      "expected": "def second_largest(values: list[int]) -> int | None:\n    distinct = sorted(set(values), reverse=True)\n    if len(distinct) < 2:\n        return None\n    return distinct[1]",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'تابع زیر را با استفاده از الگوریتم فیلد\\u200cفورمेशन و تابع `second_max` که در این مثال استفاده شده است، کامل می\\u200cکند:\\n\\n```python\\ndef second_largest(values: list[int]) -> int | None:\\n    \"\"\"دومین عدد بزرگِ متمایز لیست را برمی\\u200cگرداند؛ اگر وجود نداشت None برمی\\u200cگرداند.\"\"\"\\n    if not values:\\n        return None\\n\\n    max_val = second_max = float(\\'-inf\\')\\n    for num in values:\\n        if num > max_val:\\n            second_max = max_val\\n            max_val = num\\n        elif num > second_max and num != max_val:\\n            second_max = num\\n\\n    return second_max if second_max != float(\\'-inf\\') else None\\n```\\n\\nامضای تابع:\\n\\n```python\\n# def second_largest(values: list[int]) -> int | None:\\n#     \"\"\"دومین عدد بزرگِ متمایز لیست را برمی\\u200cگرداند؛ اگر وجود نداشت None برمی\\u200cگرداند.\"\"\"\\n#     if not values:\\n#         return None\\n\\n#     max_val = second_max = float(\\'-inf\\')\\n#     for num in values:\\n#         if num > max_val:\\n#             second_max = max_val\\n#             max_val = num\\n#         elif num > second_max and num != max_val:\\n#             second_max = num\\n\\n#     return second_max if second_max != float(\\'-inf\\') else None\\n```\\n\\nمعیارها:\\n\\n*   درستی الگوریتم نسبت به همهٔ تست\\u200cها\\n*   حفظ امضای تابع\\n*   مدیریت حالت\\u200cهای مرزی\\n*   ذکرشده در کامنت\\u200cها\\n*   و رعایت کامنت\\u200cگذاری فارسی خوانا\\n*   اگر کد حتی یک تست را رد می\\u200cکند یا امضا را عوض می\\u200cکند، امتیاز 0.3 یا کمتر بده\\n*   کد را اجرا نمی\\u200cکنی؛ فقط با تحلیل دقیق داوری کن\\n*   فقط یک شیء JSON برگردان: {\"score\": عدد بین 0 و 1, \"rationale\": توضیح کوتاه}'"
+      },
+      "latency_ms": 27992.3,
+      "cached": false
+    }
+  ]
+}

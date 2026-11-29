@@ -107,7 +107,7 @@
         <th data-key="org">Org</th>
         <th data-key="license">License</th>
         <th data-key="overall">Overall % <span class="arrow"></span></th>
-        {% for en, fa in task_labels %}<th data-key="{{ en.lower() }}">{{ fa }}<br><small>{{ en }}</small></th>{% endfor %}
+        {% for name, en, fa in task_labels %}<th data-key="{{ name }}">{{ fa }}<br><small>{{ en }}</small></th>{% endfor %}
       </tr>
     </thead>
     <tbody>
@@ -119,11 +119,10 @@
         <td data-v="{{ row.license }}">{{ row.license or "—" }}</td>
         <td class="overall" data-v="{{ row.overall }}">{{ "%.1f" | format(row.overall) }}
           <span class="bar" style="width: {{ row.overall }}%"></span></td>
-        {% for en, fa in task_labels %}
-          {% set key = en.lower() %}
-          <td data-v="{{ row.tasks.get(key, '-') }}">
-            {{ "%.1f" | format(row.tasks[key]) if key in row.tasks else "—" }}
-            {% if key in row.tasks %}<span class="cellbar" style="width: {{ row.tasks[key] }}%"></span>{% endif %}
+        {% for name, en, fa in task_labels %}
+          <td data-v="{{ row.tasks.get(name, '-') }}">
+            {{ "%.1f" | format(row.tasks[name]) if name in row.tasks else "—" }}
+            {% if name in row.tasks %}<span class="cellbar" style="width: {{ row.tasks[name] }}%"></span>{% endif %}
           </td>
         {% endfor %}
       </tr>

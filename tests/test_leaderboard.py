@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 from persianeval.harness.results import ItemResult, RunResult, save_json, utc_now_iso
@@ -95,6 +96,22 @@ def test_generate_site_renders_page_features(tmp_path: Path) -> None:
     data = json.loads((out / "data.json").read_text(encoding="utf-8"))
     assert data["rows"][0]["model"] == "model-a"
     assert data["rows"][0]["rank"] == 1
+
+
+def test_generate_site_task_cells_use_real_task_names(tmp_path: Path) -> None:
+    """Table cells must look scores up by AbstractTask.name, not a short label.
+
+    2026-11-29 page audit: short column keys ("reading", "culture") rendered
+    dashes for six of eight task columns while the radar chart was correct —
+    the two views disagreed. This test fails if they ever diverge again.
+    """
+    write_result(tmp_path, "model-a", "reading_comprehension", 8)
+    out = tmp_path / "site"
+    generate_site(tmp_path, out)
+    html = (out / "index.html").read_text(encoding="utf-8")
+    assert 'data-key="reading_comprehension"' in html
+    assert re.search(r">80\.0\s*<span", html), "score cell renders without its bar"
+    assert 'data-v="80.0"' in html
 
 
 def test_generate_site_empty_state(tmp_path: Path) -> None:
