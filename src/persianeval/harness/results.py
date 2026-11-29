@@ -35,6 +35,7 @@ class RunResult(BaseModel):
     task: str
     model: str
     provider: str
+    judge_model: str = ""
     org: str = ""
     license: str = ""
     seed: int

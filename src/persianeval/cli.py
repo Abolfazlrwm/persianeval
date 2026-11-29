@@ -59,6 +59,15 @@ def tasks() -> None:
 def run(
     task: Annotated[str, typer.Option(help="Task name (see `persianeval tasks`).")],
     model: Annotated[str, typer.Option(help="Model identifier, e.g. gpt-4o or qwen2.5:7b-instruct.")],
+    judge_model: Annotated[
+        str | None,
+        typer.Option(
+            "--judge-model",
+            help="Separate judge model for JUDGE-scored tasks (same provider class as the "
+            "evaluation provider). Defaults to the evaluated model itself; the judge "
+            "used is recorded in every result file as judge_model.",
+        ),
+    ] = None,
     provider: Annotated[
         str, typer.Option(help="openai | anthropic | ollama | vllm | zai | dummy")
     ] = "openai",
@@ -96,12 +105,22 @@ def run(
         provider_obj = create_provider(
             provider, model, base_url=base_url, rpm=max_requests_per_minute, timeout_s=request_timeout
         )
+        judge_provider_obj = None
+        if judge_model is not None and judge_model != model:
+            judge_provider_obj = create_provider(
+                provider,
+                judge_model,
+                base_url=base_url,
+                rpm=max_requests_per_minute,
+                timeout_s=request_timeout,
+            )
     except (KeyError, ProviderError, ValueError) as exc:
         typer.secho(f"error: {exc}", fg=typer.colors.RED, err=True)
         raise typer.Exit(code=2) from exc
 
     typer.echo(
         f"task={task_obj.name} provider={provider_obj.provider_name} model={model} "
+        f"judge={judge_provider_obj.model if judge_provider_obj is not None else model} "
         f"seed={seed} temperature={temperature} concurrency={concurrency}"
     )
 
@@ -120,6 +139,7 @@ def run(
             return await run_task(
                 task_obj,
                 provider_obj,
+                judge_provider=judge_provider_obj,
                 limit=limit,
                 max_requests=max_requests,
                 seed=seed,
@@ -132,6 +152,8 @@ def run(
             )
         finally:
             await provider_obj.aclose()
+            if judge_provider_obj is not None:
+                await judge_provider_obj.aclose()
 
     result = asyncio.run(_run_and_close())
 

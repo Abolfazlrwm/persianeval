@@ -423,3 +423,56 @@ def test_cli_run_unknown_task_fails_cleanly() -> None:
 
     outcome = CliRunner().invoke(app, ["run", "--task", "nope", "--provider", "dummy", "--model", "m"])
     assert outcome.exit_code == 2
+
+
+# ---------------------------------------------------------------- judge provenance
+def test_run_task_records_judge_model_for_judge_tasks(tmp_path: Path) -> None:
+    """Judge-scored tasks record which model judged, including a separate one."""
+    task = get_task("translation_fa_en")
+    provider = ScriptedProvider(["whatever"] * 2)
+    judge = ScriptedProvider(['{"score": 0.9, "rationale": "ok"}'] * 2, model="judge-large")
+    result = asyncio.run(run_task(task, provider, judge_provider=judge, limit=2, seed=1))
+    assert result.judge_model == "judge-large"
+
+
+def test_run_task_self_judge_recorded_and_exact_tasks_empty() -> None:
+    task = get_task("translation_fa_en")
+    provider = ScriptedProvider(["whatever"] * 2)
+    result = asyncio.run(run_task(task, provider, limit=2, seed=1))
+    assert result.judge_model == "scripted"  # defaults to the evaluated model
+
+    exact_task = get_task("spelling")
+    exact_result = asyncio.run(run_task(exact_task, ScriptedProvider(["یک"] * 2), limit=2, seed=1))
+    assert exact_result.judge_model == ""
+
+
+def test_cli_judge_model_flag(tmp_path: Path) -> None:
+    from typer.testing import CliRunner
+
+    from persianeval.cli import app
+
+    runner = CliRunner()
+    outcome = runner.invoke(
+        app,
+        [
+            "run",
+            "--task",
+            "translation_fa_en",
+            "--provider",
+            "dummy",
+            "--model",
+            "demo",
+            "--judge-model",
+            "judge-demo",
+            "--limit",
+            "2",
+            "--out",
+            str(tmp_path / "results"),
+            "--no-cache",
+        ],
+    )
+    assert outcome.exit_code == 0, outcome.output
+    assert "judge=judge-demo" in outcome.output
+    (json_path,) = (tmp_path / "results").glob("*.json")
+    loaded = load_json(json_path)
+    assert loaded.judge_model == "judge-demo"

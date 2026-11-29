@@ -192,6 +192,9 @@ async def run_task(
 
     cache = Cache(cache_root) if cache_root is not None else None
     effective_judge = judge_provider if judge_provider is not None else provider
+    # Judge provenance: only judge-scored tasks consult a judge, and only then
+    # is the field populated. Empty string = no LLM was involved in scoring.
+    judge_model = effective_judge.model if task.scoring.kind is ScoringKind.JUDGE else ""
     semaphore = asyncio.Semaphore(concurrency)
     started_at = utc_now_iso()
 
@@ -265,6 +268,7 @@ async def run_task(
         task=task.name,
         model=provider.model,
         provider=provider.provider_name,
+        judge_model=judge_model,
         org=org,
         license=license_id,
         seed=seed,
