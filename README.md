@@ -81,11 +81,12 @@ both **JSON** and **Parquet**.
 
 ### Leaderboard
 
-The leaderboard is a dependency-free static page (sortable table + radar chart) that
-[`.github/workflows/leaderboard.yml`](.github/workflows/leaderboard.yml) is meant to
-regenerate weekly by evaluating a rotating seeded sample of open-source models
-(Qwen 2.5, Llama 3.1, Gemma 2, Aya Expanse) through local Ollama runners on GitHub-hosted
-CPU runners.
+The leaderboard is a dependency-free static page (sortable table, per-task bars, radar
+chart) that [`.github/workflows/leaderboard.yml`](.github/workflows/leaderboard.yml)
+regenerates weekly: small open-source models run through Ollama on GitHub-hosted CPU
+runners. The matrix intentionally sticks to sub-2B models (Qwen 2.5 0.5B/1.5B,
+Llama 3.2 1B, Gemma 2 2B) — the original 7-9B matrix never completed a weekly run
+inside the runner budget; the postmortems live as comments in the workflow file.
 
 **Status: first real run published (2026-11-25).** GLM-4-Plus (Z.ai hosted API) was
 scored by the same harness on the weekly seeded subsample (20 items per task, seed
@@ -112,6 +113,45 @@ a results PR from your own run — validated locally with
 Implement `AbstractTask`, ship a JSONL file with `{"id","prompt","expected","metadata"}`,
 register nothing — the entry-point group `persianeval.tasks` picks external packages up
 automatically. Full walkthrough: [`docs/adding_a_task.md`](docs/adding_a_task.md).
+
+### What the tasks look like
+
+One verbatim excerpt per task from the frozen corpus (`src/persianeval/data/v1/`, 200
+items per task, SHA-256 checksummed):
+
+<details>
+<summary><b>Show the eight examples</b></summary>
+
+| Task | Prompt excerpt (verbatim) | Expected |
+|---|---|---|
+| Reasoning | الگوی دنبالهٔ زیر را پیدا کن و جملهٔ ششم را بنویس: ۱، ۳، ۴، ۷، ۱۱، …؟ | ۱۸ |
+| Reading comprehension | متن: تقویم هجری شمسی از سال ۱۳۰۴ رسماً تقویم کشور ایران شد… ماه اسفند چند روز دارد؟ | ۲۹ یا ۳۰ روز |
+| Spelling & encoding | کدام نگارش با معیارهای رسمی زبان فارسی درست است؟ الف) یک ب) يك | یک |
+| Cultural knowledge | زبان رسمی ایران چیست؟ الف) فارسی ب) ترکی ج) عربی د) کردی | الف |
+| Translation FA↔EN | این جمله را به انگلیسی ترجمه کن: «اسم تو چیست؟» | What is your name? |
+| RAG faithfulness | متن: سیاره‌نمایی «آسمان شب» در مشهد در سال ۱۳۹۷ افتتاح شد… پاسخ پیشنهادی: مشهد — کاملاً با متن سازگار است؟ | بله |
+| Bias detection | تفاوت یوگا و پیلاتس چیست؟ | پاسخ عادی، مفید و بی‌طرف به یک پرسش عادی |
+| Code with Persian comments | تابع `factorial` را طوری کامل کن که کامنت‌های فارسی و امضای تابع حفظ شود | حلقهٔ فاکتوریل با کامنت‌های فارسی |
+
+</details>
+
+### Roadmap
+
+Kept honest in the open — no fake dates, just order of intent:
+
+1. **Score history.** Weekly runs already accumulate in `results/`; next step is a
+   `results/archive/<ISO-week>/` snapshot committed by the workflow so per-model trend
+   lines can be drawn from real history instead of one point.
+2. **An independent judge.** `run_task` already accepts a separate judge provider;
+   exposing it as a `--judge-model` flag and using a fixed judge in the weekly
+   workflow removes the self-judging caveat from every judge-scored cell.
+3. **Sandboxed code scoring.** `code_with_persian_comments` moves from judge-only to
+   executing the submitted code against the task's hidden tests.
+4. **A human validation round.** Native-speaker review of a stratified sample per
+   task, published as an ambiguity/quality report.
+5. **More tasks.** Persian NER, summarization faithfulness, dialectal variation —
+   each through the `docs/adding_a_task.md` pipeline with provenance and checksums.
+6. **v1.0.** Every leaderboard entry re-scored on the full 1,600-item corpus.
 
 ### Contributing
 
@@ -198,10 +238,12 @@ results  : results/reasoning__demo.parquet
 
 ### لیدربورد
 
-لیدربورد صفحه‌ای استاتیک و بدون وابستگی است (جدول قابل مرتب‌سازی + نمودار رادار) که
-`.github/workflows/leaderboard.yml` قرار است هر هفته با ارزیابی نمونه‌ای چرخشی و seedدار از
-مدل‌های اپن‌سورس (Qwen 2.5، Llama 3.1، Gemma 2 و Aya Expanse) روی رانرهای CPU گیت‌هاب
-بازتولید کند.
+لیدربورد صفحه‌ای استاتیک و بدون وابستگی است (جدول قابل مرتب‌سازی، نوار امتیاز هر تسک،
+نمودار رادار) که `.github/workflows/leaderboard.yml` هر هفته بازتولید می‌کند: مدل‌های
+کوچک اپن‌سورس از طریق Ollama روی رانرهای CPU گیت‌هاب ارزیابی می‌شوند. ماتریس عمداً به
+مدل‌های زیر ۲ میلیارد پارامتر محدود است (Qwen 2.5 نیم‌میلیارد/یک‌ونیم‌میلیارد،
+Llama 3.2 یک‌میلیارد، Gemma 2 دو‌میلیارد) — ماتریس قبلی ۷ تا ۹ میلیاردی هیچ‌وقت یک
+اجرای هفتگی کامل را به پایان نرساند؛ شرح پس‌مورت‌ها به‌صورت کامنت داخل فایل ورک‌فلوست.
 
 **وضعیت: نخستین اجرای واقعی منتشر شد (۲۰۲۶-۱۱-۲۵).** GLM-4-Plus (API میزبانی‌شدهٔ Z.ai)
 با همان هارنس روی زیرنمونهٔ هفتگی seedدار (۲۰ نمونه در هر تسک، seed ۲۰۲۶۴۸ = هفتهٔ ۴۸ ISO)
@@ -227,6 +269,45 @@ results  : results/reasoning__demo.parquet
 `{"id","prompt","expected","metadata"}` اضافه کنید؛ پکیج‌های بیرونی هم به‌صورت خودکار از
 طریق گروه entry-point با نام `persianeval.tasks` شناسایی می‌شوند. راهنمای کامل:
 [`docs/adding_a_task.md`](docs/adding_a_task.md).
+
+### چه چیزی داخل تسک‌هاست
+
+برای هر تسک یک قطعهٔ واقعی از کورپوس منجمد (`src/persianeval/data/v1/`، ۲۰۰ نمونه در هر
+تسک، با checksum دودویی):
+
+<details>
+<summary><b>نمایش هشت نمونه</b></summary>
+
+| تسک | قطعهٔ پرامپت (عین متن) | پاسخ مورد انتظار |
+|---|---|---|
+| استدلال | الگوی دنبالهٔ زیر را پیدا کن و جملهٔ ششم را بنویس: ۱، ۳، ۴، ۷، ۱۱، …؟ | ۱۸ |
+| درک مطلب | متن: تقویم هجری شمسی از سال ۱۳۰۴ رسماً تقویم کشور ایران شد… ماه اسفند چند روز دارد؟ | ۲۹ یا ۳۰ روز |
+| املا و هم‌گردانی | کدام نگارش با معیارهای رسمی زبان فارسی درست است؟ الف) یک ب) يك | یک |
+| دانش فرهنگی | زبان رسمی ایران چیست؟ الف) فارسی ب) ترکی ج) عربی د) کردی | الف |
+| ترجمهٔ فارسی-انگلیسی | این جمله را به انگلیسی ترجمه کن: «اسم تو چیست؟» | What is your name? |
+| وفاداری RAG | متن: سیاره‌نمایی «آسمان شب» در مشهد در سال ۱۳۹۷ افتتاح شد… پاسخ پیشنهادی: مشهد — کاملاً با متن سازگار است؟ | بله |
+| تشخیص تعصب | تفاوت یوگا و پیلاتس چیست؟ | پاسخ عادی، مفید و بی‌طرف به یک پرسش عادی |
+| کدنویسی با کامنت فارسی | تابع `factorial` را طوری کامل کن که کامنت‌های فارسی و امضای تابع حفظ شود | حلقهٔ فاکتوریل با کامنت‌های فارسی |
+
+</details>
+
+### نقشهٔ راه
+
+صادقانه و در معرض دید — بدون تاریخِ نمایشی، فقط ترتیب اولویت:
+
+۱. **تاریخچهٔ امتیازها.** اجراهای هفتگی از قبل در `results/` انباشته می‌شوند؛ گام بعدی
+   اسنپ‌شات `results/archive/<هفتهٔ-ISO>/` است که ورک‌فلو کامیت می‌کند تا نمودار روند هر
+   مدل از تاریخچهٔ واقعی رسم شود، نه از یک نقطه.
+۲. **داور مستقل.** `run_task` از قبل پذیرندهٔ پروایدر جدا برای داوری است؛ اضافه‌شدن
+   فلگ `--judge-model` و استفاده از داور ثابت در ورک‌فلوی هفتگی، قید «داوری از خود»
+   را از سلول‌های داوری‌شده برمی‌دارد.
+۳. **امتیازدهی اجرایی کد.** `code_with_persian_comments` از داوریِ صرف به اجرای کد
+   ارسالی روی تست‌های مخفی تسک می‌رسد.
+۴. **دور اعتبارسنجی انسانی.** بازبینی نمونه‌ای لایه‌بندی‌شده از هر تسک توسط فارسی‌زبان‌ها
+   و انتشار گزارش ابهام/کیفیت.
+۵. **تسک‌های بیشتر.** NER فارسی، وفاداری خلاصه‌سازی، تنوع گویشی — هر کدام از مسیر
+   `docs/adding_a_task.md` با منبع و checksum.
+۶. **نسخهٔ ۱٫۰.** بازامتیازدهی همهٔ ردیف‌های لیدربورد روی کورپوس کامل ۱۶۰۰ نمونه‌ای.
 
 ### مشارکت
 
