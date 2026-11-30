@@ -67,6 +67,21 @@ def test_collect_results_skips_unparsable_files(tmp_path: Path) -> None:
     assert results[0].model == "model-a"
 
 
+def test_collect_results_skips_non_utf8_files(tmp_path: Path) -> None:
+    """A file corrupted to invalid UTF-8 is skipped, not a pipeline crash.
+
+    Regression for the 2026-11-30 publish failure: one artifact-merged file
+    contained a lone ``0xb1`` byte and ``UnicodeDecodeError`` (a ``ValueError``,
+    not a ``ValidationError``) escaped ``collect_results`` and killed the
+    ``persianeval history`` step of the leaderboard workflow.
+    """
+    write_result(tmp_path, "model-a", "reasoning", 8)
+    (tmp_path / "corrupt.json").write_bytes(b'{"id": "\xb1\xb1"}')
+    results = collect_results(tmp_path)
+    assert len(results) == 1
+    assert results[0].model == "model-a"
+
+
 def test_build_rows_latest_run_wins_per_model_task(tmp_path: Path) -> None:
     _dir_with(tmp_path, "old", "reasoning", "model-a", 4, "2026-11-01T00:00:00+00:00")
     _dir_with(tmp_path, "new", "reasoning", "model-a", 8, "2026-11-25T00:00:00+00:00")

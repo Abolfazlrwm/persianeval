@@ -208,6 +208,16 @@ def test_validate_file_reports_unparsable_json(tmp_path: Path) -> None:
     assert warnings == []
 
 
+def test_validate_file_reports_non_utf8_json(tmp_path: Path) -> None:
+    """Invalid UTF-8 yields a validation error instead of an uncaught crash."""
+    path = tmp_path / "corrupt.json"
+    path.write_bytes(b'{"id": "\xb1\xb1"}')
+    errors, warnings = validate_file(path)
+    assert len(errors) == 1
+    assert "not a valid RunResult JSON file" in errors[0]
+    assert warnings == []
+
+
 def test_collect_json_files_expands_directories(tmp_path: Path) -> None:
     (tmp_path / "a.json").write_text("{}", encoding="utf-8")
     (tmp_path / "b.json").write_text("{}", encoding="utf-8")

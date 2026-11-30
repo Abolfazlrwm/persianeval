@@ -153,7 +153,7 @@ def validate_file(path: Path) -> tuple[list[str], list[str]]:
     """
     try:
         result = load_json(path)
-    except (OSError, ValidationError) as exc:
+    except (OSError, ValidationError, UnicodeDecodeError) as exc:
         summary = str(exc).split("For more information", maxsplit=1)[0].strip()
         return ([f"not a valid RunResult JSON file: {summary}"], [])
     return check_result(result)

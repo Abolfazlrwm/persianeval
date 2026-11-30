@@ -11,6 +11,7 @@ dependencies, no external assets.
 from __future__ import annotations
 
 import json
+import logging
 import math
 from collections import Counter, defaultdict
 from datetime import UTC, datetime
@@ -49,6 +50,8 @@ PALETTE: Final[list[str]] = ["#0ea5a4", "#6366f1", "#f59e0b", "#ef4444", "#10b98
 #: Maximum number of models drawn on one chart (radar and history alike).
 MAX_CHART_MODELS: Final[int] = 6
 
+_LOGGER = logging.getLogger(__name__)
+
 
 def _mode_seed(results: list[RunResult]) -> int:
     """Return the most common seed across runs (the weekly protocol seed)."""
@@ -71,7 +74,11 @@ def collect_results(results_dir: Path) -> list[RunResult]:
     for path in sorted(results_dir.glob("*.json")):
         try:
             results.append(RunResult.model_validate_json(path.read_text(encoding="utf-8")))
-        except (OSError, ValidationError):
+        except (OSError, ValidationError, UnicodeDecodeError) as exc:
+            # A transient disk/transfer glitch can leave a file that is not
+            # even valid UTF-8. One corrupt file must not take down the
+            # whole leaderboard pipeline — skip it loudly and keep going.
+            _LOGGER.warning("skipping unreadable result file %s: %s", path, type(exc).__name__)
             continue
     return results
 
