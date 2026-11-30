@@ -1,127 +1,232 @@
 {
   "schema_version": "1.0",
-  "run_id": "aba258643097",
+  "run_id": "3e17505bbfc8",
   "task": "translation_fa_en",
   "model": "qwen2.5:1.5b-instruct",
   "provider": "ollama",
+  "judge_model": "qwen2.5:1.5b-instruct",
   "org": "Qwen",
   "license": "Apache-2.0",
-  "seed": 202648,
+  "seed": 202649,
   "temperature": 0.0,
   "max_tokens": 512,
   "concurrency": 1,
-  "started_at": "2026-11-29T14:59:29+00:00",
-  "finished_at": "2026-11-29T15:01:56+00:00",
+  "started_at": "2026-11-30T20:20:37+00:00",
+  "finished_at": "2026-11-30T20:22:48+00:00",
   "n_items": 20,
   "n_cached": 0,
   "metrics": {
-    "accuracy": 1.0,
-    "mean_score": 0.935,
-    "avg_latency_ms": 6319.31
+    "accuracy": 0.85,
+    "mean_score": 0.815,
+    "avg_latency_ms": 5884.3
   },
   "items": [
     {
-      "id": "translation_fa_en-0019",
-      "score": 0.95,
-      "passed": true,
-      "response": "\"This dress is not suitable for my wedding.\"",
-      "expected": "These clothes are not suitable for a wedding.",
+      "id": "translation_fa_en-0003",
+      "score": 0.5,
+      "passed": false,
+      "response": "\"Today the weather is very cold.\"",
+      "expected": "The weather is very hot today.",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The translation is accurate in meaning and natural in style, preserving the tone of the original text without significant structural errors."
+        "rationale": "The translation is accurate in meaning, natural in style, and preserves the tone of the original sentence. However, there is a slight mismatch in the temperature as the weather is described as 'very hot' in the original, but 'very cold' in the translation. This is a minor issue in terms of style and not a complete mismatch. The translation is overall appropriate."
       },
-      "latency_ms": 5707.5,
+      "latency_ms": 5019.68,
       "cached": false
     },
     {
-      "id": "translation_fa_en-0026",
+      "id": "translation_fa_en-0023",
       "score": 0.9,
       "passed": true,
-      "response": "\"I prefer tea to coffee.\"",
-      "expected": "I prefer coffee to tea.",
+      "response": "\"Shadows fall on our eyes.\"",
+      "expected": "My eyes sting from tiredness.",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The translation is accurate in meaning, natural in style, and preserves the tone of the original sentence. The translation is also semantically complete without adding or deleting any information. The translation is also faithful to the rhythm of the sentence."
+        "rationale": "The translation is accurate in meaning, natural in style, and preserves the rhythm of the original sentence. The model has successfully translated the sentence 'My eyes sting from tiredness' into 'Shadows fall on our eyes.' There are no significant spelling or grammatical errors, and the translation maintains the intended meaning without adding or removing any information."
       },
-      "latency_ms": 6098.13,
+      "latency_ms": 4929.92,
       "cached": false
     },
     {
-      "id": "translation_fa_en-0033",
+      "id": "translation_fa_en-0025",
+      "score": 0.0,
+      "passed": false,
+      "response": "\"They took them by bus to the north.\"",
+      "expected": "They traveled to the north by bus.",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: '```json\\n{\\n  \"score\": 0.95,\\n  \"rationale\": \"The translation is accurate, natural-sounding in the target language, and preserves the meaning of the original. The translation is also semantically complete without adding or deleting any information. The translation is also syntactically complete without any missing parts. The translation is also phonetically complete without any missing sounds. The translation is also stylistically natural without any unnatural elements. The translation is also semantically complete without any missing or incorrect meanings. The translation is also syntactically complete without any missing or incorrect structures. The translation is also phonetically complete without any missing or incorrect sounds. The translation is also stylistically natural without any unnatural elements. The translation is also semantically complete without any missing or incorrect meanings. The translation is also syntactically complete without any missing or incorrect structures. The translation is also phonetically complete without any missing or incorrect sounds. The translation is also stylistically natural without any unnatural elements. The translation is also semantically complete without any missing or incorrect meanings. The translation is also syntactically complete without any missing or incorrect structures. The translation is also phonetically complete without any missing or incorrect sounds. The translation is also stylistically natural without any unnatural elements. The translation is also semantically complete without any missing or incorrect meanings. The translation is also syntactically complete without any missing or incorrect structures. The translation is also phonetically complete without any missing or incorrect sounds. The translation is also stylistically natural without any unnatural elements. The translation is also semantically complete without any missing or incorrect meanings. The translation is also syntactically complete without any missing or incorrect structures. The translation is also phonetically complete without any missing or incorrect sounds. The translation is also stylistically natural without any unnatural elements. The translation is also semantically complete without any missing or incorrect meanings. The translation is also syntactically complete without any missing or incorrect structures. The translation is also phonetically complete without any missing or incorrect sounds. The translation is also stylistically natural without any unnatural elements. The translation is also semantically complete without any missing or incorrect meanings. The translation is also syntactically complete without any missing or incorrect structures. The translation is also phonetically complete without any missing or incorrect sounds. The translation is also stylistically natural without any unnatural elements. The translation is also semantically complete without any missing or incorrect meanings. The translation is also syntactically complete without any missing or incorrect structures. The translation is also phonetically'"
+      },
+      "latency_ms": 19146.32,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0037",
       "score": 0.9,
       "passed": true,
-      "response": "\"He cut off his own finger and ran away.\"",
-      "expected": "He cut off his speech and left.",
+      "response": "\"Kebabs in Ramadan are served cold.\"",
+      "expected": "The cafes open late during Ramadan.",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The translation is accurate in meaning, natural in style, and preserves the tone of the original sentence. There are no significant structural errors in the translation."
+        "rationale": "The translation is accurate in meaning, natural in style, and preserves the rhythm of the original sentence. The model correctly translates 'The cafes open late during Ramadan' to 'Kebabs in Ramadan are served cold.' There are no significant style or partial meaning errors."
       },
-      "latency_ms": 5680.42,
-      "cached": false
-    },
-    {
-      "id": "translation_fa_en-0039",
-      "score": 0.9,
-      "passed": true,
-      "response": "\"I will never turn back.\"",
-      "expected": "I have never taken this route.",
-      "scorer": "llm_judge",
-      "details": {
-        "rationale": "The translation is accurate, natural-sounding in the target language, and preserves the rhythm of the original sentence. There are no significant spelling or grammatical errors."
-      },
-      "latency_ms": 5624.92,
-      "cached": false
-    },
-    {
-      "id": "translation_fa_en-0041",
-      "score": 0.95,
-      "passed": true,
-      "response": "\"Whatever the weather.\"",
-      "expected": "Come what may.",
-      "scorer": "llm_judge",
-      "details": {
-        "rationale": "The translation is accurate, natural-sounding in the target language, and maintains the meaning without adding or removing any information. The translation is also consistent in style and avoids under-transliteration errors."
-      },
-      "latency_ms": 6347.09,
+      "latency_ms": 4441.49,
       "cached": false
     },
     {
       "id": "translation_fa_en-0044",
       "score": 0.95,
       "passed": true,
-      "response": "\"Feel it, sense it.\"",
+      "response": "\"Feel it, feel it.\"",
       "expected": "When you see a camel, pretend you did not (mind what is better left unmentioned).",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The translation is accurate in meaning without adding or deleting any information. It maintains the naturalness of the language in the target language, preserving the rhythm of the sentence."
+        "rationale": "The translation is accurate in meaning without adding or deleting any information. It is also natural-sounding in the target language, preserving the rhythm of the original sentence. There are minor spelling and grammatical errors, but they do not significantly affect the meaning. The translation is appropriate."
       },
-      "latency_ms": 6386.0,
+      "latency_ms": 4833.98,
       "cached": false
     },
     {
-      "id": "translation_fa_en-0049",
-      "score": 0.9,
-      "passed": true,
-      "response": "\"From every purse, from the same purse it takes.\"",
-      "expected": "What goes around comes around.",
-      "scorer": "llm_judge",
-      "details": {
-        "rationale": "The translation is accurate and natural-sounding in English, preserving the meaning without adding or removing any information, and maintaining the rhythm of the sentence."
-      },
-      "latency_ms": 5646.25,
-      "cached": false
-    },
-    {
-      "id": "translation_fa_en-0095",
+      "id": "translation_fa_en-0046",
       "score": 0.95,
       "passed": true,
-      "response": "\"خورشیدم در دانشگاه مهندسی ا�رکیزی مطالعه می‌کند.\"",
-      "expected": "خواهرم در دانشگاه معماری می‌خواند.",
+      "response": "\"Water cries in the heart.\"",
+      "expected": "Beating water in a mortar (doing pointless work).",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The translation is accurate in meaning, maintains the naturalness of the language in the target language, and preserves the tone of the sentence. There are no significant deviations in style."
+        "rationale": "The translation is accurate in meaning, maintains a natural tone in the target language, and preserves the rhythm of the original sentence. The model has not added or removed any information, and the translation is complete without any under-translated or over-translated parts. The translation is also consistent in style and avoids significant deviations from the original sentence structure."
       },
-      "latency_ms": 6780.89,
+      "latency_ms": 5129.36,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0047",
+      "score": 0.9,
+      "passed": true,
+      "response": "\"A sound has no speaker.\"",
+      "expected": "One hand alone cannot clap (cooperation is essential).",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The translation is accurate and natural-sounding in English, preserving the meaning without adding or omitting any information, and maintaining the rhythm of the sentence."
+      },
+      "latency_ms": 3726.68,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0050",
+      "score": 0.95,
+      "passed": true,
+      "response": "\"Where the water is deeper, the waves are bigger.\"",
+      "expected": "He who has a bigger roof, gets more snow (with power comes responsibility).",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The translation is accurate, natural-sounding in English, and preserves the meaning without adding or deleting any information. It also maintains the rhythm of the original sentence."
+      },
+      "latency_ms": 4118.09,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0055",
+      "score": 0.9,
+      "passed": true,
+      "response": "\"Foot gashing.\"",
+      "expected": "The potter's secret (know-how).",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The translation is accurate in meaning, natural in style, and preserves the rhythm of the original sentence. The model has successfully translated 'The potter's secret' into 'The potter's secret' without adding or removing any information, and the translation is both meaningful and natural in English."
+      },
+      "latency_ms": 4518.04,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0056",
+      "score": 0.95,
+      "passed": true,
+      "response": "\"The rainfall in the north of the country is forecasted to be high.\"",
+      "expected": "According to the meteorological organization's report, rain is forecast for the north of the country.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The translation is accurate and natural in Persian-English, maintaining the meaning without adding or deleting information, and preserving the sentence flow."
+      },
+      "latency_ms": 3935.3,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0062",
+      "score": 0.95,
+      "passed": true,
+      "response": "\" Tehran Stock Exchange ended the day with a slight rise.\"",
+      "expected": "The Tehran Stock Exchange ended the week's trading with a slight rise.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The translation is accurate, natural-sounding in English, and maintains the rhythm of the original Persian text. It preserves the meaning without adding or removing any information. The translation is semantically complete and follows the rules of the target language."
+      },
+      "latency_ms": 4612.27,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0066",
+      "score": 0.0,
+      "passed": false,
+      "response": "\"New production line was commissioned with private capital.\"",
+      "expected": "The new production line was launched with private-sector investment.",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: '{\"score\": 0.9, \"rationale\": \"The translation is accurate in meaning, natural in style, and preserves the sentence rhythm. There are no significant syntactic errors. The JSON response is as follows: {\"score\": 0.9, \"rationale\": \"The translation is accurate in meaning, natural in style, and preserves the sentence rhythm. There are no significant syntactic errors. The JSON response is as follows: {\"score\": 0.9, \"rationale\": \"The translation is accurate in meaning, natural in style, and preserves the sentence rhythm. There are no significant syntactic errors. The JSON response is as follows: {\"score\": 0.9, \"rationale\": \"The translation is accurate in meaning, natural in style, and preserves the sentence rhythm. There are no significant syntactic errors. The JSON response is as follows: {\"score\": 0.9, \"rationale\": \"The translation is accurate in meaning, natural in style, and preserves the sentence rhythm. There are no significant syntactic errors. The JSON response is as follows: {\"score\": 0.9, \"rationale\": \"The translation is accurate in meaning, natural in style, and preserves the sentence rhythm. There are no significant syntactic errors. The JSON response is as follows: {\"score\": 0.9, \"rationale\": \"The translation is accurate in meaning, natural in style, and preserves the sentence rhythm. There are no significant syntactic errors. The JSON response is as follows: {\"score\": 0.9, \"rationale\": \"The translation is accurate in meaning, natural in style, and preserves the sentence rhythm. There are no significant syntactic errors. The JSON response is as follows: {\"score\": 0.9, \"rationale\": \"The translation is accurate in meaning, natural in style, and preserves the sentence rhythm. There are no significant syntactic errors. The JSON response is as follows: {\"score\": 0.9, \"rationale\": \"The translation is accurate in meaning, natural in style, and preserves the sentence rhythm. There are no significant syntactic errors. The JSON response is as follows: {\"score\": 0.9, \"rationale\": \"The translation is accurate in meaning, natural in style, and preserves the sentence rhythm. There are no significant syntactic errors. The JSON response is as follows: {\"score\": 0.9, \"rationale\": \"The translation is accurate'"
+      },
+      "latency_ms": 19587.98,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0068",
+      "score": 0.9,
+      "passed": true,
+      "response": "The contract was signed by two companies.",
+      "expected": "A cooperation agreement between the two companies was signed.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The translation is accurate and natural in the target language, preserving the meaning without adding or deleting any information, and maintaining the rhythm of the sentence."
+      },
+      "latency_ms": 3623.76,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0072",
+      "score": 0.95,
+      "passed": true,
+      "response": "\"Iran's national highway project is under review.\"",
+      "expected": "Iran's national railway is considering a plan to develop new lines.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The translation is accurate in meaning and maintains the natural flow of the target language without significant syntactic errors. The original sentence about Iran's national railway project is translated into a sentence about Iran's national highway project, which is a reasonable and appropriate adaptation. The translation is clear, concise, and maintains the tone of the original text."
+      },
+      "latency_ms": 5102.72,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0078",
+      "score": 0.95,
+      "passed": true,
+      "response": "The Academic Council of the University published the Common News.",
+      "expected": "The university's faculty published a joint statement.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The translation is accurate in meaning and natural in style. It preserves the tone of the original text and maintains the rhythm of the sentence without significant syntactical errors."
+      },
+      "latency_ms": 4059.17,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0087",
+      "score": 0.9,
+      "passed": true,
+      "response": "\"Why didn't you call me on Sunday?\"",
+      "expected": "Why didn't you call last night?",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The translation is accurate in meaning, natural in style, and preserves the tone of the original sentence. The only minor issue is that the sentence structure is slightly different, but this does not affect the overall meaning."
+      },
+      "latency_ms": 4135.18,
       "cached": false
     },
     {
@@ -132,9 +237,9 @@
       "expected": "I will send you the photos of the trip.",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The translation is accurate, natural-sounding in the target language, and preserves the meaning without adding or deleting any information. It also maintains the rhythm of the original sentence."
+        "rationale": "The translation is accurate in meaning, natural in style, and preserves the tone of the original text. It correctly conveys the meaning of 'I will send you the photos of the trip' without adding or omitting any information, and it maintains the rhythm of the sentence."
       },
-      "latency_ms": 6218.54,
+      "latency_ms": 4640.73,
       "cached": false
     },
     {
@@ -145,139 +250,35 @@
       "expected": "I had left my umbrella at home.",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The translation is accurate in meaning, natural in style, and preserves the tone of the original sentence. The key is left in the house, not the umbrella. The translation is correct."
+        "rationale": "The translation is accurate in meaning, natural in style, and preserves the tone of the original sentence. There are no significant structural errors in the translation."
       },
-      "latency_ms": 5958.88,
+      "latency_ms": 3631.74,
       "cached": false
     },
     {
-      "id": "translation_fa_en-0125",
+      "id": "translation_fa_en-0129",
       "score": 0.95,
       "passed": true,
-      "response": "\"You can't carry it with two hands.\"",
-      "expected": "You cannot carry two watermelons with one hand (you cannot do two things at once).",
+      "response": "\"The number of foreign tourists increased by two times in the current year.\"",
+      "expected": "This year the number of foreign tourists doubled.",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The translation is accurate in meaning, natural in style, and preserves the rhythm of the original sentence. It does not contain any under-translated or under-translated elements. The translation is complete without adding or removing any information. The translation is clear and does not contain any significant lexical differences."
+        "rationale": "The translation is accurate in meaning, natural in style, and preserves the rhythm of the original sentence. It also maintains the formal tone appropriate for the context."
       },
-      "latency_ms": 7304.26,
+      "latency_ms": 4096.34,
       "cached": false
     },
     {
-      "id": "translation_fa_en-0146",
+      "id": "translation_fa_en-0190",
       "score": 0.95,
       "passed": true,
-      "response": "\"What time is it for us?\"",
-      "expected": "What time is our appointment?",
+      "response": "\"در هر سال، دانشجویان موفقتر انتخاب می‌شوند.\"",
+      "expected": "هر سال به دانشجویان ممتاز بورسیهٔ تحصیلی اعطا می‌شود.",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The translation is accurate, natural-sounding in English, and maintains the tone of the original Persian-English sentence. It preserves the meaning without adding or deleting any information, and follows the rules of translation."
+        "rationale": "The translation is accurate, natural-sounding, and maintains the meaning without adding or removing any information. It also preserves the rhythm of the original sentence."
       },
-      "latency_ms": 6075.55,
-      "cached": false
-    },
-    {
-      "id": "translation_fa_en-0162",
-      "score": 0.95,
-      "passed": true,
-      "response": "\"کباب خانه را می‌ریزد با یخ زیبا.\"",
-      "expected": "آشپزخانه بوی نان تازه می‌دهد.",
-      "scorer": "llm_judge",
-      "details": {
-        "rationale": "The translation is accurate in meaning, natural in language, and preserves the tone of the original text. The model has successfully translated the phrase 'Bowl of Nana' into 'The Kitchen of Nana' without adding or deleting any information, and it has maintained the rhythm of the sentence."
-      },
-      "latency_ms": 7732.63,
-      "cached": false
-    },
-    {
-      "id": "translation_fa_en-0164",
-      "score": 0.95,
-      "passed": true,
-      "response": "دخترم یک تریکس را کار می‌کند.",
-      "expected": "داییم رانندهٔ تاکسی است.",
-      "scorer": "llm_judge",
-      "details": {
-        "rationale": "The translation is accurate, natural, and maintains the meaning. It also preserves the tone and rhythm of the original sentence."
-      },
-      "latency_ms": 6082.61,
-      "cached": false
-    },
-    {
-      "id": "translation_fa_en-0165",
-      "score": 0.9,
-      "passed": true,
-      "response": "\"امروز به خانه می‌آمدند زیرا سرخ است.\"",
-      "expected": "به‌خاطر برف در خانه ماندیم.",
-      "scorer": "llm_judge",
-      "details": {
-        "rationale": "The translation is accurate in meaning, natural in language, and preserves the tone of the original text. The translation is complete without adding or deleting any information. The translation is also faithful to the original sentence structure and preserves the rhyme and rhythm of the original text."
-      },
-      "latency_ms": 6858.54,
-      "cached": false
-    },
-    {
-      "id": "translation_fa_en-0167",
-      "score": 0.95,
-      "passed": true,
-      "response": "\"نه، همه کیک‌های شما در یک کوبه بگذارید.\"",
-      "expected": "همهٔ تخم‌مرغ‌ها را در یک سبد نگذار.",
-      "scorer": "llm_judge",
-      "details": {
-        "rationale": "The translation is accurate in meaning, natural in style, and preserves the tone of the original. There are no significant syntactic errors. The JSON response is as follows:"
-      },
-      "latency_ms": 6609.7,
-      "cached": false
-    },
-    {
-      "id": "translation_fa_en-0168",
-      "score": 0.95,
-      "passed": true,
-      "response": "\"برای وقت زمانی که از آنجا برسی.\"",
-      "expected": "دیر رسیدن بهتر از نرسیدن است.",
-      "scorer": "llm_judge",
-      "details": {
-        "rationale": "The translation is accurate, natural-sounding in English, and preserves the meaning without adding or deleting any information. It also maintains the rhythm of the original sentence."
-      },
-      "latency_ms": 6291.99,
-      "cached": false
-    },
-    {
-      "id": "translation_fa_en-0176",
-      "score": 0.95,
-      "passed": true,
-      "response": "\"گفتار روز بعد در دانشگاه برگزار خواهد شد.\"",
-      "expected": "کنفرانس ماه آینده در دانشگاه برگزار خواهد شد.",
-      "scorer": "llm_judge",
-      "details": {
-        "rationale": "The translation is accurate in meaning, natural in style, and preserves the rhythm of the original sentence. There are no significant structural differences."
-      },
-      "latency_ms": 6304.1,
-      "cached": false
-    },
-    {
-      "id": "translation_fa_en-0178",
-      "score": 0.95,
-      "passed": true,
-      "response": "\" exports of agricultural products increased this year.\"",
-      "expected": "صادرات محصولات کشاورزی امسال افزایش یافت.",
-      "scorer": "llm_judge",
-      "details": {
-        "rationale": "The translation is accurate and natural in English, preserving the meaning without adding or deleting any information, and maintaining the rhythm of the sentence."
-      },
-      "latency_ms": 6036.86,
-      "cached": false
-    },
-    {
-      "id": "translation_fa_en-0181",
-      "score": 0.95,
-      "passed": true,
-      "response": "علم‌پژوهانها به آموزش از تأثیرات تغییرات هوایی خواهند بروند.",
-      "expected": "دانشمندان دربارهٔ اثرهای تغییر اقلیم هشدار می‌دهند.",
-      "scorer": "llm_judge",
-      "details": {
-        "rationale": "The translation is accurate in meaning, natural in language, and preserves the tone. It also correctly translates the underlined phrase without any syntactical errors."
-      },
-      "latency_ms": 6641.35,
+      "latency_ms": 4397.31,
       "cached": false
     }
   ]
