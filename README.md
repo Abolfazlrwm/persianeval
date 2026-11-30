@@ -89,18 +89,19 @@ runners. The matrix intentionally sticks to sub-2B models (Qwen 2.5 0.5B/1.5B,
 Llama 3.2 1B, Gemma 2 2B, Gemma 3 1B) — the original 7-9B matrix never completed a weekly run
 inside the runner budget; the postmortems live as comments in the workflow file.
 
-![Live leaderboard — five real models compared across the eight tasks](docs/assets/leaderboard_preview.png)
+![Live leaderboard — six real models compared across the nine tasks](docs/assets/leaderboard_preview.png)
 
-**Status: five real models published (2026-11-29).** GLM-4-Plus (Z.ai hosted API) leads
-at **82.5**; the first complete weekly CPU run of the Ollama matrix landed qwen2.5:1.5b
-at **71.2**, gemma2:2b at **65.0**, qwen2.5:0.5b at **45.0** and llama3.2:1b at **26.2**
-(all eight tasks, 20 items each, seed 202648 = ISO week 48). The spread is the point:
-reasoning collapses to 0 for the sub-1B models, and llama3.2:1b translates Persian→
-English at 0 while still reading Persian at 80. Judge-scored tasks are self-judged by
-the model under evaluation (ADR 0002), so read those cells as directional — from now on
-the judge actually used is recorded in every result file (`judge_model`). Every
-published score is auditable: the per-item result files are committed under
-[`results/`](results/).
+**Status: six real models published (2026-11-30).** GLM-4-Plus (Z.ai hosted API) leads
+at **83.9**; the second weekly CPU run added Gemma 3 1B, which **edges out its bigger
+sibling Gemma 2 2B at 70.6 vs 70.0**, with qwen2.5:1.5b at **61.1**, qwen2.5:0.5b at
+**38.9** and llama3.2:1b at **32.2** (all nine tasks, 20 items each, seed 202649 =
+ISO week 49). The spread is the point: on the new sentiment task the same gradient
+appears (95 → 75 → 70 → 55 → 45 → 45), reasoning still collapses to 0 for the sub-1B
+models, and llama3.2:1b translates Persian→English at 0 while reading Persian at 80.
+Judge-scored tasks are self-judged by the model under evaluation (ADR 0002), so read
+those cells as directional — the judge actually used is recorded in every result file
+(`judge_model`). Every published score is auditable: the per-item result files are
+committed under [`results/`](results/).
 
 ### Statistical rigor
 
@@ -283,15 +284,17 @@ results  : results/reasoning__demo.parquet
 Llama 3.2 یک‌میلیارد، Gemma 2 دو‌میلیارد، Gemma 3 یک‌میلیارد) — ماتریس قبلی ۷ تا ۹ میلیاردی هیچ‌وقت یک
 اجرای هفتگی کامل را به پایان نرساند؛ شرح پس‌مورت‌ها به‌صورت کامنت داخل فایل ورک‌فلوست.
 
-![لیدربورد زنده — پنج مدل واقعی روی هشت تسک](docs/assets/leaderboard_preview.png)
+![لیدربورد زنده — شش مدل واقعی روی نه تسک](docs/assets/leaderboard_preview.png)
 
-**وضعیت: پنج مدل واقعی منتشر شد (۲۰۲۶-۱۱-۲۹).** GLM-4-Plus (API میزبانی‌شدهٔ Z.ai) با
-**۸۲٫۵** صدرنشین است؛ نخستین اجرای هفتگیِ کاملِ CPU ماتریس Ollama این نتایج را زمین گذاشت:
-qwen2.5:1.5b با **۷۱٫۲**، gemma2:2b با **۶۵٫۰**، qwen2.5:0.5b با **۴۵٫۰** و llama3.2:1b با
-**۲۶٫۲** (هر هشت تسک، ۲۰ نمونه در هر تسک، seed ۲۰۲۶۴۸ = هفتهٔ ۴۸ ISO). فاصلهٔ امتیازها خودِ
-ماجراست: استدلال برای مدل‌های زیر یک‌میلیارد صفر می‌شود و llama3.2:1b در ترجمهٔ فارسی←
+**وضعیت: شش مدل واقعی منتشر شد (۲۰۲۶-۱۱-۳۰).** GLM-4-Plus (API میزبانی‌شدهٔ Z.ai) با
+**۸۳٫۹** صدرنشین است؛ دومین اجرای هفتگیِ کاملِ CPU ماتریس Ollama این نتایج را زمین گذاشت:
+gemma3:1b با **۷۰٫۶** (نیم‌اندازهٔ gemma2:2b و باز هم بالاتر از آن با **۷۰٫۰**)،
+qwen2.5:1.5b با **۶۱٫۱**، qwen2.5:0.5b با **۳۸٫۹** و llama3.2:1b با **۳۲٫۲**
+(هر نه تسک، ۲۰ نمونه در هر تسک، seed ۲۰۲۶۴۹ = هفتهٔ ۴۹ ISO). فاصلهٔ امتیازها خودِ
+ماجراست: در تسک جدیدِ تحلیل احساسات همان گرادیان دیده می‌شود (۹۵ ← ۷۵ ← ۷۰ ← ۵۵ ← ۴۵ ← ۴۵)،
+استدلال برای مدل‌های زیر یک‌میلیارد صفر می‌شود و llama3.2:1b در ترجمهٔ فارسی←
 انگلیسی صفر می‌گیرد ولی درکِ مطلب فارسی‌اش ۸۰ است. در تسک‌های داوری، همان مدلِ تحت ارزیابی
-داوری کرده است (ADR 0002)؛ پس آن سلول‌ها را جهت‌نما بدانید — از این به بعد داورِ استفاده‌شده
+داوری کرده است (ADR 0002)؛ پس آن سلول‌ها را جهت‌نما بدانید — داورِ استفاده‌شده
 در فیلد `judge_model` هر فایل نتیجه ثبت می‌شود. هر امتیاز منتشرشده قابل ممیزی است:
 فایل‌های نتیجهٔ تک‌تک آیتم‌ها در [`results/`](results/) کامیت شده‌اند.
 

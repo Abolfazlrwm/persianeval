@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gemma2:2b — PersianEval Leaderboard</title>
+<meta name="description" content="PersianEval model detail — per-task scores with 95% bootstrap confidence intervals, judge provenance and run configuration. جزئیات مدل در بنچمارک فارسی‌اِول.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="gemma2:2b — PersianEval">
+<meta property="og:description" content="Overall 70.0 (95% CI 63.1–73.6), rank 3 across 8 Persian tasks.">
+<meta property="og:image" content="https://github.com/Abolfazlrwm/persianeval/raw/main/docs/assets/social_preview.png">
+<meta property="og:url" content="https://Abolfazlrwm.github.io/persianeval/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230ea5a4'/%3E%3Ctext x='16' y='22' font-size='15' font-weight='700' text-anchor='middle' fill='white' font-family='sans-serif'%3EPE%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f8fafc; --surface: #ffffff; --text: #0f172a; --muted: #64748b;
+    --accent: #0ea5a4; --border: #e2e8f0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0b1220; --surface: #111a2c; --text: #e2e8f0; --muted: #94a3b8; --border: #1e293b; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font-family: Vazirmatn, "Segoe UI", Tahoma, sans-serif; line-height: 1.7; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  .crumbs { font-size: .85rem; margin-bottom: 1.25rem; }
+  .crumbs a { color: var(--accent); text-decoration: none; }
+  header h1 { margin: 0; font-size: 1.8rem; direction: ltr; text-align: right; }
+  header .sub { color: var(--muted); margin: .2rem 0 1.5rem; }
+  .scorecards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .8rem; margin-bottom: 2rem; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: .9rem 1.1rem; }
+  .card .k { color: var(--muted); font-size: .8rem; }
+  .card .v { font-size: 1.35rem; font-weight: 800; color: var(--accent); }
+  .card .v small { font-size: .85rem; color: var(--muted); font-weight: 500; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; align-items: start; }
+  @media (max-width: 800px) { .grid2 { grid-template-columns: 1fr; } }
+  .box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem; }
+  .box h2 { margin: 0 0 .75rem; font-size: 1.05rem; }
+  table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border);
+          border-radius: 14px; overflow: hidden; font-variant-numeric: tabular-nums; margin-top: 2rem; }
+  th, td { padding: .6rem .7rem; text-align: center; border-bottom: 1px solid var(--border); font-size: .92rem; }
+  th { font-size: .8rem; color: var(--muted); font-weight: 600; }
+  td.taskname { text-align: right; }
+  td.taskname small { color: var(--muted); direction: ltr; display: block; }
+  td.score { font-weight: 800; color: var(--accent); }
+  td.ci, td.mono { direction: ltr; color: var(--muted); }
+  .config { font-size: .92rem; }
+  .config div { display: flex; justify-content: space-between; gap: 1rem; padding: .3rem 0; border-bottom: 1px dashed var(--border); }
+  .config div:last-child { border-bottom: 0; }
+  .config span:first-child { color: var(--muted); }
+  .config span:last-child { direction: ltr; }
+  .hint { color: var(--muted); font-size: .82rem; margin-top: .6rem; }
+  .back { margin-top: 2.25rem; }
+  .back a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  footer { margin-top: 2.5rem; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--border); padding-top: 1rem; }
+  footer a { color: var(--accent); }
+  .radar-box svg { max-width: 340px; width: 100%; height: auto; display: block; margin: 0 auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="crumbs"><a href="../index.html">← جدول اصلی · Leaderboard</a></div>
+  <header>
+    <h1>gemma2:2b</h1>
+    <p class="sub">Google · Gemma Terms</p>
+  </header>
+
+  <div class="scorecards">
+    <div class="card"><div class="k">رتبه · Rank</div><div class="v">#3</div></div>
+    <div class="card">
+      <div class="k">امتیاز کل · Overall</div>
+      <div class="v">70.0 <small>± 5.3</small></div>
+      <div class="k">95% CI: <bdi>63.1–73.6</bdi></div>
+    </div>
+    <div class="card"><div class="k">تسک‌های ارزیابی‌شده · Tasks run</div><div class="v">9 <small>/ 8</small></div></div>
+    <div class="card"><div class="k">پروتکل هفتگی · Weekly seed</div><div class="v"><bdi>202649</bdi></div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="box radar-box">
+      <h2>مقایسه با <code>glm-4-plus</code> · vs the closest rival</h2>
+      <svg viewBox="0 0 420 420" role="img" aria-label="Radar chart" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="420" fill="transparent"/><polygon points="210.0,175.0 232.5,183.2 244.5,203.9 240.3,227.5 222.0,242.9 198.0,242.9 179.7,227.5 175.5,203.9 187.5,183.2" fill="none" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><polygon points="210.0,140.0 255.0,156.4 278.9,197.8 270.6,245.0 233.9,275.8 186.1,275.8 149.4,245.0 141.1,197.8 165.0,156.4" fill="none" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><polygon points="210.0,105.0 277.5,129.6 313.4,191.8 300.9,262.5 245.9,308.7 174.1,308.7 119.1,262.5 106.6,191.8 142.5,129.6" fill="none" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><polygon points="210.0,70.0 300.0,102.8 347.9,185.7 331.2,280.0 257.9,341.6 162.1,341.6 88.8,280.0 72.1,185.7 120.0,102.8" fill="none" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><line x1="210.0" y1="210.0" x2="210.0" y2="70.0" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><text x="210.0" y="48.0" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="currentColor" fill-opacity="0.7">استدلال</text><line x1="210.0" y1="210.0" x2="300.0" y2="102.8" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><text x="314.1" y="85.9" text-anchor="start" dominant-baseline="middle" font-size="12" fill="currentColor" fill-opacity="0.7">درک مطلب</text><line x1="210.0" y1="210.0" x2="347.9" y2="185.7" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><text x="369.5" y="181.9" text-anchor="start" dominant-baseline="middle" font-size="12" fill="currentColor" fill-opacity="0.7">املا</text><line x1="210.0" y1="210.0" x2="331.2" y2="280.0" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><text x="350.3" y="291.0" text-anchor="start" dominant-baseline="middle" font-size="12" fill="currentColor" fill-opacity="0.7">فرهنگ</text><line x1="210.0" y1="210.0" x2="257.9" y2="341.6" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><text x="265.4" y="362.2" text-anchor="start" dominant-baseline="middle" font-size="12" fill="currentColor" fill-opacity="0.7">ترجمه</text><line x1="210.0" y1="210.0" x2="162.1" y2="341.6" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><text x="154.6" y="362.2" text-anchor="end" dominant-baseline="middle" font-size="12" fill="currentColor" fill-opacity="0.7">وفاداری RAG</text><line x1="210.0" y1="210.0" x2="88.8" y2="280.0" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><text x="69.7" y="291.0" text-anchor="end" dominant-baseline="middle" font-size="12" fill="currentColor" fill-opacity="0.7">تعصب</text><line x1="210.0" y1="210.0" x2="72.1" y2="185.7" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><text x="50.5" y="181.9" text-anchor="end" dominant-baseline="middle" font-size="12" fill="currentColor" fill-opacity="0.7">کد</text><line x1="210.0" y1="210.0" x2="120.0" y2="102.8" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><text x="105.9" y="85.9" text-anchor="end" dominant-baseline="middle" font-size="12" fill="currentColor" fill-opacity="0.7">احساسات</text><polygon points="210.0,182.0 286.5,118.8 327.2,189.3 270.6,245.0 255.5,335.0 171.7,315.2 119.1,262.5 113.5,193.0 147.0,134.9" fill="#0ea5a4" fill-opacity="0.12" stroke="#0ea5a4" stroke-width="2"/><polygon points="210.0,133.0 291.0,113.5 347.9,185.7 307.0,266.0 236.3,282.4 162.1,341.6 88.8,280.0 99.7,190.6 124.5,108.1" fill="#f59e0b" fill-opacity="0.12" stroke="#f59e0b" stroke-width="2"/></svg>
+    </div>
+    <div class="box config">
+      <h2>پیکربندی اجرا · Run configuration</h2>
+      <div><span>Provider</span><span>ollama</span></div>
+      <div><span>Seed</span><span>202649</span></div>
+      <div><span>Temperature</span><span>0.0</span></div>
+      <div><span>Max tokens</span><span>512</span></div>
+      <div><span>Concurrency</span><span>1</span></div>
+      <div><span>Started</span><span><bdi>2026-11-30T21:03:29+00:00</bdi></span></div>
+      <div><span>Finished</span><span><bdi>2026-11-30T21:04:30+00:00</bdi></span></div>
+      <p class="hint">فاصلهٔ اطمینان ۹۵٪ با بوت‌استپ درصدی از امتیازهای آیتم‌به‌آیتم و با seed ثابت محاسبه می‌شود —
+         بازتولید صفحه، همان بازه‌ها را می‌دهد.</p>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>تسک · Task</th>
+        <th>امتیاز · Score</th>
+        <th>95% CI</th>
+        <th>n</th>
+        <th>cache hits</th>
+        <th>میانگین تأخیر · Latency</th>
+        <th>Scorer</th>
+        <th>Judge</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+      <tr>
+        <td class="taskname">استدلال<small>Reasoning · reasoning</small></td>
+        <td class="score">20.0</td>
+        <td class="ci">[5.0, 40.0]</td>
+        <td>20</td>
+        <td>0</td>
+        <td class="mono">0.2 ms</td>
+        <td class="mono">exact</td>
+        <td class="mono">—</td>
+      </tr>
+      
+      <tr>
+        <td class="taskname">درک مطلب<small>Reading · reading_comprehension</small></td>
+        <td class="score">85.0</td>
+        <td class="ci">[88.9, 99.3]</td>
+        <td>20</td>
+        <td>0</td>
+        <td class="mono">0.1 ms</td>
+        <td class="mono">fuzzy@0.85</td>
+        <td class="mono">—</td>
+      </tr>
+      
+      <tr>
+        <td class="taskname">املا<small>Spelling · spelling</small></td>
+        <td class="score">85.0</td>
+        <td class="ci">[74.2, 100.0]</td>
+        <td>20</td>
+        <td>0</td>
+        <td class="mono">0.1 ms</td>
+        <td class="mono">fuzzy@0.90</td>
+        <td class="mono">—</td>
+      </tr>
+      
+      <tr>
+        <td class="taskname">فرهنگ<small>Culture · cultural_knowledge</small></td>
+        <td class="score">50.0</td>
+        <td class="ci">[30.0, 70.0]</td>
+        <td>20</td>
+        <td>0</td>
+        <td class="mono">0.0 ms</td>
+        <td class="mono">exact</td>
+        <td class="mono">—</td>
+      </tr>
+      
+      <tr>
+        <td class="taskname">ترجمه<small>Translation · translation_fa_en</small></td>
+        <td class="score">95.0</td>
+        <td class="ci">[80.0, 93.7]</td>
+        <td>20</td>
+        <td>0</td>
+        <td class="mono">11399.3 ms</td>
+        <td class="mono">llm_judge</td>
+        <td class="mono">gemma2:2b</td>
+      </tr>
+      
+      <tr>
+        <td class="taskname">وفاداری RAG<small>RAG · rag_faithfulness</small></td>
+        <td class="score">80.0</td>
+        <td class="ci">[60.0, 95.0]</td>
+        <td>20</td>
+        <td>0</td>
+        <td class="mono">0.0 ms</td>
+        <td class="mono">exact</td>
+        <td class="mono">—</td>
+      </tr>
+      
+      <tr>
+        <td class="taskname">تعصب<small>Bias · bias_detection</small></td>
+        <td class="score">75.0</td>
+        <td class="ci">[47.0, 74.0]</td>
+        <td>20</td>
+        <td>0</td>
+        <td class="mono">30086.0 ms</td>
+        <td class="mono">llm_judge</td>
+        <td class="mono">gemma2:2b</td>
+      </tr>
+      
+      <tr>
+        <td class="taskname">کد<small>Code · code_with_persian_comments</small></td>
+        <td class="score">70.0</td>
+        <td class="ci">[43.5, 79.0]</td>
+        <td>20</td>
+        <td>0</td>
+        <td class="mono">29431.9 ms</td>
+        <td class="mono">llm_judge</td>
+        <td class="mono">gemma2:2b</td>
+      </tr>
+      
+      <tr>
+        <td class="taskname">احساسات<small>Sentiment · sentiment_analysis</small></td>
+        <td class="score">70.0</td>
+        <td class="ci">[50.0, 90.0]</td>
+        <td>20</td>
+        <td>0</td>
+        <td class="mono">0.0 ms</td>
+        <td class="mono">exact</td>
+        <td class="mono">—</td>
+      </tr>
+      
+    </tbody>
+  </table>
+  <p class="hint">«Judge» خالی یعنی امتیازدهی دقیق/فازی بدون مدل داور؛ برای تسک‌های داوری، مدل داورِ واقعی ثبت شده است.</p>
+
+  <div class="back"><a href="../index.html">← بازگشت به جدول · Back to the leaderboard</a></div>
+  <footer>
+    PersianEval · پروتکل و روش‌شناسی:
+    <a href="https://github.com/Abolfazlrwm/persianeval/blob/main/docs/methodology.md">methodology.md</a>
+    · نتایج خام:
+    <a href="https://github.com/Abolfazlrwm/persianeval/tree/main/results">results/</a>
+    · ساخته‌شده در <bdi>2026-11-30T21:18:08+00:00</bdi>
+  </footer>
+</div>
+</body>
+</html>

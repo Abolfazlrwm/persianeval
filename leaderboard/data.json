@@ -1,11 +1,16 @@
 {
-  "generated_at": "2026-11-29T15:52:47+00:00",
+  "generated_at": "2026-11-30T21:18:07+00:00",
   "rows": [
     {
       "model": "glm-4-plus",
       "org": "Z.ai",
       "license": "Proprietary (hosted API)",
-      "overall": 82.5,
+      "overall": 83.9,
+      "overall_ci": [
+        80.5,
+        88.9
+      ],
+      "overall_pm": 4.2,
       "tasks": {
         "bias_detection": 100.0,
         "code_with_persian_comments": 80.0,
@@ -13,83 +18,559 @@
         "rag_faithfulness": 100.0,
         "reading_comprehension": 90.0,
         "reasoning": 55.0,
+        "sentiment_analysis": 95.0,
         "spelling": 100.0,
         "translation_fa_en": 55.0
       },
-      "colors": "#6366f1",
-      "rank": 1
+      "task_cis": {
+        "bias_detection": [
+          90.8,
+          93.5
+        ],
+        "code_with_persian_comments": [
+          72.0,
+          96.5
+        ],
+        "cultural_knowledge": [
+          60.0,
+          95.0
+        ],
+        "rag_faithfulness": [
+          100.0,
+          100.0
+        ],
+        "reading_comprehension": [
+          89.5,
+          100.0
+        ],
+        "reasoning": [
+          35.0,
+          75.0
+        ],
+        "sentiment_analysis": [
+          85.0,
+          100.0
+        ],
+        "spelling": [
+          100.0,
+          100.0
+        ],
+        "translation_fa_en": [
+          38.0,
+          79.0
+        ]
+      },
+      "seed": 202648,
+      "colors": "#f59e0b",
+      "rank": 1,
+      "page": "models/glm-4-plus.html"
     },
     {
-      "model": "qwen2.5:1.5b-instruct",
-      "org": "Qwen",
-      "license": "Apache-2.0",
-      "overall": 71.2,
+      "model": "gemma3:1b",
+      "org": "Google",
+      "license": "Gemma Terms",
+      "overall": 70.6,
+      "overall_ci": [
+        64.9,
+        75.4
+      ],
+      "overall_pm": 5.3,
       "tasks": {
         "bias_detection": 95.0,
-        "code_with_persian_comments": 100.0,
+        "code_with_persian_comments": 85.0,
         "cultural_knowledge": 30.0,
-        "rag_faithfulness": 80.0,
-        "reading_comprehension": 70.0,
-        "reasoning": 15.0,
+        "rag_faithfulness": 60.0,
+        "reading_comprehension": 65.0,
+        "reasoning": 45.0,
+        "sentiment_analysis": 75.0,
         "spelling": 80.0,
         "translation_fa_en": 100.0
       },
-      "colors": "#10b981",
-      "rank": 2
+      "task_cis": {
+        "bias_detection": [
+          77.5,
+          82.0
+        ],
+        "code_with_persian_comments": [
+          82.9,
+          95.1
+        ],
+        "cultural_knowledge": [
+          10.0,
+          50.0
+        ],
+        "rag_faithfulness": [
+          40.0,
+          80.0
+        ],
+        "reading_comprehension": [
+          69.2,
+          94.3
+        ],
+        "reasoning": [
+          25.0,
+          65.0
+        ],
+        "sentiment_analysis": [
+          55.0,
+          90.0
+        ],
+        "spelling": [
+          60.0,
+          95.0
+        ],
+        "translation_fa_en": [
+          86.8,
+          92.7
+        ]
+      },
+      "seed": 202649,
+      "colors": "#6366f1",
+      "rank": 2,
+      "page": "models/gemma3-1b.html"
     },
     {
       "model": "gemma2:2b",
       "org": "Google",
       "license": "Gemma Terms",
-      "overall": 65.0,
+      "overall": 70.0,
+      "overall_ci": [
+        63.1,
+        73.6
+      ],
+      "overall_pm": 5.3,
       "tasks": {
-        "bias_detection": 70.0,
-        "code_with_persian_comments": 40.0,
-        "cultural_knowledge": 45.0,
-        "rag_faithfulness": 85.0,
-        "reading_comprehension": 75.0,
-        "reasoning": 30.0,
-        "spelling": 75.0,
-        "translation_fa_en": 100.0
+        "bias_detection": 75.0,
+        "code_with_persian_comments": 70.0,
+        "cultural_knowledge": 50.0,
+        "rag_faithfulness": 80.0,
+        "reading_comprehension": 85.0,
+        "reasoning": 20.0,
+        "sentiment_analysis": 70.0,
+        "spelling": 85.0,
+        "translation_fa_en": 95.0
       },
+      "task_cis": {
+        "bias_detection": [
+          47.0,
+          74.0
+        ],
+        "code_with_persian_comments": [
+          43.5,
+          79.0
+        ],
+        "cultural_knowledge": [
+          30.0,
+          70.0
+        ],
+        "rag_faithfulness": [
+          60.0,
+          95.0
+        ],
+        "reading_comprehension": [
+          88.9,
+          99.3
+        ],
+        "reasoning": [
+          5.0,
+          40.0
+        ],
+        "sentiment_analysis": [
+          50.0,
+          90.0
+        ],
+        "spelling": [
+          74.2,
+          100.0
+        ],
+        "translation_fa_en": [
+          80.0,
+          93.7
+        ]
+      },
+      "seed": 202649,
       "colors": "#0ea5a4",
-      "rank": 3
+      "rank": 3,
+      "page": "models/gemma2-2b.html"
+    },
+    {
+      "model": "qwen2.5:1.5b-instruct",
+      "org": "Qwen",
+      "license": "Apache-2.0",
+      "overall": 61.1,
+      "overall_ci": [
+        55.5,
+        66.3
+      ],
+      "overall_pm": 5.4,
+      "tasks": {
+        "bias_detection": 85.0,
+        "code_with_persian_comments": 90.0,
+        "cultural_knowledge": 35.0,
+        "rag_faithfulness": 65.0,
+        "reading_comprehension": 65.0,
+        "reasoning": 5.0,
+        "sentiment_analysis": 55.0,
+        "spelling": 65.0,
+        "translation_fa_en": 85.0
+      },
+      "task_cis": {
+        "bias_detection": [
+          56.0,
+          80.0
+        ],
+        "code_with_persian_comments": [
+          75.0,
+          100.0
+        ],
+        "cultural_knowledge": [
+          15.0,
+          55.0
+        ],
+        "rag_faithfulness": [
+          45.0,
+          85.0
+        ],
+        "reading_comprehension": [
+          66.0,
+          92.5
+        ],
+        "reasoning": [
+          0.0,
+          15.0
+        ],
+        "sentiment_analysis": [
+          35.0,
+          75.0
+        ],
+        "spelling": [
+          48.7,
+          87.3
+        ],
+        "translation_fa_en": [
+          67.5,
+          92.7
+        ]
+      },
+      "seed": 202649,
+      "colors": "#a855f7",
+      "rank": 4,
+      "page": "models/qwen2.5-1.5b-instruct.html"
     },
     {
       "model": "qwen2.5:0.5b-instruct",
       "org": "Qwen",
       "license": "Apache-2.0",
-      "overall": 45.0,
+      "overall": 38.9,
+      "overall_ci": [
+        34.9,
+        45.6
+      ],
+      "overall_pm": 5.3,
       "tasks": {
-        "bias_detection": 75.0,
+        "bias_detection": 95.0,
         "code_with_persian_comments": 15.0,
-        "cultural_knowledge": 20.0,
-        "rag_faithfulness": 55.0,
-        "reading_comprehension": 60.0,
+        "cultural_knowledge": 15.0,
+        "rag_faithfulness": 45.0,
+        "reading_comprehension": 45.0,
         "reasoning": 0.0,
-        "spelling": 90.0,
-        "translation_fa_en": 45.0
+        "sentiment_analysis": 45.0,
+        "spelling": 65.0,
+        "translation_fa_en": 25.0
       },
-      "colors": "#ef4444",
-      "rank": 4
+      "task_cis": {
+        "bias_detection": [
+          68.0,
+          80.0
+        ],
+        "code_with_persian_comments": [
+          16.5,
+          42.0
+        ],
+        "cultural_knowledge": [
+          0.0,
+          30.0
+        ],
+        "rag_faithfulness": [
+          25.0,
+          65.0
+        ],
+        "reading_comprehension": [
+          46.4,
+          77.4
+        ],
+        "reasoning": [
+          0.0,
+          0.0
+        ],
+        "sentiment_analysis": [
+          25.0,
+          65.0
+        ],
+        "spelling": [
+          48.7,
+          87.4
+        ],
+        "translation_fa_en": [
+          9.0,
+          40.5
+        ]
+      },
+      "seed": 202649,
+      "colors": "#10b981",
+      "rank": 5,
+      "page": "models/qwen2.5-0.5b-instruct.html"
     },
     {
       "model": "llama3.2:1b",
       "org": "Meta",
       "license": "Llama 3.2 Community",
-      "overall": 26.2,
+      "overall": 32.2,
+      "overall_ci": [
+        28.5,
+        37.5
+      ],
+      "overall_pm": 4.5,
       "tasks": {
-        "bias_detection": 5.0,
-        "code_with_persian_comments": 0.0,
-        "cultural_knowledge": 45.0,
-        "rag_faithfulness": 40.0,
+        "bias_detection": 0.0,
+        "code_with_persian_comments": 5.0,
+        "cultural_knowledge": 20.0,
+        "rag_faithfulness": 50.0,
         "reading_comprehension": 80.0,
         "reasoning": 0.0,
-        "spelling": 40.0,
+        "sentiment_analysis": 45.0,
+        "spelling": 90.0,
         "translation_fa_en": 0.0
       },
-      "colors": "#f59e0b",
-      "rank": 5
+      "task_cis": {
+        "bias_detection": [
+          0.0,
+          0.0
+        ],
+        "code_with_persian_comments": [
+          0.0,
+          15.0
+        ],
+        "cultural_knowledge": [
+          5.0,
+          40.0
+        ],
+        "rag_faithfulness": [
+          30.0,
+          70.0
+        ],
+        "reading_comprehension": [
+          75.8,
+          97.6
+        ],
+        "reasoning": [
+          0.0,
+          0.0
+        ],
+        "sentiment_analysis": [
+          25.0,
+          65.0
+        ],
+        "spelling": [
+          74.6,
+          100.0
+        ],
+        "translation_fa_en": [
+          0.0,
+          0.0
+        ]
+      },
+      "seed": 202649,
+      "colors": "#ef4444",
+      "rank": 6,
+      "page": "models/llama3.2-1b.html"
+    }
+  ],
+  "history": [
+    {
+      "week": "2026-W48",
+      "seed": 202648,
+      "captured_at": "2026-11-29T15:42:39+00:00",
+      "rows": [
+        {
+          "model": "glm-4-plus",
+          "rank": 1,
+          "overall": 82.5,
+          "tasks": {
+            "bias_detection": 100.0,
+            "code_with_persian_comments": 80.0,
+            "cultural_knowledge": 80.0,
+            "rag_faithfulness": 100.0,
+            "reading_comprehension": 90.0,
+            "reasoning": 55.0,
+            "spelling": 100.0,
+            "translation_fa_en": 55.0
+          }
+        },
+        {
+          "model": "qwen2.5:1.5b-instruct",
+          "rank": 2,
+          "overall": 71.2,
+          "tasks": {
+            "bias_detection": 95.0,
+            "code_with_persian_comments": 100.0,
+            "cultural_knowledge": 30.0,
+            "rag_faithfulness": 80.0,
+            "reading_comprehension": 70.0,
+            "reasoning": 15.0,
+            "spelling": 80.0,
+            "translation_fa_en": 100.0
+          }
+        },
+        {
+          "model": "gemma2:2b",
+          "rank": 3,
+          "overall": 65.0,
+          "tasks": {
+            "bias_detection": 70.0,
+            "code_with_persian_comments": 40.0,
+            "cultural_knowledge": 45.0,
+            "rag_faithfulness": 85.0,
+            "reading_comprehension": 75.0,
+            "reasoning": 30.0,
+            "spelling": 75.0,
+            "translation_fa_en": 100.0
+          }
+        },
+        {
+          "model": "qwen2.5:0.5b-instruct",
+          "rank": 4,
+          "overall": 45.0,
+          "tasks": {
+            "bias_detection": 75.0,
+            "code_with_persian_comments": 15.0,
+            "cultural_knowledge": 20.0,
+            "rag_faithfulness": 55.0,
+            "reading_comprehension": 60.0,
+            "reasoning": 0.0,
+            "spelling": 90.0,
+            "translation_fa_en": 45.0
+          }
+        },
+        {
+          "model": "llama3.2:1b",
+          "rank": 5,
+          "overall": 26.2,
+          "tasks": {
+            "bias_detection": 5.0,
+            "code_with_persian_comments": 0.0,
+            "cultural_knowledge": 45.0,
+            "rag_faithfulness": 40.0,
+            "reading_comprehension": 80.0,
+            "reasoning": 0.0,
+            "spelling": 40.0,
+            "translation_fa_en": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "week": "2026-W49",
+      "seed": 202649,
+      "captured_at": "2026-11-30T21:04:30+00:00",
+      "rows": [
+        {
+          "model": "glm-4-plus",
+          "rank": 1,
+          "overall": 83.9,
+          "tasks": {
+            "bias_detection": 100.0,
+            "code_with_persian_comments": 80.0,
+            "cultural_knowledge": 80.0,
+            "rag_faithfulness": 100.0,
+            "reading_comprehension": 90.0,
+            "reasoning": 55.0,
+            "sentiment_analysis": 95.0,
+            "spelling": 100.0,
+            "translation_fa_en": 55.0
+          }
+        },
+        {
+          "model": "gemma3:1b",
+          "rank": 2,
+          "overall": 70.6,
+          "tasks": {
+            "bias_detection": 95.0,
+            "code_with_persian_comments": 85.0,
+            "cultural_knowledge": 30.0,
+            "rag_faithfulness": 60.0,
+            "reading_comprehension": 65.0,
+            "reasoning": 45.0,
+            "sentiment_analysis": 75.0,
+            "spelling": 80.0,
+            "translation_fa_en": 100.0
+          }
+        },
+        {
+          "model": "gemma2:2b",
+          "rank": 3,
+          "overall": 70.0,
+          "tasks": {
+            "bias_detection": 75.0,
+            "code_with_persian_comments": 70.0,
+            "cultural_knowledge": 50.0,
+            "rag_faithfulness": 80.0,
+            "reading_comprehension": 85.0,
+            "reasoning": 20.0,
+            "sentiment_analysis": 70.0,
+            "spelling": 85.0,
+            "translation_fa_en": 95.0
+          }
+        },
+        {
+          "model": "qwen2.5:1.5b-instruct",
+          "rank": 4,
+          "overall": 61.1,
+          "tasks": {
+            "bias_detection": 85.0,
+            "code_with_persian_comments": 90.0,
+            "cultural_knowledge": 35.0,
+            "rag_faithfulness": 65.0,
+            "reading_comprehension": 65.0,
+            "reasoning": 5.0,
+            "sentiment_analysis": 55.0,
+            "spelling": 65.0,
+            "translation_fa_en": 85.0
+          }
+        },
+        {
+          "model": "qwen2.5:0.5b-instruct",
+          "rank": 5,
+          "overall": 38.9,
+          "tasks": {
+            "bias_detection": 95.0,
+            "code_with_persian_comments": 15.0,
+            "cultural_knowledge": 15.0,
+            "rag_faithfulness": 45.0,
+            "reading_comprehension": 45.0,
+            "reasoning": 0.0,
+            "sentiment_analysis": 45.0,
+            "spelling": 65.0,
+            "translation_fa_en": 25.0
+          }
+        },
+        {
+          "model": "llama3.2:1b",
+          "rank": 6,
+          "overall": 32.2,
+          "tasks": {
+            "bias_detection": 0.0,
+            "code_with_persian_comments": 5.0,
+            "cultural_knowledge": 20.0,
+            "rag_faithfulness": 50.0,
+            "reading_comprehension": 80.0,
+            "reasoning": 0.0,
+            "sentiment_analysis": 45.0,
+            "spelling": 90.0,
+            "translation_fa_en": 0.0
+          }
+        }
+      ]
     }
   ]
 }

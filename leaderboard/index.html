@@ -4,17 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PersianEval Leaderboard</title>
-<meta name="description" content="PersianEval — the open benchmark for Persian (Farsi) LLMs: 8 frozen tasks, reproducible harness, weekly leaderboard. بنچمارک متن‌باز ارزیابی مدل‌های زبانی فارسی.">
+<meta name="description" content="PersianEval — the open benchmark for Persian (Farsi) LLMs: 9 frozen tasks, reproducible harness, weekly leaderboard. بنچمارک متن‌باز ارزیابی مدل‌های زبانی فارسی.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="PersianEval Leaderboard">
-<meta property="og:description" content="Open benchmark for Persian LLMs: 8 frozen tasks, reproducible harness, weekly leaderboard. بنچمارک متن‌باز ارزیابی مدل‌های زبانی فارسی.">
+<meta property="og:description" content="Open benchmark for Persian LLMs: 9 frozen tasks, reproducible harness, weekly leaderboard. بنچمارک متن‌باز ارزیابی مدل‌های زبانی فارسی.">
 <meta property="og:image" content="https://github.com/Abolfazlrwm/persianeval/raw/main/docs/assets/social_preview.png">
 <meta property="og:url" content="https://Abolfazlrwm.github.io/persianeval/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="PersianEval Leaderboard">
-<meta name="twitter:description" content="Open benchmark for Persian LLMs: 8 frozen tasks, reproducible harness, weekly leaderboard.">
+<meta name="twitter:description" content="Open benchmark for Persian LLMs: 9 frozen tasks, reproducible harness, weekly leaderboard.">
 <meta name="twitter:image" content="https://github.com/Abolfazlrwm/persianeval/raw/main/docs/assets/social_preview.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230ea5a4'/%3E%3Ctext x='16' y='22' font-size='15' font-weight='700' text-anchor='middle' fill='white' font-family='sans-serif'%3EPE%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "PersianEval Leaderboard",
+  "description": "Open benchmark for Persian (Farsi) LLMs: frozen tasks, reproducible harness, weekly seeded leaderboard with bootstrap confidence intervals.",
+  "url": "https://Abolfazlrwm.github.io/persianeval/",
+  "sameAs": "https://github.com/Abolfazlrwm/persianeval",
+  "license": "https://spdx.org/licenses/Apache-2.0.html",
+  "creator": { "@type": "Organization", "name": "PersianEval Contributors" },
+  "keywords": ["Persian", "Farsi", "large language models", "benchmark", "evaluation", "leaderboard"],
+  "distribution": [{ "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://Abolfazlrwm.github.io/persianeval/data.json" }]
+}
+</script>
 <style>
   :root {
     --bg: #f8fafc; --surface: #ffffff; --text: #0f172a; --muted: #64748b;
@@ -30,11 +44,14 @@
   header h1 { margin: 0 0 .3rem; font-size: 1.9rem; }
   header h1 a { color: inherit; text-decoration: none; border-bottom: 3px solid var(--accent); }
   header p { margin: 0 0 2rem; color: var(--muted); }
-  .banner { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-bottom: 2rem; }
+  .banner { display: flex; flex-wrap: wrap; gap: 1rem; align-items: stretch; margin-bottom: 2rem; }
+  .banner > div { flex: 1 1 420px; }
   .banner svg { max-width: 480px; width: 100%; height: auto; }
-  .radar-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  .radar-box, .history-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
                padding: 1.25rem; color: var(--text); }
-  .radar-box h2 { margin: 0 0 .75rem; font-size: 1.05rem; }
+  .radar-box h2, .history-box h2 { margin: 0 0 .75rem; font-size: 1.05rem; }
+  .history-box .note { color: var(--muted); font-size: .8rem; margin-top: .5rem; }
+  .ci-note { color: var(--muted); font-size: .82rem; margin: .9rem 0 0; }
   .legend { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .75rem; font-size: .85rem; color: var(--muted); }
   .legend span::before { content: ""; display: inline-block; width: .8em; height: .8em; margin-inline-end: .35em;
                          border-radius: 2px; background: var(--c); }
@@ -49,6 +66,10 @@
   td .cellbar { display: block; height: 4px; border-radius: 2px; background: var(--accent);
                 opacity: .55; margin-top: .25rem; }
   td.overall { font-weight: 800; color: var(--accent); }
+  td.overall .pm { font-size: .72rem; font-weight: 600; color: var(--muted); margin-inline-start: .3rem; }
+  td.model a { color: inherit; text-decoration: none; }
+  td.model a:hover { color: var(--accent); }
+  td .citip { display: block; font-size: .68rem; color: var(--muted); margin-top: .1rem; }
   td.rank { font-weight: 700; }
   tr.top td.rank { color: var(--surface); }
   tr.top td.rank .medal { display: inline-flex; width: 1.5rem; height: 1.5rem; align-items: center;
@@ -72,6 +93,18 @@
   .task-card small { color: var(--muted); }
   footer { margin-top: 3rem; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--border); padding-top: 1rem; }
   footer a { color: var(--accent); }
+  .cite-box { margin-top: 2.5rem; background: var(--surface); border: 1px solid var(--border);
+              border-radius: 14px; padding: 1.25rem; }
+  .cite-box h2 { margin: 0 0 .5rem; font-size: 1.05rem; }
+  .cite-box p { margin: 0 0 .8rem; }
+  .cite-grid { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+  .cite-grid > div { flex: 1 1 320px; min-width: 0; }
+  .cite-grid small { display: block; color: var(--muted); margin-bottom: .35rem;
+                     font-size: .75rem; letter-spacing: .04em; }
+  .cite-grid pre { background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+                   padding: .8rem; overflow-x: auto; font-size: .8rem; line-height: 1.55; margin: 0; }
+  .cite-link { color: var(--accent); font-size: .85rem; }
+  #csv-btn { font: inherit; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -84,19 +117,30 @@
 
   
   <div class="cta-row">
-    <span class="stamp">5 مدل × 8 تسک · 5 models × 8 tasks</span>
+    <span class="stamp">6 مدل × 9 تسک · 6 models × 9 tasks</span>
     <a class="cta" href="https://github.com/Abolfazlrwm/persianeval/blob/main/docs/submissions.md">مدل خودت را اضافه کن · Submit your model</a>
     <a class="cta ghost" href="https://github.com/Abolfazlrwm/persianeval/tree/main/results">نتایج خام · Raw results</a>
+    <button id="csv-btn" class="cta ghost" type="button">دانلود CSV · Export CSV</button>
   </div>
 
   <div class="banner">
     <div class="radar-box">
-      <h2>مقایسهٔ مدل‌ها بر اساس ۸ تسک · Per-task model comparison</h2>
-      <svg viewBox="0 0 420 420" role="img" aria-label="Radar chart" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="420" fill="transparent"/><polygon points="210.0,175.0 234.7,185.3 245.0,210.0 234.7,234.7 210.0,245.0 185.3,234.7 175.0,210.0 185.3,185.3" fill="none" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><polygon points="210.0,140.0 259.5,160.5 280.0,210.0 259.5,259.5 210.0,280.0 160.5,259.5 140.0,210.0 160.5,160.5" fill="none" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><polygon points="210.0,105.0 284.2,135.8 315.0,210.0 284.2,284.2 210.0,315.0 135.8,284.2 105.0,210.0 135.8,135.8" fill="none" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><polygon points="210.0,70.0 309.0,111.0 350.0,210.0 309.0,309.0 210.0,350.0 111.0,309.0 70.0,210.0 111.0,111.0" fill="none" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><line x1="210.0" y1="210.0" x2="210.0" y2="70.0" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><text x="210.0" y="48.0" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="currentColor" fill-opacity="0.7">استدلال</text><line x1="210.0" y1="210.0" x2="309.0" y2="111.0" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><text x="324.6" y="95.4" text-anchor="start" dominant-baseline="middle" font-size="12" fill="currentColor" fill-opacity="0.7">درک مطلب</text><line x1="210.0" y1="210.0" x2="350.0" y2="210.0" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><text x="372.0" y="210.0" text-anchor="start" dominant-baseline="middle" font-size="12" fill="currentColor" fill-opacity="0.7">املا</text><line x1="210.0" y1="210.0" x2="309.0" y2="309.0" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><text x="324.6" y="324.6" text-anchor="start" dominant-baseline="middle" font-size="12" fill="currentColor" fill-opacity="0.7">فرهنگ</text><line x1="210.0" y1="210.0" x2="210.0" y2="350.0" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><text x="210.0" y="372.0" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="currentColor" fill-opacity="0.7">ترجمه</text><line x1="210.0" y1="210.0" x2="111.0" y2="309.0" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><text x="95.4" y="324.6" text-anchor="end" dominant-baseline="middle" font-size="12" fill="currentColor" fill-opacity="0.7">وفاداری RAG</text><line x1="210.0" y1="210.0" x2="70.0" y2="210.0" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><text x="48.0" y="210.0" text-anchor="end" dominant-baseline="middle" font-size="12" fill="currentColor" fill-opacity="0.7">تعصب</text><line x1="210.0" y1="210.0" x2="111.0" y2="111.0" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><text x="95.4" y="95.4" text-anchor="end" dominant-baseline="middle" font-size="12" fill="currentColor" fill-opacity="0.7">کد</text><polygon points="210.0,133.0 299.1,120.9 350.0,210.0 289.2,289.2 210.0,287.0 111.0,309.0 70.0,210.0 130.8,130.8" fill="#6366f1" fill-opacity="0.12" stroke="#6366f1" stroke-width="2"/><polygon points="210.0,189.0 279.3,140.7 322.0,210.0 239.7,239.7 210.0,350.0 130.8,289.2 77.0,210.0 111.0,111.0" fill="#10b981" fill-opacity="0.12" stroke="#10b981" stroke-width="2"/><polygon points="210.0,168.0 284.2,135.8 315.0,210.0 254.5,254.5 210.0,350.0 125.9,294.1 112.0,210.0 170.4,170.4" fill="#0ea5a4" fill-opacity="0.12" stroke="#0ea5a4" stroke-width="2"/><polygon points="210.0,207.2 269.4,150.6 336.0,210.0 229.8,229.8 210.0,273.0 155.6,264.4 105.0,210.0 195.2,195.2" fill="#ef4444" fill-opacity="0.12" stroke="#ef4444" stroke-width="2"/><polygon points="210.0,207.2 289.2,130.8 266.0,210.0 254.5,254.5 210.0,212.8 170.4,249.6 203.0,210.0 208.0,208.0" fill="#f59e0b" fill-opacity="0.12" stroke="#f59e0b" stroke-width="2"/></svg>
+      <h2>مقایسهٔ مدل‌ها بر اساس 9 تسک · Per-task model comparison</h2>
+      <svg viewBox="0 0 420 420" role="img" aria-label="Radar chart" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="420" fill="transparent"/><polygon points="210.0,175.0 232.5,183.2 244.5,203.9 240.3,227.5 222.0,242.9 198.0,242.9 179.7,227.5 175.5,203.9 187.5,183.2" fill="none" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><polygon points="210.0,140.0 255.0,156.4 278.9,197.8 270.6,245.0 233.9,275.8 186.1,275.8 149.4,245.0 141.1,197.8 165.0,156.4" fill="none" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><polygon points="210.0,105.0 277.5,129.6 313.4,191.8 300.9,262.5 245.9,308.7 174.1,308.7 119.1,262.5 106.6,191.8 142.5,129.6" fill="none" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><polygon points="210.0,70.0 300.0,102.8 347.9,185.7 331.2,280.0 257.9,341.6 162.1,341.6 88.8,280.0 72.1,185.7 120.0,102.8" fill="none" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><line x1="210.0" y1="210.0" x2="210.0" y2="70.0" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><text x="210.0" y="48.0" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="currentColor" fill-opacity="0.7">استدلال</text><line x1="210.0" y1="210.0" x2="300.0" y2="102.8" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><text x="314.1" y="85.9" text-anchor="start" dominant-baseline="middle" font-size="12" fill="currentColor" fill-opacity="0.7">درک مطلب</text><line x1="210.0" y1="210.0" x2="347.9" y2="185.7" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><text x="369.5" y="181.9" text-anchor="start" dominant-baseline="middle" font-size="12" fill="currentColor" fill-opacity="0.7">املا</text><line x1="210.0" y1="210.0" x2="331.2" y2="280.0" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><text x="350.3" y="291.0" text-anchor="start" dominant-baseline="middle" font-size="12" fill="currentColor" fill-opacity="0.7">فرهنگ</text><line x1="210.0" y1="210.0" x2="257.9" y2="341.6" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><text x="265.4" y="362.2" text-anchor="start" dominant-baseline="middle" font-size="12" fill="currentColor" fill-opacity="0.7">ترجمه</text><line x1="210.0" y1="210.0" x2="162.1" y2="341.6" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><text x="154.6" y="362.2" text-anchor="end" dominant-baseline="middle" font-size="12" fill="currentColor" fill-opacity="0.7">وفاداری RAG</text><line x1="210.0" y1="210.0" x2="88.8" y2="280.0" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><text x="69.7" y="291.0" text-anchor="end" dominant-baseline="middle" font-size="12" fill="currentColor" fill-opacity="0.7">تعصب</text><line x1="210.0" y1="210.0" x2="72.1" y2="185.7" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><text x="50.5" y="181.9" text-anchor="end" dominant-baseline="middle" font-size="12" fill="currentColor" fill-opacity="0.7">کد</text><line x1="210.0" y1="210.0" x2="120.0" y2="102.8" stroke="currentColor" stroke-opacity="0.15" stroke-width="1"/><text x="105.9" y="85.9" text-anchor="end" dominant-baseline="middle" font-size="12" fill="currentColor" fill-opacity="0.7">احساسات</text><polygon points="210.0,133.0 291.0,113.5 347.9,185.7 307.0,266.0 236.3,282.4 162.1,341.6 88.8,280.0 99.7,190.6 124.5,108.1" fill="#f59e0b" fill-opacity="0.12" stroke="#f59e0b" stroke-width="2"/><polygon points="210.0,147.0 268.5,140.3 320.3,190.6 246.4,231.0 257.9,341.6 181.3,288.9 94.8,276.5 92.8,189.3 142.5,129.6" fill="#6366f1" fill-opacity="0.12" stroke="#6366f1" stroke-width="2"/><polygon points="210.0,182.0 286.5,118.8 327.2,189.3 270.6,245.0 255.5,335.0 171.7,315.2 119.1,262.5 113.5,193.0 147.0,134.9" fill="#0ea5a4" fill-opacity="0.12" stroke="#0ea5a4" stroke-width="2"/><polygon points="210.0,203.0 268.5,140.3 299.6,194.2 252.4,234.5 250.7,321.8 178.9,295.5 106.9,269.5 85.9,188.1 160.5,151.0" fill="#a855f7" fill-opacity="0.12" stroke="#a855f7" stroke-width="2"/><polygon points="210.0,207.2 250.5,161.7 299.6,194.2 228.2,220.5 222.0,242.9 188.5,269.2 94.8,276.5 189.3,206.4 169.5,161.7" fill="#10b981" fill-opacity="0.12" stroke="#10b981" stroke-width="2"/><polygon points="210.0,207.2 282.0,124.2 334.1,188.1 234.2,224.0 211.0,212.6 186.1,275.8 207.6,211.4 203.1,208.8 169.5,161.7" fill="#ef4444" fill-opacity="0.12" stroke="#ef4444" stroke-width="2"/></svg>
       <div class="legend">
-        <span style="--c: #6366f1">glm-4-plus</span><span style="--c: #10b981">qwen2.5:1.5b-instruct</span><span style="--c: #0ea5a4">gemma2:2b</span><span style="--c: #ef4444">qwen2.5:0.5b-instruct</span><span style="--c: #f59e0b">llama3.2:1b</span>
+        <span style="--c: #f59e0b">glm-4-plus</span><span style="--c: #6366f1">gemma3:1b</span><span style="--c: #0ea5a4">gemma2:2b</span><span style="--c: #a855f7">qwen2.5:1.5b-instruct</span><span style="--c: #10b981">qwen2.5:0.5b-instruct</span><span style="--c: #ef4444">llama3.2:1b</span>
       </div>
     </div>
+    
+    <div class="history-box">
+      <h2>روند امتیاز کل در طول هفته‌ها · Overall score history</h2>
+      <svg viewBox="0 0 560 260" role="img" aria-label="Score history chart" xmlns="http://www.w3.org/2000/svg"><rect width="560" height="260" fill="transparent"/><line x1="34.0" y1="230.0" x2="548.0" y2="230.0" stroke="currentColor" stroke-opacity="0.12" stroke-width="1"/><text x="28.0" y="230.0" text-anchor="end" dominant-baseline="middle" font-size="10" fill="currentColor" fill-opacity="0.55">0</text><line x1="34.0" y1="176.0" x2="548.0" y2="176.0" stroke="currentColor" stroke-opacity="0.12" stroke-width="1"/><text x="28.0" y="176.0" text-anchor="end" dominant-baseline="middle" font-size="10" fill="currentColor" fill-opacity="0.55">25</text><line x1="34.0" y1="122.0" x2="548.0" y2="122.0" stroke="currentColor" stroke-opacity="0.12" stroke-width="1"/><text x="28.0" y="122.0" text-anchor="end" dominant-baseline="middle" font-size="10" fill="currentColor" fill-opacity="0.55">50</text><line x1="34.0" y1="68.0" x2="548.0" y2="68.0" stroke="currentColor" stroke-opacity="0.12" stroke-width="1"/><text x="28.0" y="68.0" text-anchor="end" dominant-baseline="middle" font-size="10" fill="currentColor" fill-opacity="0.55">75</text><line x1="34.0" y1="14.0" x2="548.0" y2="14.0" stroke="currentColor" stroke-opacity="0.12" stroke-width="1"/><text x="28.0" y="14.0" text-anchor="end" dominant-baseline="middle" font-size="10" fill="currentColor" fill-opacity="0.55">100</text><text x="34.0" y="252" text-anchor="middle" font-size="10" direction="ltr" unicode-bidi="embed" fill="currentColor" fill-opacity="0.55">2026-W48</text><text x="548.0" y="252" text-anchor="middle" font-size="10" direction="ltr" unicode-bidi="embed" fill="currentColor" fill-opacity="0.55">2026-W49</text><polyline points="34.0,51.8 548.0,48.8" fill="none" stroke="#0ea5a4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="548.0" cy="48.8" r="3" fill="#0ea5a4"/><polyline points="548.0,77.5" fill="none" stroke="#6366f1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="548.0" cy="77.5" r="3" fill="#6366f1"/><polyline points="34.0,89.6 548.0,78.8" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="548.0" cy="78.8" r="3" fill="#f59e0b"/><polyline points="34.0,76.2 548.0,98.0" fill="none" stroke="#ef4444" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="548.0" cy="98.0" r="3" fill="#ef4444"/><polyline points="34.0,132.8 548.0,146.0" fill="none" stroke="#10b981" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="548.0" cy="146.0" r="3" fill="#10b981"/><polyline points="34.0,173.4 548.0,160.4" fill="none" stroke="#a855f7" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="548.0" cy="160.4" r="3" fill="#a855f7"/></svg>
+      <div class="legend">
+        <span style="--c: #f59e0b">glm-4-plus</span><span style="--c: #6366f1">gemma3:1b</span><span style="--c: #0ea5a4">gemma2:2b</span><span style="--c: #a855f7">qwen2.5:1.5b-instruct</span><span style="--c: #10b981">qwen2.5:0.5b-instruct</span><span style="--c: #ef4444">llama3.2:1b</span>
+      </div>
+      
+    </div>
+    
   </div>
 
   <table id="board">
@@ -107,263 +151,400 @@
         <th data-key="org">Org</th>
         <th data-key="license">License</th>
         <th data-key="overall">Overall % <span class="arrow"></span></th>
-        <th data-key="reasoning">استدلال<br><small>Reasoning</small></th><th data-key="reading_comprehension">درک مطلب<br><small>Reading</small></th><th data-key="spelling">املا<br><small>Spelling</small></th><th data-key="cultural_knowledge">فرهنگ<br><small>Culture</small></th><th data-key="translation_fa_en">ترجمه<br><small>Translation</small></th><th data-key="rag_faithfulness">وفاداری RAG<br><small>RAG</small></th><th data-key="bias_detection">تعصب<br><small>Bias</small></th><th data-key="code_with_persian_comments">کد<br><small>Code</small></th>
+        <th data-key="reasoning">استدلال<br><small>Reasoning</small></th><th data-key="reading_comprehension">درک مطلب<br><small>Reading</small></th><th data-key="spelling">املا<br><small>Spelling</small></th><th data-key="cultural_knowledge">فرهنگ<br><small>Culture</small></th><th data-key="translation_fa_en">ترجمه<br><small>Translation</small></th><th data-key="rag_faithfulness">وفاداری RAG<br><small>RAG</small></th><th data-key="bias_detection">تعصب<br><small>Bias</small></th><th data-key="code_with_persian_comments">کد<br><small>Code</small></th><th data-key="sentiment_analysis">احساسات<br><small>Sentiment</small></th>
       </tr>
     </thead>
     <tbody>
       
       <tr class="top top1">
         <td class="rank" data-v="1"><span class="medal">1</span></td>
-        <td class="model" data-v="glm-4-plus">glm-4-plus</td>
+        <td class="model" data-v="glm-4-plus"><a href="models/glm-4-plus.html">glm-4-plus</a></td>
         <td data-v="Z.ai">Z.ai</td>
         <td data-v="Proprietary (hosted API)">Proprietary (hosted API)</td>
-        <td class="overall" data-v="82.5">82.5
-          <span class="bar" style="width: 82.5%"></span></td>
+        <td class="overall" data-v="83.9">83.9<span class="pm">± 4.2</span>
+          <span class="bar" style="width: 83.9%"></span></td>
         
           <td data-v="55.0">
             55.0
-            <span class="cellbar" style="width: 55.0%"></span>
+            <span class="citip">± 20.0</span>
+              <span class="cellbar" style="width: 55.0%"></span>
           </td>
         
           <td data-v="90.0">
             90.0
-            <span class="cellbar" style="width: 90.0%"></span>
+            <span class="citip">± 5.2</span>
+              <span class="cellbar" style="width: 90.0%"></span>
           </td>
         
           <td data-v="100.0">
             100.0
-            <span class="cellbar" style="width: 100.0%"></span>
+            <span class="citip">± 0.0</span>
+              <span class="cellbar" style="width: 100.0%"></span>
           </td>
         
           <td data-v="80.0">
             80.0
-            <span class="cellbar" style="width: 80.0%"></span>
+            <span class="citip">± 17.5</span>
+              <span class="cellbar" style="width: 80.0%"></span>
           </td>
         
           <td data-v="55.0">
             55.0
-            <span class="cellbar" style="width: 55.0%"></span>
+            <span class="citip">± 20.5</span>
+              <span class="cellbar" style="width: 55.0%"></span>
           </td>
         
           <td data-v="100.0">
             100.0
-            <span class="cellbar" style="width: 100.0%"></span>
+            <span class="citip">± 0.0</span>
+              <span class="cellbar" style="width: 100.0%"></span>
           </td>
         
           <td data-v="100.0">
             100.0
-            <span class="cellbar" style="width: 100.0%"></span>
+            <span class="citip">± 1.4</span>
+              <span class="cellbar" style="width: 100.0%"></span>
           </td>
         
           <td data-v="80.0">
             80.0
-            <span class="cellbar" style="width: 80.0%"></span>
+            <span class="citip">± 12.2</span>
+              <span class="cellbar" style="width: 80.0%"></span>
+          </td>
+        
+          <td data-v="95.0">
+            95.0
+            <span class="citip">± 7.5</span>
+              <span class="cellbar" style="width: 95.0%"></span>
           </td>
         
       </tr>
       
       <tr class="top top2">
         <td class="rank" data-v="2"><span class="medal">2</span></td>
-        <td class="model" data-v="qwen2.5:1.5b-instruct">qwen2.5:1.5b-instruct</td>
-        <td data-v="Qwen">Qwen</td>
-        <td data-v="Apache-2.0">Apache-2.0</td>
-        <td class="overall" data-v="71.2">71.2
-          <span class="bar" style="width: 71.2%"></span></td>
+        <td class="model" data-v="gemma3:1b"><a href="models/gemma3-1b.html">gemma3:1b</a></td>
+        <td data-v="Google">Google</td>
+        <td data-v="Gemma Terms">Gemma Terms</td>
+        <td class="overall" data-v="70.6">70.6<span class="pm">± 5.3</span>
+          <span class="bar" style="width: 70.6%"></span></td>
         
-          <td data-v="15.0">
-            15.0
-            <span class="cellbar" style="width: 15.0%"></span>
+          <td data-v="45.0">
+            45.0
+            <span class="citip">± 20.0</span>
+              <span class="cellbar" style="width: 45.0%"></span>
           </td>
         
-          <td data-v="70.0">
-            70.0
-            <span class="cellbar" style="width: 70.0%"></span>
+          <td data-v="65.0">
+            65.0
+            <span class="citip">± 12.5</span>
+              <span class="cellbar" style="width: 65.0%"></span>
           </td>
         
           <td data-v="80.0">
             80.0
-            <span class="cellbar" style="width: 80.0%"></span>
+            <span class="citip">± 17.5</span>
+              <span class="cellbar" style="width: 80.0%"></span>
           </td>
         
           <td data-v="30.0">
             30.0
-            <span class="cellbar" style="width: 30.0%"></span>
+            <span class="citip">± 20.0</span>
+              <span class="cellbar" style="width: 30.0%"></span>
           </td>
         
           <td data-v="100.0">
             100.0
-            <span class="cellbar" style="width: 100.0%"></span>
+            <span class="citip">± 3.0</span>
+              <span class="cellbar" style="width: 100.0%"></span>
           </td>
         
-          <td data-v="80.0">
-            80.0
-            <span class="cellbar" style="width: 80.0%"></span>
+          <td data-v="60.0">
+            60.0
+            <span class="citip">± 20.0</span>
+              <span class="cellbar" style="width: 60.0%"></span>
           </td>
         
           <td data-v="95.0">
             95.0
-            <span class="cellbar" style="width: 95.0%"></span>
+            <span class="citip">± 2.2</span>
+              <span class="cellbar" style="width: 95.0%"></span>
           </td>
         
-          <td data-v="100.0">
-            100.0
-            <span class="cellbar" style="width: 100.0%"></span>
+          <td data-v="85.0">
+            85.0
+            <span class="citip">± 6.1</span>
+              <span class="cellbar" style="width: 85.0%"></span>
+          </td>
+        
+          <td data-v="75.0">
+            75.0
+            <span class="citip">± 17.5</span>
+              <span class="cellbar" style="width: 75.0%"></span>
           </td>
         
       </tr>
       
       <tr class="top top3">
         <td class="rank" data-v="3"><span class="medal">3</span></td>
-        <td class="model" data-v="gemma2:2b">gemma2:2b</td>
+        <td class="model" data-v="gemma2:2b"><a href="models/gemma2-2b.html">gemma2:2b</a></td>
         <td data-v="Google">Google</td>
         <td data-v="Gemma Terms">Gemma Terms</td>
-        <td class="overall" data-v="65.0">65.0
-          <span class="bar" style="width: 65.0%"></span></td>
+        <td class="overall" data-v="70.0">70.0<span class="pm">± 5.3</span>
+          <span class="bar" style="width: 70.0%"></span></td>
         
-          <td data-v="30.0">
-            30.0
-            <span class="cellbar" style="width: 30.0%"></span>
-          </td>
-        
-          <td data-v="75.0">
-            75.0
-            <span class="cellbar" style="width: 75.0%"></span>
-          </td>
-        
-          <td data-v="75.0">
-            75.0
-            <span class="cellbar" style="width: 75.0%"></span>
-          </td>
-        
-          <td data-v="45.0">
-            45.0
-            <span class="cellbar" style="width: 45.0%"></span>
-          </td>
-        
-          <td data-v="100.0">
-            100.0
-            <span class="cellbar" style="width: 100.0%"></span>
+          <td data-v="20.0">
+            20.0
+            <span class="citip">± 17.5</span>
+              <span class="cellbar" style="width: 20.0%"></span>
           </td>
         
           <td data-v="85.0">
             85.0
-            <span class="cellbar" style="width: 85.0%"></span>
+            <span class="citip">± 5.2</span>
+              <span class="cellbar" style="width: 85.0%"></span>
+          </td>
+        
+          <td data-v="85.0">
+            85.0
+            <span class="citip">± 12.9</span>
+              <span class="cellbar" style="width: 85.0%"></span>
+          </td>
+        
+          <td data-v="50.0">
+            50.0
+            <span class="citip">± 20.0</span>
+              <span class="cellbar" style="width: 50.0%"></span>
+          </td>
+        
+          <td data-v="95.0">
+            95.0
+            <span class="citip">± 6.9</span>
+              <span class="cellbar" style="width: 95.0%"></span>
+          </td>
+        
+          <td data-v="80.0">
+            80.0
+            <span class="citip">± 17.5</span>
+              <span class="cellbar" style="width: 80.0%"></span>
+          </td>
+        
+          <td data-v="75.0">
+            75.0
+            <span class="citip">± 13.5</span>
+              <span class="cellbar" style="width: 75.0%"></span>
           </td>
         
           <td data-v="70.0">
             70.0
-            <span class="cellbar" style="width: 70.0%"></span>
+            <span class="citip">± 17.8</span>
+              <span class="cellbar" style="width: 70.0%"></span>
           </td>
         
-          <td data-v="40.0">
-            40.0
-            <span class="cellbar" style="width: 40.0%"></span>
+          <td data-v="70.0">
+            70.0
+            <span class="citip">± 20.0</span>
+              <span class="cellbar" style="width: 70.0%"></span>
           </td>
         
       </tr>
       
       <tr class="">
         <td class="rank" data-v="4"><span class="medal">4</span></td>
-        <td class="model" data-v="qwen2.5:0.5b-instruct">qwen2.5:0.5b-instruct</td>
+        <td class="model" data-v="qwen2.5:1.5b-instruct"><a href="models/qwen2.5-1.5b-instruct.html">qwen2.5:1.5b-instruct</a></td>
         <td data-v="Qwen">Qwen</td>
         <td data-v="Apache-2.0">Apache-2.0</td>
-        <td class="overall" data-v="45.0">45.0
-          <span class="bar" style="width: 45.0%"></span></td>
+        <td class="overall" data-v="61.1">61.1<span class="pm">± 5.4</span>
+          <span class="bar" style="width: 61.1%"></span></td>
         
-          <td data-v="0.0">
-            0.0
-            <span class="cellbar" style="width: 0.0%"></span>
+          <td data-v="5.0">
+            5.0
+            <span class="citip">± 7.5</span>
+              <span class="cellbar" style="width: 5.0%"></span>
           </td>
         
-          <td data-v="60.0">
-            60.0
-            <span class="cellbar" style="width: 60.0%"></span>
+          <td data-v="65.0">
+            65.0
+            <span class="citip">± 13.2</span>
+              <span class="cellbar" style="width: 65.0%"></span>
+          </td>
+        
+          <td data-v="65.0">
+            65.0
+            <span class="citip">± 19.3</span>
+              <span class="cellbar" style="width: 65.0%"></span>
+          </td>
+        
+          <td data-v="35.0">
+            35.0
+            <span class="citip">± 20.0</span>
+              <span class="cellbar" style="width: 35.0%"></span>
+          </td>
+        
+          <td data-v="85.0">
+            85.0
+            <span class="citip">± 12.6</span>
+              <span class="cellbar" style="width: 85.0%"></span>
+          </td>
+        
+          <td data-v="65.0">
+            65.0
+            <span class="citip">± 20.0</span>
+              <span class="cellbar" style="width: 65.0%"></span>
+          </td>
+        
+          <td data-v="85.0">
+            85.0
+            <span class="citip">± 12.0</span>
+              <span class="cellbar" style="width: 85.0%"></span>
           </td>
         
           <td data-v="90.0">
             90.0
-            <span class="cellbar" style="width: 90.0%"></span>
-          </td>
-        
-          <td data-v="20.0">
-            20.0
-            <span class="cellbar" style="width: 20.0%"></span>
-          </td>
-        
-          <td data-v="45.0">
-            45.0
-            <span class="cellbar" style="width: 45.0%"></span>
+            <span class="citip">± 12.5</span>
+              <span class="cellbar" style="width: 90.0%"></span>
           </td>
         
           <td data-v="55.0">
             55.0
-            <span class="cellbar" style="width: 55.0%"></span>
-          </td>
-        
-          <td data-v="75.0">
-            75.0
-            <span class="cellbar" style="width: 75.0%"></span>
-          </td>
-        
-          <td data-v="15.0">
-            15.0
-            <span class="cellbar" style="width: 15.0%"></span>
+            <span class="citip">± 20.0</span>
+              <span class="cellbar" style="width: 55.0%"></span>
           </td>
         
       </tr>
       
       <tr class="">
         <td class="rank" data-v="5"><span class="medal">5</span></td>
-        <td class="model" data-v="llama3.2:1b">llama3.2:1b</td>
-        <td data-v="Meta">Meta</td>
-        <td data-v="Llama 3.2 Community">Llama 3.2 Community</td>
-        <td class="overall" data-v="26.2">26.2
-          <span class="bar" style="width: 26.2%"></span></td>
+        <td class="model" data-v="qwen2.5:0.5b-instruct"><a href="models/qwen2.5-0.5b-instruct.html">qwen2.5:0.5b-instruct</a></td>
+        <td data-v="Qwen">Qwen</td>
+        <td data-v="Apache-2.0">Apache-2.0</td>
+        <td class="overall" data-v="38.9">38.9<span class="pm">± 5.3</span>
+          <span class="bar" style="width: 38.9%"></span></td>
         
           <td data-v="0.0">
             0.0
-            <span class="cellbar" style="width: 0.0%"></span>
-          </td>
-        
-          <td data-v="80.0">
-            80.0
-            <span class="cellbar" style="width: 80.0%"></span>
-          </td>
-        
-          <td data-v="40.0">
-            40.0
-            <span class="cellbar" style="width: 40.0%"></span>
+            <span class="citip">± 0.0</span>
+              <span class="cellbar" style="width: 0.0%"></span>
           </td>
         
           <td data-v="45.0">
             45.0
-            <span class="cellbar" style="width: 45.0%"></span>
+            <span class="citip">± 15.5</span>
+              <span class="cellbar" style="width: 45.0%"></span>
+          </td>
+        
+          <td data-v="65.0">
+            65.0
+            <span class="citip">± 19.4</span>
+              <span class="cellbar" style="width: 65.0%"></span>
+          </td>
+        
+          <td data-v="15.0">
+            15.0
+            <span class="citip">± 15.0</span>
+              <span class="cellbar" style="width: 15.0%"></span>
+          </td>
+        
+          <td data-v="25.0">
+            25.0
+            <span class="citip">± 15.8</span>
+              <span class="cellbar" style="width: 25.0%"></span>
+          </td>
+        
+          <td data-v="45.0">
+            45.0
+            <span class="citip">± 20.0</span>
+              <span class="cellbar" style="width: 45.0%"></span>
+          </td>
+        
+          <td data-v="95.0">
+            95.0
+            <span class="citip">± 6.0</span>
+              <span class="cellbar" style="width: 95.0%"></span>
+          </td>
+        
+          <td data-v="15.0">
+            15.0
+            <span class="citip">± 12.8</span>
+              <span class="cellbar" style="width: 15.0%"></span>
+          </td>
+        
+          <td data-v="45.0">
+            45.0
+            <span class="citip">± 20.0</span>
+              <span class="cellbar" style="width: 45.0%"></span>
+          </td>
+        
+      </tr>
+      
+      <tr class="">
+        <td class="rank" data-v="6"><span class="medal">6</span></td>
+        <td class="model" data-v="llama3.2:1b"><a href="models/llama3.2-1b.html">llama3.2:1b</a></td>
+        <td data-v="Meta">Meta</td>
+        <td data-v="Llama 3.2 Community">Llama 3.2 Community</td>
+        <td class="overall" data-v="32.2">32.2<span class="pm">± 4.5</span>
+          <span class="bar" style="width: 32.2%"></span></td>
+        
+          <td data-v="0.0">
+            0.0
+            <span class="citip">± 0.0</span>
+              <span class="cellbar" style="width: 0.0%"></span>
+          </td>
+        
+          <td data-v="80.0">
+            80.0
+            <span class="citip">± 10.9</span>
+              <span class="cellbar" style="width: 80.0%"></span>
+          </td>
+        
+          <td data-v="90.0">
+            90.0
+            <span class="citip">± 12.7</span>
+              <span class="cellbar" style="width: 90.0%"></span>
+          </td>
+        
+          <td data-v="20.0">
+            20.0
+            <span class="citip">± 17.5</span>
+              <span class="cellbar" style="width: 20.0%"></span>
           </td>
         
           <td data-v="0.0">
             0.0
-            <span class="cellbar" style="width: 0.0%"></span>
+            <span class="citip">± 0.0</span>
+              <span class="cellbar" style="width: 0.0%"></span>
           </td>
         
-          <td data-v="40.0">
-            40.0
-            <span class="cellbar" style="width: 40.0%"></span>
+          <td data-v="50.0">
+            50.0
+            <span class="citip">± 20.0</span>
+              <span class="cellbar" style="width: 50.0%"></span>
+          </td>
+        
+          <td data-v="0.0">
+            0.0
+            <span class="citip">± 0.0</span>
+              <span class="cellbar" style="width: 0.0%"></span>
           </td>
         
           <td data-v="5.0">
             5.0
-            <span class="cellbar" style="width: 5.0%"></span>
+            <span class="citip">± 7.5</span>
+              <span class="cellbar" style="width: 5.0%"></span>
           </td>
         
-          <td data-v="0.0">
-            0.0
-            <span class="cellbar" style="width: 0.0%"></span>
+          <td data-v="45.0">
+            45.0
+            <span class="citip">± 20.0</span>
+              <span class="cellbar" style="width: 45.0%"></span>
           </td>
         
       </tr>
       
     </tbody>
   </table>
+  <p class="ci-note">± ستون‌ها نیم‌عرض فاصلهٔ اطمینان ۹۵٪ بوت‌استپ (seed ثابت) است؛ بازهٔ کامل و دادهٔ هر هفته در
+     <a href="data.json">data.json</a> و <a href="https://github.com/Abolfazlrwm/persianeval/tree/data">آرشیو هفتگی</a> ·
+     ± values are 95% bootstrap CI half-widths (fixed seed); full intervals and weekly archives are in data.json and the archive branch.</p>
   
 
   <div class="tasks">
@@ -408,13 +589,46 @@
       <small>Code with Persian Comments · <code>code_with_persian_comments</code> · حداقل 200 نمونه</small>
     </div>
     
+    <div class="task-card">
+      <b>تحلیل احساسات فارسی</b>
+      <small>Sentiment Analysis (FA) · <code>sentiment_analysis</code> · حداقل 200 نمونه</small>
+    </div>
+    
   </div>
 
+  
+  <section class="cite-box" id="cite">
+    <h2>استناد · How to cite</h2>
+    <p>اگر از PersianEval در پژوهش‌تان استفاده می‌کنید، لطفاً به آن استناد کنید:
+       If you use PersianEval in your research, please cite it:</p>
+    <div class="cite-grid">
+      <div>
+        <small>BibTeX</small>
+        <pre dir="ltr">@software{persianeval,
+  title       = {PersianEval: An Open-Source Benchmark for Evaluating LLMs on Persian},
+  author      = {PersianEval Contributors},
+  year        = 2026,
+  publisher   = {GitHub},
+  repository  = {https://github.com/Abolfazlrwm/persianeval},
+  license     = {Apache-2.0}
+}</pre>
+      </div>
+      <div>
+        <small>APA</small>
+        <p dir="ltr">PersianEval Contributors. (2026). <i>PersianEval: An Open-Source Benchmark
+          for Evaluating LLMs on Persian</i> (6 models × 9 tasks).
+          GitHub. <span dir="ltr">https://github.com/Abolfazlrwm/persianeval</span></p>
+        <a class="cite-link" href="https://github.com/Abolfazlrwm/persianeval/blob/main/CITATION.cff">CITATION.cff · فایل استناد استاندارد</a>
+      </div>
+    </div>
+  </section>
+  
+
   <footer>
-    ساخته‌شده به‌صورت خودکار در <bdi>2026-11-29T15:52:47+00:00</bdi> · زیرنمونهٔ هفتگی با seed برابر شمارهٔ هفتهٔ ISO ·
+    ساخته‌شده به‌صورت خودکار در <bdi>2026-11-30T21:18:07+00:00</bdi> · زیرنمونهٔ هفتگی با seed برابر شمارهٔ هفتهٔ ISO ·
     داده‌های خام: <a href="data.json">data.json</a> · روش‌شناسی:
     <a href="https://github.com/Abolfazlrwm/persianeval/blob/main/docs/methodology.md">methodology.md</a>
-    · Generated automatically on <bdi>2026-11-29T15:52:47+00:00</bdi> — weekly seeded subsample (seed = ISO week),
+    · Generated automatically on <bdi>2026-11-30T21:18:07+00:00</bdi> — weekly seeded subsample (seed = ISO week),
     full protocol in the methodology doc.
   </footer>
 </div>
@@ -452,6 +666,31 @@
       });
       rows.forEach(function (row) { tbody.appendChild(row); });
     });
+  });
+})();
+(function () {
+  "use strict";
+  var btn = document.getElementById("csv-btn");
+  var table = document.getElementById("board");
+  if (!btn || !table) { return; }
+  btn.addEventListener("click", function () {
+    var lines = [];
+    var rows = table.querySelectorAll("tr");
+    rows.forEach(function (tr) {
+      var cells = Array.prototype.map.call(tr.cells, function (td) {
+        var raw = td.dataset.v !== undefined ? td.dataset.v : td.textContent.trim();
+        return '"' + String(raw).replace(/"/g, '""') + '"';
+      });
+      lines.push(cells.join(","));
+    });
+    var blob = new Blob(["\\ufeff" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "persianeval_leaderboard.csv";
+    document.body.appendChild(a);
+    a.click();
+    URL.revokeObjectURL(a.href);
+    a.remove();
   });
 })();
 </script>
