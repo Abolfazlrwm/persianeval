@@ -34,7 +34,8 @@ env:
       {"name": "qwen2.5:0.5b-instruct", "org": "Qwen", "license": "Apache-2.0"},
       {"name": "qwen2.5:1.5b-instruct", "org": "Qwen", "license": "Apache-2.0"},
       {"name": "llama3.2:1b", "org": "Meta", "license": "Llama 3.2 Community"},
-      {"name": "gemma2:2b", "org": "Google", "license": "Gemma Terms"}
+      {"name": "gemma2:2b", "org": "Google", "license": "Gemma Terms"},
+      {"name": "gemma3:1b", "org": "Google", "license": "Gemma Terms"}
     ]
   # Seeded subsample per task: cheap weekly freshness (ADR 0003).
   # Amended 2026-11-17: 50 -> 20 items. The 2026-11-16/17 postmortem showed
@@ -53,7 +54,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        model: [qwen2.5:0.5b-instruct, qwen2.5:1.5b-instruct, llama3.2:1b, gemma2:2b]
+        model: [qwen2.5:0.5b-instruct, qwen2.5:1.5b-instruct, llama3.2:1b, gemma2:2b, gemma3:1b]
     steps:
       - uses: actions/checkout@v7
 

@@ -86,7 +86,7 @@ The leaderboard is a dependency-free static page (sortable table, per-task bars,
 chart) that [`.github/workflows/leaderboard.yml`](.github/workflows/leaderboard.yml)
 regenerates weekly: small open-source models run through Ollama on GitHub-hosted CPU
 runners. The matrix intentionally sticks to sub-2B models (Qwen 2.5 0.5B/1.5B,
-Llama 3.2 1B, Gemma 2 2B) — the original 7-9B matrix never completed a weekly run
+Llama 3.2 1B, Gemma 2 2B, Gemma 3 1B) — the original 7-9B matrix never completed a weekly run
 inside the runner budget; the postmortems live as comments in the workflow file.
 
 ![Live leaderboard — five real models compared across the eight tasks](docs/assets/leaderboard_preview.png)
@@ -280,7 +280,7 @@ results  : results/reasoning__demo.parquet
 نمودار رادار) که `.github/workflows/leaderboard.yml` هر هفته بازتولید می‌کند: مدل‌های
 کوچک اپن‌سورس از طریق Ollama روی رانرهای CPU گیت‌هاب ارزیابی می‌شوند. ماتریس عمداً به
 مدل‌های زیر ۲ میلیارد پارامتر محدود است (Qwen 2.5 نیم‌میلیارد/یک‌ونیم‌میلیارد،
-Llama 3.2 یک‌میلیارد، Gemma 2 دو‌میلیارد) — ماتریس قبلی ۷ تا ۹ میلیاردی هیچ‌وقت یک
+Llama 3.2 یک‌میلیارد، Gemma 2 دو‌میلیارد، Gemma 3 یک‌میلیارد) — ماتریس قبلی ۷ تا ۹ میلیاردی هیچ‌وقت یک
 اجرای هفتگی کامل را به پایان نرساند؛ شرح پس‌مورت‌ها به‌صورت کامنت داخل فایل ورک‌فلوست.
 
 ![لیدربورد زنده — پنج مدل واقعی روی هشت تسک](docs/assets/leaderboard_preview.png)
