@@ -7,10 +7,25 @@ import re
 from pathlib import Path
 
 from persianeval.harness.results import ItemResult, RunResult, save_json, utc_now_iso
-from persianeval.leaderboard.generate import build_rows, collect_results, generate_site
+from persianeval.leaderboard.generate import (
+    build_rows,
+    collect_results,
+    current_snapshot,
+    generate_site,
+    history_svg,
+    load_history,
+    seed_label,
+)
 
 
-def write_result(tmp_path: Path, model: str, task: str, accuracy: float, name: str | None = None) -> Path:
+def write_result(
+    tmp_path: Path,
+    model: str,
+    task: str,
+    accuracy: float,
+    name: str | None = None,
+    seed: int = 42,
+) -> Path:
     """Persist one valid run result and return its path."""
     items = [
         ItemResult(
@@ -30,7 +45,7 @@ def write_result(tmp_path: Path, model: str, task: str, accuracy: float, name: s
         provider="dummy",
         org="Test Org",
         license="Apache-2.0",
-        seed=42,
+        seed=seed,
         temperature=0.0,
         max_tokens=64,
         concurrency=1,
@@ -121,3 +136,116 @@ def test_generate_site_empty_state(tmp_path: Path) -> None:
     assert "No results yet" in html
     rows = json.loads((out / "data.json").read_text(encoding="utf-8"))["rows"]
     assert rows == []
+
+
+def _history_dir(tmp_path: Path) -> Path:
+    history = tmp_path / "history"
+    history.mkdir()
+    return history
+
+
+def test_seed_label_formats_iso_week() -> None:
+    assert seed_label(202648) == "2026-W48"
+    assert seed_label(202501) == "2025-W01"
+    assert seed_label(42) == "seed-42"
+
+
+def test_build_rows_ships_bootstrap_cis(tmp_path: Path) -> None:
+    write_result(tmp_path, "model-a", "reasoning", 8)
+    rows = build_rows(collect_results(tmp_path))
+    row = rows[0]
+    assert 0.0 <= row["overall_pm"] <= 100.0
+    low, high = row["overall_ci"]
+    assert low <= row["overall"] <= high
+    task_low, task_high = row["task_cis"]["reasoning"]
+    assert task_low <= row["tasks"]["reasoning"] <= task_high
+
+
+def test_build_rows_cis_are_reproducible(tmp_path: Path) -> None:
+    write_result(tmp_path, "model-a", "reasoning", 8)
+    first = build_rows(collect_results(tmp_path))[0]["overall_ci"]
+    second = build_rows(collect_results(tmp_path))[0]["overall_ci"]
+    assert first == second
+
+
+def test_generate_site_writes_model_detail_pages(tmp_path: Path) -> None:
+    write_result(tmp_path, "model-a", "reasoning", 8)
+    out = tmp_path / "site"
+    generate_site(tmp_path, out)
+    page = out / "models" / "model-a.html"
+    html = page.read_text(encoding="utf-8")
+    assert "95% CI" in html
+    assert "Judge" in html
+    assert 'href="../index.html"' in html
+    index_html = (out / "index.html").read_text(encoding="utf-8")
+    assert 'href="models/model-a.html"' in index_html
+
+
+def test_generate_site_renders_history_chart(tmp_path: Path) -> None:
+    write_result(tmp_path, "model-a", "reasoning", 8, seed=202648)
+    history = _history_dir(tmp_path)
+    out = tmp_path / "site"
+    generate_site(tmp_path, out, history_dir=history)
+    html = (out / "index.html").read_text(encoding="utf-8")
+    assert "history-box" in html
+    assert "2026-W48" in html
+    data = json.loads((out / "data.json").read_text(encoding="utf-8"))
+    assert data["history"][0]["week"] == "2026-W48"
+    # regenerating with the same (empty) archive dir must be idempotent
+    generate_site(tmp_path, out, history_dir=history)
+    data_again = json.loads((out / "data.json").read_text(encoding="utf-8"))
+    assert data_again["history"] == data_again["history"]
+
+
+def test_history_snapshot_is_byte_stable(tmp_path: Path) -> None:
+    write_result(tmp_path, "model-a", "reasoning", 8, seed=202648)
+    first = current_snapshot(collect_results(tmp_path))
+    second = current_snapshot(collect_results(tmp_path))
+    assert first == second
+    assert first["week"] == "2026-W48"
+    assert first["rows"][0]["model"] == "model-a"
+
+
+def test_load_history_skips_malformed_and_sorts(tmp_path: Path) -> None:
+    history = _history_dir(tmp_path)
+    (history / "2026-W48.json").write_text(
+        json.dumps({"week": "2026-W48", "seed": 202648, "captured_at": "x", "rows": []}),
+        encoding="utf-8",
+    )
+    (history / "broken.json").write_text("{not json", encoding="utf-8")
+    (history / "2026-W49.json").write_text(
+        json.dumps({"week": "2026-W49", "seed": 202649, "captured_at": "x", "rows": []}),
+        encoding="utf-8",
+    )
+    weeks = [snapshot["week"] for snapshot in load_history(history)]
+    assert weeks == ["2026-W48", "2026-W49"]
+
+
+def test_history_svg_renders_lines_and_labels(tmp_path: Path) -> None:
+    history = _history_dir(tmp_path)
+    (history / "2026-W48.json").write_text(
+        json.dumps(
+            {
+                "week": "2026-W48",
+                "seed": 202648,
+                "captured_at": "x",
+                "rows": [{"model": "model-a", "rank": 1, "overall": 55.0, "tasks": {}}],
+            }
+        ),
+        encoding="utf-8",
+    )
+    (history / "2026-W49.json").write_text(
+        json.dumps(
+            {
+                "week": "2026-W49",
+                "seed": 202649,
+                "captured_at": "x",
+                "rows": [{"model": "model-a", "rank": 1, "overall": 62.0, "tasks": {}}],
+            }
+        ),
+        encoding="utf-8",
+    )
+    svg = history_svg(load_history(history))
+    assert "<polyline" in svg
+    assert "2026-W48" in svg and "2026-W49" in svg
+    assert history_svg([]) == ""

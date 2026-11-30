@@ -30,11 +30,14 @@
   header h1 { margin: 0 0 .3rem; font-size: 1.9rem; }
   header h1 a { color: inherit; text-decoration: none; border-bottom: 3px solid var(--accent); }
   header p { margin: 0 0 2rem; color: var(--muted); }
-  .banner { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-bottom: 2rem; }
+  .banner { display: flex; flex-wrap: wrap; gap: 1rem; align-items: stretch; margin-bottom: 2rem; }
+  .banner > div { flex: 1 1 420px; }
   .banner svg { max-width: 480px; width: 100%; height: auto; }
-  .radar-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  .radar-box, .history-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
                padding: 1.25rem; color: var(--text); }
-  .radar-box h2 { margin: 0 0 .75rem; font-size: 1.05rem; }
+  .radar-box h2, .history-box h2 { margin: 0 0 .75rem; font-size: 1.05rem; }
+  .history-box .note { color: var(--muted); font-size: .8rem; margin-top: .5rem; }
+  .ci-note { color: var(--muted); font-size: .82rem; margin: .9rem 0 0; }
   .legend { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .75rem; font-size: .85rem; color: var(--muted); }
   .legend span::before { content: ""; display: inline-block; width: .8em; height: .8em; margin-inline-end: .35em;
                          border-radius: 2px; background: var(--c); }
@@ -49,6 +52,10 @@
   td .cellbar { display: block; height: 4px; border-radius: 2px; background: var(--accent);
                 opacity: .55; margin-top: .25rem; }
   td.overall { font-weight: 800; color: var(--accent); }
+  td.overall .pm { font-size: .72rem; font-weight: 600; color: var(--muted); margin-inline-start: .3rem; }
+  td.model a { color: inherit; text-decoration: none; }
+  td.model a:hover { color: var(--accent); }
+  td .citip { display: block; font-size: .68rem; color: var(--muted); margin-top: .1rem; }
   td.rank { font-weight: 700; }
   tr.top td.rank { color: var(--surface); }
   tr.top td.rank .medal { display: inline-flex; width: 1.5rem; height: 1.5rem; align-items: center;
@@ -97,6 +104,18 @@
         {% for row in rows[:6] %}<span style="--c: {{ row.colors }}">{{ row.model }}</span>{% endfor %}
       </div>
     </div>
+    {% if history_markup %}
+    <div class="history-box">
+      <h2>روند امتیاز کل در طول هفته‌ها · Overall score history</h2>
+      {{ history_markup | safe }}
+      <div class="legend">
+        {% for row in rows[:6] %}<span style="--c: {{ row.colors }}">{{ row.model }}</span>{% endfor %}
+      </div>
+      {% if history|length < 2 %}
+      <p class="note">اولین هفتهٔ ثبت‌شده — روند از همین‌جا شروع می‌شود · First recorded week — the trend starts here.</p>
+      {% endif %}
+    </div>
+    {% endif %}
   </div>
 
   <table id="board">
@@ -114,21 +133,25 @@
       {% for row in rows %}
       <tr class="{% if row.rank == 1 %}top top1{% elif row.rank == 2 %}top top2{% elif row.rank == 3 %}top top3{% endif %}">
         <td class="rank" data-v="{{ row.rank }}"><span class="medal">{{ row.rank }}</span></td>
-        <td class="model" data-v="{{ row.model }}">{{ row.model }}</td>
+        <td class="model" data-v="{{ row.model }}"><a href="{{ row.page }}">{{ row.model }}</a></td>
         <td data-v="{{ row.org }}">{{ row.org or "—" }}</td>
         <td data-v="{{ row.license }}">{{ row.license or "—" }}</td>
-        <td class="overall" data-v="{{ row.overall }}">{{ "%.1f" | format(row.overall) }}
+        <td class="overall" data-v="{{ row.overall }}">{{ "%.1f" | format(row.overall) }}<span class="pm">± {{ row.overall_pm }}</span>
           <span class="bar" style="width: {{ row.overall }}%"></span></td>
         {% for name, en, fa in task_labels %}
           <td data-v="{{ row.tasks.get(name, '-') }}">
             {{ "%.1f" | format(row.tasks[name]) if name in row.tasks else "—" }}
-            {% if name in row.tasks %}<span class="cellbar" style="width: {{ row.tasks[name] }}%"></span>{% endif %}
+            {% if name in row.tasks %}<span class="citip">± {{ ((row.task_cis[name][1] - row.task_cis[name][0]) / 2) | round(1) }}</span>
+              <span class="cellbar" style="width: {{ row.tasks[name] }}%"></span>{% endif %}
           </td>
         {% endfor %}
       </tr>
       {% endfor %}
     </tbody>
   </table>
+  <p class="ci-note">± ستون‌ها نیم‌عرض فاصلهٔ اطمینان ۹۵٪ بوت‌استپ (seed ثابت) است؛ بازهٔ کامل و دادهٔ هر هفته در
+     <a href="data.json">data.json</a> و <a href="https://github.com/Abolfazlrwm/persianeval/tree/data">آرشیو هفتگی</a> ·
+     ± values are 95% bootstrap CI half-widths (fixed seed); full intervals and weekly archives are in data.json and the archive branch.</p>
   {% else %}
   <div class="empty">
     هنوز نتیجه‌ای ثبت نشده است. اولین اجرای هفتگی (<code>leaderboard.yml</code>) این جدول را پر می‌کند —
