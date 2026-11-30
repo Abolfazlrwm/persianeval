@@ -101,6 +101,41 @@ the judge actually used is recorded in every result file (`judge_model`). Every
 published score is auditable: the per-item result files are committed under
 [`results/`](results/).
 
+### Statistical rigor
+
+Every score on the leaderboard and in `data.json` ships with a **95% percentile-bootstrap
+confidence interval** computed from the per-item scores — stratified across tasks for the
+overall number, so no task out-shouts another. Intervals are seeded deterministically
+(`crc32` of the model/task label), which means regenerating the page reproduces the
+published intervals byte-for-byte. At 20 items per task the honest reading of the board is
+"±5 points" — the intervals say so out loud.
+
+For head-to-head questions the harness has a paired test:
+
+```bash
+persianeval compare glm-4-plus qwen2.5:1.5b-instruct
+```
+
+```text
+task                              n      A%      B%   delta%   95% CI of delta     p(perm)  sig
+bias_detection                   20    92.0    76.0    +16.0   [+10.8, +25.5]        0.000  ***
+...
+translation_fa_en                20    59.0    93.5    -34.5   [-55.5, -14.5]        0.005  **
+OVERALL (8 shared tasks)        160    83.5    71.7    +11.9   [+6.1, +17.8]         0.001  ***
+```
+
+Items are paired by id (frozen tasks share ids across models), differences carry a
+bootstrap CI and a two-sided paired sign-flip permutation p-value. The headline claim
+"GLM-4-Plus beats qwen2.5:1.5b overall" is statistically solid — and the same table
+honestly shows qwen winning code and translation.
+
+### Weekly history
+
+Every evaluation run is archived to the [`data` branch](https://github.com/Abolfazlrwm/persianeval/tree/data):
+`history/<ISO-week>.json` snapshots (scores, ranks, seed) and `results/<ISO-week>/` raw
+per-item files. The site renders the accumulated snapshots as a score-history chart, so
+from week 48 (2026-11-29) onward the board's drift is visible week over week.
+
 ### Adding a model to the leaderboard
 
 Two paths: a one-line addition to the weekly model matrix
@@ -257,6 +292,33 @@ qwen2.5:1.5b با **۷۱٫۲**، gemma2:2b با **۶۵٫۰**، qwen2.5:0.5b با
 داوری کرده است (ADR 0002)؛ پس آن سلول‌ها را جهت‌نما بدانید — از این به بعد داورِ استفاده‌شده
 در فیلد `judge_model` هر فایل نتیجه ثبت می‌شود. هر امتیاز منتشرشده قابل ممیزی است:
 فایل‌های نتیجهٔ تک‌تک آیتم‌ها در [`results/`](results/) کامیت شده‌اند.
+
+### دقت آماری
+
+هر امتیازِ روی لیدربورد و در `data.json` با یک **فاصلهٔ اطمینان ۹۵٪ بوت‌استپ درصدی** همراه
+است که از امتیازهای آیتم‌به‌آیتم محاسبه می‌شود — برای امتیاز کل، لایه‌بندی‌شده روی تسک‌ها،
+تا هیچ تسکی صدای بقیه را خفه نکند. بازه‌ها با seed قطعی (`crc32` برچسب مدل/تسک) تولید
+می‌شوند؛ یعنی بازتولید صفحه، همان بازه‌های منتشرشده را بایت‌به‌بایت می‌دهد. با ۲۰ نمونه در
+هر تسک، خوانش صادقانهٔ جدول «±۵ امتیاز» است — و بازه‌ها همین را بلند می‌گویند.
+
+برای مقایسهٔ رو‌در‌رو دو مدل، دستور جفت‌شده داریم:
+
+```bash
+persianeval compare glm-4-plus qwen2.5:1.5b-instruct
+```
+
+آیتم‌ها بر اساس شناسه جفت می‌شوند (تسک‌های منجمد در همهٔ مدل‌ها شناسهٔ مشترک دارند)،
+اختلاف امتیاز با CI بوت‌استپ و p-value آزمون جای‌گشتِ علامت (دوطرفه) گزارش می‌شود. ادعای
+سرخطِ «GLM-4-Plus از qwen2.5:1.5b قوی‌تر است» از نظر آماری مستحکم است — و همان جدول
+صادقانه نشان می‌دهد که qwen در کد و ترجمه برنده است.
+
+### تاریخچهٔ هفتگی
+
+هر اجرای ارزیابی به [شاخهٔ `data`](https://github.com/Abolfazlrwm/persianeval/tree/data)
+آرشیو می‌شود: `history/<هفتهٔ-ISO>.json` (اسنپ‌شات امتیازها، رتبه‌ها و seed) و
+`results/<هفتهٔ-ISO>/` (فایل‌های خام آیتم‌به‌آیتم). سایت همین اسنپ‌شات‌ها را به‌صورت نمودار
+روند امتیاز رسم می‌کند؛ از هفتهٔ ۴۸ (۲۰۲۶-۱۱-۲۹) به بعد، جابه‌جایی جدول هفته‌به‌هفته دیده
+می‌شود.
 
 ### افزودن مدل به لیدربورد
 

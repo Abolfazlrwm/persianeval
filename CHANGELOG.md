@@ -4,6 +4,49 @@ All notable changes to PersianEval are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] - 2026-12-01
+
+### Added
+
+- **Statistical rigor on every published score.** New
+  `persianeval.harness.bootstrap` module (pure `random.Random`, no NumPy):
+  percentile-bootstrap confidence intervals for single runs, stratified
+  intervals for the overall score (items resampled *within* each task, so
+  the mean of per-task means is what varies), and two-sided paired
+  sign-flip permutation tests. Every interval is seeded from a `crc32` of
+  the model/task label — regenerating the site reproduces the published
+  intervals byte-for-byte. The leaderboard table and `data.json` now carry
+  `overall_ci`/`overall_pm` and per-task `task_cis`; task cells show the
+  ± half-width.
+- **`persianeval compare MODEL_A MODEL_B`.** Head-to-head CLI: items
+  paired by id across shared tasks, per-task and overall deltas with 95%
+  bootstrap CIs of the difference and permutation p-values with the
+  conventional `*`/`**`/`***` markers. On the current board it confirms
+  GLM-4-Plus > qwen2.5:1.5b-instruct overall (+11.9, CI [+6.1, +17.8],
+  p = 0.001) while honestly showing qwen wins code (+14) and translation
+  (+34.5).
+- **Weekly score history.** `persianeval history` writes a
+  seed-keyed leaderboard snapshot (`history/2026-W48.json`, byte-stable:
+  `captured_at` comes from run timestamps, not wall clock). The weekly
+  workflow now archives every run — snapshot plus raw per-item results —
+  to a dedicated `data` branch (`scripts/archive_weekly_data.sh`; main is
+  push-protected) and renders the accumulated snapshots as a pure-SVG
+  score-history line chart next to the radar. Week 48 is the first
+  recorded week.
+- **Model detail pages.** The site writes `models/<slug>.html` for every
+  model: per-task scores with full CIs, item counts, cache hits, mean
+  latency, scorer type, the actual judge model, run configuration
+  (provider, seed, temperature, token budget, concurrency, timestamps),
+  and a radar against the closest rival. The board's model names link to
+  their pages.
+
+### Changed
+
+- The weekly publish job merges freshly produced artifacts through a
+  separate `results-fresh/` directory so the archive step never re-files
+  an older week's data under the current week; snapshots are keyed by
+  their protocol seed (ADR 0003), never by wall-clock date.
+
 ## [0.3.0] - 2026-11-29
 
 ### Added
