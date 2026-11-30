@@ -4,6 +4,36 @@ All notable changes to PersianEval are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0] - 2026-12-01
+
+### Added
+
+- **Ninth task: `sentiment_analysis`.** Three-class classification
+  (مثبت / منفی / خنثی) over 200 hand-written, natural Persian sentences
+  from nine everyday domains (restaurants, shopping, apps, travel,
+  entertainment, transport, banking, support, general). 77 / 75 / 48
+  class balance; the neutral class contains only factual,
+  evaluation-free statements, so surface keyword matching is not enough.
+  Exact scoring after Persian normalization; deterministic generator
+  wired into `run_all.py`; checksums extended, every other v1 file
+  byte-identical.
+- **Gemma 3 1B joins the weekly Ollama matrix** — sub-2B (815 MB q4),
+  fits the documented runner budget, and immediately proves the point:
+  it beats Gemma 2 2B (70.6 vs 70.0) at half the parameters.
+- **"How to cite" on the leaderboard site**: BibTeX + APA blocks next to
+  `CITATION.cff`, plus a one-click **CSV export** of the board and
+  schema.org `Dataset` JSON-LD metadata for researcher indexing.
+
+### Changed
+
+- Week-49 full matrix published: 6 models × 9 tasks (seed 202649).
+  Sentiment gradient mirrors overall ability: 95 → 75 → 70 → 55 → 45 →
+  45 (glm-4-plus → llama3.2:1b / qwen2.5:0.5b).
+- Pipeline robustness: a result file corrupted to invalid UTF-8 (a lone
+  `0xb1` byte in the 2026-11-30 publish artifacts) is now skipped with a
+  loud warning instead of killing the leaderboard publish; the validator
+  reports it as a normal error. Two regression tests added.
+
 ## [0.4.0] - 2026-12-01
 
 ### Added
