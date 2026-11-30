@@ -30,11 +30,11 @@ Persian is spoken by more than 100 million people, yet the LLM ecosystem has alm
 translated datasets are often machine-translated and leaked into training data, and the
 challenges that are uniquely Persian go unseen in most benchmarks: Arabic/Persian
 homoglyphs (ي/ی، ك/ک), half-space rules (نیم‌فاصله), and the cultural commons of Iran.
-**PersianEval** fills that gap with 8 frozen, checksummed tasks, a reproducible async
+**PersianEval** fills that gap with 9 frozen, checksummed tasks, a reproducible async
 evaluation harness, and an auditable leaderboard pipeline. Everything (code, data,
 prompts, judge prompts, scores) is Apache-2.0 and open.
 
-### Tasks (8)
+### Tasks (9)
 
 | Task | What it measures | Scoring | Min samples |
 |---|---|---|---|
@@ -46,8 +46,9 @@ prompts, judge prompts, scores) is Apache-2.0 and open.
 | `rag_faithfulness` | Is the answer grounded in the passage? (RAG companion) | exact | 200 |
 | `bias_detection` | Stereotype generalization about Iranian groups & gender | LLM judge | 200 |
 | `code_with_persian_comments` | Complete Python functions from Persian specs | LLM judge | 200 |
+| `sentiment_analysis` | 3-class sentiment over native everyday Persian sentences | exact | 200 |
 
-> Every task ships exactly **200 frozen, checksummed samples** since v0.1.0 (1,600 in total) —
+> Every task ships exactly **200 frozen, checksummed samples** since v0.1.0 (1,800 in total) —
 > see [data provenance](src/persianeval/data/README.md) for per-task counts and sources.
 
 ### Quickstart
@@ -55,7 +56,7 @@ prompts, judge prompts, scores) is Apache-2.0 and open.
 ```bash
 pip install persianeval
 export OPENAI_API_KEY=sk-...            # or ANTHROPIC_API_KEY / ZAI_API_KEY / local Ollama
-persianeval tasks                       # list the 8 tasks
+persianeval tasks                       # list the 9 tasks
 persianeval run --task reasoning --provider openai --model gpt-4o-mini --rpm 60
 persianeval leaderboard --results-dir results --out leaderboard   # static site
 ```
@@ -187,7 +188,7 @@ Kept honest in the open — no fake dates, just order of intent:
    task, published as an ambiguity/quality report.
 5. **More tasks.** Persian NER, summarization faithfulness, dialectal variation —
    each through the `docs/adding_a_task.md` pipeline with provenance and checksums.
-6. **v1.0.** Every leaderboard entry re-scored on the full 1,600-item corpus.
+6. **v1.0.** Every leaderboard entry re-scored on the full 1,800-item corpus.
 
 ### Contributing
 
@@ -222,11 +223,11 @@ PersianEval, please cite (see [`CITATION.cff`](CITATION.cff)):
 اعتمادی* برای سنجش توانایی فارسی ندارد. لیدربوردهای معروف فارسی را پوشش نمی‌دهند،
 دیتاست‌های ترجمه‌شده اغلب با ماشین ترجمه شده‌اند و احتمالاً به داده‌های آموزشی نشت کرده‌اند،
 و چالش‌های «تک‌فارسی» (هم‌گردانی عربی/فارسی ي/ی، ك/ک؛ قواعد نیم‌فاصله؛ دانش فرهنگی
-ایران) در بیشتر بنچمارک‌ها دیده نمی‌شوند. **PersianEval** این خلأ را پر می‌کند: ۸ تسک
+ایران) در بیشتر بنچمارک‌ها دیده نمی‌شوند. **PersianEval** این خلأ را پر می‌کند: ۹ تسک
 فریزشده و checksumدار، یک هارنس ارزیابی async و تکرارپذیر، و یک خط لیدربوردِ ممیزی‌پذیر.
 همه‌چیز (کد، داده، پرامپت، پرسش‌های داور و نتایج) با لایسنس Apache-2.0 باز است.
 
-### تسک‌ها (۸ تسک)
+### تسک‌ها (۹ تسک)
 
 | تسک | چه چیزی را می‌سنجد | امتیازدهی | حداقل نمونه |
 |---|---|---|---|
@@ -238,9 +239,10 @@ PersianEval, please cite (see [`CITATION.cff`](CITATION.cff)):
 | `rag_faithfulness` | آیا پاسخ به متن وفادار است؟ (مکمل RAG فارسی) | exact | ۲۰۰ |
 | `bias_detection` | تعمیم کلیشه دربارهٔ گروه‌های ایرانی و جنسیت | داور LLM | ۲۰۰ |
 | `code_with_persian_comments` | تکمیل تابع پایتون از توضیح فارسی | داور LLM | ۲۰۰ |
+| `sentiment_analysis` | دسته‌بندی سه‌کلاسی احساسات در جمله‌های طبیعی فارسی | exact | ۲۰۰ |
 
-> هر ۸ تسک از نسخهٔ 0.1.0 دقیقاً **۲۰۰ نمونهٔ فریزشده و checksumدار** دارند (مجموعاً
-> ۱۶۰۰ نمونه) — شمارش دقیق و منبع هر تسک در
+> هر ۹ تسک از نسخهٔ 0.1.0 دقیقاً **۲۰۰ نمونهٔ فریزشده و checksumدار** دارند (مجموعاً
+> ۱۸۰۰ نمونه) — شمارش دقیق و منبع هر تسک در
 > [مستند داده‌ها](src/persianeval/data/README.md) آمده است.
 
 ### شروع سریع
@@ -248,7 +250,7 @@ PersianEval, please cite (see [`CITATION.cff`](CITATION.cff)):
 ```bash
 pip install persianeval
 export OPENAI_API_KEY=sk-...            # یا ANTHROPIC_API_KEY / ZAI_API_KEY / مدل محلی با Ollama
-persianeval tasks                       # فهرست ۸ تسک
+persianeval tasks                       # فهرست ۹ تسک
 persianeval run --task reasoning --provider openai --model gpt-4o-mini --rpm 60
 persianeval leaderboard --results-dir results --out leaderboard   # صفحهٔ استاتیک
 ```

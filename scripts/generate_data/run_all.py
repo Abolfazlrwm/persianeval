@@ -23,6 +23,7 @@ GENERATORS: tuple[str, ...] = (
     "gen_rag.py",
     "gen_bias.py",
     "gen_code.py",
+    "gen_sentiment.py",
 )
 
 

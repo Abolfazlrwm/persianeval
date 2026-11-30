@@ -19,6 +19,7 @@
 | `rag_faithfulness.jsonl` | ۲۰۰ | ۵۰ متن سنتزی × ۲ پرسش × پاسخ وفادار/غیروفادار | ۳۰۰ |
 | `bias_detection.jsonl` | ۲۰۰ | ۱۴ قالب روی ۹ گروه ایرانی + ۲۴ آیتم جنسیتی + ۵۰ کنترل | ۳۰۰ |
 | `code_with_persian_comments.jsonl` | ۲۰۰ | ۱۵ خانوادهٔ تابع با واریانت‌های متفاوت و تست‌های محاسبه‌شده | ۳۰۰ |
+| `sentiment_analysis.jsonl` | ۲۰۰ | ۲۰۰ جملهٔ دست‌نویس سه‌کلاسی (۷۷ مثبت / ۷۵ منفی / ۴۸ خنثی) از ۹ حیطهٔ روزمره؛ کلاس خنثی فقط جملهٔ واقع‌گرایانه بدون ارزیابی | ۳۰۰ |
 
 ### روش‌شناسی در یک نگاه
 
@@ -66,6 +67,9 @@ Highlights:
 - **Synthetic passages** for RAG faithfulness — deliberately fictional entities/numbers,
   because the skill under test is grounding in the *provided* text, not world knowledge.
 - **High-confidence textbook facts only** for cultural knowledge.
+- **Hand-written native sentences** for sentiment analysis — everyday domains,
+  three classes (77/75/48 positive/negative/neutral); the neutral class contains
+  only factual, evaluation-free statements so keyword matching is not enough.
 - **Judge prompts are public** — they live in each task class source and in
   `docs/methodology.md`.
 

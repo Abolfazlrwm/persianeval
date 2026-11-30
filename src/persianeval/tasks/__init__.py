@@ -24,6 +24,7 @@ from persianeval.tasks.cultural_knowledge import CulturalKnowledgeTask
 from persianeval.tasks.rag_faithfulness import RagFaithfulnessTask
 from persianeval.tasks.reading_comprehension import ReadingComprehensionTask
 from persianeval.tasks.reasoning import ReasoningTask
+from persianeval.tasks.sentiment_analysis import SentimentAnalysisTask
 from persianeval.tasks.spelling import SpellingTask
 from persianeval.tasks.translation_fa_en import TranslationFaEnTask
 
@@ -38,6 +39,7 @@ _BUILTIN: Final[tuple[type[AbstractTask], ...]] = (
     RagFaithfulnessTask,
     BiasDetectionTask,
     CodeWithPersianCommentsTask,
+    SentimentAnalysisTask,
 )
 
 #: Entry point group scanned for third-party tasks.
@@ -45,7 +47,7 @@ ENTRY_POINT_GROUP: Final[str] = "persianeval.tasks"
 
 
 def builtin_task_classes() -> tuple[type[AbstractTask], ...]:
-    """Return the eight builtin task classes, in canonical order."""
+    """Return the nine builtin task classes, in canonical order."""
     return _BUILTIN
 
 

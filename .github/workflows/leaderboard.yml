@@ -121,11 +121,12 @@ jobs:
           echo "org=$ORG" >> "$GITHUB_OUTPUT"
           echo "license=$LIC" >> "$GITHUB_OUTPUT"
 
-      - name: Run all 8 tasks (seeded weekly subsample)
+      - name: Run all 9 tasks (seeded weekly subsample)
         run: |
           SEED="$(date -u +%G%V)"   # deterministic per ISO week (ADR 0003)
           for TASK in reasoning reading_comprehension spelling cultural_knowledge \
-                      translation_fa_en rag_faithfulness bias_detection code_with_persian_comments; do
+                      translation_fa_en rag_faithfulness bias_detection code_with_persian_comments \
+                      sentiment_analysis; do
             # 2026-11-16 postmortem: the Ollama server died mid-run under the
             # memory pressure of concurrent CPU inference (all four matrix
             # jobs failed with ProviderError after 6 attempts). Mitigation:

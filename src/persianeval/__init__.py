@@ -1,6 +1,6 @@
 """PersianEval: the first serious open-source benchmark for Persian (Farsi) LLMs.
 
-PersianEval ships 8 frozen evaluation tasks, an async provider-agnostic
+PersianEval ships 9 frozen evaluation tasks, an async provider-agnostic
 harness (OpenAI, Anthropic, Ollama, vLLM), reproducible scoring
 (exact / fuzzy / LLM-as-judge) and a static leaderboard generator.
 """

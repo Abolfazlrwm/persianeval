@@ -16,6 +16,7 @@ from persianeval.leaderboard.generate import (
     load_history,
     seed_label,
 )
+from persianeval.tasks import builtin_task_classes
 
 
 def write_result(
@@ -107,7 +108,8 @@ def test_generate_site_renders_page_features(tmp_path: Path) -> None:
     assert "docs/submissions.md" in html
     assert "cellbar" in html
     assert "medal" in html
-    assert "1 مدل × 8 تسک" in html
+    task_count = len(builtin_task_classes())
+    assert f"1 مدل × {task_count} تسک" in html
     data = json.loads((out / "data.json").read_text(encoding="utf-8"))
     assert data["rows"][0]["model"] == "model-a"
     assert data["rows"][0]["rank"] == 1

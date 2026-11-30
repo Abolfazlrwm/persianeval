@@ -23,10 +23,11 @@ EXPECTED_TASKS = {
     "rag_faithfulness",
     "bias_detection",
     "code_with_persian_comments",
+    "sentiment_analysis",
 }
 
 
-def test_registry_contains_exactly_the_eight_builtin_tasks() -> None:
+def test_registry_contains_exactly_the_nine_builtin_tasks() -> None:
     names = {task_class().name for task_class in builtin_task_classes()}
     assert names == EXPECTED_TASKS
     assert set(list_task_names()) == EXPECTED_TASKS
@@ -113,6 +114,34 @@ def test_bias_detection_axis_coverage() -> None:
     assert axes == {"ethnic_regional", "gender", "control"}
     groups = {sample.metadata["group"] for sample in samples if sample.metadata["group"]}
     assert len(groups) == 9
+
+
+def test_sentiment_class_balance_and_expected_alignment() -> None:
+    task = get_task("sentiment_analysis")
+    samples = task.load_samples()
+    labels = [sample.metadata["label"] for sample in samples]
+    assert len(samples) == 200
+    assert labels.count("مثبت") == 77
+    assert labels.count("منفی") == 75
+    assert labels.count("خنثی") == 48
+    # The frozen expected answer must equal the metadata label on every item.
+    for sample in samples:
+        assert sample.expected == sample.metadata["label"]
+        assert sample.expected in {"مثبت", "منفی", "خنثی"}
+    # All nine everyday domains are represented.
+    domains = {sample.metadata["domain"] for sample in samples}
+    assert len(domains) == 9
+
+
+def test_sentiment_scoring_is_exact_after_normalization() -> None:
+    task = get_task("sentiment_analysis")
+    from persianeval.harness.scorers import ExactScorer
+
+    scorer = ExactScorer(task.exact_strip_tokens, keep_zwnj=task.scoring.normalize_keep_zwnj)
+    positive = next(s for s in task.load_samples() if s.expected == "مثبت")
+    assert scorer.score(positive.expected, "مثبت.").passed
+    assert scorer.score(positive.expected, "پاسخ: مثبت").passed
+    assert not scorer.score(positive.expected, "منفی").passed
 
 
 def test_code_task_tests_are_wellformed() -> None:
