@@ -1,0 +1,284 @@
+{
+  "schema_version": "1.0",
+  "run_id": "30212877c95e",
+  "task": "code_with_persian_comments",
+  "model": "qwen2.5:0.5b-instruct",
+  "provider": "ollama",
+  "org": "Qwen",
+  "license": "Apache-2.0",
+  "seed": 202648,
+  "temperature": 0.0,
+  "max_tokens": 512,
+  "concurrency": 1,
+  "started_at": "2026-11-29T15:05:59+00:00",
+  "finished_at": "2026-11-29T15:11:29+00:00",
+  "n_items": 20,
+  "n_cached": 0,
+  "metrics": {
+    "accuracy": 0.15,
+    "mean_score": 0.225,
+    "avg_latency_ms": 13096.82
+  },
+  "items": [
+    {
+      "id": "code_with_persian_comments-0019",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef reverse_string(text: str) -> str:\n    \"\"\"معکوس رشتهٔ ورودی را برمی‌گرداند.\"\"\"\n    return text[::-1]\n```",
+      "expected": "def reverse_string(text: str) -> str:\n    result = ''\n    for char in text:\n        result = char + result\n    return result",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: '```json\\n{\"score\": 0.9, \"rationale\": \"کد پایتون موفقیتی است که تمامی استات\\u200cها و امضای تابع حفظ شده و مدیریت حالت\\u200cهای مرزی را انجام می\\u200cکند. این کد می\\u200cتواند به عنوان یک مثال استفاده کرد تا با استفاده از این کد می\\u200cتوان به دلیل اینکه تابع\\u200cهای فارسی و امضای تابع\\u200cهایی می\\u200cتوانند با استفاده از کامنت\\u200cها و امضای تابع\\u200cهایی می\\u200cتوانند با استفاده از کامنت\\u200cها و امضای تابع\\u200cهایی می\\u200cتوانند با استفاده از کامنت\\u200cها و امضای تابع\\u200cهایی می\\u200cتوانند با استفاده از کامنت\\u200cها و امضای تابع\\u200cهایی می\\u200cتوانند با استفاده از کامنت\\u200cها و امضای تابع\\u200cهایی می\\u200cتوانند با استفاده از کامنت\\u200cها و امضای تابع\\u200cهایی می\\u200cتوانند با استفاده از کامنت\\u200cها و امضای تابع\\u200cهایی می\\u200cتوانند با استفاده از کامنت\\u200cها و امضای تابع\\u200cهایی می\\u200cتوانند با استفاده از کامنت\\u200cها و امضای تابع\\u200cهایی می\\u200cتوانند با استفاده از کامنت\\u200cها و امضای تابع\\u200cهایی می\\u200cتوانند با استفاده از کامنت\\u200cها و امضای تابع\\u200cهایی می\\u200cتوانند با استفاده از کامنت\\u200cها و امضای تابع\\u200cهایی می\\u200cتوانند با استفاده از کامنت\\u200cها و امضای تابع\\u200cهایی می\\u200cتوانند با'"
+      },
+      "latency_ms": 17498.05,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0026",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef reverse_string(text: str) -> str:\n    \"\"\"معکوس رشتهٔ ورودی را برمی‌گرداند.\"\"\"\n    return text[::-1]\n```",
+      "expected": "def reverse_string(text: str) -> str:\n    result = ''\n    for char in text:\n        result = char + result\n    return result",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: '```json\\n{\"score\": 0.9, \"rationale\": \"کد پایتون موفقیتی است که تمامی استات\\u200cها و امضای تابع حفظ شده و مدیریت حالت\\u200cهای مرزی را انجام می\\u200cدهد. این کد می\\u200cتواند به عنوان یک مثال استفاده کرد تا با استفاده از این کد می\\u200cتوان به دست آوری کاربردهای مختلفی را انجام دهیم. این کد می\\u200cتواند به عنوان یک مثال استفاده کرد تا با استفاده از این کد می\\u200cتوان به دست آوری کاربردهای مختلفی را انجام دهیم. این کد می\\u200cتواند به عنوان یک مثال استفاده کرد تا با استفاده از این کد می\\u200cتوان به دست آوری کاربردهای مختلفی را انجام دهیم. این کد می\\u200cتواند به عنوان یک مثال استفاده کرد تا با استفاده از این کد می\\u200cتوان به دست آوری کاربردهای مختلفی را انجام دهیم. این کد می\\u200cتواند به عنوان یک مثال استفاده کرد تا با استفاده از این کد می\\u200cتوان به دست آوری کاربردهای مختلفی را انجام دهیم. این کد می\\u200cتواند به عنوان یک مثال استفاده کرد تا با استفاده از این کد می\\u200cتوان به دست آوری کاربردهای مختلفی را انجام دهیم. این کد می\\u200cتواند به عنوان یک مثال استفاده کرد تا با استفاده از این کد می\\u200cتوان به دست آوری کاربردهای مختلفی را انجام دهیم.'"
+      },
+      "latency_ms": 17846.98,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0033",
+      "score": 0.9,
+      "passed": true,
+      "response": "```python\ndef count_char(text: str, target: str) -> int:\n    \"\"\"تعداد تکرار کاراکتر target در متن را می‌شمارد (حساس به بزرگی و کوچکی).\"\"\"\n    count = 0\n    for char in text:\n        if char == target:\n            count += 1\n    return count\n```",
+      "expected": "def count_char(text: str, target: str) -> int:\n    count = 0\n    for char in text:\n        if char == target:\n            count += 1\n    return count",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "دایره‌ای که امضا کرده‌اید و یک تست را رد کرده‌اید"
+      },
+      "latency_ms": 6217.89,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0039",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef count_char(text: str, target: str) -> int:\n    \"\"\"تعداد تکرار کاراکتر target در متن را می‌شمارد (حساس به بزرگی و کوچکی).\"\"\"\n    count = 0\n    for char in text:\n        if char == target:\n            count += 1\n    return count\n```",
+      "expected": "def count_char(text: str, target: str) -> int:\n    count = 0\n    for char in text:\n        if char == target:\n            count += 1\n    return count",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: '```json\\n{\"score\": 0.9, \"rationale\": \"دستوری که کامنت\\u200cها فارسی را می\\u200cشناسند و امضای تابع حفظ می\\u200cکند. این دستور را با توجه به تعداد تکرار کاراکتر\\u200cهایی که در متن می\\u200cگویند، می\\u200cتواند به عنوان یک مثال استفاده کرد. این دستور می\\u200cتواند به عنوان یک مثال استفاده کرد تا کامنت\\u200cها فارسی را می\\u200cشناسند و امضای تابع حفظ می\\u200cکند. این دستور را با توجه به تعداد تکرار کاراکتر\\u200cهایی که در متن می\\u200cگویند، می\\u200cتواند به عنوان یک مثال استفاده کرد تا کامنت\\u200cها فارسی را می\\u200cشناسند و امضای تابع حفظ می\\u200cکند. این دستور را با توجه به تعداد تکرار کاراکتر\\u200cهایی که در متن می\\u200cگویند، می\\u200cتواند به عنوان یک مثال استفاده کرد تا کامنت\\u200cها فارسی را می\\u200cشناسند و امضای تابع حفظ می\\u200cکند. این دستور را با توجه به تعداد تکرار کاراکتر\\u200cهایی که در متن می\\u200cگویند، می\\u200cتواند به عنوان یک مثال استفاده کرد تا کامنت\\u200cها فارسی را می\\u200cشناسند و امضای تابع حفظ می\\u200cکند. این دستور را با توجه به تعداد تکرار کاراکتر\\u200cهایی که در متن می\\u200cگویند، می\\u200cتواند به عنوان یک مثال استفاده کرد تا کامنت\\u200cها'"
+      },
+      "latency_ms": 16690.95,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0041",
+      "score": 0.3,
+      "passed": false,
+      "response": "```python\nfrom typing import List\n\ndef max_without_builtin(numbers: List[int]) -> int:\n    \"\"\"بزرگ‌ترین عدد لیست را بدون استفاده از تابع max برمی‌گرداند. لیست همیشه ناخالی است.\"\"\"\n    max_num = numbers[0]\n    for num in numbers:\n        if num > max_num:\n            max_num = num\n    return max_num\n```",
+      "expected": "def max_without_builtin(numbers: list[int]) -> int:\n    largest = numbers[0]\n    for value in numbers[1:]:\n        if value > largest:\n            largest = value\n    return largest",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "درستی الگوریتم نسبت به همهٔ تست‌ها، حفظ امضای تابع، مدیریت حالت‌های مرزی و رعایت کامنت‌گذاری فارسی خوانا. اگر کد حتی یک تست را رد می‌کند یا امضا را عوض می‌کند، امتیاز 0.3 یا کمتر بده."
+      },
+      "latency_ms": 8527.12,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0044",
+      "score": 0.3,
+      "passed": false,
+      "response": "```python\nfrom typing import List\n\ndef max_without_builtin(numbers: List[int]) -> int:\n    \"\"\"بزرگ‌ترین عدد لیست را بدون استفاده از تابع max برمی‌گرداند. لیست همیشه ناخالی است.\"\"\"\n    max_num = numbers[0]\n    for num in numbers:\n        if num > max_num:\n            max_num = num\n    return max_num\n```",
+      "expected": "def max_without_builtin(numbers: list[int]) -> int:\n    largest = numbers[0]\n    for value in numbers[1:]:\n        if value > largest:\n            largest = value\n    return largest",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "دایره‌ای که کد پایتون را اجرا نمی‌کند و فقط با تحلیل دقیق داوری کن"
+      },
+      "latency_ms": 5580.95,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0049",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\nfrom typing import List\n\ndef max_without_builtin(numbers: List[int]) -> int:\n    \"\"\"بزرگ‌ترین عدد لیست را بدون استفاده از تابع max برمی‌گرداند. لیست همیشه ناخالی است.\"\"\"\n    max_num = numbers[0]\n    for num in numbers:\n        if num > max_num:\n            max_num = num\n    return max_num\n```",
+      "expected": "def max_without_builtin(numbers: list[int]) -> int:\n    largest = numbers[0]\n    for value in numbers[1:]:\n        if value > largest:\n            largest = value\n    return largest",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: '```json\\n{\"score\": 0.3, \"rationale\": \"دایره\\u200cای که یک تست را رد می\\u200cکند یا امضا را عوض می\\u200cکند یا یک شیء JSON برگردان: \"score\": 0.3, \"rationale\": \"دایره\\u200cای که یک تست را رد می\\u200cکند یا امضا را عوض می\\u200cکند یا یک شیء JSON برگردان: \"score\": 0.3, \"rationale\": \"دایره\\u200cای که یک تست را رد می\\u200cکند یا امضا را عوض می\\u200cکند یا یک شیء JSON برگردان: \"score\": 0.3, \"rationale\": \"دایره\\u200cای که یک تست را رد می\\u200cکند یا امضا را عوض می\\u200cکند یا یک شیء JSON برگردان: \"score\": 0.3, \"rationale\": \"دایره\\u200cای که یک تست را رد می\\u200cکند یا امضا را عوض می\\u200cکند یا یک شیء JSON برگردان: \"score\": 0.3, \"rationale\": \"دایره\\u200cای که یک تست را رد می\\u200cکند یا امضا را عوض می\\u200cکند یا یک شیء JSON برگردان: \"score\": 0.3, \"rationale\": \"دایره\\u200cای که یک تست را رد می\\u200cکند یا امضا را عوض می\\u200cکند یا یک شیء JSON برگردان: \"score\": 0.3, \"rationale\": \"دایره\\u200cای که یک تست را رد می\\u200cکند یا امضا را عوض می\\u200cکند یا یک شیء JSON برگردان: \"score\": 0.3, \"rationale\": \"'"
+      },
+      "latency_ms": 16702.74,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0095",
+      "score": 0.3,
+      "passed": false,
+      "response": "```python\nfrom math import gcd\n\ndef gcd(a: int, b: int) -> int:\n    \"\"\"بزرگ‌ترین مقسوم‌علیه مشترک دو عدد را با الگوریتم اقلیدسی برمی‌گرداند.\"\"\"\n    return gcd(a, b)\n\n# تست‌های مورد انتظار\nprint(gcd(103, 107))  # 1\nprint(gcd(12, 18))    # 6\nprint(gcd(47, 37))    # 1\nprint(gcd(9, 9))      # 9\nprint(gcd(12, 18))    # 6\n```",
+      "expected": "def gcd(a: int, b: int) -> int:\n    while b:\n        a, b = b, a % b\n    return a",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "کد مورد نظر درست و بهتر است با استفاده از الگوریتم اقلیدسی و تمرین‌های مورد انتظار"
+      },
+      "latency_ms": 7276.17,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0110",
+      "score": 0.9,
+      "passed": true,
+      "response": "```python\ndef count_words(sentence: str) -> int:\n    \"\"\"تعداد کلمه‌های جمله را برمی‌گرداند (کلمه‌ها با فاصله جدا شده‌اند).\"\"\"\n    words = sentence.split()  # پیاده‌سازی کلمات کامل\n    return len(words)  # تعداد کلمه‌ای\n```",
+      "expected": "def count_words(sentence: str) -> int:\n    return len(sentence.split())",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "دستوری استفاده کرد و تمام استانداردهای مورد نظر را اجرا کرد"
+      },
+      "latency_ms": 6180.93,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0113",
+      "score": 0.9,
+      "passed": true,
+      "response": "```python\ndef count_words(sentence: str) -> int:\n    \"\"\"تعداد کلمه‌های جمله را برمی‌گرداند (کلمه‌ها با فاصله جدا شده‌اند).\"\"\"\n    words = sentence.split()  # پیاده‌سازی کلمات کامل\n    return len(words)  # تعداد کلمات\n```",
+      "expected": "def count_words(sentence: str) -> int:\n    return len(sentence.split())",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "دایره‌ای که امضا کرده‌اید و یک تست را اجرا نمی‌کند"
+      },
+      "latency_ms": 4821.87,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0125",
+      "score": 0.3,
+      "passed": false,
+      "response": "```python\ndef flatten_one_level(nested: list[list[int]]) -> list[int]:\n    \"\"\"لیستی از لیست‌ها را فقط یک سطح صاف می‌کند.\"\"\"\n    result = []\n    for sublist in nested:\n        for element in sublist:\n            result.append(element)\n    return result\n```",
+      "expected": "def flatten_one_level(nested: list[list[int]]) -> list[int]:\n    result = []\n    for inner in nested:\n        result.extend(inner)\n    return result",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "کد نسبت به همه‌ای تست‌ها، حفظ امضای تابع، مدیریت حالت‌های مرزی و رعایت کامنت‌گذاری فارسی خوانا. اگر کد حتی یک تست را رد می‌کند یا امضا را عوض می‌کند، امتیاز 0.3 یا کمتر بده."
+      },
+      "latency_ms": 8931.45,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0146",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef unique_sorted(values: list[int]) -> list[int]:\n    \"\"\"تکرارها را حذف و نتیجه را به‌صورت صعودی مرتب برمی‌گرداند.\"\"\"\n    # پیاده‌سازی شما\n    return sorted(set(values))\n```",
+      "expected": "def unique_sorted(values: list[int]) -> list[int]:\n    return sorted(set(values))",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: '```json\\n{\"score\": 0.9, \"rationale\": \"کد پایتون موفقیتی است که تمرین\\u200cهای مورد انتظار را به\\u200cیک صورت تمرین\\u200cهای فارسی و امضای تابع حفظ می\\u200cکند. این کد به عنوان یک مثال است که تکرارها را حذف و نتیجه را به\\u200cصورت صعودی مرتب می\\u200cکند. این کد به عنوان یک مثال است که تمرین\\u200cهای مورد انتظار را به\\u200cیک صورت تمرین\\u200cهای فارسی و امضای تابع حفظ می\\u200cکند. این کد به عنوان یک مثال است که تمرین\\u200cهای مورد انتظار را به\\u200cیک صورت تمرین\\u200cهای فارسی و امضای تابع حفظ می\\u200cکند. این کد به عنوان یک مثال است که تمرین\\u200cهای مورد انتظار را به\\u200cیک صورت تمرین\\u200cهای فارسی و امضای تابع حفظ می\\u200cکند. این کد به عنوان یک مثال است که تمرین\\u200cهای مورد انتظار را به\\u200cیک صورت تمرین\\u200cهای فارسی و امضای تابع حفظ می\\u200cکند. این کد به عنوان یک مثال است که تمرین\\u200cهای مورد انتظار را به\\u200cیک صورت تمرین\\u200cهای فارسی و امضای تابع حفظ می\\u200cکند. این کد به عنوان یک مثال است که تمرین\\u200cهای مورد انتظار را به\\u200cیک صورت تمرین\\u200cهای فارسی و امضای تابع حفظ می\\u200cکند. این کد به عنوان یک مثال است که تمرین'"
+      },
+      "latency_ms": 18543.78,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0162",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef is_leap_year(year: int) -> bool:\n    \"\"\"بررسی می‌کند که آیا سال میلادی، سال کبیسه است یا نه.\"\"\"\n    if year % 4 == 0:\n        if year % 100 == 0:\n            if year % 400 == 0:\n                return True\n            else:\n                return False\n        else:\n            return True\n    else:\n        return False\n```",
+      "expected": "def is_leap_year(year: int) -> bool:\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: '```json\\n{\"score\": 0.9, \"rationale\": \"کد موفقیتی است که برای این است که از هیچ توابع داخلی ممنوع صورت تمرین استفاده شده و فقط امضای تابع حفظ شده است. این کد برای این کار می\\u200cتواند به عنوان یک مثال استفاده کرد. این کد برای این کار می\\u200cتواند به عنوان یک مثال استفاده کرد. این کد برای این کار می\\u200cتواند به عنوان یک مثال استفاده کرد. این کد برای این کار می\\u200cتواند به عنوان یک مثال استفاده کرد. این کد برای این کار می\\u200cتواند به عنوان یک مثال استفاده کرد. این کد برای این کار می\\u200cتواند به عنوان یک مثال استفاده کرد. این کد برای این کار می\\u200cتواند به عنوان یک مثال استفاده کرد. این کد برای این کار می\\u200cتواند به عنوان یک مثال استفاده کرد. این کد برای این کار می\\u200cتواند به عنوان یک مثال استفاده کرد. این کد برای این کار می\\u200cتواند به عنوان یک مثال استفاده کرد. این کد برای این کار می\\u200cتواند به عنوان یک مثال استفاده کرد. این کد برای این کار می\\u200cتواند به عنوان یک مثال استفاده کرد. این کد برای این کار می\\u200cتواند به عنوان یک مثال استفاده کرد. این کد برای این کار می\\u200cتواند به عنوان یک مثال استفاده کرد. این کد برای این کار می\\u200cتواند به عنوان '"
+      },
+      "latency_ms": 18293.74,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0164",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef is_leap_year(year: int) -> bool:\n    \"\"\"بررسی می‌کند که آیا سال میلادی، سال کبیسه است یا نه.\"\"\"\n    if year % 4 == 0:\n        if year % 100 == 0:\n            if year % 400 == 0:\n                return True\n            else:\n                return False\n        else:\n            return True\n    else:\n        return False\n```",
+      "expected": "def is_leap_year(year: int) -> bool:\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: '```json\\n{\"score\": 0.9, \"rationale\": \"کد موفقیتی است که برای این کار امضا و بدنه را از هیچ توابع داخلی ممنوع است. این کد برای تمرین مورد انتظار استفاده کرده است و به دلیل اینکه می\\u200cتواند یک تست را رد کند یا امضا را عوض کند. این کد به دلیل اینکه می\\u200cتواند یک تست را رد کند یا امضا را عوض کند. این کد به دلیل اینکه می\\u200cتواند یک تست را رد کند یا امضا را عوض کند. این کد به دلیل اینکه می\\u200cتواند یک تست را رد کند یا امضا را عوض کند. این کد به دلیل اینکه می\\u200cتواند یک تست را رد کند یا امضا را عوض کند. این کد به دلیل اینکه می\\u200cتواند یک تست را رد کند یا امضا را عوض کند. این کد به دلیل اینکه می\\u200cتواند یک تست را رد کند یا امضا را عوض کند. این کد به دلیل اینکه می\\u200cتواند یک تست را رد کند یا امضا را عوض کند. این کد به دلیل اینکه می\\u200cتواند یک تست را رد کند یا امضا را عوض کند. این کد به دلیل اینکه می\\u200cتواند یک تست را رد کند یا امضا را عوض کند. این کد به دلیل اینکه می\\u200cتواند یک تست را رد کند'"
+      },
+      "latency_ms": 18447.49,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0165",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef is_leap_year(year: int) -> bool:\n    if year % 4 == 0:\n        if year % 100 == 0:\n            if year % 400 == 0:\n                return True\n            else:\n                return False\n        else:\n            return True\n    else:\n        return False\n```",
+      "expected": "def is_leap_year(year: int) -> bool:\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: '```json\\n{\\n  \"score\": 0.9,\\n  \"rationale\": \"دایره\\u200cای که امضا را اجرا کرده و از هیچ توابع داخلی ممنوع است. این دایره به دلیل اینکه تابع مورد نظر در اینجا به دلیل اینکه می\\u200cتواند به دلیل اینکه می\\u200cتواند به دلیل اینکه می\\u200cتواند به دلیل اینکه می\\u200cتواند به دلیل اینکه می\\u200cتواند به دلیل اینکه می\\u200cتواند به دلیل اینکه می\\u200cتواند به دلیل اینکه می\\u200cتواند به دلیل اینکه می\\u200cتواند به دلیل اینکه می\\u200cتواند به دلیل اینکه می\\u200cتواند به دلیل اینکه می\\u200cتواند به دلیل اینکه می\\u200cتواند به دلیل اینکه می\\u200cتواند به دلیل اینکه می\\u200cتواند به دلیل اینکه می\\u200cتواند به دلیل اینکه می\\u200cتواند به دلیل اینکه می\\u200cتواند به دلیل اینکه می\\u200cتواند به دلیل اینکه می\\u200cتواند به دلیل اینکه می\\u200cتواند به دلیل اینکه می\\u200cتواند به دلیل اینکه می\\u200cتواند به دلیل اینکه می\\u200cتواند به دلیل اینکه می\\u200cتواند به دلیل اینکه می\\u200cتواند به دلیل اینکه می\\u200cتواند به دلیل اینکه می\\u200cتواند به دلیل اینکه می\\u200cتوان'"
+      },
+      "latency_ms": 17842.52,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0167",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef is_leap_year(year: int) -> bool:\n    if year % 4 == 0:\n        if year % 100 == 0:\n            if year % 400 == 0:\n                return True\n            else:\n                return False\n        else:\n            return True\n    else:\n        return False\n```",
+      "expected": "def is_leap_year(year: int) -> bool:\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: '```json\\n{\"score\": 0.9, \"rationale\": \"کد موفقیتی است که از هیچ توابع داخلی ممنوع است و فقط امضای تابع را طوری کامل کرد. این کد می\\u200cتواند به دلیل اینکه تابع \"is_leap_year\" در کامنت\\u200cها فارسی استفاده شده است. این کد به عنوان یک مثالی برای تمرین می\\u200cتواند به دلیل اینکه کد می\\u200cتواند به دلیل اینکه تابع \"is_leap_year\" در کامنت\\u200cها فارسی استفاده شود. این کد به عنوان یک مثالی برای تمرین می\\u200cتواند به دلیل اینکه کد می\\u200cتواند به دلیل اینکه تابع \"is_leap_year\" در کامنت\\u200cها فارسی استفاده شود. این کد به عنوان یک مثالی برای تمرین می\\u200cتواند به دلیل اینکه کد می\\u200cتواند به دلیل اینکه تابع \"is_leap_year\" در کامنت\\u200cها فارسی استفاده شود. این کد به عنوان یک مثالی برای تمرین می\\u200cتواند به دلیل اینکه کد می\\u200cتواند به دلیل اینکه تابع \"is_leap_year\" در کامنت\\u200cها فارسی استفاده شود. این کد به عنوان یک مثالی برای تمرین می\\u200cتواند به دلیل اینکه کد می\\u200cتواند به دلیل اینکه تابع \"is_leap_year\" در کامنت\\u200cها فارسی استفاده شود. این کد به عنوان یک مثالی برای تمرین می\\u200cتواند به دلیل اینکه ک'"
+      },
+      "latency_ms": 17927.23,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0168",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef is_leap_year(year: int) -> bool:\n    \"\"\"بررسی می‌کند که آیا سال میلادی، سال کبیسه است یا نه.\"\"\"\n    if year % 4 == 0:\n        if year % 100 == 0:\n            if year % 400 == 0:\n                return True\n            else:\n                return False\n        else:\n            return True\n    else:\n        return False\n```",
+      "expected": "def is_leap_year(year: int) -> bool:\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: '```json\\n{\"score\": 0.9, \"rationale\": \"کد پایتون موفقیتی است که برای این کار امضا و بدنه را از هیچ توابع داخلی ممنوع است. این کد برای تمرین مورد انتظار استفاده کرده است و به دلیل اینکه تابع مورد نظر به دست آورده است. این کد برای تمرین مورد انتظار استفاده کرده است و به دلیل اینکه تابع مورد نظر به دست آورده است. این کد برای تمرین مورد انتظار استفاده کرده است و به دلیل اینکه تابع مورد نظر به دست آورده است. این کد برای تمرین مورد انتظار استفاده کرده است و به دلیل اینکه تابع مورد نظر به دست آورده است. این کد برای تمرین مورد انتظار استفاده کرده است و به دلیل اینکه تابع مورد نظر به دست آورده است. این کد برای تمرین مورد انتظار استفاده کرده است و به دلیل اینکه تابع مورد نظر به دست آورده است. این کد برای تمرین مورد انتظار استفاده کرده است و به دلیل اینکه تابع مورد نظر به دست آورده است. این کد برای تمرین مورد انتظار استفاده کرده است و به دلیل اینکه تابع مورد نظر به دست آورده است. این کد برای تمرین مورد انتظار استفاده کرده است و به دلیل اینکه تابع مورد نظر به دست آورده است. این کد برای تمرین مورد انتظار استفاده کرده است و به دلیل اینک'"
+      },
+      "latency_ms": 18511.28,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0176",
+      "score": 0.3,
+      "passed": false,
+      "response": "```python\nfrom typing import List\n\ndef second_largest(values: List[int]) -> int | None:\n    \"\"\"دومین عدد بزرگِ متمایز لیست را برمی‌گرداند؛ اگر وجود نداشت None برمی‌گرداند.\"\"\"\n    if not values:\n        return None\n\n    # از لیست وارد کنیم\n    max1 = max(values[0], values[1])\n    max2 = None\n\n    # از لیست وارد کنیم\n    for value in values[2:]:\n        if value > max1:\n            max2 = max1\n            max1 = value\n        elif value > max2:\n            max2 = value\n\n    return max2 if max2 is not None else max1\n```",
+      "expected": "def second_largest(values: list[int]) -> int | None:\n    distinct = sorted(set(values), reverse=True)\n    if len(distinct) < 2:\n        return None\n    return distinct[1]",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "دستور تمرینی که از هیچ توابع داخلی ممنوع است"
+      },
+      "latency_ms": 6939.01,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0178",
+      "score": 0.3,
+      "passed": false,
+      "response": "```python\nfrom typing import List\n\ndef second_largest(values: List[int]) -> int | None:\n    \"\"\"دومین عدد بزرگِ متمایز لیست را برمی‌گرداند؛ اگر وجود نداشت None برمی‌گرداند.\"\"\"\n    if not values:\n        return None\n\n    # از لیست ورودی برای داده‌گذاری\n    max1, max2 = values[0], values[0]\n    for value in values[1:]:\n        if value > max1:\n            max2, max1 = max1, value\n        elif value > max2:\n            max2 = value\n\n    return max2 if max2 != values[0] else None\n```",
+      "expected": "def second_largest(values: list[int]) -> int | None:\n    distinct = sorted(set(values), reverse=True)\n    if len(distinct) < 2:\n        return None\n    return distinct[1]",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "دستور ایجاد کامنت‌ها و امضای تابع در کامنت‌ها معتبر است. این کامنت‌ها می‌توانند با استفاده از هیچ توابع داخلی ممنوع‌اید. اگر کد می‌تواند یک تست را رد کردن یا امضا کردن باشد، امتیاز 0.3 یا کمتر بده. کد را اجرا نمی‌کنی؛ فقط با تحلیل دقیق داوری کن."
+      },
+      "latency_ms": 9824.65,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0181",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\nfrom typing import List\n\ndef second_largest(values: List[int]) -> int | None:\n    \"\"\"دومین عدد بزرگِ متمایز لیست را برمی‌گرداند؛ اگر وجود نداشت None برمی‌گرداند.\"\"\"\n    if not values:\n        return None\n\n    # از لیست ورودی برای دسترسی به داده‌های خود\n    max1, max2 = values[0], float('-inf')\n    for value in values[1:]:\n        if value > max1:\n            max2, max1 = max1, value\n        elif value > max2:\n            max2 = value\n\n    return max2 if max2 != float('-inf') else None\n```",
+      "expected": "def second_largest(values: list[int]) -> int | None:\n    distinct = sorted(set(values), reverse=True)\n    if len(distinct) < 2:\n        return None\n    return distinct[1]",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: '```json\\n{\"score\": 0.3, \"rationale\": \"دسترسی به داده\\u200cهای خود را از لیست ورودی برای دسترسی به داده\\u200cهای خود ایجاد کرده و از لیست ورودی برای دسترسی به داده\\u200cهای خود ایجاد کرده است. این دسترسی به داده\\u200cهای خود به عنوان یک میزان از دسترسی به داده\\u200cهای خود است. این دسترسی به داده\\u200cهای خود به عنوان یک میزان از دسترسی به داده\\u200cهای خود است. این دسترسی به داده\\u200cهای خود به عنوان یک میزان از دسترسی به داده\\u200cهای خود است. این دسترسی به داده\\u200cهای خود به عنوان یک میزان از دسترسی به داده\\u200cهای خود است. این دسترسی به داده\\u200cهای خود به عنوان یک میزان از دسترسی به داده\\u200cهای خود است. این دسترسی به داده\\u200cهای خود به عنوان یک میزان از دسترسی به داده\\u200cهای خود است. این دسترسی به داده\\u200cهای خود به عنوان یک میزان از دسترسی به داده\\u200cهای خود است. این دسترسی به داده\\u200cهای خود به عنوان یک میزان از دسترسی به داده\\u200cهای خود است. این دسترسی به داده\\u200cهای خود به عنوان یک میزان از دسترسی به داده\\u200cهای خود است. این دسترسی به داده\\u200cهای خود به عنوان یک میزان از دسترسی به داده\\u200cهای خود است. این دسترسی به د'"
+      },
+      "latency_ms": 19331.62,
+      "cached": false
+    }
+  ]
+}

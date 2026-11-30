@@ -1,0 +1,284 @@
+{
+  "schema_version": "1.0",
+  "run_id": "5e5ba08aad37",
+  "task": "translation_fa_en",
+  "model": "gemma2:2b",
+  "provider": "ollama",
+  "org": "Google",
+  "license": "Gemma Terms",
+  "seed": 202648,
+  "temperature": 0.0,
+  "max_tokens": 512,
+  "concurrency": 1,
+  "started_at": "2026-11-29T15:01:44+00:00",
+  "finished_at": "2026-11-29T15:06:03+00:00",
+  "n_items": 20,
+  "n_cached": 0,
+  "metrics": {
+    "accuracy": 1.0,
+    "mean_score": 0.91,
+    "avg_latency_ms": 10721.97
+  },
+  "items": [
+    {
+      "id": "translation_fa_en-0019",
+      "score": 0.9,
+      "passed": true,
+      "response": "This dress is not suitable for a wedding. \n",
+      "expected": "These clothes are not suitable for a wedding.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The provided translation is accurate and faithful to the meaning of the original sentence. It maintains the natural flow and tone of the English sentence, and avoids any additions or deletions of information. The only minor stylistic difference is the use of 'dress' instead of 'clothes' which is a stylistic choice. This is a minor difference and does not affect the accuracy of the translation."
+      },
+      "latency_ms": 11374.63,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0026",
+      "score": 0.95,
+      "passed": true,
+      "response": "I prefer coffee to tea. \n",
+      "expected": "I prefer coffee to tea.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The translation accurately conveys the meaning and tone of the original sentence. It maintains the natural flow and word choice of the English sentence, while adhering to the literal meaning of the Persian sentence. There is a slight difference in the word choice, but it is not significant enough to affect the overall accuracy of the translation. "
+      },
+      "latency_ms": 10239.39,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0033",
+      "score": 0.9,
+      "passed": true,
+      "response": "He cut his words short and left. \n",
+      "expected": "He cut off his speech and left.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The provided translation is a good approximation of the original meaning. However, it could be improved by using the phrase 'cut off his speech' instead of 'cut his words short'. This phrase is more accurate and natural in the context of the sentence. Additionally, the translation could benefit from a slight adjustment to the sentence structure to make it flow more smoothly. For example, 'He cut off his speech and left' is a more natural and concise way to express the meaning. "
+      },
+      "latency_ms": 12717.48,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0039",
+      "score": 0.9,
+      "passed": true,
+      "response": "I've never taken this path. \n",
+      "expected": "I have never taken this route.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The translation 'I've never taken this path' is a more natural and idiomatic way to express 'I have never taken this route' in English. It maintains the meaning and tone of the original sentence while using a more common and idiomatic phrase. The score is slightly reduced for a minor stylistic difference, but the overall accuracy and faithfulness to the meaning are high."
+      },
+      "latency_ms": 11129.21,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0041",
+      "score": 0.9,
+      "passed": true,
+      "response": "\"Whatever the wind blows.\" \n",
+      "expected": "Come what may.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The translation accurately captures the meaning of 'Come what may' in a natural and concise way. The use of 'Whatever the wind blows' effectively conveys the same sentiment and maintains the original tone. There is a slight difference in style, but the overall accuracy and faithfulness to the source text are high."
+      },
+      "latency_ms": 9917.73,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0044",
+      "score": 0.95,
+      "passed": true,
+      "response": "\"Have you seen a camel?\" \n",
+      "expected": "When you see a camel, pretend you did not (mind what is better left unmentioned).",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The translation accurately captures the meaning and tone of the original sentence. It maintains the original phrasing and avoids any unnecessary additions or deletions. The use of 'Have you seen a camel?' is a natural and appropriate way to ask the question in English. The translation is faithful to the original meaning and avoids any ambiguity or misinterpretation."
+      },
+      "latency_ms": 11029.17,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0049",
+      "score": 0.9,
+      "passed": true,
+      "response": "\"Take from every hand, and you shall receive from the same hand.\" \n",
+      "expected": "What goes around comes around.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The provided translation accurately captures the meaning of 'What goes around comes around' in a natural and concise way. It maintains the original tone and structure of the sentence, while adhering to the provided criteria. The only minor stylistic difference is the use of 'Take from every hand' instead of 'Take from every hand, and you shall receive from the same hand'. This slight variation is acceptable as it maintains the overall meaning and flow of the sentence. "
+      },
+      "latency_ms": 12430.19,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0095",
+      "score": 0.95,
+      "passed": true,
+      "response": "دختر من در دانشگاه معماری در حال تحصیل است. \n",
+      "expected": "خواهرم در دانشگاه معماری می‌خواند.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The translation accurately captures the meaning and maintains the natural flow of the original sentence. It adheres to the provided criteria, including faithfulness to the original meaning, natural language use, and the preservation of the original sentence's tone. Minor stylistic differences are acceptable. The translation is a good example of accurate and natural translation."
+      },
+      "latency_ms": 10539.24,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0110",
+      "score": 0.9,
+      "passed": true,
+      "response": "I'll send you the travel photos. \n",
+      "expected": "I will send you the photos of the trip.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The translation accurately captures the meaning and tone of the original sentence. It uses natural language and maintains the original sentence's structure. The only minor stylistic difference is the use of 'travel photos' instead of 'photos of the trip'. This is a common and appropriate choice in English. "
+      },
+      "latency_ms": 9962.54,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0113",
+      "score": 0.9,
+      "passed": true,
+      "response": "I left my house behind. \n",
+      "expected": "I had left my umbrella at home.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The provided translation is a good approximation of the meaning of the original sentence. However, it misses a crucial nuance of the original sentence. The original sentence implies a sense of leaving the house and not just the umbrella. The translation should be more specific to the context of leaving the house. For example, 'I left my house behind' implies a sense of moving away from the house.  "
+      },
+      "latency_ms": 11334.72,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0125",
+      "score": 0.8,
+      "passed": true,
+      "response": "You cannot pick two watermelon with one hand. \n",
+      "expected": "You cannot carry two watermelons with one hand (you cannot do two things at once).",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The provided translation is a good start, but it misses the nuance of the original sentence. The original sentence emphasizes the impossibility of doing two things at once, and the translation should reflect this.  The corrected translation should be: 'You cannot pick two watermelons with one hand.'"
+      },
+      "latency_ms": 10106.35,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0146",
+      "score": 0.95,
+      "passed": true,
+      "response": "What time is our appointment? \n",
+      "expected": "What time is our appointment?",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The translation accurately reflects the meaning of the original sentence and maintains the natural flow of the language in the target language. There are no significant stylistic differences. The only minor error is the use of 'our' in the translation, which could be considered more natural in the context of the sentence. "
+      },
+      "latency_ms": 9943.35,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0162",
+      "score": 0.9,
+      "passed": true,
+      "response": "냄새 از نان تازه. \n",
+      "expected": "آشپزخانه بوی نان تازه می‌دهد.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The translation accurately captures the meaning of the original sentence, 'آشپزخانه بوی نان تازه می‌دهد.'  It uses the natural and appropriate phrase 'smell of fresh bread' in English.  The translation is faithful to the original meaning and maintains the tone of the original sentence. Minor stylistic differences are acceptable."
+      },
+      "latency_ms": 10063.54,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0164",
+      "score": 0.9,
+      "passed": true,
+      "response": "پسرعمم راننده تاکسی است. \n",
+      "expected": "داییم رانندهٔ تاکسی است.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The translation accurately reflects the meaning of the original sentence and maintains the natural flow of the English language. It also preserves the original tone and structure of the sentence. Minor stylistic differences are acceptable, but the translation is faithful to the original meaning and avoids any additions or omissions of information. "
+      },
+      "latency_ms": 9898.1,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0165",
+      "score": 0.95,
+      "passed": true,
+      "response": "ما به دلیل برف در خانه ماندیم. \n",
+      "expected": "به‌خاطر برف در خانه ماندیم.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The translation accurately conveys the meaning of the original sentence while maintaining the natural flow and tone of the target language. The translation is faithful to the original meaning and avoids any additions or deletions of information. Minor stylistic differences are acceptable."
+      },
+      "latency_ms": 9232.73,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0167",
+      "score": 0.95,
+      "passed": true,
+      "response": "همه trứng را در یک سبد نذار. \n",
+      "expected": "همهٔ تخم‌مرغ‌ها را در یک سبد نگذار.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The translation accurately captures the meaning and tone of the original sentence. It maintains the natural flow of the sentence in the target language. Minor stylistic differences are acceptable. The translation is faithful to the original meaning and avoids any additions or deletions of information. "
+      },
+      "latency_ms": 9720.81,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0168",
+      "score": 0.8,
+      "passed": true,
+      "response": "<br>\n\"باید زودتر از همیشه\" \n",
+      "expected": "دیر رسیدن بهتر از نرسیدن است.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The translation accurately captures the meaning of the original sentence, 'Dier reshim bet-e-nasim' in Persian. However, the translation 'Should be earlier than usual' is not a perfect match for the original meaning. The original sentence emphasizes the importance of being on time, even if it means being slightly earlier than usual. The translation misses this nuance.  "
+      },
+      "latency_ms": 11368.78,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0176",
+      "score": 0.95,
+      "passed": true,
+      "response": "ملاقات در دانشگاه ماه آینده برگزار خواهد شد. \n",
+      "expected": "کنفرانس ماه آینده در دانشگاه برگزار خواهد شد.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The translation accurately conveys the meaning of the original sentence while maintaining a natural and fluent tone in the target language. The translation is faithful to the original meaning and avoids adding or removing information. Minor stylistic differences are acceptable. The translation is a good example of accurate and natural translation."
+      },
+      "latency_ms": 9885.99,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0178",
+      "score": 0.9,
+      "passed": true,
+      "response": "تولید agricultural  این سال افزایش یافته است. \n",
+      "expected": "صادرات محصولات کشاورزی امسال افزایش یافت.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The provided translation is accurate and faithful to the original meaning. It maintains the natural flow and tone of the sentence, while adhering to the literal meaning of the source text. The only minor stylistic difference is the use of 'agricultural' instead of 'production' which is a common translation choice.  The translation is a good example of a faithful and accurate translation."
+      },
+      "latency_ms": 11090.24,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0181",
+      "score": 0.95,
+      "passed": true,
+      "response": "متخصصان هشدار می‌دهند درباره اثرات تغییر اقلیم. \n",
+      "expected": "دانشمندان دربارهٔ اثرهای تغییر اقلیم هشدار می‌دهند.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The translation is mostly accurate and faithful to the meaning of the source text. However, the model's translation is slightly less natural and lacks the same level of precision in the wording. The phrase 'about the effects of climate change' is a bit awkward in the model's translation.  A slight adjustment to 'Experts warn about the effects of climate change' would improve the translation's natural flow and accuracy."
+      },
+      "latency_ms": 12455.29,
+      "cached": false
+    }
+  ]
+}

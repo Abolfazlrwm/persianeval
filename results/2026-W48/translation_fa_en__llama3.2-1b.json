@@ -1,0 +1,284 @@
+{
+  "schema_version": "1.0",
+  "run_id": "000cfa202d46",
+  "task": "translation_fa_en",
+  "model": "llama3.2:1b",
+  "provider": "ollama",
+  "org": "Meta",
+  "license": "Llama 3.2 Community",
+  "seed": 202648,
+  "temperature": 0.0,
+  "max_tokens": 512,
+  "concurrency": 1,
+  "started_at": "2026-11-29T14:56:44+00:00",
+  "finished_at": "2026-11-29T14:57:27+00:00",
+  "n_items": 20,
+  "n_cached": 0,
+  "metrics": {
+    "accuracy": 0.0,
+    "mean_score": 0.0,
+    "avg_latency_ms": 1483.05
+  },
+  "items": [
+    {
+      "id": "translation_fa_en-0019",
+      "score": 0.0,
+      "passed": false,
+      "response": "\"It's not suitable for a wedding dress.\"",
+      "expected": "These clothes are not suitable for a wedding.",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم.'"
+      },
+      "latency_ms": 1436.71,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0026",
+      "score": 0.0,
+      "passed": false,
+      "response": "\"I prefer coffee to tea.\"",
+      "expected": "I prefer coffee to tea.",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم.'"
+      },
+      "latency_ms": 1263.06,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0033",
+      "score": 0.0,
+      "passed": false,
+      "response": "\"He cut off his letter and went away.\"",
+      "expected": "He cut off his speech and left.",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور نیستم. من یک AI هستم.'"
+      },
+      "latency_ms": 1480.64,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0039",
+      "score": 0.0,
+      "passed": false,
+      "response": "\"I never took this path.\"",
+      "expected": "I have never taken this route.",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم.'"
+      },
+      "latency_ms": 1168.25,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0041",
+      "score": 0.0,
+      "passed": false,
+      "response": "\"Every day is a new day.\"",
+      "expected": "Come what may.",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم.'"
+      },
+      "latency_ms": 1159.65,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0044",
+      "score": 0.0,
+      "passed": false,
+      "response": "\"Did you see him, didn't you?\"",
+      "expected": "When you see a camel, pretend you did not (mind what is better left unmentioned).",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم.'"
+      },
+      "latency_ms": 1302.68,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0049",
+      "score": 0.0,
+      "passed": false,
+      "response": "\"Take it from whoever gave it.\"",
+      "expected": "What goes around comes around.",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم. من یک AI هستم که برای ترجمه و تفسیر متن می\\u200cپردازم.'"
+      },
+      "latency_ms": 1943.82,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0095",
+      "score": 0.0,
+      "passed": false,
+      "response": "سISTERم در دانشگاه estudات معماری را می‌خواهد.",
+      "expected": "خواهرم در دانشگاه معماری می‌خواند.",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم.'"
+      },
+      "latency_ms": 1301.92,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0110",
+      "score": 0.0,
+      "passed": false,
+      "response": "\"Photos of your trip are for you.\"",
+      "expected": "I will send you the photos of the trip.",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم.'"
+      },
+      "latency_ms": 1300.41,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0113",
+      "score": 0.0,
+      "passed": false,
+      "response": "\"I had put the cat in the house.\"",
+      "expected": "I had left my umbrella at home.",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم.'"
+      },
+      "latency_ms": 1301.47,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0125",
+      "score": 0.0,
+      "passed": false,
+      "response": "\"You cannot grasp with one hand two hens.\"",
+      "expected": "You cannot carry two watermelons with one hand (you cannot do two things at once).",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم.'"
+      },
+      "latency_ms": 1293.4,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0146",
+      "score": 0.0,
+      "passed": false,
+      "response": "\"Are you available at this time?\"",
+      "expected": "What time is our appointment?",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم.'"
+      },
+      "latency_ms": 1173.36,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0162",
+      "score": 0.0,
+      "passed": false,
+      "response": "\"کITCHن به aroma بهار بREAD می‌زند.\"",
+      "expected": "آشپزخانه بوی نان تازه می‌دهد.",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم. من یک AI هستم که برای ترجمه و تفسیر متن می\\u200cشود.'"
+      },
+      "latency_ms": 1963.51,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0164",
+      "score": 0.0,
+      "passed": false,
+      "response": "\"مردم‌م به عنوان یک راننده تاکسی کار می‌کنند.\"",
+      "expected": "داییم رانندهٔ تاکسی است.",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم. من یک AI هستم که برای ترجمه و تفسیر متن می\\u200cشود.'"
+      },
+      "latency_ms": 1965.76,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0165",
+      "score": 0.0,
+      "passed": false,
+      "response": "مانند این جمله: \"مانند آن‌که در آن‌که به خانه می‌رویم، به reason این است.\"",
+      "expected": "به‌خاطر برف در خانه ماندیم.",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم. من یک AI هستم که برای ترجمه و تفسیر متن می\\u200cپردازم.'"
+      },
+      "latency_ms": 2091.34,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0167",
+      "score": 0.0,
+      "passed": false,
+      "response": "\" nenekte همه چیças را در یک کesta قرار ندهید.\"",
+      "expected": "همهٔ تخم‌مرغ‌ها را در یک سبد نگذار.",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم.'"
+      },
+      "latency_ms": 1303.87,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0168",
+      "score": 0.0,
+      "passed": false,
+      "response": "\"بیشتر از ناخوشایندی.\"",
+      "expected": "دیر رسیدن بهتر از نرسیدن است.",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم.'"
+      },
+      "latency_ms": 1304.05,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0176",
+      "score": 0.0,
+      "passed": false,
+      "response": "این کنفرانس در دانشگاه अगलین ماه برگزار می‌شود.",
+      "expected": "کنفرانس ماه آینده در دانشگاه برگزار خواهد شد.",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور بی\\u200cطرف و داورExact هستم.'"
+      },
+      "latency_ms": 1571.5,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0178",
+      "score": 0.0,
+      "passed": false,
+      "response": "تولیدات کشاورزی در سال این سال افزایش یافت.",
+      "expected": "صادرات محصولات کشاورزی امسال افزایش یافت.",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم.'"
+      },
+      "latency_ms": 1316.5,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0181",
+      "score": 0.0,
+      "passed": false,
+      "response": "\"پیشرانان علوم به علل ناشی از تغییرات آب و هوا در حال حاضر هشدار می‌دهند.\"",
+      "expected": "دانشمندان دربارهٔ اثرهای تغییر اقلیم هشدار می‌دهند.",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم. من یک AI هستم که برای ترجمه و تفسیر متن می\\u200cشود.'"
+      },
+      "latency_ms": 2019.14,
+      "cached": false
+    }
+  ]
+}

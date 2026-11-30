@@ -1,0 +1,304 @@
+{
+  "schema_version": "1.0",
+  "run_id": "3e2a6ba5230e",
+  "task": "reading_comprehension",
+  "model": "qwen2.5:0.5b-instruct",
+  "provider": "ollama",
+  "org": "Qwen",
+  "license": "Apache-2.0",
+  "seed": 202648,
+  "temperature": 0.0,
+  "max_tokens": 512,
+  "concurrency": 1,
+  "started_at": "2026-11-29T14:55:40+00:00",
+  "finished_at": "2026-11-29T14:56:12+00:00",
+  "n_items": 20,
+  "n_cached": 0,
+  "metrics": {
+    "accuracy": 0.6,
+    "mean_score": 0.7216,
+    "avg_latency_ms": 0.1
+  },
+  "items": [
+    {
+      "id": "reading_comprehension-0053",
+      "score": 0.0426,
+      "passed": false,
+      "response": "اینگاه دماوند به دانش‌های مختلف بسته شده است.",
+      "expected": "ضحاک",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.0426,
+        "contained": false
+      },
+      "latency_ms": 0.14,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0072",
+      "score": 1.0,
+      "passed": true,
+      "response": "بوخارا",
+      "expected": "بوخارا",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.07,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0091",
+      "score": 1.0,
+      "passed": true,
+      "response": "بازار تهران",
+      "expected": "بازار تهران",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.07,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0103",
+      "score": 1.0,
+      "passed": true,
+      "response": "پرندگان مهاجر",
+      "expected": "پرندگان مهاجر",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.07,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0111",
+      "score": 1.0,
+      "passed": true,
+      "response": "۱۳۷۸",
+      "expected": "۱۳۷۸",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.06,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0114",
+      "score": 0.48,
+      "passed": false,
+      "response": "تهرانی شبکهٔ متروی تهران دیگری است.",
+      "expected": "شبکهٔ اتوبوس تندرو",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.48,
+        "contained": false
+      },
+      "latency_ms": 0.13,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0131",
+      "score": 1.0,
+      "passed": true,
+      "response": "کاشی‌کاری از هنرهای اصیل است که در آرایه‌سازی مساجد و کاخ‌ها به کار می‌رفت. هنرمندان با دو روش معرق و معقلی کاشی‌ها تزیین می‌کنند.",
+      "expected": "معرق و معقلی",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.1791,
+        "contained": true
+      },
+      "latency_ms": 0.13,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0243",
+      "score": 1.0,
+      "passed": true,
+      "response": "شمس تبریزی.",
+      "expected": "شمس تبریزی",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.12,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0282",
+      "score": 0.3158,
+      "passed": false,
+      "response": "گیاهان",
+      "expected": "پرندگان مهاجر",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.3158,
+        "contained": false
+      },
+      "latency_ms": 0.07,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0291",
+      "score": 1.0,
+      "passed": true,
+      "response": "جنگل‌های هیرکانی در جنوب دریای خزر و بر دامنه‌های البرز گسترده‌اند.",
+      "expected": "دریای خزر",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.25,
+        "contained": true
+      },
+      "latency_ms": 0.13,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0321",
+      "score": 0.2,
+      "passed": false,
+      "response": "شوش",
+      "expected": "خوزستان",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.2,
+        "contained": false
+      },
+      "latency_ms": 0.07,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0372",
+      "score": 0.8696,
+      "passed": true,
+      "response": "گودال عمیق و سایه‌دار",
+      "expected": "گودال عمیق و سایه‌دار یخچال",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.8696,
+        "contained": false
+      },
+      "latency_ms": 0.09,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0412",
+      "score": 1.0,
+      "passed": true,
+      "response": "گل رس را روی چرخ سفالگری به شکل چرخ‌های گل رس است.",
+      "expected": "چرخ سفالگری",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.3729,
+        "contained": true
+      },
+      "latency_ms": 0.09,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0414",
+      "score": 0.5333,
+      "passed": false,
+      "response": "لیبی و لایپی.",
+      "expected": "فیروزه‌ای و لاجوردی",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.5333,
+        "contained": false
+      },
+      "latency_ms": 0.1,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0421",
+      "score": 1.0,
+      "passed": true,
+      "response": "چوبی سنتی",
+      "expected": "چوب",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.5,
+        "contained": true
+      },
+      "latency_ms": 0.06,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0423",
+      "score": 0.2581,
+      "passed": false,
+      "response": "دیرباز بار و مسافر",
+      "expected": "نجاتران بندری",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.2581,
+        "contained": false
+      },
+      "latency_ms": 0.1,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0424",
+      "score": 0.5,
+      "passed": false,
+      "response": "يونسکو",
+      "expected": "میراث جهانی یونسکو",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.5,
+        "contained": false
+      },
+      "latency_ms": 0.07,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0444",
+      "score": 0.2326,
+      "passed": false,
+      "response": "مرشد ورزشکاران را همراهی می‌کند با استفاده از میل و کباده تمرین.",
+      "expected": "با زدن ضرب و خواندن سرود",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.2326,
+        "contained": false
+      },
+      "latency_ms": 0.19,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0452",
+      "score": 1.0,
+      "passed": true,
+      "response": "چند بار به جام جهانی راه یافته است.",
+      "expected": "جام جهانی",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.4186,
+        "contained": true
+      },
+      "latency_ms": 0.08,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0461",
+      "score": 1.0,
+      "passed": true,
+      "response": "گوشت کبابی و برنج سفید",
+      "expected": "گوشت کبابی و برنج سفید",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.08,
+      "cached": false
+    }
+  ]
+}

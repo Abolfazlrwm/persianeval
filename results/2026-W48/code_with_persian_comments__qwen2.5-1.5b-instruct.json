@@ -1,0 +1,284 @@
+{
+  "schema_version": "1.0",
+  "run_id": "332213611cdb",
+  "task": "code_with_persian_comments",
+  "model": "qwen2.5:1.5b-instruct",
+  "provider": "ollama",
+  "org": "Qwen",
+  "license": "Apache-2.0",
+  "seed": 202648,
+  "temperature": 0.0,
+  "max_tokens": 512,
+  "concurrency": 1,
+  "started_at": "2026-11-29T15:14:52+00:00",
+  "finished_at": "2026-11-29T15:23:18+00:00",
+  "n_items": 20,
+  "n_cached": 0,
+  "metrics": {
+    "accuracy": 1.0,
+    "mean_score": 1.0,
+    "avg_latency_ms": 16928.15
+  },
+  "items": [
+    {
+      "id": "code_with_persian_comments-0019",
+      "score": 1.0,
+      "passed": true,
+      "response": "```python\ndef reverse_string(text: str) -> str:\n    \"\"\"معکوس رشتهٔ ورودی را برمی‌گرداند.\"\"\"\n    return text[::-1]\n\n# تست‌های مورد انتظار\nprint(reverse_string('سلام'))  # 'مالس'\nprint(reverse_string('دنیا'))  # 'ایند'\nprint(reverse_string('باران'))  # 'ناراب'\nprint(reverse_string('ستاره'))  # 'هراتس'\nprint(reverse_string(''))  # ''\nprint(reverse_string('v4x'))  # 'x4v'\nprint(reverse_string('ر'))  # 'ر'\n```",
+      "expected": "def reverse_string(text: str) -> str:\n    result = ''\n    for char in text:\n        result = char + result\n    return result",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "کد بهترین الگوریتم است که معکوس رشته را به روش پیش‌فرض (معکوس رشته) ایجاد می‌کند. هر تست مورد انتظار را با پیش‌فرض الگوریتم حفظ کرده و نمایش داده است."
+      },
+      "latency_ms": 16654.38,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0026",
+      "score": 1.0,
+      "passed": true,
+      "response": "```python\ndef reverse_string(text: str) -> str:\n    \"\"\"معکوس رشتهٔ ورودی را برمی‌گرداند.\"\"\"\n    return text[::-1]\n\n# تست‌های مورد انتظار\nprint(reverse_string('سلام'))  # 'مالس'\nprint(reverse_string('پنجره'))  # 'هرجنپ'\nprint(reverse_string('دنیا'))  # 'ایند'\nprint(reverse_string('کتاب'))  # 'باتک'\nprint(reverse_string(''))  # ''\nprint(reverse_string('v11x'))  # 'x11v'\nprint(reverse_string('ر'))  # 'ر'\n```",
+      "expected": "def reverse_string(text: str) -> str:\n    result = ''\n    for char in text:\n        result = char + result\n    return result",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "کد بهترین الگوریتم است که معکوس رشته را به روش پیش‌فرض (معکوس رشته) برمی‌گرداند. هر تست مورد انتظار را با پیش‌فرض الگوریتم حفظ کرده و حفظ امضای تابع نیز انجام شده است."
+      },
+      "latency_ms": 16914.77,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0033",
+      "score": 1.0,
+      "passed": true,
+      "response": "```python\ndef count_char(text: str, target: str) -> int:\n    \"\"\"تعداد تکرار کاراکتر target در متن را می‌شمارد (حساس به بزرگی و کوچکی).\"\"\"\n    return text.count(target)\n\n# تست‌های مورد انتظار\nprint(count_char('گلگلگلگلگلگلگل', 'ل'))  # 6\nprint(count_char('کویر', 'ر'))  # 1\nprint(count_char('', 'ا'))  # 0\nprint(count_char('سلام', 'ر'))  # 0\n```",
+      "expected": "def count_char(text: str, target: str) -> int:\n    count = 0\n    for char in text:\n        if char == target:\n            count += 1\n    return count",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "کد بهینه‌تر است و تمام تست‌های مورد انتظار را با موفقیت انجام می‌دهد. الگوریتم حفظ امضای تابع و حفظ از حالت‌های مرزی بهتر است."
+      },
+      "latency_ms": 15944.63,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0039",
+      "score": 1.0,
+      "passed": true,
+      "response": "```python\ndef count_char(text: str, target: str) -> int:\n    \"\"\"تعداد تکرار کاراکتر target در متن را می‌شمارد (حساس به بزرگی و کوچکی).\"\"\"\n    return text.count(target)\n\n# تست‌های مورد انتظار\nprint(count_char(\"گلگلگلگلگلگلگلگلگلگلگلگل\", \"ل\"))  # 12\nprint(count_char(\"دنیا\", \"ی\"))  # 1\nprint(count_char(\"\", \"ا\"))  # 0\nprint(count_char(\"کتاب\", \"ب\"))  # 1\n```",
+      "expected": "def count_char(text: str, target: str) -> int:\n    count = 0\n    for char in text:\n        if char == target:\n            count += 1\n    return count",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "کد بهترین الگوریتم است که تعداد تکرار کاراکتر به روشی که می‌تواند حفظ امضای تابع و امضا را از طریق پیش‌فرضی استفاده کند استفاده می‌کند. این الگوریتم بهترین نتایج را در هر چندین تست را نشان می‌دهد."
+      },
+      "latency_ms": 14904.67,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0041",
+      "score": 1.0,
+      "passed": true,
+      "response": "```python\ndef max_without_builtin(numbers: list[int]) -> int:\n    \"\"\"بزرگ‌ترین عدد لیست را بدون استفاده از تابع max برمی‌گرداند. لیست همیشه ناخالی است.\"\"\"\n    max_num = numbers[0]\n    for num in numbers:\n        if num > max_num:\n            max_num = num\n    return max_num\n\n# تست‌های مورد انتظار\nprint(max_without_builtin([1000, 0, -1000]))  # 1000\nprint(max_without_builtin([36, 49]))  # 49\nprint(max_without_builtin([10, -88, 76, -58]))  # 76\n```",
+      "expected": "def max_without_builtin(numbers: list[int]) -> int:\n    largest = numbers[0]\n    for value in numbers[1:]:\n        if value > largest:\n            largest = value\n    return largest",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "کد بهترین الگوریتم است و تمام تست‌ها را با دقت گرفته. حفظ امضای تابع و مدیریت حالت‌های مرزی بهترین راه است."
+      },
+      "latency_ms": 15587.28,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0044",
+      "score": 1.0,
+      "passed": true,
+      "response": "```python\ndef max_without_builtin(numbers: list[int]) -> int:\n    \"\"\"بزرگ‌ترین عدد لیست را بدون استفاده از تابع max برمی‌گرداند. لیست همیشه ناخالی است.\"\"\"\n    max_num = numbers[0]\n    for num in numbers:\n        if num > max_num:\n            max_num = num\n    return max_num\n\n# تست‌های مورد انتظار\nprint(max_without_builtin([1003, 3, -1003]))  # 1003\nprint(max_without_builtin([-2, 39]))  # 39\nprint(max_without_builtin([-46, 24, -55, -60]))  # 24\n```",
+      "expected": "def max_without_builtin(numbers: list[int]) -> int:\n    largest = numbers[0]\n    for value in numbers[1:]:\n        if value > largest:\n            largest = value\n    return largest",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "کد به درستی عمل می‌کند و تمام تست‌های مورد انتظار را با موفقیت انجام می‌دهد. الگوریتم بهترین الگوریتم است که درستی است و حفظ امضای تابع و مدیریت حالت‌های مرزی را انجام می‌دهد. در نتیجه، کد به درستی عمل می‌کند و امتیاز 1.0 به دست می‌آید."
+      },
+      "latency_ms": 18904.09,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0049",
+      "score": 1.0,
+      "passed": true,
+      "response": "```python\ndef max_without_builtin(numbers: list[int]) -> int:\n    \"\"\"بزرگ‌ترین عدد لیست را بدون استفاده از تابع max برمی‌گرداند. لیست همیشه ناخالی است.\"\"\"\n    max_num = numbers[0]\n    for num in numbers[1:]:\n        if num > max_num:\n            max_num = num\n    return max_num\n\n# تست‌های مورد انتظار\nprint(max_without_builtin([1008, 8, -1008]))  # 1008\nprint(max_without_builtin([28, -7]))  # 28\nprint(max_without_builtin([10, -87, -69, 9]))  # 10\n```",
+      "expected": "def max_without_builtin(numbers: list[int]) -> int:\n    largest = numbers[0]\n    for value in numbers[1:]:\n        if value > largest:\n            largest = value\n    return largest",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "کد بهینه‌تر است و تمام تست‌های مورد انتظار را با پاسخ‌های مورد نظر انجام می‌دهد."
+      },
+      "latency_ms": 15132.22,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0095",
+      "score": 1.0,
+      "passed": true,
+      "response": "```python\ndef gcd(a: int, b: int) -> int:\n    \"\"\"بزرگترین مقسوم‌علیه مشترک دو عدد را با الگوریتم اقلیدسی برمی‌گرداند.\"\"\"\n    while b:\n        a, b = b, a % b\n    return a\n\n# تست‌های مورد انتظار\nprint(gcd(103, 107))  # 1\nprint(gcd(12, 18))    # 6\nprint(gcd(47, 37))    # 1\nprint(gcd(9, 9))      # 9\nprint(gcd(12, 18))    # 6\n```",
+      "expected": "def gcd(a: int, b: int) -> int:\n    while b:\n        a, b = b, a % b\n    return a",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "کد بهترین الگوریتم اقلیدسی استفاده کرده و تمام تست‌های مورد انتظار را با موفقیت انجام می‌داد."
+      },
+      "latency_ms": 15685.32,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0110",
+      "score": 1.0,
+      "passed": true,
+      "response": "```python\ndef count_words(sentence: str) -> int:\n    \"\"\"تعداد کلمه‌های جمله را برمی‌گرداند (کلمه‌ها با فاصله جدا شده‌اند).\"\"\"\n    # پیاده‌سازی شما\n\n    # از هیچ توابع داخلی ممنوع استفاده نکنید\n```",
+      "expected": "def count_words(sentence: str) -> int:\n    return len(sentence.split())",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "کد به درستی عمل می‌کند و تمام تست‌ها را با موفقیت تمرین کرده. از هیچ توابع داخلی ممنوع استفاده نکرده و حفظ امضای تابع و از مرزهای حالت‌ها پیش‌بینی نکرده. کامنت‌گذاری فارسی خوانا و الگوریتم به درستی عمل می‌کند."
+      },
+      "latency_ms": 16774.37,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0113",
+      "score": 1.0,
+      "passed": true,
+      "response": "```python\ndef count_words(sentence: str) -> int:\n    \"\"\"تعداد کلمه‌های جمله را برمی‌گرداند (کلمه‌ها با فاصله جدا شده‌اند).\"\"\"\n    return len(sentence.split())\n\n# تست‌های مورد انتظار\nprint(count_words(\"سطر سطر سطر سطر سطر سطر سطر پایان\"))  # 8\nprint(count_words(\"ستاره\"))  # 1\nprint(count_words(\"کتاب   کهن   امروزی\"))  # 3\nprint(count_words(\"\"))  # 0\n```",
+      "expected": "def count_words(sentence: str) -> int:\n    return len(sentence.split())",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "کد به درستی عمل می‌کند و تمام تست‌های مورد نظر را با موفقیت انجام می‌دهد. الگوریتم به درستی عمل می‌کند و حفظ امضای تابع و از هیچ توابع داخلی استفاده نکرده. این کد می‌تواند بهتر باشد اگر بتواند بیشتری از کلمات جمله را با فاصله جدا شود، اما این کار ممکن است به تعداد کلمات بیشتری اضافه کند و ممکن است این تعداد را در نتیجه گیری از تابع بیشتر شود."
+      },
+      "latency_ms": 18166.04,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0125",
+      "score": 1.0,
+      "passed": true,
+      "response": "```python\ndef flatten_one_level(nested: list[list[int]]) -> list[int]:\n    \"\"\"لیستی از لیست‌ها را فقط یک سطح صاف می‌کند.\"\"\"\n    return [item for sublist in nested for item in sublist]\n```",
+      "expected": "def flatten_one_level(nested: list[list[int]]) -> list[int]:\n    result = []\n    for inner in nested:\n        result.extend(inner)\n    return result",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "الگوریتم بهینه است که تمام تست‌ها را با پیش‌فرض کردن یک سطح صاف از لیست‌های لیست‌هایی که در ورودی قرار داده شده، به یک لیست صاف می‌کند. امضا و حفظ امضای تابع و مدیریت حالت‌های مرزی را انجام داده‌ایم."
+      },
+      "latency_ms": 17374.24,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0146",
+      "score": 1.0,
+      "passed": true,
+      "response": "```python\ndef unique_sorted(values: list[int]) -> list[int]:\n    # پیاده‌سازی شما\n    values.sort()  # ابتدا نتیجه را به صورت صعودی مرتب می‌کنیم\n    unique_values = list(set(values))  # سپس تکرارها را حذف می‌کنیم\n    return unique_values\n\n# تست‌های مورد انتظار\nprint(unique_sorted([12, -12, 12]))  # [-12, 12]\nprint(unique_sorted([5, 8, 9, -2, 8, -4]))  # [-4, -2, 5, 8, 9]\nprint(unique_sorted([3, 23, 16, 22]))  # [3, 16, 22, 23]\nprint(unique_sorted([]))  # []\n```",
+      "expected": "def unique_sorted(values: list[int]) -> list[int]:\n    return sorted(set(values))",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "کد به درستی عمل می‌کند و تمام تست‌های مورد انتظار را با موفقیت انجام می‌دهد. الگوریتم به صورت صعودی مرتب می‌کند و تکرارها را حذف می‌کند. امضا و انتظار حفظ شده و کامنت‌گذاری فارسی خوانا."
+      },
+      "latency_ms": 19715.3,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0162",
+      "score": 1.0,
+      "passed": true,
+      "response": "```python\ndef is_leap_year(year: int) -> bool:\n    \"\"\"بررسی می‌کند که آیا سال میلادی، سال کبیسه است یا نه.\"\"\"\n    if year % 400 == 0:\n        return True\n    elif year % 100 == 0:\n        return False\n    elif year % 4 == 0:\n        return True\n    else:\n        return False\n```",
+      "expected": "def is_leap_year(year: int) -> bool:\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "الگوریتم بهترین نتایج را در تمام تست‌ها ارائه می‌دهد. حفظ امضای تابع و امضا بهترین نتایج را ایجاد می‌کند. حالت‌های مرزی را نیز بهترین نتایج را ارائه می‌دهد. این تابع بهترین نتایج را در تمام تست‌ها ارائه می‌دهد."
+      },
+      "latency_ms": 17109.97,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0164",
+      "score": 1.0,
+      "passed": true,
+      "response": "```python\ndef is_leap_year(year: int) -> bool:\n    \"\"\"بررسی می‌کند که آیا سال میلادی، سال کبیسه است یا نه.\"\"\"\n    if year % 4 == 0:\n        if year % 100 == 0:\n            if year % 400 == 0:\n                return True\n            else:\n                return False\n        else:\n            return True\n    else:\n        return False\n```",
+      "expected": "def is_leap_year(year: int) -> bool:\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "الگوریتم بهترین نتایج را ارائه می‌دهد. از یک سال کبیسه استفاده می‌کند و برای سال کبیسه یا سال کبیسه یک سال کبیسه استفاده می‌کند. این الگوریتم بهترین نتایج را ارائه می‌دهد و حفظ امضای تابع و مدیریت حالت‌های مرزی را نیز انجام می‌دهد."
+      },
+      "latency_ms": 18135.32,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0165",
+      "score": 1.0,
+      "passed": true,
+      "response": "```python\ndef is_leap_year(year: int) -> bool:\n    \"\"\"بررسی می‌کند که آیا سال میلادی، سال کبیسه است یا نه.\"\"\"\n    if year % 4 == 0:\n        if year % 100 == 0:\n            if year % 400 == 0:\n                return True\n            else:\n                return False\n        else:\n            return True\n    else:\n        return False\n```",
+      "expected": "def is_leap_year(year: int) -> bool:\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The function correctly determines whether a year is a leap year or not, considering the rules for leap years."
+      },
+      "latency_ms": 13211.31,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0167",
+      "score": 1.0,
+      "passed": true,
+      "response": "```python\ndef is_leap_year(year: int) -> bool:\n    \"\"\"بررسی می‌کند که آیا سال میلادی، سال کبیسه است یا نه.\"\"\"\n    if year % 4 == 0:\n        if year % 100 == 0:\n            if year % 400 == 0:\n                return True\n            else:\n                return False\n        else:\n            return True\n    else:\n        return False\n```",
+      "expected": "def is_leap_year(year: int) -> bool:\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "الگوریتم بهترین نتیجه را در می‌آورد. از چهار بخش استفاده شده است: بررسی سال میلادی بر اساس قوانین سال کبیسه، بررسی سال میلادی بر اساس قوانین سال کبیسه، بررسی سال میلادی بر اساس قوانین سال کبیسه، و بررسی سال میلادی بر اساس قوانین سال کبیسه. این الگوریتم بهترین نتیجه را در می‌آورد و حفظ امضای تابع و مدیریت حالت‌های مرزی را انجام می‌دهد."
+      },
+      "latency_ms": 17192.12,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0168",
+      "score": 1.0,
+      "passed": true,
+      "response": "```python\ndef is_leap_year(year: int) -> bool:\n    \"\"\"بررسی می‌کند که آیا سال میلادی، سال کبیسه است یا نه.\"\"\"\n    if year % 400 == 0:\n        return True\n    elif year % 100 == 0:\n        return False\n    elif year % 4 == 0:\n        return True\n    else:\n        return False\n```",
+      "expected": "def is_leap_year(year: int) -> bool:\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "الگوریتم بهترین نتایج را در تمام تست‌ها ارائه می‌دهد. حفظ امضای تابع و مدیریت حالت‌های مرزی نیز بهترین نتایج را ارائه می‌دهد."
+      },
+      "latency_ms": 14959.56,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0176",
+      "score": 1.0,
+      "passed": true,
+      "response": "```python\ndef second_largest(values: list[int]) -> int | None:\n    \"\"\"دومین عدد بزرگِ متمایز لیست را برمی‌گرداند؛ اگر وجود نداشت None برمی‌گرداند.\"\"\"\n    if len(values) < 2:\n        return None\n\n    first, second = None, None\n    for value in values:\n        if first is None or value > first:\n            second = first\n            first = value\n        elif second is None or value > second:\n            second = value\n\n    return second\n```",
+      "expected": "def second_largest(values: list[int]) -> int | None:\n    distinct = sorted(set(values), reverse=True)\n    if len(distinct) < 2:\n        return None\n    return distinct[1]",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "الگوریتم بهینه‌تر برای پیدا کردن دومین عدد بزرگ متمایز استفاده شده. این الگوریتم به صورت مرتب‌سازی‌هایی از اعداد در می‌آید و ابتدا اولین عدد را پیدا می‌کند. سپس از این اعداد اولین و دومین عدد بزرگ‌ترین اعداد را پیدا می‌کند. این الگوریتم به صورت خودکار از حالت‌های مرزی جدا می‌شود و در نهایت دو عدد بزرگ‌ترین اعداد را پیدا می‌کند."
+      },
+      "latency_ms": 20778.39,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0178",
+      "score": 1.0,
+      "passed": true,
+      "response": "```python\ndef second_largest(values: list[int]) -> int | None:\n    \"\"\"دومین عدد بزرگِ متمایز لیست را برمی‌گرداند؛ اگر وجود نداشت None برمی‌گرداند.\"\"\"\n    if len(values) < 2:\n        return None\n\n    first, second = None, None\n    for value in values:\n        if first is None or value > first:\n            second = first\n            first = value\n        elif second is None or value > second:\n            second = value\n\n    return second\n```",
+      "expected": "def second_largest(values: list[int]) -> int | None:\n    distinct = sorted(set(values), reverse=True)\n    if len(distinct) < 2:\n        return None\n    return distinct[1]",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "الگوریتم بهینه‌ترین نتایج را ارائه می‌دهد. از این رو، امضا و انتظار امضای تابع حفظ شده و حالت‌های مرزی را مدیریت می‌کند. این تابع به صورت خوب توسط تست‌ها تجربه می‌کند."
+      },
+      "latency_ms": 17086.26,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0181",
+      "score": 1.0,
+      "passed": true,
+      "response": "```python\ndef second_largest(values: list[int]) -> int | None:\n    \"\"\"دومین عدد بزرگِ متمایز لیست را برمی‌گرداند؛ اگر وجود نداشت None برمی‌گرداند.\"\"\"\n    if len(values) < 2:\n        return None\n\n    first, second = float('-inf'), float('-inf')\n    for value in values:\n        if value > first:\n            second = first\n            first = value\n        elif value > second and value != first:\n            second = value\n\n    return second if second != float('-inf') else None\n```",
+      "expected": "def second_largest(values: list[int]) -> int | None:\n    distinct = sorted(set(values), reverse=True)\n    if len(distinct) < 2:\n        return None\n    return distinct[1]",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "الگوریتم بهینه‌ترین نتایج را ارائه می‌دهد. از این طریق از حالت‌های مرزی حفظ می‌شود و از امضای تابع حفظ می‌شود. الگوریتم به دسته‌بندی اعداد بزرگ و کوچک کردن لیست از این طریق انجام می‌شود."
+      },
+      "latency_ms": 18332.84,
+      "cached": false
+    }
+  ]
+}
