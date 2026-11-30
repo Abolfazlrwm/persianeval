@@ -15,6 +15,20 @@
 <meta name="twitter:description" content="Open benchmark for Persian LLMs: 9 frozen tasks, reproducible harness, weekly leaderboard.">
 <meta name="twitter:image" content="https://github.com/Abolfazlrwm/persianeval/raw/main/docs/assets/social_preview.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230ea5a4'/%3E%3Ctext x='16' y='22' font-size='15' font-weight='700' text-anchor='middle' fill='white' font-family='sans-serif'%3EPE%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "PersianEval Leaderboard",
+  "description": "Open benchmark for Persian (Farsi) LLMs: frozen tasks, reproducible harness, weekly seeded leaderboard with bootstrap confidence intervals.",
+  "url": "https://Abolfazlrwm.github.io/persianeval/",
+  "sameAs": "https://github.com/Abolfazlrwm/persianeval",
+  "license": "https://spdx.org/licenses/Apache-2.0.html",
+  "creator": { "@type": "Organization", "name": "PersianEval Contributors" },
+  "keywords": ["Persian", "Farsi", "large language models", "benchmark", "evaluation", "leaderboard"],
+  "distribution": [{ "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://Abolfazlrwm.github.io/persianeval/data.json" }]
+}
+</script>
 <style>
   :root {
     --bg: #f8fafc; --surface: #ffffff; --text: #0f172a; --muted: #64748b;
@@ -79,6 +93,18 @@
   .task-card small { color: var(--muted); }
   footer { margin-top: 3rem; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--border); padding-top: 1rem; }
   footer a { color: var(--accent); }
+  .cite-box { margin-top: 2.5rem; background: var(--surface); border: 1px solid var(--border);
+              border-radius: 14px; padding: 1.25rem; }
+  .cite-box h2 { margin: 0 0 .5rem; font-size: 1.05rem; }
+  .cite-box p { margin: 0 0 .8rem; }
+  .cite-grid { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+  .cite-grid > div { flex: 1 1 320px; min-width: 0; }
+  .cite-grid small { display: block; color: var(--muted); margin-bottom: .35rem;
+                     font-size: .75rem; letter-spacing: .04em; }
+  .cite-grid pre { background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+                   padding: .8rem; overflow-x: auto; font-size: .8rem; line-height: 1.55; margin: 0; }
+  .cite-link { color: var(--accent); font-size: .85rem; }
+  #csv-btn { font: inherit; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -94,11 +120,12 @@
     <span class="stamp">{{ rows|length }} مدل × {{ task_sources|length }} تسک · {{ rows|length }} models × {{ task_sources|length }} tasks</span>
     <a class="cta" href="https://github.com/Abolfazlrwm/persianeval/blob/main/docs/submissions.md">مدل خودت را اضافه کن · Submit your model</a>
     <a class="cta ghost" href="https://github.com/Abolfazlrwm/persianeval/tree/main/results">نتایج خام · Raw results</a>
+    <button id="csv-btn" class="cta ghost" type="button">دانلود CSV · Export CSV</button>
   </div>
 
   <div class="banner">
     <div class="radar-box">
-      <h2>مقایسهٔ مدل‌ها بر اساس ۸ تسک · Per-task model comparison</h2>
+      <h2>مقایسهٔ مدل‌ها بر اساس {{ task_sources|length }} تسک · Per-task model comparison</h2>
       {{ radar | safe }}
       <div class="legend">
         {% for row in rows[:6] %}<span style="--c: {{ row.colors }}">{{ row.model }}</span>{% endfor %}
@@ -170,6 +197,34 @@
     {% endfor %}
   </div>
 
+  {% if has_results %}
+  <section class="cite-box" id="cite">
+    <h2>استناد · How to cite</h2>
+    <p>اگر از PersianEval در پژوهش‌تان استفاده می‌کنید، لطفاً به آن استناد کنید:
+       If you use PersianEval in your research, please cite it:</p>
+    <div class="cite-grid">
+      <div>
+        <small>BibTeX</small>
+        <pre dir="ltr">@software{persianeval,
+  title       = {PersianEval: An Open-Source Benchmark for Evaluating LLMs on Persian},
+  author      = {PersianEval Contributors},
+  year        = 2026,
+  publisher   = {GitHub},
+  repository  = {https://github.com/Abolfazlrwm/persianeval},
+  license     = {Apache-2.0}
+}</pre>
+      </div>
+      <div>
+        <small>APA</small>
+        <p dir="ltr">PersianEval Contributors. (2026). <i>PersianEval: An Open-Source Benchmark
+          for Evaluating LLMs on Persian</i> ({{ rows|length }} models × {{ task_sources|length }} tasks).
+          GitHub. <span dir="ltr">https://github.com/Abolfazlrwm/persianeval</span></p>
+        <a class="cite-link" href="https://github.com/Abolfazlrwm/persianeval/blob/main/CITATION.cff">CITATION.cff · فایل استناد استاندارد</a>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
   <footer>
     ساخته‌شده به‌صورت خودکار در <bdi>{{ generated_at }}</bdi> · زیرنمونهٔ هفتگی با seed برابر شمارهٔ هفتهٔ ISO ·
     داده‌های خام: <a href="data.json">data.json</a> · روش‌شناسی:
@@ -212,6 +267,31 @@
       });
       rows.forEach(function (row) { tbody.appendChild(row); });
     });
+  });
+})();
+(function () {
+  "use strict";
+  var btn = document.getElementById("csv-btn");
+  var table = document.getElementById("board");
+  if (!btn || !table) { return; }
+  btn.addEventListener("click", function () {
+    var lines = [];
+    var rows = table.querySelectorAll("tr");
+    rows.forEach(function (tr) {
+      var cells = Array.prototype.map.call(tr.cells, function (td) {
+        var raw = td.dataset.v !== undefined ? td.dataset.v : td.textContent.trim();
+        return '"' + String(raw).replace(/"/g, '""') + '"';
+      });
+      lines.push(cells.join(","));
+    });
+    var blob = new Blob(["\\ufeff" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "persianeval_leaderboard.csv";
+    document.body.appendChild(a);
+    a.click();
+    URL.revokeObjectURL(a.href);
+    a.remove();
   });
 })();
 </script>
