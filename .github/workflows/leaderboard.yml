@@ -223,11 +223,27 @@ jobs:
     # any single-model failure — a partially fresh leaderboard beats a stale one.
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
+    permissions:
+      # The deploy steps need pages/id-token; the archive step pushes the
+      # weekly snapshot and raw results to the `data` branch (main itself is
+      # push-protected, so the archive accumulates there).
+      contents: write
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+
+      # The score-history chart is rendered from the accumulated weekly
+      # snapshots on the data branch; first-ever runs simply skip this step.
+      - name: Check out the data branch (weekly archive)
+        continue-on-error: true
+        uses: actions/checkout@v7
+        with:
+          ref: data
+          path: history-data
 
       - name: Set up Python
         uses: actions/setup-python@v7
@@ -244,13 +260,41 @@ jobs:
         with:
           pattern: results-*
           merge-multiple: true
-          path: results
+          path: results-fresh
         continue-on-error: true  # fall back to committed results when none exist
+
+      # Artifacts land in results-fresh/ (NOT results/) so the archive step
+      # can tell freshly produced files apart from the committed ones and
+      # never re-files an older week's data under the current week.
+      - name: Merge fresh results into the results directory
+        run: |
+          mkdir -p results
+          if compgen -G "results-fresh/*.json" >/dev/null; then
+            cp results-fresh/*.json results/
+            echo "merged $(ls results-fresh/*.json | wc -l) fresh result file(s)"
+          else
+            echo "no fresh artifacts — publishing from committed results"
+          fi
+
+      # Previous weeks' snapshots are merged into history/ before rendering
+      # so the score-history chart shows the full trend; the snapshot step
+      # below overwrites the current week with fresh data.
+      - name: Merge archive history into history/
+        run: |
+          mkdir -p history
+          if compgen -G "history-data/history/*.json" >/dev/null; then
+            cp -n history-data/history/*.json history/
+            echo "merged $(ls history/*.json | wc -l) weekly snapshot(s)"
+          else
+            echo "no archive yet — this is the first recorded week"
+          fi
+
+      - name: Snapshot the current leaderboard for the weekly archive
+        run: persianeval history --results-dir results --out history
 
       - name: Generate leaderboard site
         run: |
-          mkdir -p results
-          persianeval leaderboard --results-dir results --out site
+          persianeval leaderboard --results-dir results --out site --history-dir history
 
       - name: Configure Pages
         uses: actions/configure-pages@v6
@@ -263,3 +307,9 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+      - name: Archive weekly data on the data branch
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          FRESH_DIR: results-fresh
+        run: bash scripts/archive_weekly_data.sh
