@@ -66,6 +66,19 @@ Every run is **reproducible**: fixed seed (default 42), temperature 0, responses
 `provider+model+task+seed+prompt` in `.persianeval_cache/`. Cost is controlled with
 `--max-tokens`, `--max-requests-per-minute` and `--max-requests`.
 
+### Docker
+
+No host Python needed — the image verifies all ten dataset checksums at build time:
+
+```bash
+docker build -t persianeval .
+docker run --rm -e OPENAI_API_KEY=sk-... persianeval \
+  run --task reasoning --provider openai --model gpt-4o-mini --rpm 60
+```
+
+Or open the repo in **GitHub Codespaces** (`.devcontainer/` is committed) for a
+one-click environment with ruff / mypy / pytest preinstalled.
+
 ### Sample CLI output
 
 ```text

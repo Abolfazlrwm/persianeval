@@ -4,6 +4,44 @@ All notable changes to PersianEval are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.0] - 2026-12-03
+
+### Added
+
+- **Tenth task: `persian_idioms`.** 200 hand-curated four-choice MCQs over
+  native اصطلاحات و ضرب‌المثل‌های فارسی across six categories (animals, body
+  parts, character & behaviour, everyday situations, classic proverbs,
+  emotions & relationships). Every distractor is a *plausible but wrong*
+  reading — the literal meaning of the idiom itself or the meaning of a
+  similar idiom — so surface pattern matching cannot solve the task.
+  Exact scoring after Persian normalization; deterministic generator
+  (`gen_idioms.py`) wired into `run_all.py` with a fixed-seed option shuffle
+  that keeps answer letters near-uniform (49/44/51/56). SHA256SUMS extended;
+  every other v1 file is byte-identical.
+- **Two hosted-API GLM models join the board**: GLM-4.6 (flagship) and
+  GLM-4.5-Air, run through the same weekly protocol (seed 202649, 20 items
+  per task). GLM-4-Plus is completed to the full ten-task set.
+- **Docker + devcontainer.** Multi-stage `Dockerfile` (runtime image
+  verifies all ten dataset checksums at build time and ships the
+  `persianeval` CLI as entrypoint) and a Codespaces-ready
+  `.devcontainer/devcontainer.json` — one click from fork to first run.
+- **Community files.** `FUNDING.yml` and `ROADMAP.md` (shipped / next-up /
+  non-goals, mirroring the README roadmap).
+- **Docker instructions** in README (pull-free local reproduction without
+  touching the host Python).
+
+### Changed
+
+- Task counts updated everywhere: README (10 tasks / 2,000 items), data
+  provenance table, CITATION.cff, ADR 0003, package docstring, pyproject
+  description, and the leaderboard template meta tags.
+- The weekly Ollama workflow now evaluates all ten tasks (`persian_idioms`
+  added to the task loop); the next scheduled run fills the idiom column for
+  the four Ollama models.
+- New invariant tests for `persian_idioms`: category coverage, four distinct
+  options, expected-letter/answer-text alignment, and a ≤35% cap on any one
+  answer letter (no majority-bias shortcut).
+
 ## [0.5.0] - 2026-12-01
 
 ### Added
