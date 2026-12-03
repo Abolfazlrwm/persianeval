@@ -1,0 +1,17 @@
+# Build context should stay lean: local runs, caches and site output are not
+# part of the image.
+.git
+.venv
+venv
+site
+history
+results/*.json
+results/*.parquet
+**/__pycache__
+**/*.py[cod]
+.pytest_cache
+.mypy_cache
+.ruff_cache
+dist
+build
+*.egg-info

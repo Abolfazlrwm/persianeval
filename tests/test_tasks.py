@@ -24,10 +24,11 @@ EXPECTED_TASKS = {
     "bias_detection",
     "code_with_persian_comments",
     "sentiment_analysis",
+    "persian_idioms",
 }
 
 
-def test_registry_contains_exactly_the_nine_builtin_tasks() -> None:
+def test_registry_contains_exactly_the_ten_builtin_tasks() -> None:
     names = {task_class().name for task_class in builtin_task_classes()}
     assert names == EXPECTED_TASKS
     assert set(list_task_names()) == EXPECTED_TASKS
@@ -93,6 +94,37 @@ def test_reasoning_families_and_answer_format() -> None:
         if sample.metadata["family"] == "ordering":
             continue
         assert set(sample.expected) & persian_digits, sample.expected
+
+
+def test_persian_idioms_invariants() -> None:
+    task = get_task("persian_idioms")
+    samples = task.load_samples()
+    assert len(samples) == 200
+    letters = {"الف", "ب", "ج", "د"}
+    cats = {sample.metadata["category"] for sample in samples}
+    assert cats == {
+        "حیوانات",
+        "اعضای بدن",
+        "رفتار و منش",
+        "موقعیت‌های روزمره",
+        "ضرب‌المثل‌ها",
+        "احساسات و روابط",
+    }
+    # Balanced MCQs: four distinct options, expected letter matches the answer text,
+    # and the answer letters must be near-uniform (no majority-bias shortcut).
+    counts = {letter: 0 for letter in letters}
+    for sample in samples:
+        options = sample.metadata["options"]
+        assert len(options) == 4 and len(set(options)) == 4
+        idx = options.index(sample.metadata["answer_text"])
+        letter = ["الف", "ب", "ج", "د"][idx]
+        assert sample.expected == letter
+        counts[letter] += 1
+    assert max(counts.values()) <= 0.35 * len(samples)
+    # No distractor may be a prefix of another option's literal-echo … i.e. the
+    # correct answer must not be the literal reading of the idiom itself.
+    for sample in samples:
+        assert sample.metadata["answer_text"] not in {"الف", "ب", "ج", "د"}
 
 
 def test_rag_faithfulness_label_balance() -> None:

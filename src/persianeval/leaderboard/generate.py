@@ -39,6 +39,7 @@ TASK_LABELS: Final[list[tuple[str, str, str]]] = [
     ("bias_detection", "Bias", "تعصب"),
     ("code_with_persian_comments", "Code", "کد"),
     ("sentiment_analysis", "Sentiment", "احساسات"),
+    ("persian_idioms", "Idioms", "اصطلاحات"),
 ]
 
 #: English/Persian metadata per task name, derived from TASK_LABELS once.

@@ -52,7 +52,7 @@ persianeval leaderboard --results-dir results --out site
 
 The weekly action (ADR 0003) evaluates a seeded 20-item subsample per task per model;
 seeds follow the ISO week (`date +%G%V`) so each week's subset is deterministic and
-publishable. Full 1800-item runs are done per release.
+publishable. Full 2000-item runs are done per release.
 
 </div>
 

@@ -21,7 +21,7 @@ keywords:
   - evaluation
 abstract: >-
   PersianEval is the first serious open-source benchmark for evaluating
-  large language models on Persian (Farsi). It ships nine frozen,
+  large language models on Persian (Farsi). It ships ten frozen,
   checksummed evaluation tasks (reasoning, reading comprehension, spelling
   and encoding, cultural knowledge, translation, RAG faithfulness, bias
   detection, code generation with Persian comments, and Persian

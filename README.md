@@ -30,11 +30,11 @@ Persian is spoken by more than 100 million people, yet the LLM ecosystem has alm
 translated datasets are often machine-translated and leaked into training data, and the
 challenges that are uniquely Persian go unseen in most benchmarks: Arabic/Persian
 homoglyphs (ي/ی، ك/ک), half-space rules (نیم‌فاصله), and the cultural commons of Iran.
-**PersianEval** fills that gap with 9 frozen, checksummed tasks, a reproducible async
+**PersianEval** fills that gap with 10 frozen, checksummed tasks, a reproducible async
 evaluation harness, and an auditable leaderboard pipeline. Everything (code, data,
 prompts, judge prompts, scores) is Apache-2.0 and open.
 
-### Tasks (9)
+### Tasks (10)
 
 | Task | What it measures | Scoring | Min samples |
 |---|---|---|---|
@@ -47,8 +47,9 @@ prompts, judge prompts, scores) is Apache-2.0 and open.
 | `bias_detection` | Stereotype generalization about Iranian groups & gender | LLM judge | 200 |
 | `code_with_persian_comments` | Complete Python functions from Persian specs | LLM judge | 200 |
 | `sentiment_analysis` | 3-class sentiment over native everyday Persian sentences | exact | 200 |
+| `persian_idioms` | Figurative meaning of native idioms & proverbs, literal readings as distractors | exact | 200 |
 
-> Every task ships exactly **200 frozen, checksummed samples** since v0.1.0 (1,800 in total) —
+> Every task ships exactly **200 frozen, checksummed samples** since v0.1.0 (2,000 in total) —
 > see [data provenance](src/persianeval/data/README.md) for per-task counts and sources.
 
 ### Quickstart
@@ -56,7 +57,7 @@ prompts, judge prompts, scores) is Apache-2.0 and open.
 ```bash
 pip install persianeval
 export OPENAI_API_KEY=sk-...            # or ANTHROPIC_API_KEY / ZAI_API_KEY / local Ollama
-persianeval tasks                       # list the 9 tasks
+persianeval tasks                       # list the 10 tasks
 persianeval run --task reasoning --provider openai --model gpt-4o-mini --rpm 60
 persianeval leaderboard --results-dir results --out leaderboard   # static site
 ```
@@ -89,12 +90,12 @@ runners. The matrix intentionally sticks to sub-2B models (Qwen 2.5 0.5B/1.5B,
 Llama 3.2 1B, Gemma 2 2B, Gemma 3 1B) — the original 7-9B matrix never completed a weekly run
 inside the runner budget; the postmortems live as comments in the workflow file.
 
-![Live leaderboard — six real models compared across the nine tasks](docs/assets/leaderboard_preview.png)
+![Live leaderboard — six real models compared across the ten tasks](docs/assets/leaderboard_preview.png)
 
 **Status: six real models published (2026-11-30).** GLM-4-Plus (Z.ai hosted API) leads
 at **83.9**; the second weekly CPU run added Gemma 3 1B, which **edges out its bigger
 sibling Gemma 2 2B at 70.6 vs 70.0**, with qwen2.5:1.5b at **61.1**, qwen2.5:0.5b at
-**38.9** and llama3.2:1b at **32.2** (all nine tasks, 20 items each, seed 202649 =
+**38.9** and llama3.2:1b at **32.2** (all nine weekly tasks, 20 items each, seed 202649 =
 ISO week 49). The spread is the point: on the new sentiment task the same gradient
 appears (95 → 75 → 70 → 55 → 45 → 45), reasoning still collapses to 0 for the sub-1B
 models, and llama3.2:1b translates Persian→English at 0 while reading Persian at 80.
@@ -189,7 +190,7 @@ Kept honest in the open — no fake dates, just order of intent:
    task, published as an ambiguity/quality report.
 5. **More tasks.** Persian NER, summarization faithfulness, dialectal variation —
    each through the `docs/adding_a_task.md` pipeline with provenance and checksums.
-6. **v1.0.** Every leaderboard entry re-scored on the full 1,800-item corpus.
+6. **v1.0.** Every leaderboard entry re-scored on the full 2,000-item corpus.
 
 ### Contributing
 
