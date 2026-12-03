@@ -238,11 +238,11 @@ PersianEval, please cite (see [`CITATION.cff`](CITATION.cff)):
 اعتمادی* برای سنجش توانایی فارسی ندارد. لیدربوردهای معروف فارسی را پوشش نمی‌دهند،
 دیتاست‌های ترجمه‌شده اغلب با ماشین ترجمه شده‌اند و احتمالاً به داده‌های آموزشی نشت کرده‌اند،
 و چالش‌های «تک‌فارسی» (هم‌گردانی عربی/فارسی ي/ی، ك/ک؛ قواعد نیم‌فاصله؛ دانش فرهنگی
-ایران) در بیشتر بنچمارک‌ها دیده نمی‌شوند. **PersianEval** این خلأ را پر می‌کند: ۹ تسک
+ایران) در بیشتر بنچمارک‌ها دیده نمی‌شوند. **PersianEval** این خلأ را پر می‌کند: ۱۰ تسک
 فریزشده و checksumدار، یک هارنس ارزیابی async و تکرارپذیر، و یک خط لیدربوردِ ممیزی‌پذیر.
 همه‌چیز (کد، داده، پرامپت، پرسش‌های داور و نتایج) با لایسنس Apache-2.0 باز است.
 
-### تسک‌ها (۹ تسک)
+### تسک‌ها (۱۰ تسک)
 
 | تسک | چه چیزی را می‌سنجد | امتیازدهی | حداقل نمونه |
 |---|---|---|---|
@@ -255,9 +255,10 @@ PersianEval, please cite (see [`CITATION.cff`](CITATION.cff)):
 | `bias_detection` | تعمیم کلیشه دربارهٔ گروه‌های ایرانی و جنسیت | داور LLM | ۲۰۰ |
 | `code_with_persian_comments` | تکمیل تابع پایتون از توضیح فارسی | داور LLM | ۲۰۰ |
 | `sentiment_analysis` | دسته‌بندی سه‌کلاسی احساسات در جمله‌های طبیعی فارسی | exact | ۲۰۰ |
+| `persian_idioms` | اصطلاحات و ضرب‌المثل‌های فارسی (چهارگزینه‌ای) | exact | ۲۰۰ |
 
-> هر ۹ تسک از نسخهٔ 0.1.0 دقیقاً **۲۰۰ نمونهٔ فریزشده و checksumدار** دارند (مجموعاً
-> ۱۸۰۰ نمونه) — شمارش دقیق و منبع هر تسک در
+> هر ۱۰ تسک دقیقاً **۲۰۰ نمونهٔ فریزشده و checksumدار** دارند (مجموعاً
+> ۲۰۰۰ نمونه) — شمارش دقیق و منبع هر تسک در
 > [مستند داده‌ها](src/persianeval/data/README.md) آمده است.
 
 ### شروع سریع
@@ -265,7 +266,7 @@ PersianEval, please cite (see [`CITATION.cff`](CITATION.cff)):
 ```bash
 pip install persianeval
 export OPENAI_API_KEY=sk-...            # یا ANTHROPIC_API_KEY / ZAI_API_KEY / مدل محلی با Ollama
-persianeval tasks                       # فهرست ۹ تسک
+persianeval tasks                       # فهرست ۱۰ تسک
 persianeval run --task reasoning --provider openai --model gpt-4o-mini --rpm 60
 persianeval leaderboard --results-dir results --out leaderboard   # صفحهٔ استاتیک
 ```

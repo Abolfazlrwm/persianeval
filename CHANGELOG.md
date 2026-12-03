@@ -18,9 +18,13 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
   (`gen_idioms.py`) wired into `run_all.py` with a fixed-seed option shuffle
   that keeps answer letters near-uniform (49/44/51/56). SHA256SUMS extended;
   every other v1 file is byte-identical.
-- **Two hosted-API GLM models join the board**: GLM-4.6 (flagship) and
-  GLM-4.5-Air, run through the same weekly protocol (seed 202649, 20 items
-  per task). GLM-4-Plus is completed to the full ten-task set.
+- **GLM-4-Plus completes the ten-task set** on the weekly protocol (seed
+  202649, 20 items per task): the new `persian_idioms` column scores 0.80.
+  Hosted-API siblings GLM-4.6 and GLM-4.5-Air stay off the board for now —
+  the local evaluation gateway was found to drop the requested model name
+  (all traffic was served by the default model), so those early runs were
+  withdrawn rather than mislabeled; the gateway now forwards and logs the
+  served model for every request.
 - **Docker + devcontainer.** Multi-stage `Dockerfile` (runtime image
   verifies all ten dataset checksums at build time and ships the
   `persianeval` CLI as entrypoint) and a Codespaces-ready
