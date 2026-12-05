@@ -20,3 +20,13 @@ either side.
 This is a small, single-maintainer project: triage usually happens within
 a few days, fixes for confirmed vulnerabilities ship as soon as they are
 ready, and coordinated disclosure is welcome.
+
+## Code execution boundary
+
+The optional `--sandboxed-code` scorer runs generated Python in a subprocess
+with resource limits and a best-effort AST filter. It does **not** provide
+kernel isolation, a network namespace, seccomp, or a container boundary; it
+must not be treated as a security sandbox. Do not use it with untrusted model
+outputs or on hosts containing secrets or sensitive files. The public weekly
+leaderboard deliberately leaves this option disabled and uses judge-based
+scoring for the code-completion task.
