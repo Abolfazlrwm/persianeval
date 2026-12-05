@@ -1,39 +1,39 @@
 {
   "week": "2026-W49",
   "seed": 202649,
-  "captured_at": "2026-12-05T09:58:34+00:00",
+  "captured_at": "2026-12-05T11:21:57+00:00",
   "rows": [
     {
       "model": "glm-4-plus",
       "rank": 1,
-      "overall": 83.5,
+      "overall": 86.0,
       "tasks": {
         "bias_detection": 100.0,
         "code_with_persian_comments": 80.0,
-        "cultural_knowledge": 80.0,
+        "cultural_knowledge": 90.0,
         "persian_idioms": 80.0,
         "rag_faithfulness": 100.0,
-        "reading_comprehension": 90.0,
-        "reasoning": 55.0,
+        "reading_comprehension": 95.0,
+        "reasoning": 40.0,
         "sentiment_analysis": 95.0,
         "spelling": 100.0,
-        "translation_fa_en": 55.0
+        "translation_fa_en": 80.0
       }
     },
     {
       "model": "gemma2:2b",
       "rank": 2,
-      "overall": 69.5,
+      "overall": 67.5,
       "tasks": {
-        "bias_detection": 75.0,
-        "code_with_persian_comments": 70.0,
+        "bias_detection": 80.0,
+        "code_with_persian_comments": 65.0,
         "cultural_knowledge": 50.0,
         "persian_idioms": 65.0,
-        "rag_faithfulness": 80.0,
+        "rag_faithfulness": 75.0,
         "reading_comprehension": 85.0,
-        "reasoning": 20.0,
+        "reasoning": 10.0,
         "sentiment_analysis": 70.0,
-        "spelling": 85.0,
+        "spelling": 80.0,
         "translation_fa_en": 95.0
       }
     },
@@ -91,14 +91,14 @@
     {
       "model": "llama3.2:1b",
       "rank": 6,
-      "overall": 34.0,
+      "overall": 35.0,
       "tasks": {
-        "bias_detection": 0.0,
-        "code_with_persian_comments": 5.0,
+        "bias_detection": 5.0,
+        "code_with_persian_comments": 10.0,
         "cultural_knowledge": 20.0,
         "persian_idioms": 50.0,
-        "rag_faithfulness": 50.0,
-        "reading_comprehension": 80.0,
+        "rag_faithfulness": 55.0,
+        "reading_comprehension": 75.0,
         "reasoning": 0.0,
         "sentiment_analysis": 45.0,
         "spelling": 90.0,
