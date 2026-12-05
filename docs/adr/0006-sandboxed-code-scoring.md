@@ -1,6 +1,6 @@
-# ADR 0006: Sandboxed code scoring — executing submissions against frozen hidden tests
+# ADR 0006: Resource-limited code scoring — trusted local experiments only
 
-- **Status:** Accepted · **Date:** 2026-12-05
+- **Status:** Accepted (experimental, trusted-only) · **Date:** 2026-12-05
 
 <div dir="ltr">
 
@@ -20,15 +20,17 @@ and a reference solution in `Sample.expected`. No frozen file changes.
 
 ## Decision
 
-1. `persianeval run --sandboxed-code` (opt-in) scores items that carry
-   executable test data by **sandboxed execution** instead of the LLM judge.
-   Items without `signature`+`tests` fall back to the task's own scorer, so
-   the flag is safe to pass on any task.
+1. `persianeval run --sandboxed-code` is an experimental, trusted-local-use
+   option for items that carry executable test data. It runs the submitted
+   function in a resource-limited subprocess instead of the LLM judge.
+   Items without `signature`+`tests` fall back to the task's own scorer.
+   **This is not a security boundary: never use it with untrusted model
+   output or on a machine that holds secrets or sensitive files.**
 2. Defense in depth (`src/persianeval/harness/sandbox.py`):
-   a. **Static AST scan** runs first — imports outside a small allowlist,
-      dangerous builtin calls (`open`, `eval`, `exec`, `compile`,
-      `__import__`), and dunder attribute/name access are rejected without
-      execution.
+   a. **Best-effort static AST scan** runs first — imports outside a small
+      allowlist, dangerous builtins, dynamic reflection helpers and dunder
+      attribute/name access are rejected. This reduces accidental escapes;
+      it is not a complete Python security boundary.
    b. The remaining submission runs in a **fresh subprocess** with a minimal
       environment, scratch cwd, `RLIMIT_CPU`/`RLIMIT_AS`/`RLIMIT_FSIZE`/
       `RLIMIT_NPROC`/`RLIMIT_CORE` ceilings and its own session (process
@@ -45,22 +47,21 @@ and a reference solution in `Sample.expected`. No frozen file changes.
    first errors are recorded in `details`.
 4. Provenance: scored items record `scorer="sandbox"`; when *every* item of a
    run is sandbox-scored, `judge_model` is empty — no LLM judged anything.
-5. The weekly workflow (ADR 0005's job) passes `--sandboxed-code` on every
-   run from week 50, so the code column moves from judge opinion to measured
-   execution. Pre-week-50 judge-scored history is kept as published.
+5. The public weekly workflow does **not** pass `--sandboxed-code`. It keeps
+   LLM-judge scoring for this task until a kernel-isolated executor is
+   available. Local trusted experiments may opt in explicitly.
 
 ## Consequences
 
-- Code scores become reproducible and judge-independent; the judge's
-  algorithm-reading bias is gone from this column.
-- Sandboxed scores are not comparable with pre-week-50 judge scores; the
-  score-history trend for `code_with_persian_comments` will show a step at
-  the transition, same as the ADR 0005 judge transition.
-- Honest limitation: no kernel-level isolation (network namespace, seccomp,
-  container) is available on hosted runners. The layered mitigations above
-  cover the realistic failure modes of *function-completion* submissions;
-  the static scan runs first precisely so nothing with side-effect potential
-  ever reaches `exec`. Revisit if the task ever grows beyond pure functions.
+- Opt-in local code scores are reproducible and judge-independent, but are
+  not comparable with the public weekly leaderboard's judge-based scores.
+- Public leaderboard history remains judge-scored and comparable across weeks.
+- **Critical limitation:** no kernel-level isolation (network namespace,
+  seccomp, container) is provided. AST checks and process resource limits do
+  not make arbitrary Python safe; reflection and interpreter behavior can
+  bypass a blacklist. Never execute untrusted model output with this option.
+  The public hosted workflow therefore keeps judge scoring until a real
+  isolation boundary is implemented.
 - The `expected` field now does double duty (reference answer for the judge,
   calibration reference for the sandbox) — both roles are read-only.
 
