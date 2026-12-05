@@ -6,12 +6,12 @@ message: >-
   If you use PersianEval in your research, please cite it using this metadata.
 type: software
 authors:
-  - alias: "PersianEval Contributors"
+  - name: "PersianEval Contributors"
 version: 0.6.0
 date-released: "2026-12-03"
 license: Apache-2.0
 repository-code: "https://github.com/Abolfazlrwm/persianeval"
-url: "https://Abolfazlrwm.github.io/persianeval/"
+url: "https://abolfazlrwm.github.io/persianeval/"
 keywords:
   - natural language processing
   - persian
@@ -24,7 +24,7 @@ abstract: >-
   large language models on Persian (Farsi). It ships ten frozen,
   checksummed evaluation tasks (reasoning, reading comprehension, spelling
   and encoding, cultural knowledge, translation, RAG faithfulness, bias
-  detection, code generation with Persian comments, and Persian
-  sentiment analysis), a reproducible
+  detection, code generation with Persian comments, sentiment analysis,
+  and Persian idiom comprehension), a reproducible
   async evaluation harness with caching and rate limiting, and a weekly
   leaderboard published via GitHub Pages.

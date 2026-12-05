@@ -15,7 +15,7 @@
 [![PyPI downloads](https://img.shields.io/pypi/dm/persianeval)](https://pypi.org/project/persianeval/)
 [![Coverage](https://codecov.io/gh/Abolfazlrwm/persianeval/graph/badge.svg)](https://codecov.io/gh/Abolfazlrwm/persianeval)
 
-[English](#english) · [فارسی](#فارسی) · [Leaderboard](https://Abolfazlrwm.github.io/persianeval/)
+[English](#english) · [فارسی](#فارسی) · [Leaderboard](https://abolfazlrwm.github.io/persianeval/)
 
 </div>
 
@@ -194,19 +194,27 @@ items per task, SHA-256 checksummed):
 
 Kept honest in the open — no fake dates, just order of intent:
 
-1. **Score history.** Weekly runs already accumulate in `results/`; next step is a
-   `results/archive/<ISO-week>/` snapshot committed by the workflow so per-model trend
-   lines can be drawn from real history instead of one point.
-2. **An independent judge.** `run_task` already accepts a separate judge provider;
-   exposing it as a `--judge-model` flag and using a fixed judge in the weekly
-   workflow removes the self-judging caveat from every judge-scored cell.
+1. **Trend lines from the archive.** Weekly snapshots already accumulate on the
+   [`data` branch](https://github.com/Abolfazlrwm/persianeval/tree/data)
+   (`history/<ISO-week>.json`); next step is surfacing per-model trend lines
+   directly from that archive instead of single points.
+2. **A fixed independent judge.** The harness already accepts a separate judge
+   provider (`--judge-model`, provenance recorded per result); the remaining
+   step is pinning a fixed, cross-provider judge in the weekly workflow so
+   judge-scored cells stop relying on self-judging.
 3. **Sandboxed code scoring.** `code_with_persian_comments` moves from judge-only to
-   executing the submitted code against the task's hidden tests.
+   executing the submitted code against the task's hidden tests in an isolated
+   subprocess with resource limits.
 4. **A human validation round.** Native-speaker review of a stratified sample per
-   task, published as an ambiguity/quality report.
+   task, published as an ambiguity/quality report with a per-item accept/reject log.
 5. **More tasks.** Persian NER, summarization faithfulness, dialectal variation —
-   each through the `docs/adding_a_task.md` pipeline with provenance and checksums.
-6. **v1.0.** Every leaderboard entry re-scored on the full 2,000-item corpus.
+   each through the `docs/adding_a_task.md` pipeline with provenance and checksums
+   (proposals welcome via the task-proposal issue template).
+6. **Full-corpus API models.** Expand the hosted-API lane beyond GLM: run the full
+   200-item × all-tasks protocol for one or two open-weights models per release,
+   so the board mixes small local models with frontier ones.
+7. **v1.0.** Every leaderboard entry re-scored on the full 2,000-item corpus,
+   plus a frozen v1 evaluation report per model.
 
 ### Contributing
 
@@ -225,7 +233,7 @@ PersianEval, please cite (see [`CITATION.cff`](CITATION.cff)):
   author = {PersianEval Contributors},
   year   = {2026},
   url    = {https://github.com/Abolfazlrwm/persianeval},
-  version= {v0.3.0}
+  version= {v0.6.0}
 }
 ```
 
@@ -386,19 +394,23 @@ persianeval compare glm-4-plus qwen2.5:1.5b-instruct
 
 صادقانه و در معرض دید — بدون تاریخِ نمایشی، فقط ترتیب اولویت:
 
-۱. **تاریخچهٔ امتیازها.** اجراهای هفتگی از قبل در `results/` انباشته می‌شوند؛ گام بعدی
-   اسنپ‌شات `results/archive/<هفتهٔ-ISO>/` است که ورک‌فلو کامیت می‌کند تا نمودار روند هر
-   مدل از تاریخچهٔ واقعی رسم شود، نه از یک نقطه.
-۲. **داور مستقل.** `run_task` از قبل پذیرندهٔ پروایدر جدا برای داوری است؛ اضافه‌شدن
-   فلگ `--judge-model` و استفاده از داور ثابت در ورک‌فلوی هفتگی، قید «داوری از خود»
-   را از سلول‌های داوری‌شده برمی‌دارد.
+۱. **نمودار روند از آرشیو.** اسنپ‌شات‌های هفتگی از قبل روی [شاخهٔ `data`](https://github.com/Abolfazlrwm/persianeval/tree/data)
+   انباشته می‌شوند (`history/<هفتهٔ-ISO>.json`)؛ گام بعدی، رسم روند امتیاز هر مدل
+   مستقیماً از همان آرشیو است، نه از تک‌نقطه.
+۲. **داور مستقل ثابت.** هارنس از قبل داور جدا را می‌پذیرد (`--judge-model`؛ منشأ داور
+   در هر نتیجه ثبت می‌شود)؛ گام باقی‌مانده، تثبیت داور ثابتِ بین‌پروایدری در
+   ورک‌فلوی هفتگی است تا سلول‌های داوری‌شده به «داوری از خود» وابسته نمانند.
 ۳. **امتیازدهی اجرایی کد.** `code_with_persian_comments` از داوریِ صرف به اجرای کد
-   ارسالی روی تست‌های مخفی تسک می‌رسد.
+   ارسالی روی تست‌های مخفی تسک در زیرپروسسهٔ ایزوله با محدودیت منابع می‌رسد.
 ۴. **دور اعتبارسنجی انسانی.** بازبینی نمونه‌ای لایه‌بندی‌شده از هر تسک توسط فارسی‌زبان‌ها
-   و انتشار گزارش ابهام/کیفیت.
+   و انتشار گزارش ابهام/کیفیت با گزارش پذیرش/رد آیتم‌به‌آیتم.
 ۵. **تسک‌های بیشتر.** NER فارسی، وفاداری خلاصه‌سازی، تنوع گویشی — هر کدام از مسیر
-   `docs/adding_a_task.md` با منبع و checksum.
-۶. **نسخهٔ ۱٫۰.** بازامتیازدهی همهٔ ردیف‌های لیدربورد روی کورپوس کامل ۱۶۰۰ نمونه‌ای.
+   `docs/adding_a_task.md` با منبع و checksum (پیشنهادها از قالب issue «پیشنهاد تسک»).
+۶. **مدل‌های API روی کورپوس کامل.** گسترش مسیر مدل‌های میزبانی‌شده فراتر از GLM: اجرای
+   پروتکل کامل ۲۰۰ نمونه × همهٔ تسک‌ها برای یکی دو مدل open-weights در هر انتشار،
+   تا جدول مدل‌های محلی کوچک را با مدل‌های مرزی ترکیب کند.
+۷. **نسخهٔ ۱٫۰.** بازامتیازدهی همهٔ ردیف‌های لیدربورد روی کورپوس کامل ۲۰۰۰ نمونه‌ای،
+   به‌همراه یک گزارش ارزیابی منجمد v1 برای هر مدل.
 
 ### مشارکت
 
