@@ -1,30 +1,28 @@
-"""Opt-in sandboxed execution for code tasks with hidden tests.
+"""Opt-in resource-limited code execution for trusted local experiments (not a security sandbox).
 
 The judge-only scorer of ``code_with_persian_comments`` analyzes the
 submitted code without running it (ADR 0002). This module adds the
 complementary signal: executing the submitted function against the
 item's frozen ``metadata["tests"]`` (``[[args..., expected], ...]``)
-inside an isolated subprocess with resource limits.
+inside a resource-limited subprocess; no kernel or network isolation is provided.
 
 Defense in depth, in order:
 
-1. **Static AST scan** — the submission is parsed before execution; any
-   import outside a small allowlist, any dangerous builtin call
-   (``open``, ``eval``, ``exec``, ``compile``, ``__import__``) and any
-   dunder-attribute access is rejected without ever running code.
-2. **Subprocess isolation** — the worker runs in a fresh interpreter
-   with a minimal environment, a scratch cwd and RLIMIT ceilings for
-   CPU, address space, file size and process count.
+1. **Best-effort static AST scan** — imports outside a small allowlist,
+   dangerous builtins, common reflection helpers and dunder-attribute access
+   are rejected. This is a filter, not a complete Python security boundary.
+2. **Process/resource limits** — the worker runs in a fresh interpreter
+   with a reduced environment, scratch cwd and RLIMIT ceilings for CPU,
+   address space, file size and process count. It still shares the host kernel.
 3. **Hard timeout** — the parent kills the whole process group when the
    wall-clock budget expires (infinite loops are a scored outcome, not
    a crash).
 
-Honest limitation (documented in ADR 0006 and methodology.md): true
-kernel-level isolation (network namespaces, seccomp, containers) is not
-available here. The layered mitigations above cover the realistic
-failure modes of *function completion* submissions; the static scan
-runs first precisely so that nothing with side-effect potential ever
-reaches ``exec``.
+**Security warning:** kernel-level isolation (network namespaces, seccomp,
+containers) is not provided. These checks do not make arbitrary Python safe.
+Only use this option with trusted outputs on a disposable, isolated host;
+never run it against untrusted model output or where secrets are available.
+The public weekly leaderboard intentionally does not enable this option.
 """
 
 from __future__ import annotations
@@ -64,7 +62,12 @@ _ALLOWED_IMPORTS: Final[frozenset[str]] = frozenset(
 
 #: Builtins that must never be called inside the sandbox.
 _DENIED_NAMES: Final[frozenset[str]] = frozenset(
-    {"open", "eval", "exec", "compile", "__import__", "input", "breakpoint", "globals", "locals", "vars"}
+    {
+        "open", "eval", "exec", "compile", "__import__", "input", "breakpoint",
+        "globals", "locals", "vars", "getattr", "setattr", "delattr", "hasattr",
+        "dir", "help", "type", "object", "super", "format", "format_map",
+        "attrgetter", "methodcaller",
+    }
 )
 
 #: Dunder attribute/name access is denied except for these.
@@ -276,7 +279,7 @@ def run_code_tests(
     timeout_s: float = 5.0,
     reference_code: str = "",
 ) -> SandboxResult:
-    """Execute ``code`` against hidden ``tests`` in an isolated subprocess.
+    """Execute ``code`` against hidden ``tests`` in a resource-limited subprocess.
 
     Args:
         code: Python source of the submitted function (already extracted).
@@ -365,7 +368,7 @@ def run_code_tests(
 def sandbox_score(
     metadata: dict[str, Any], response_text: str, *, expected: str = "", timeout_s: float = 5.0
 ) -> SandboxResult | None:
-    """Score one response by sandboxed execution, when the item supports it.
+    """Score one response by resource-limited execution, when the item supports it.
 
     Args:
         metadata: Frozen item metadata; sandbox scoring requires
