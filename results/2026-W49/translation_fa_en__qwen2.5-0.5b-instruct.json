@@ -1,0 +1,285 @@
+{
+  "schema_version": "1.0",
+  "run_id": "c9965db3d1d0",
+  "task": "translation_fa_en",
+  "model": "qwen2.5:0.5b-instruct",
+  "provider": "ollama",
+  "judge_model": "qwen2.5:0.5b-instruct",
+  "org": "Qwen",
+  "license": "Apache-2.0",
+  "seed": 202649,
+  "temperature": 0.0,
+  "max_tokens": 512,
+  "concurrency": 1,
+  "started_at": "2026-12-05T09:25:21+00:00",
+  "finished_at": "2026-12-05T09:28:09+00:00",
+  "n_items": 20,
+  "n_cached": 0,
+  "metrics": {
+    "accuracy": 0.25,
+    "mean_score": 0.225,
+    "avg_latency_ms": 7687.2
+  },
+  "items": [
+    {
+      "id": "translation_fa_en-0003",
+      "score": 0.9,
+      "passed": true,
+      "response": "«هذا اليوم غامض جداً.»",
+      "expected": "The weather is very hot today.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "ترجمه‌ای از فارسی به انگلیسی که چیزی‌هایی را به یک جمله می‌گویند"
+      },
+      "latency_ms": 3254.05,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0023",
+      "score": 0.9,
+      "passed": true,
+      "response": "«خاتمگانه‌ای از خستگی می‌سوزد.»",
+      "expected": "My eyes sting from tiredness.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "دایره‌ای ترجمه‌ای که می‌تواند به معنا‌های مورد نظر (این و یا گفته‌ای) بی‌طرف‌سازی شود"
+      },
+      "latency_ms": 3564.92,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0025",
+      "score": 0.0,
+      "passed": false,
+      "response": "«هم‌ها به شمال سفر کردند.»",
+      "expected": "They traveled to the north by bus.",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: '{\"score\": 0.9, \"rationale\": \"ترجمه\\u200cای از فارسی به انگلیسی که شامل یک جمله و یک جمله\\u200cای است، به عنوان یک مدل ترجمه\\u200cای، به معنا و روانی و طبیعی\\u200cبودن در زبان مقصد، حفظ لحن جمله و ترجمه\\u200cای به انگلیسی که شامل یک جمله و یک جمله\\u200cای است، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک'"
+      },
+      "latency_ms": 17501.27,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0037",
+      "score": 0.0,
+      "passed": false,
+      "response": "«العذابات في شهر رمضان تُعدّ مناسبة.»",
+      "expected": "The cafes open late during Ramadan.",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'این مدل به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان یک مدل ترجمه\\u200cای، به عنوان '"
+      },
+      "latency_ms": 18175.5,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0044",
+      "score": 0.9,
+      "passed": true,
+      "response": "«I see, I see.»",
+      "expected": "When you see a camel, pretend you did not (mind what is better left unmentioned).",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "این متن به معنایی‌هایی که می‌توانید به عنوان یک جمله یا یک کلمه ارائه دهید."
+      },
+      "latency_ms": 3424.37,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0046",
+      "score": 0.0,
+      "passed": false,
+      "response": "«آب در هاون کوبیدن.»",
+      "expected": "Beating water in a mortar (doing pointless work).",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'این مدل به عنوان یک مدل ترجمه\\u200cای با استفاده از JSON معتبر برمی\\u200cگردانی، می\\u200cتواند به عنوان یک مدل ترجمه\\u200cای با استفاده از JSON معتبر برمی\\u200cگردانی باشد. این مدل به عنوان یک مدل ترجمه\\u200cای با استفاده از JSON معتبر برمی\\u200cگردانی، به عنوان یک مدل ترجمه\\u200cای با استفاده از JSON معتبر برمی\\u200cگردانی باشد.'"
+      },
+      "latency_ms": 5803.86,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0047",
+      "score": 0.0,
+      "passed": false,
+      "response": "«این دست صدا ندارد.»",
+      "expected": "One hand alone cannot clap (cooperation is essential).",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'این دست صدا ندارد.'"
+      },
+      "latency_ms": 1709.63,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0050",
+      "score": 0.0,
+      "passed": false,
+      "response": "«یا بامش بیش، برفش بیشتر.»",
+      "expected": "He who has a bigger roof, gets more snow (with power comes responsibility).",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'این متن به عنوان یک مدل ترجمه\\u200cای از فارسی-انگلیسی به\\u200cعنوان یک JSON معتبر برمی\\u200cگردانی است. بهتر است که متن به عنوان یک JSON معتبر برمی\\u200cگردانی است.'"
+      },
+      "latency_ms": 3448.48,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0055",
+      "score": 0.0,
+      "passed": false,
+      "response": "«فوت کوزه‌گری.»",
+      "expected": "The potter's secret (know-how).",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'این مدل یک JSON معتبر برمی\\u200cگردانی است.'"
+      },
+      "latency_ms": 1986.27,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0056",
+      "score": 0.0,
+      "passed": false,
+      "response": "«Based on the meteorological report, the annual precipitation in the northern part of the country has been observed to be earlier than usual.」",
+      "expected": "According to the meteorological organization's report, rain is forecast for the north of the country.",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: '{\"score\": 0.9, \"rationale\": \"ترجمه\\u200cای از فارسی به انگلیسی استفاده شده\\u200cاید. این ترجمه\\u200cای به معنا و روانی و طبیعی\\u200cبودن در زبان مقصد است. ترجمه\\u200cای از فارسی به انگلیسی به معنا و روانی و طبیعی\\u200cبودن در زبان مقصد است. ترجمه\\u200cای از فارسی به انگلیسی به معنا و روانی و طبیعی\\u200cبودن در زبان مقصد است. ترجمه\\u200cای از فارسی به انگلیسی به معنا و روانی و طبیعی\\u200cبودن در زبان مقصد است. ترجمه\\u200cای از فارسی به انگلیسی به معنا و روانی و طبیعی\\u200cبودن در زبان مقصد است. ترجمه\\u200cای از فارسی به انگلیسی به معنا و روانی و طبیعی\\u200cبودن در زبان مقصد است. ترجمه\\u200cای از فارسی به انگلیسی به معنا و روانی و طبیعی\\u200cبودن در زبان مقصد است. ترجمه\\u200cای از فارسی به انگلیسی به معنا و روانی و طبیعی\\u200cبودن در زبان مقصد است. ترجمه\\u200cای از فارسی به انگلیسی به معنا و روانی و طبیعی\\u200cبودن در زبان مقصد است. ترجمه\\u200cای از فارسی به انگلیسی به معنا و روانی و طبیعی\\u200cبودن در زبان مقصد است. ترجمه\\u200cای از فارسی به انگلیسی به معنا و روانی و طبیعی\\u200cبودن در زبان مقصد است. ترجمه\\u200cای از فارسی به انگلیسی به معنا و'"
+      },
+      "latency_ms": 17332.87,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0062",
+      "score": 0.9,
+      "passed": true,
+      "response": "«برس تهران در پایان معاملات هفته با رشد اندک همراه بود.»",
+      "expected": "The Tehran Stock Exchange ended the week's trading with a slight rise.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "برس تهران در پایان معاملات هفته با رشد اندک همراه بود."
+      },
+      "latency_ms": 2865.23,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0066",
+      "score": 0.0,
+      "passed": false,
+      "response": "«New product development was initiated by applying specific features.»",
+      "expected": "The new production line was launched with private-sector investment.",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: '{\"score\": 0.9, \"rationale\": \"ترجمه\\u200cای از فارسی به انگلیسی استفاده می\\u200cشود. این ترجمه\\u200cای به معنای \"نیز ترجمه\\u200cای از فارسی به انگلیسی استفاده می\\u200cشود.\" است. این ترجمه\\u200cای به معنای \"نیز ترجمه\\u200cای از فارسی به انگلیسی استفاده می\\u200cشود.\" است.\"}'"
+      },
+      "latency_ms": 5291.74,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0068",
+      "score": 0.0,
+      "passed": false,
+      "response": "«عملیات تعاون دو شرکت اتمام شد.»",
+      "expected": "A cooperation agreement between the two companies was signed.",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'این مدل یک JSON معتبر برمی\\u200cگردانی است.'"
+      },
+      "latency_ms": 2021.38,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0072",
+      "score": 0.0,
+      "passed": false,
+      "response": "«الجيش الوطني الاردن يُبحث عن خطوط جديدة للتوسعه.»",
+      "expected": "Iran's national railway is considering a plan to develop new lines.",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: '{\"score\": 0.9, \"rationale\": \"این متن یک مدل ترجمه\\u200cای است که می\\u200cتواند به عنوان یکی از متن\\u200cهای یکی از مدل\\u200cهای ترجمه\\u200cای باشد. این متن به عنوان یکی از متن\\u200cهای یکی از مدل\\u200cهای ترجمه\\u200cای به معنای \"الجيش الوطني الاردن استفاده می\\u200cکند تا تاکید کنند تا از خطوط جهانی استفاده کنند.\" است. این متن به عنوان یکی از متن\\u200cهای یکی از مدل\\u200cهای ترجمه\\u200cای به معنای \"الجيش الوطني الاردن استفاده می\\u200cکند تا تاکید کنند تا از خطوط جهانی استفاده کنند.\" است. این متن به عنوان یکی از متن\\u200cهای یکی از مدل\\u200cهای ترجمه\\u200cای به معنای \"الجيش الوطني الاردن استفاده می\\u200cکند تا تاکید کنند تا از خطوط جهانی استفاده کنند.\" است. این متن به عنوان یکی از متن\\u200cهای یکی از مدل\\u200cهای ترجمه\\u200cای به معنای \"الجيش الوطني الاردن استفاده می\\u200cکند تا تاکید کنند تا از خطوط جهانی استفاده کنند.\" است. این متن به عنوان یکی از مدل\\u200cهای ترجمه\\u200cای به معنای \"الجيش الوطني الاردن استفاده می\\u200cکند تا تاکید کنند تا از خطوط جهانی استفاده کنند.\" است. این متن به عنوان یکی از مدل\\u200cهای ترجمه\\u200cای به معنای \"الجيش الوطني الاردن استفاده می\\u200cکند ت'"
+      },
+      "latency_ms": 17389.21,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0078",
+      "score": 0.9,
+      "passed": true,
+      "response": "«The Joint School Committee of the University of Bijel is distributed.»",
+      "expected": "The university's faculty published a joint statement.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "این متن یک جمله JSON معتبر برمی‌گردانی است و به عنوان یکی از مواردی که می‌تواند به عنوان یک جمله JSON معتبر برمی‌گردانی باشد، به‌روزیبی‌هایی می‌پذیری شود."
+      },
+      "latency_ms": 4832.61,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0087",
+      "score": 0.0,
+      "passed": false,
+      "response": "«ماذا حدث بالغ؟»",
+      "expected": "Why didn't you call last night?",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "توضیح کوتاه"
+      },
+      "latency_ms": 2145.22,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0110",
+      "score": 0.0,
+      "passed": false,
+      "response": "«My photos of travel are here.»",
+      "expected": "I will send you the photos of the trip.",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'این متن به عنوان یک مدل ترجمه\\u200cای از فارسی به انگلیسی به\\u200cعنوان یک متن JSON معتبر برمی\\u200cگردانی است.'"
+      },
+      "latency_ms": 2616.53,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0113",
+      "score": 0.0,
+      "passed": false,
+      "response": "«پروردگار را در گروه جا گذاشته بودم.»",
+      "expected": "I had left my umbrella at home.",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'این متن به عنوان یک یک جمله یا یک جزئیاتی متفاوت در زبان فارسی-انگلیسی به\\u200cعنوان یک یک یکی از یک یک جمله یا یک جزئیاتی متفاوت در زبان فارسی-انگلیسی به\\u200cعنوان یک یک یکی از یک یک جمله یا یک جزئیاتی متفاوت در زبان فارسی-انگلیسی به\\u200cعنوان یک یک یکی از یک یک جمله یا یک جزئیاتی متفاوت در زبان فارسی-انگلیسی به\\u200cعنوان یک یک یکی از یک یک جمله یا یک جزئیاتی متفاوت در زبان فارسی-انگلیسی به\\u200cعنوان یک یک یکی از یک یک جمله یا یک جزئیاتی متفاوت در زبان فارسی-انگلیسی به\\u200cعنوان یک یک یکی از یک یک جمله یا یک جزئیاتی متفاوت در زبان فارسی-انگلیسی به\\u200cعنوان یک یک یکی از یک یک جمله یا یک جزئیاتی متفاوت در زبان فارسی-انگلیسی به\\u200cعنوان یک یک یکی از یک یک جمله یا یک جزئیاتی متفاوت در زبان فارسی-انگلیسی به\\u200cعنوان یک یک یکی از یک یک جمله '"
+      },
+      "latency_ms": 17830.53,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0129",
+      "score": 0.0,
+      "passed": false,
+      "response": "«في عام 2021، كان عدد سكان خارجی يساوي عدد سكان داخلی.»",
+      "expected": "This year the number of foreign tourists doubled.",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: '```json\\n{\"score\": 1, \"rationale\": \"این متن یک جمله\\u200cای است که یک جمله\\u200cای بوده است. یک جمله\\u200cای باید شامل یک جمله و یک جمله\\u200cای است. یک جمله\\u200cای باید شامل یک جمله و یک جمله\\u200cای است. یک جمله\\u200cای باید شامل یک جمله و یک جمله\\u200cای است. یک جمله\\u200cای باید شامل یک جمله و یک جمله\\u200cای است. یک جمله\\u200cای باید شامل یک جمله و یک جمله\\u200cای است. یک جمله\\u200cای باید شامل یک جمله و یک جمله\\u200cای است. یک جمله\\u200cای باید شامل یک جمله و یک جمله\\u200cای است. یک جمله\\u200cای باید شامل یک جمله و یک جمله\\u200cای است. یک جمله\\u200cای باید شامل یک جمله و یک جمله\\u200cای است. یک جمله\\u200cای باید شامل یک جمله و یک جمله\\u200cای است. یک جمله\\u200cای باید شامل یک جمله و یک جمله\\u200cای است. یک جمله\\u200cای باید شامل یک جمله و یک جمله\\u200cای است. یک جمله\\u200cای باید شامل یک جمله و یک جمله\\u200cای است. یک جمله\\u200cای باید شامل یک جمله و یک جمله\\u200cای است. یک جمله\\u200cای باید شامل یک جمله و یک جمله\\u200cای است. یک جمله\\u200cای باید شامل یک جمله و یک جمله\\u200cای است. یک جمله'"
+      },
+      "latency_ms": 18259.27,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0190",
+      "score": 0.0,
+      "passed": false,
+      "response": "\"این جامعه برای یک‌گاه‌های خلاقیه همیشه ترجمه شده است.\"",
+      "expected": "هر سال به دانشجویان ممتاز بورسیهٔ تحصیلی اعطا می‌شود.",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'این متن به عنوان یک مدل ترجمه\\u200cای معتبر و بی\\u200cطرف است. به عنوان یک مثال، متن به عنوان یک جامعه برای یک\\u200cگاه\\u200cهای خلاقیه به دانشجویان ممتاز بورسیه\\u200cای ترجمه شده است.'"
+      },
+      "latency_ms": 4290.99,
+      "cached": false
+    }
+  ]
+}

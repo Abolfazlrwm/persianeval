@@ -1,0 +1,305 @@
+{
+  "schema_version": "1.0",
+  "run_id": "e6789dc899f0",
+  "task": "reading_comprehension",
+  "model": "gemma2:2b",
+  "provider": "ollama",
+  "judge_model": "",
+  "org": "Google",
+  "license": "Gemma Terms",
+  "seed": 202649,
+  "temperature": 0.0,
+  "max_tokens": 512,
+  "concurrency": 1,
+  "started_at": "2026-11-30T20:21:04+00:00",
+  "finished_at": "2026-11-30T20:22:30+00:00",
+  "n_items": 20,
+  "n_cached": 0,
+  "metrics": {
+    "accuracy": 0.85,
+    "mean_score": 0.9469,
+    "avg_latency_ms": 0.09
+  },
+  "items": [
+    {
+      "id": "reading_comprehension-0013",
+      "score": 1.0,
+      "passed": true,
+      "response": "چند سال \n",
+      "expected": "چند سال",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.09,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0063",
+      "score": 1.0,
+      "passed": true,
+      "response": "شمال کشور \n",
+      "expected": "شمال کشور",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.08,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0071",
+      "score": 1.0,
+      "passed": true,
+      "response": "قانون در طب \n",
+      "expected": "قانون در طب",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.08,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0101",
+      "score": 1.0,
+      "passed": true,
+      "response": "خلیج فارس \n",
+      "expected": "خلیج فارس",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.07,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0114",
+      "score": 0.6897,
+      "passed": false,
+      "response": "اتوبان تندرو \n",
+      "expected": "شبکهٔ اتوبوس تندرو",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.6897,
+        "contained": false
+      },
+      "latency_ms": 0.1,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0122",
+      "score": 0.9333,
+      "passed": true,
+      "response": "بهار تا پایان تابستان. \n",
+      "expected": "از بهار تا پایان تابستان",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.9333,
+        "contained": false
+      },
+      "latency_ms": 0.09,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0123",
+      "score": 1.0,
+      "passed": true,
+      "response": "مقبرهٔ «چهار پادشاه» \n",
+      "expected": "مقبرهٔ چهار پادشاه",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.08,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0132",
+      "score": 1.0,
+      "passed": true,
+      "response": "قطعه‌های رنگی بریده‌شده کنار هم چیده می‌شوند. \n",
+      "expected": "قطعه‌های رنگی بریده‌شده کنار هم چیده می‌شوند",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.13,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0143",
+      "score": 0.6154,
+      "passed": false,
+      "response": "یلدا \n",
+      "expected": "آیین یلدا",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.6154,
+        "contained": false
+      },
+      "latency_ms": 0.07,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0144",
+      "score": 1.0,
+      "passed": true,
+      "response": "صنعت خوراکی و رنگ. \n",
+      "expected": "صنعت خوراکی و رنگ",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.08,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0162",
+      "score": 1.0,
+      "passed": true,
+      "response": "خوزستان \n",
+      "expected": "خوزستان",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.08,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0172",
+      "score": 1.0,
+      "passed": true,
+      "response": "سال خورشیدی \n",
+      "expected": "سال خورشیدی",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.09,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0174",
+      "score": 1.0,
+      "passed": true,
+      "response": "۲۹ یا ۳۰ روز. \n",
+      "expected": "۲۹ یا ۳۰ روز",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.1,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0184",
+      "score": 1.0,
+      "passed": true,
+      "response": "شهرهای کویری ایران \n",
+      "expected": "شهرهای کویری",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.8,
+        "contained": true
+      },
+      "latency_ms": 0.12,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0202",
+      "score": 1.0,
+      "passed": true,
+      "response": "تبریز \n",
+      "expected": "تبریز",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.08,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0223",
+      "score": 1.0,
+      "passed": true,
+      "response": "سازمان ملل متحد \n",
+      "expected": "سازمان ملل متحد",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.1,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0282",
+      "score": 0.7,
+      "passed": false,
+      "response": "پرندگان \n",
+      "expected": "پرندگان مهاجر",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.7,
+        "contained": false
+      },
+      "latency_ms": 0.07,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0291",
+      "score": 1.0,
+      "passed": true,
+      "response": "دریای خزر \n",
+      "expected": "دریای خزر",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.11,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0331",
+      "score": 1.0,
+      "passed": true,
+      "response": "کرمان \n",
+      "expected": "کرمان",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.08,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0482",
+      "score": 1.0,
+      "passed": true,
+      "response": "اردیبهشت \n",
+      "expected": "اردیبهشت",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.07,
+      "cached": false
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "schema_version": "1.0",
+  "run_id": "93b354cf7333",
+  "task": "code_with_persian_comments",
+  "model": "llama3.2:1b",
+  "provider": "ollama",
+  "judge_model": "llama3.2:1b",
+  "org": "Meta",
+  "license": "Llama 3.2 Community",
+  "seed": 202649,
+  "temperature": 0.0,
+  "max_tokens": 512,
+  "concurrency": 1,
+  "started_at": "2026-11-30T20:28:03+00:00",
+  "finished_at": "2026-11-30T20:37:42+00:00",
+  "n_items": 20,
+  "n_cached": 0,
+  "metrics": {
+    "accuracy": 0.05,
+    "mean_score": 0.05,
+    "avg_latency_ms": 19854.4
+  },
+  "items": [
+    {
+      "id": "code_with_persian_comments-0003",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef sum_list(numbers: list[int]) -> int:\n    \"\"\"مجموع همهٔ عددهای لیست را برمی‌گرداند. برای لیست خالی صفر برمی‌گرداند.\"\"\"\n    total = 0\n    for num in numbers:\n        total += num\n    return total\n\n# تست‌های مورد انتظار:\n# (2) -> 2\n# (-14, -64, -10, -42, 50) -> -80\n# (360, 342, 148) -> 850\n# () -> 0\n```\n\nامضای تابع:\n```python\ndef sum_list(numbers: list[int]) -> int:\n    \"\"\"مجموع همهٔ عددهای لیست را برمی‌گرداند. برای لیست خالی صفر برمی‌گرداند.\"\"\"\n    total = 0\n    for num in numbers:\n        total += num\n    return total\n\n# تست‌های مورد انتظار:\n# (2) -> 2\n# (-14, -64, -10, -42, 50) -> -80\n# (360, 342, 148) -> 850\n# () -> 0\n```",
+      "expected": "def sum_list(numbers: list[int]) -> int:\n    total = 0\n    for value in numbers:\n        total += value\n    return total",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'تابع زیر را با استفاده از الگوریتم میانی و با استفاده از تابع `sum` از پایتون، می\\u200cسنجیم:\\n\\n```python\\ndef sum_list(numbers: list[int]) -> int:\\n    \"\"\"مجموع همهٔ عددهای لیست را برمی\\u200cگرداند. برای لیست خالی صفر برمی\\u200cگرداند.\"\"\"\\n    total = 0\\n    for num in numbers:\\n        total += num\\n    return total\\n```\\n\\nامضای تابع:\\n\\n```python\\ndef sum_list(numbers: list[int]) -> int:\\n    \"\"\"مجموع همهٔ عددهای لیست را برمی\\u200cگرداند. برای لیست خالی صفر برمی\\u200cگرداند.\"\"\"\\n    total = 0\\n    for num in numbers:\\n        total += num\\n    return total\\n\\n# تست\\u200cهای مورد انتظار:\\n# (2) -> 2\\n# (-14, -64, -10, -42, 50) -> -80\\n# (360, 342, 148) -> 850\\n# () -> 0\\n```\\n\\nامتیاز:\\n\\n- این تابع با استفاده از الگوریتم میانی می\\u200cشود.\\n- برای هر تست، می\\u200cتوانیم از `sum` از پایتون استفاده کنیم.\\n- برای تست\\u200cهای مورد انتظار، می\\u200cتوانیم از `sum` از پایتون استفاده کنیم.\\n- برای تست\\u200cهای مورد انتظار، می\\u200cتوانیم از `sum` از پایتون استفاده کنیم.\\n- برای تست\\u200cهای مورد انتظار، می\\u200cتوانیم از `sum` از پایتون استفاده کنیم.\\n- برای تست\\u200cهای مورد انتظار، می\\u200cتوانیم از `sum` از پایتون استفاده کنیم.\\n- برای تست\\u200cهای مورد انتظار، می\\u200cتوانیم از `sum` از پایتون استفاده کنیم.\\n- برای تست\\u200cهای مورد انتظار، می\\u200cتوانیم از `sum` از پایتون استفاده کنیم.\\n- برای تست\\u200cهای مورد انتظار، می\\u200cتوانیم از `sum` از پایتون استفاده کنیم.\\n- برای تست\\u200cهای مورد انتظار، می\\u200cتوانیم از `sum` از پایتون استفاده کنیم.\\n- برای تست\\u200cهای مورد انتظار، می\\u200cتوانیم از `sum` از پایتون استفاده کنیم.\\n- برای تست\\u200cهای مورد انتظار، می\\u200cتوانیم از `sum` از پایتون استفاده کنیم.\\n- برای تست\\u200cهای مورد انتظار، می\\u200cتوانیم از `sum` از پایتون استفاده کنیم.\\n- برای تست'"
+      },
+      "latency_ms": 22929.46,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0023",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef reverse_string(text: str) -> str:\n    \"\"\"معکوس رشتهٔ ورودی را برمی‌گرداند.\"\"\"\n    return text[::-1]\n\n# تست‌های مورد انتظار:\n# ('بهار') -> 'راهب'\n# ('کویر') -> 'ریوک'\n# ('دریا') -> 'ایرد'\n# ('مهتاب') -> 'باتهم'\n# ('') -> ''\n# ('v8x') -> 'x8v'\n# ('ش') -> 'ش'\n```\n\nامضا: `__author__ = 'Your Name'`\n\nبدنه: `__version__ = '1.0'`",
+      "expected": "def reverse_string(text: str) -> str:\n    result = ''\n    for char in text:\n        result = char + result\n    return result",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'کد پایتون تابع `reverse_string` را با استفاده از Syntax `text[::-1]` و امضای تابع `__author__ = \\'Your Name\\'` و `__version__ = \\'1.0\\'` و مدیریت حالت\\u200cهای مرزی را حفظ می\\u200cکنم.\\n\\n```python\\ndef reverse_string(text: str) -> str:\\n    \"\"\"معکوس رشتهٔ ورودی را برمی\\u200cگرداند.\"\"\"\\n    return text[::-1]\\n\\n# تست\\u200cهای مورد انتظار:\\n# (\\'بهار\\') -> \\'راهب\\'\\n# (\\'کویر\\') -> \\'ریوک\\'\\n# (\\'دریا\\') -> \\'ایرد\\'\\n# (\\'مهتاب\\') -> \\'باتهم\\'\\n# (\\'\\') -> \\'\\'\\n# (\\'v8x\\') -> \\'x8v\\'\\n# (\\'ش\\') -> \\'ش\\'\\n\\n# امضای تابع\\n__author__ = \\'Your Name\\'\\n__version__ = \\'1.0\\'\\n\\n# مدیریت حالت\\u200cهای مرزی\\ndef test_reverse_string():\\n    \"\"\"معکوس رشتهٔ ورودی را برمی\\u200cگرداند.\"\"\"\\n    return \\'راهب\\'\\n\\ndef test_reverse_string_empty():\\n    \"\"\"معکوس رشتهٔ ورودی را برمی\\u200cگرداند.\"\"\"\\n    return \\'\\'\\n\\ndef test_reverse_string_v8x():\\n    \"\"\"معکوس رشتهٔ ورودی را برمی\\u200cگرداند.\"\"\"\\n    return \\'x8v\\'\\n\\ndef test_reverse_string_sh():\\n    \"\"\"معکوس رشتهٔ ورودی را برمی\\u200cگرداند.\"\"\"\\n    return \\'ش\\'\\n\\n# پاسخ مدل\\ndef reverse_string(text: str) -> str:\\n    \"\"\"معکوس رشتهٔ ورودی را برمی\\u200cگرداند.\"\"\"\\n    return text[::-1]\\n\\n# تست\\u200cهای مورد انتظار\\ntests = [\\n    [[\"بهار\"], \"راهب\"],\\n    [[\"کویر\"], \"ریوک\"],\\n    [[\"دریا\"], \"ایرد\"],\\n    [[\"مهتاب\"], \"باتهم\"],\\n    [[\"\"], \"\"],\\n    [[\"v8x\"], \"x8v\"],\\n    [[\"ش\"], \"ش\"]\\n]\\n\\n# پاسخ مدل\\ndef test_reverse_string(text: str) -> str:\\n    \"\"\"معکوس رشتهٔ ورودی را برمی\\u200cگرداند.\"\"\"\\n    return text[::-1]\\n\\n# پاسخ مدل\\ndef test_reverse_string_empty(text: str) -> str:\\n    \"\"\"معکوس رشتهٔ ورودی را برمی\\u200cگرداند.\"\"\"\\n    return \\'\\'\\n\\n# پاسخ مدل\\ndef test_reverse_string_v8x(text: str) -> str:\\n    \"\"\"معک'"
+      },
+      "latency_ms": 22081.78,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0025",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef reverse_string(text: str) -> str:\n    \"\"\"معکوس رشتهٔ ورودی را برمی‌گرداند.\"\"\"\n    return text[::-1]\n\n# تست‌های مورد انتظار\nprint(reverse_string('پنجره'))  # 'هرجنپ'\nprint(reverse_string('بهار'))  # 'راهب'\nprint(reverse_string('شمشاد'))  # 'داشمش'\nprint(reverse_string('ستاره'))  # 'هراتس'\nprint(reverse_string(''))  # ''\nprint(reverse_string('v10x'))  # 'x01v'\nprint(reverse_string('ر'))  # 'ر'\n```\n\nامضای تابع: `def reverse_string(text: str) -> str: ...`\n\nبدنه: `def reverse_string(text: str) -> str:`\n\nکد پایتون تابع را بنویس: `def reverse_string(text: str) -> str:`\n\nامضا: `...`",
+      "expected": "def reverse_string(text: str) -> str:\n    result = ''\n    for char in text:\n        result = char + result\n    return result",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'کد پایتون تابع `reverse_string` را با این formato بنویسیم:\\n\\n```python\\ndef reverse_string(text: str) -> str:\\n    \"\"\"معکوس رشتهٔ ورودی را برمی\\u200cگرداند.\"\"\"\\n    return text[::-1]\\n```\\n\\nامضای تابع: `def reverse_string(text: str) -> str:`\\n\\nبدنه: `def reverse_string(text: str) -> str:`\\n\\nامضا: `...`\\n\\nمعیارها: درستی الگوریتم نسبت به همهٔ تست\\u200cها، حفظ امضای تابع، مدیریت حالت\\u200cهای مرزی\\nذکرشده در کامنت\\u200cها، و رعایت کامنت\\u200cگذاری فارسی خوانا.\\nاگر کد حتی یک تست را رد می\\u200cکند یا امضا را عوض می\\u200cکند، امتیاز 0.3 یا کمتر بده.\\nکد را اجرا نمی\\u200cکنی؛ فقط با تحلیل دقیق داوری کن.\\nفقط یک شیء JSON برگردان: {\"score\": عدد بین 0 و 1, \"rationale\": توضیح کوتاه}'"
+      },
+      "latency_ms": 12462.91,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0037",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef count_char(text: str, target: str) -> int:\n    \"\"\"تعداد تکرار کاراکتر target در متن را می‌شمارد (حساس به بزرگی و کوچکی).\"\"\"\n    # پیاده‌سازی شما\n    char_count = 0\n    for char in text:\n        if char == target:\n            char_count += 1\n    return char_count\n\n# تست‌های مورد انتظار:\n# ('گلگلگلگلگلگلگلگلگلگلگل', 'ل') -> 10\n# ('کویر', 'ی') -> 1\n# ('', 'ا') -> 0\n# ('شمشاد', 'ر') -> 0\n```\n\nامضای تابع:\n\n```python\ndef count_char(text: str, target: str) -> int:\n    \"\"\"تعداد تکرار کاراکتر target در متن را می‌شمارد (حساس به بزرگی و کوچکی).\"\"\"\n    # پیاده‌سازی شما\n    char_count = 0\n    for char in text:\n        if char == target:\n            char_count += 1\n    return char_count\n\n# تست‌های مورد انتظار:\n# ('گل گل گل گل گل گل گل گل گل گل', 'ل') -> 10\n# ('کویر', 'ی') -> 1\n# ('', 'ا') -> 0\n# ('شمشاد', 'ر') -> 0\n```",
+      "expected": "def count_char(text: str, target: str) -> int:\n    count = 0\n    for char in text:\n        if char == target:\n            count += 1\n    return count",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'تابع `count_char` را با این پیاده\\u200cسازی کامل کنید:\\n\\n```python\\ndef count_char(text: str, target: str) -> dict:\\n    \"\"\"تعداد تکرار کاراکتر target در متن را می\\u200cشمارد (حساس به بزرگی و کوچکی).\"\"\"\\n    char_count = 0\\n    for char in text:\\n        if char == target:\\n            char_count += 1\\n    return {\"score\": char_count / len(text), \"rationale\": \"تکرار کاراکتر target در متن\"}\\n\\n\\n# تست\\u200cهای مورد انتظار:\\n# (\\'گل گل گل گل گل گل گل گل گل گل\\', \\'ل\\') -> 10\\n# (\\'کویر\\', \\'ی\\') -> 1\\n# (\\'\\', \\'ا\\') -> 0\\n# (\\'شمشاد\\', \\'ر\\') -> 0\\n```\\n\\nامضای تابع:\\n\\n```python\\ndef count_char(text: str, target: str) -> dict:\\n    \"\"\"تعداد تکرار کاراکتر target در متن را می\\u200cشمارد (حساس به بزرگی و کوچکی).\"\"\"\\n    char_count = 0\\n    for char in text:\\n        if char == target:\\n            char_count += 1\\n    return {\"score\": char_count / len(text), \"rationale\": \"تکرار کاراکتر target در متن\"}\\n\\n# تست\\u200cهای مورد انتظار:\\n# (\\'گل گل گل گل گل گل گل گل گل گل\\', \\'ل\\') -> 10\\n# (\\'کویر\\', \\'ی\\') -> 1\\n# (\\'\\', \\'ا\\') -> 0\\n# (\\'شمشاد\\', \\'ر\\') -> 0\\n```\\n\\nامتیازها:\\n\\n- درستی الگوریتم: 1\\n- حفظ امضای تابع: 1\\n- مدیریت حالت\\u200cهای مرزی: 1\\n- ذکرشده در کامنت\\u200cها: 1\\n- رعایت کامنت\\u200cگذاری فارسی خوانا: 1\\n- اگر کد حتی یک تست را رد می\\u200cکند یا امضا را عوض می\\u200cکند، امتیاز 0.3 یا کمتر بده: 1\\n- کد را اجرا نمی\\u200cکنی؛ فقط با تحلیل دقیق داوری کن: 1\\n- فقط یک شیء JSON برگردان: 1'"
+      },
+      "latency_ms": 23111.59,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0044",
+      "score": 1.0,
+      "passed": true,
+      "response": "```python\ndef max_without_builtin(numbers: list[int]) -> int:\n    \"\"\"بزرگ‌ترین عدد لیست را بدون استفاده از تابع max برمی‌گرداند. لیست همیشه ناخالی است.\"\"\"\n    # پیاده‌سازی شما\n    max_num = numbers[0]\n    for num in numbers[1:]:\n        if num > max_num:\n            max_num = num\n    return max_num\n\n# تست‌های مورد انتظار:\n# (1003, 3, -1003) -> 1003\n# (-2, 39) -> 39\n# (-46, 24, -55, -60) -> 24\n```\n\nامضای تابع با `#` و بدنه با `tst`s و `#` و `tst`s حفظ شده است.",
+      "expected": "def max_without_builtin(numbers: list[int]) -> int:\n    largest = numbers[0]\n    for value in numbers[1:]:\n        if value > largest:\n            largest = value\n    return largest",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "لیست همیشه ناخالی است"
+      },
+      "latency_ms": 14475.61,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0046",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef max_without_builtin(numbers: list[int]) -> int:\n    \"\"\"بزرگ‌ترین عدد لیست را بدون استفاده از تابع max برمی‌گرداند. لیست همیشه ناخالی است.\"\"\"\n    # پیاده‌سازی شما\n    max_num = numbers[0]\n    for num in numbers[1:]:\n        if num > max_num:\n            max_num = num\n    return max_num\n\n# تست‌های مورد انتظار:\n# (1005, 5, -1005) -> 1005\n# (-22, -23, -2) -> -2\n# (47, 6, 11, -94) -> 47\n```\n\nامضای تابع:\n\n```python\ndef max_without_builtin(numbers: list[int]) -> int:\n    \"\"\"بزرگ‌ترین عدد لیست را بدون استفاده از تابع max برمی‌گرداند. لیست همیشه ناخالی است.\"\"\"\n    # پیاده‌سازی شما\n    max_num = numbers[0]\n    for num in numbers[1:]:\n        if num > max_num:\n            max_num = num\n    return max_num\n\n# امضای تابع\ndef max_without_builtin(numbers: list[int]) -> int:\n    \"\"\"بزرگ‌ترین عدد لیست را بدون استفاده از تابع max برمی‌گرداند. لیست همیشه ناخالی است.\"\"\"\n    # پیاده‌سازی شما\n    max_num = numbers[0]\n    for num in numbers[1:]:\n        if num > max_num:\n            max_num = num\n    return max_num\n\n# تست‌های مورد انتظار:\n# (1005, 5, -1005) -> 1005\n# (-22, -23, -2) -> -2\n# (47, 6, 11, -94) -> 47\n```",
+      "expected": "def max_without_builtin(numbers: list[int]) -> int:\n    largest = numbers[0]\n    for value in numbers[1:]:\n        if value > largest:\n            largest = value\n    return largest",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: '```python\\ndef max_without_builtin(numbers: list[int]) -> dict:\\n    \"\"\"بزرگ\\u200cترین عدد لیست را بدون استفاده از تابع max برمی\\u200cگرداند. لیست همیشه ناخالی است.\"\"\"\\n    # پیاده\\u200cسازی شما\\n    max_num = numbers[0]\\n    for num in numbers[1:]:\\n        if num > max_num:\\n            max_num = num\\n    return {\"score\": 1, \"rationale\": \"بزرگ\\u200cترین عدد لیست را بدون استفاده از تابع max برمی\\u200cگرداند.\"}\\n\\n# امضای تابع\\ndef max_without_builtin(numbers: list[int]) -> dict:\\n    \"\"\"بزرگ\\u200cترین عدد لیست را بدون استفاده از تابع max برمی\\u200cگرداند. لیست همیشه ناخالی است.\"\"\"\\n    # پیاده\\u200cسازی شما\\n    max_num = numbers[0]\\n    for num in numbers[1:]:\\n        if num > max_num:\\n            max_num = num\\n    return {\"score\": 1, \"rationale\": \"بزرگ\\u200cترین عدد لیست را بدون استفاده از تابع max برمی\\u200cگرداند.\"}\\n\\n# تست\\u200cهای مورد انتظار:\\n# (1005, 5, -1005) -> 1005\\n# (-22, -23, -2) -> -2\\n# (47, 6, 11, -94) -> 47\\n```\\n\\nامضای تابع:\\n\\n```python\\ndef max_without_builtin(numbers: list[int]) -> dict:\\n    \"\"\"بزرگ\\u200cترین عدد لیست را بدون استفاده از تابع max برمی\\u200cگرداند. لیست همیشه ناخالی است.\"\"\"\\n    # پیاده\\u200cسازی شما\\n    max_num = numbers[0]\\n    for num in numbers[1:]:\\n        if num > max_num:\\n            max_num = num\\n    return {\"score\": 1, \"rationale\": \"بزرگ\\u200cترین عدد لیست را بدون استفاده از تابع max برمی\\u200cگرداند.\"}\\n\\n# امضای تابع\\ndef max_without_builtin(numbers: list[int]) -> dict:\\n    \"\"\"بزرگ\\u200cترین عدد لیست را بدون استفاده از تابع max برمی\\u200cگرداند. لیست همیشه ناخالی است.\"\"\"\\n    # پیاده\\u200cسازی شما\\n    max_num = numbers[0]\\n    for num in numbers[1:]:\\n        if num > max_num:\\n            max_num = num\\n    return {\"score\": 1, \"rationale\": \"ب'"
+      },
+      "latency_ms": 25081.05,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0047",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef max_without_builtin(numbers: list[int]) -> int:\n    \"\"\"بزرگ‌ترین عدد لیست را بدون استفاده از تابع max برمی‌گرداند. لیست همیشه ناخالی است.\"\"\"\n    # پیاده‌سازی شما\n    max_num = numbers[0]\n    for num in numbers[1:]:\n        if num > max_num:\n            max_num = num\n    return max_num\n\n# تست‌های مورد انتظار\nprint(max_without_builtin([1006, 6, -1006]))  # 1006\nprint(max_without_builtin([-10, -32, -26, -43, -24]))  # -10\nprint(max_without_builtin([50, -59, 70, -59]))  # 70\n```",
+      "expected": "def max_without_builtin(numbers: list[int]) -> int:\n    largest = numbers[0]\n    for value in numbers[1:]:\n        if value > largest:\n            largest = value\n    return largest",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: '```python\\ndef max_without_builtin(numbers: list[int]) -> dict:\\n    \"\"\"بزرگ\\u200cترین عدد لیست را بدون استفاده از تابع max برمی\\u200cگرداند. لیست همیشه ناخالی است.\"\"\"\\n    # پیاده\\u200cسازی شما\\n    max_num = numbers[0]\\n    for num in numbers[1:]:\\n        if num > max_num:\\n            max_num = num\\n    return {\"score\": 1, \"rationale\": \"لیست همیشه ناخالی است.\"}\\n\\n# تست\\u200cهای مورد انتظار\\nprint(max_without_builtin([1006, 6, -1006]))  # {\"score\": 1, \"rationale\": \"لیست همیشه ناخالی است.\"}\\nprint(max_without_builtin([-10, -32, -26, -43, -24]))  # {\"score\": 1, \"rationale\": \"لیست همیشه ناخالی است.\"}\\nprint(max_without_builtin([50, -59, 70, -59]))  # {\"score\": 1, \"rationale\": \"لیست همیشه ناخالی است.\"}\\n```\\n\\nامتیاز: 1'"
+      },
+      "latency_ms": 12521.05,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0050",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef max_without_builtin(numbers: list[int]) -> int:\n    \"\"\"بزرگ‌ترین عدد لیست را بدون استفاده از تابع max برمی‌گرداند. لیست همیشه ناخالی است.\"\"\"\n    # پیاده‌سازی شما\n    max_num = numbers[0]\n    for num in numbers[1:]:\n        if num > max_num:\n            max_num = num\n    return max_num\n\n# تست‌های مورد انتظار\nprint(max_without_builtin([1009, 9, -1009]))  # 1009\nprint(max_without_builtin([29, -46, -47, 18]))  # 29\nprint(max_without_builtin([-22, -32, -70, 97]))  # 97\n```",
+      "expected": "def max_without_builtin(numbers: list[int]) -> int:\n    largest = numbers[0]\n    for value in numbers[1:]:\n        if value > largest:\n            largest = value\n    return largest",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: '```python\\ndef max_without_builtin(numbers: list[int]) -> dict:\\n    \"\"\"بزرگ\\u200cترین عدد لیست را بدون استفاده از تابع max برمی\\u200cگرداند. لیست همیشه ناخالی است.\"\"\"\\n    # پیاده\\u200cسازی شما\\n    max_num = numbers[0]\\n    for num in numbers[1:]:\\n        if num > max_num:\\n            max_num = num\\n    return {\"score\": max_num, \"rationale\": \"لیست همیشه ناخالی است.\"}\\n\\n# تست\\u200cهای مورد انتظار\\nprint(max_without_builtin([1009, 9, -1009]))  # {\"score\": 1009, \"rationale\": \"لیست همیشه ناخالی است.\"}\\nprint(max_without_builtin([29, -46, -47, 18]))  # {\"score\": 29, \"rationale\": \"لیست همیشه ناخالی است.\"}\\nprint(max_without_builtin([-22, -32, -70, 97]))  # {\"score\": 97, \"rationale\": \"لیست همیشه ناخالی است.\"}\\n```\\n\\nامتیاز: 10/10'"
+      },
+      "latency_ms": 12464.66,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0055",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef fibonacci(n: int) -> int:\n    \"\"\"\n    عدد nاُم دنبالهٔ فیبوناچی را با شروع از ۱ و ۱ برمی‌گرداند. nneverthelessminimum ۱ است.\n    \"\"\"\n    if n < 1:\n        raise ValueError(\"n must be at least 1\")\n    elif n == 1:\n        return 1\n    elif n == 2:\n        return 1\n    else:\n        a, b = 1, 1\n        for _ in range(2, n):\n            a, b = b, a + b\n        return b\n```\n\nتست‌های مورد انتظار:\n# (16) -> 987\n# (1) -> 1\n# (9) -> 34\n# (7) -> 13\n\nامضای تابع:\n```python\n# def fibonacci(n: int) -> int:\n#     \"\"\"\n#     عدد nاُم دنبالهٔ فیبوناچی را با شروع از ۱ و ۱ برمی‌گرداند. nneverthelessminimum ۱ است.\n#     \"\"\"\n#     if n < 1:\n#         raise ValueError(\"n must be at least 1\")\n#     elif n == 1:\n#         return 1\n#     elif n == 2:\n#         return 1\n#     else:\n#         a, b = 1, 1\n#         for _ in range(2, n):\n#             a, b = b, a + b\n#         return b\n```",
+      "expected": "def fibonacci(n: int) -> int:\n    a, b = 1, 1\n    for _ in range(n - 1):\n        a, b = b, a + b\n    return a",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'تابع زیر را با استفاده از الگوریتم فیبوناچی برای calculating fibonacci می\\u200cسنجیم:\\n\\n```python\\ndef fibonacci(n: int) -> int:\\n    \"\"\"\\n    عدد nاُم دنبالهٔ فیبوناچی را با شروع از ۱ و ۱ برمی\\u200cگرداند. nneverthelessminimum ۱ است.\\n    \"\"\"\\n    if n < 1:\\n        raise ValueError(\"n must be at least 1\")\\n    elif n == 1:\\n        return 1\\n    elif n == 2:\\n        return 1\\n    else:\\n        a, b = 1, 1\\n        for _ in range(2, n):\\n            a, b = b, a + b\\n        return b\\n```\\n\\nامضای تابع:\\n\\n```python\\n# def fibonacci(n: int) -> int:\\n#     \"\"\"\\n#     عدد nاُم دنبالهٔ فیبوناچی را با شروع از ۱ و ۱ برمی\\u200cگرداند. nneverthelessminimum ۱ است.\\n#     \"\"\"\\n#     if n < 1:\\n#         raise ValueError(\"n must be at least 1\")\\n#     elif n == 1:\\n#         return 1\\n#     elif n == 2:\\n#         return 1\\n#     else:\\n#         a, b = 1, 1\\n#         for _ in range(2, n):\\n#             a, b = b, a + b\\n#         return b\\n```\\n\\nمعیارها:\\n\\n*   درستی الگوریتم نسبت به همهٔ تست\\u200cها\\n*   حفظ امضای تابع\\n*   مدیریت حالت\\u200cهای مرزی\\n*   ذکرشده در کامنت\\u200cها، و رعایت کامنت\\u200cگذاری فارسی خوانا\\n*   اگر کد حتی یک تست را رد می\\u200cکند یا امضا را عوض می\\u200cکند، امتیاز 0.3 یا کمتر بده\\n*   کد را اجرا نمی\\u200cکنی؛ فقط با تحلیل دقیق داوری کن\\n\\nتست\\u200cهای مورد انتظار:\\n\\n*   (16) -> 987\\n*   (1) -> 1\\n*   (9) -> 34\\n*   (7) -> 13\\n\\nامضای تابع:\\n\\n```python\\n# def fibonacci(n: int) -> int:\\n#     \"\"\"\\n#     عدد nاُم دنبالهٔ فیبوناچی را با شروع از ۱ و ۱ برمی\\u200cگرداند.'"
+      },
+      "latency_ms": 24153.07,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0056",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef fibonacci(n: int) -> int:\n    \"\"\"\n    عدد nاُم دنبالهٔ فیبوناچی را با شروع از ۱ و ۱ برمی‌گرداند. nneverthelessminimum ۱ است.\n    \"\"\"\n    if n < 1:\n        raise ValueError(\"n must be at least 1\")\n    elif n == 1:\n        return 1\n    elif n == 2:\n        return 1\n    else:\n        a, b = 1, 1\n        for _ in range(2, n):\n            a, b = b, a + b\n        return b\n```\n\nتست‌های مورد انتظار:\n# (17) -> 1597\n# (14) -> 377\n# (10) -> 55\n# (9) -> 34",
+      "expected": "def fibonacci(n: int) -> int:\n    a, b = 1, 1\n    for _ in range(n - 1):\n        a, b = b, a + b\n    return a",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'تابع زیر را با استفاده از الگوریتم فیبوناچی برای calculating fibonacci می\\u200cسنجیم:\\n\\n```python\\ndef fibonacci(n: int) -> int:\\n    \"\"\"\\n    عدد nاُم دنبالهٔ فیبوناچی را با شروع از ۱ و ۱ برمی\\u200cگرداند. nneverthelessminimum ۱ است.\\n    \"\"\"\\n    if n < 1:\\n        raise ValueError(\"n must be at least 1\")\\n    elif n == 1:\\n        return 1\\n    elif n == 2:\\n        return 1\\n    else:\\n        a, b = 1, 1\\n        for _ in range(2, n):\\n            a, b = b, a + b\\n        return b\\n```\\n\\nتست\\u200cهای مورد انتظار:\\n# (17) -> 1597\\n# (14) -> 377\\n# (10) -> 55\\n# (9) -> 34\\n\\nمعیارها: درستی الگوریتم نسبت به همهٔ تست\\u200cها، حفظ امضای تابع، مدیریت حالت\\u200cهای مرزی\\nذکرشده در کامنت\\u200cها، و رعایت کامنت\\u200cگذاری فارسی خوانا.\\nاگر کد حتی یک تست را رد می\\u200cکند یا امضا را عوض می\\u200cکند، امتیاز 0.3 یا کمتر بده.\\nکد را اجرا نمی\\u200cکنی؛ فقط با تحلیل دقیق داوری کن.\\n\\nتست\\u200cهای مورد انتظار:\\n# (17) -> 1597\\n# (14) -> 377\\n# (10) -> 55\\n# (9) -> 34\\n\\nفقط کد پایتون تابع را بنویس (امضا + بدنه) و از هیچ توابع داخلی ممنوعِ صورت تمرین استفاده نکن.\\nتست\\u200cهای مورد انتظار (هر مورد: ورودی -> خروجی): {\"family\": \"fibonacci\", \"signature\": \"def fibonacci(n: int) -> int:\", \"tests\": [[[17], 1597], [[14], 377], [[10], 55], [[9], 34]]}\\n```'"
+      },
+      "latency_ms": 19551.33,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0062",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef fibonacci(n: int) -> int:\n    \"\"\"\n    عدد nاُم دنبالهٔ فیبوناچی را با شروع از ۱ و ۱ برمی‌گرداند. nneverthelessminimum ۱ است.\n    \"\"\"\n    if n < 1:\n        raise ValueError(\"n must be at least 1\")\n    elif n == 1:\n        return 1\n    elif n == 2:\n        return 1\n    else:\n        a, b = 1, 1\n        for _ in range(2, n):\n            a, b = b, a + b\n        return b\n\n# تست‌های مورد انتظار:\n# (23) -> 28657\n# (12) -> 144\n# (13) -> 233\n# (14) -> 377\n```\n\nامضای تابع:\n```python\ndef fibonacci(n: int) -> int:\n    \"\"\"\n    عدد nاُم دنبالهٔ فیبوناچی را با شروع از ۱ و ۱ برمی‌گرداند. nneverthelessminimum ۱ است.\n    \"\"\"\n    if n < 1:\n        raise ValueError(\"n must be at least 1\")\n    elif n == 1:\n        return 1\n    elif n == 2:\n        return 1\n    else:\n        a, b = 1, 1\n        for _ in range(2, n):\n            a, b = b, a + b\n        return b\n\n# تست‌های مورد انتظار:\n# (23) -> 28657\n# (12) -> 144\n# (13) -> 233\n# (14) -> 377\n```",
+      "expected": "def fibonacci(n: int) -> int:\n    a, b = 1, 1\n    for _ in range(n - 1):\n        a, b = b, a + b\n    return a",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'تابع زیر را با استفاده از الگوریتم فیبوناچی برای calculating fibonacci می\\u200cسازیم:\\n\\n```python\\ndef fibonacci(n: int) -> int:\\n    \"\"\"\\n    عدد nاُم دنبالهٔ فیبوناچی را با شروع از ۱ و ۱ برمی\\u200cگرداند. nneverthelessminimum ۱ است.\\n    \"\"\"\\n    if n < 1:\\n        raise ValueError(\"n must be at least 1\")\\n    elif n == 1:\\n        return 1\\n    elif n == 2:\\n        return 1\\n    else:\\n        a, b = 1, 1\\n        for _ in range(2, n):\\n            a, b = b, a + b\\n        return b\\n\\n# تست\\u200cهای مورد انتظار:\\n# (23) -> 28657\\n# (12) -> 144\\n# (13) -> 233\\n# (14) -> 377\\n```\\n\\nامضای تابع:\\n\\n```python\\ndef fibonacci(n: int) -> int:\\n    \"\"\"\\n    عدد nاُم دنبالهٔ فیبوناچی را با شروع از ۱ و ۱ برمی\\u200cگرداند. nneverthelessminimum ۱ است.\\n    \"\"\"\\n    if n < 1:\\n        raise ValueError(\"n must be at least 1\")\\n    elif n == 1:\\n        return 1\\n    elif n == 2:\\n        return 1\\n    else:\\n        a, b = 1, 1\\n        for _ in range(2, n):\\n            a, b = b, a + b\\n        return b\\n\\n# تست\\u200cهای مورد انتظار:\\n# (23) -> 28657\\n# (12) -> 144\\n# (13) -> 233\\n# (14) -> 377\\n```\\n\\nامتیازها:\\n\\n- درستی الگوریتم: 1\\n- حفظ امضای تابع: 1\\n- مدیریت حالت\\u200cهای مرزی: 1\\n- ذکرشده در کامنت\\u200cها: 1\\n- رعایت کامنت\\u200cگذاری فارسی خوانا: 1\\n- اگر کد حتی یک تست را رد می\\u200cکند یا امضا را عوض می\\u200cکند، امتیاز 0.3 یا کمتر بده: 1\\n- کد را اجرا نمی\\u200cکنی؛ فقط با تحلیل دقیق داوری کن: 1\\n- فقط یک شیء JSON برگردان: {\"score\": عدد بین 0 و'"
+      },
+      "latency_ms": 24146.72,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0066",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef fibonacci(n: int) -> int:\n    \"\"\"\n    عدد nاُم دنبالهٔ فیبوناچی را با شروع از ۱ و ۱ برمی‌گرداند. nneverthelessminimum ۱ است.\n    \"\"\"\n    if n < 1:\n        raise ValueError(\"n must be at least 1\")\n    elif n == 1:\n        return 1\n    elif n == 2:\n        return 1\n    else:\n        a, b = 1, 1\n        for _ in range(2, n):\n            a, b = b, a + b\n        return b\n```\n\nتست‌های مورد انتظار:\n# (27) -> 196418\n# (1) -> 1\n# (7) -> 13\n# (5) -> 5\n\nامضای تابع:\n```python\n# def fibonacci(n: int) -> int:\n#     \"\"\"\n#     عدد nاُم دنبالهٔ فیبوناچی را با شروع از ۱ و ۱ برمی‌گرداند. nneverthelessminimum ۱ است.\n#     \"\"\"\n#     if n < 1:\n#         raise ValueError(\"n must be at least 1\")\n#     elif n == 1:\n#         return 1\n#     elif n == 2:\n#         return 1\n#     else:\n#         a, b = 1, 1\n#         for _ in range(2, n):\n#             a, b = b, a + b\n#         return b\n```",
+      "expected": "def fibonacci(n: int) -> int:\n    a, b = 1, 1\n    for _ in range(n - 1):\n        a, b = b, a + b\n    return a",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'تابع زیر را با استفاده از الگوریتم فیبوناچی برای calculating fibonacci می\\u200cسازیم:\\n\\n```python\\ndef fibonacci(n: int) -> int:\\n    \"\"\"\\n    عدد nاُم دنبالهٔ فیبوناچی را با شروع از ۱ و ۱ برمی\\u200cگرداند. nneverthelessminimum ۱ است.\\n    \"\"\"\\n    if n < 1:\\n        raise ValueError(\"n must be at least 1\")\\n    elif n == 1:\\n        return 1\\n    elif n == 2:\\n        return 1\\n    else:\\n        a, b = 1, 1\\n        for _ in range(2, n):\\n            a, b = b, a + b\\n        return b\\n```\\n\\nامضای تابع:\\n\\n```python\\n# def fibonacci(n: int) -> int:\\n#     \"\"\"\\n#     عدد nاُم دنبالهٔ فیبوناچی را با شروع از ۱ و ۱ برمی\\u200cگرداند. nneverthelessminimum ۱ است.\\n#     \"\"\"\\n#     if n < 1:\\n#         raise ValueError(\"n must be at least 1\")\\n#     elif n == 1:\\n#         return 1\\n#     elif n == 2:\\n#         return 1\\n#     else:\\n#         a, b = 1, 1\\n#         for _ in range(2, n):\\n#             a, b = b, a + b\\n#         return b\\n```\\n\\nمعیارها:\\n\\n*   درستی الگوریتم نسبت به همهٔ تست\\u200cها\\n*   حفظ امضای تابع\\n*   مدیریت حالت\\u200cهای مرزی\\n*   ذکرشده در کامنت\\u200cها\\n*   و رعایت کامنت\\u200cگذاری فارسی خوانا\\n*   اگر کد حتی یک تست را رد می\\u200cکند یا امضا را عوض می\\u200cکند، امتیاز 0.3 یا کمتر بده\\n*   کد را اجرا نمی\\u200cکنی؛ فقط با تحلیل دقیق داوری کن\\n\\nتست\\u200cهای مورد انتظار:\\n\\n*   (27) -> 196418\\n*   (1) -> 1\\n*   (7) -> 13\\n*   (5) -> 5\\n\\nامضای تابع:\\n\\n```python\\n# def fibonacci(n: int) -> int:\\n#     \"\"\"\\n#     عدد nاُم دنبالهٔ فیبوناچی را با شروع از ۱ و ۱ برمی\\u200cگ'"
+      },
+      "latency_ms": 23900.1,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0068",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef is_palindrome(text: str) -> bool:\n    \"\"\"بررسی می‌کند که آیا متن، قلب‌القول (پالیندروم) است یا نه.\"\"\"\n    text = text.lower()  # برای tránh تکرار حروف\n    return text == text[::-1]  # پیاده‌سازی palindrome\n\n# تست‌های مورد انتظار\nprint(is_palindrome('کک'))  # True\nprint(is_palindrome('شوش'))  # True\nprint(is_palindrome('داد'))  # True\nprint(is_palindrome('نیل'))  # False\nprint(is_palindrome('کبریت'))  # False\nprint(is_palindrome(''))  # True\nprint(is_palindrome('ب'))  # True\n```",
+      "expected": "def is_palindrome(text: str) -> bool:\n    return text == text[::-1]",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'کد پایتون تابع `is_palindrome` را با استفاده از الگوریتم کلاسیک و یک تابع `is_palindrome` در یک تابع جدید ایجاد می\\u200cکنم. در این تابع، tôi از یک hàm `lower()` برای تبدیل متن به_lowercase استفاده می\\u200cکنم و سپس از یک hàm `==` برای比較 متن با متن ngược\\u200cجایی استفاده می\\u200cکنم. اگر متن یک palindrome باشد، این دو متن یکسان sẽ باشد.\\n\\n```python\\ndef is_palindrome(text: str) -> dict:\\n    \"\"\"بررسی می\\u200cکند که آیا متن، قلب\\u200cالقول (پالیندروم) است یا نه.\"\"\"\\n    text = text.lower()  # برای tránh تکرار حروف\\n    return {\\'score\\': 1 - (text != text[::-1]), \\'rationale\\': \\'الگوریتم کلاسیک برای Kiểm định palindrome است.\\'}\\n\\n# تست\\u200cهای مورد انتظار\\nprint(is_palindrome(\\'کک\\'))  # {\\'score\\': 0.5, \\'rationale\\': \\'الگوریتم کلاسیک برای Kiểm định palindrome است.}\\nprint(is_palindrome(\\'شوش\\'))  # {\\'score\\': 1, \\'rationale\\': \\'الگوریتم کلاسیک برای Kiểm định palindrome است.}\\nprint(is_palindrome(\\'داد\\'))  # {\\'score\\': 0.5, \\'rationale\\': \\'الگوریتم کلاسیک برای Kiểm định palindrome است.}\\nprint(is_palindrome(\\'نیل\\'))  # {\\'score\\': 0, \\'rationale\\': \\'الگوریتم کلاسیک برای Kiểm định palindrome است.}\\nprint(is_palindrome(\\'کبریت\\'))  # {\\'score\\': 0.5, \\'rationale\\': \\'الگوریتم کلاسیک برای Kiểm định palindrome است.}\\nprint(is_palindrome(\\'\\'))  # {\\'score\\': 1, \\'rationale\\': \\'الگوریتم کلاسیک برای Kiểm định palindrome است.}\\nprint(is_palindrome(\\'ب\\'))  # {\\'score\\': 1, \\'rationale\\': \\'الگوریتم کلاسیک برای Kiểm định palindrome است.}\\n```\\n\\nمعیارها:\\n\\n*   درستی الگوریتم: 1\\n*   حفظ امضای تابع: 1\\n*   مدیریت حالت\\u200cهای مرزی: 1\\n*   مدیریت امضا: 1\\n*'"
+      },
+      "latency_ms": 22954.68,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0072",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef is_palindrome(text: str) -> bool:\n    \"\"\"بررسی می‌کند که آیا متن، قلب‌القول (پالیندروم) است یا نه.\"\"\"\n    text = text.lower()  # برای تجزیه و تحلیل به صورت یکسان\n    return text == text[::-1]  # استفاده از slicing برای palindrome\n\n# تست‌های مورد انتظار:\n# ('کااااک') -> True\n# ('مهر') -> False\n# ('داد') -> True\n# ('گاه') -> False\n# ('کوک') -> True\n# ('') -> True\n# ('ب') -> True\n```\n\nوضعیت استفاده شده برای تست‌ها:\n\n- `text.lower()`: برای تجزیه و تحلیل به صورت یکسان، به‌طور کلی به.lower() استفاده می‌شود. در این مثال، برای تجزیه و تحلیل به صورت یکسان، به.lower() استفاده می‌شود.\n- `text[::-1]`: برای palindrome، به[::-1] استفاده می‌شود. در این مثال، برای palindrome، به[::-1] استفاده می‌شود.",
+      "expected": "def is_palindrome(text: str) -> bool:\n    return text == text[::-1]",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: '```python\\ndef is_palindrome(text: str) -> bool:\\n    \"\"\"بررسی می\\u200cکند که آیا متن، قلب\\u200cالقول (پالیندروم) است یا نه.\"\"\"\\n    text = text.lower()  # برای تجزیه و تحلیل به صورت یکسان\\n    return text == text[::-1]  # استفاده از slicing برای palindrome\\n\\n# تست\\u200cهای مورد انتظار:\\n# (\\'کااااک\\') -> True\\n# (\\'مهر\\') -> False\\n# (\\'داد\\') -> True\\n# (\\'گاه\\') -> False\\n# (\\'کوک\\') -> True\\n# (\\'\\') -> True\\n# (\\'ب\\') -> True\\n\\ndef test_is_palindrome():\\n    \"\"\"تестиابی الگوریتم palindrome.\"\"\"\\n    tests = [\\n        [[\"کااااک\"], True],\\n        [[\"مهر\"], False],\\n        [[\"داد\"], True],\\n        [[\"گاه\"], False],\\n        [[\"کوک\"], True],\\n        [[\"\"], True],\\n        [[\"ب\"], True]\\n    ]\\n    for text, expected in tests:\\n        result = is_palindrome(text)\\n        if result != expected:\\n            print(f\"تست {text} failed. Expected {expected}, got {result}\")\\n            return False\\n    return True\\n\\ndef test_is_palindrome_2():\\n    \"\"\"تестиابی الگوریتم palindrome با متن غیر یک\\u200cلنگ.\"\"\"\\n    tests = [\\n        [[\"کوک\"], True],\\n        [[\"\"]], True\\n    ]\\n    for text, expected in tests:\\n        result = is_palindrome(text)\\n        if result != expected:\\n            print(f\"تست {text} failed. Expected {expected}, got {result}\")\\n            return False\\n    return True\\n\\ndef test_is_palindrome_3():\\n    \"\"\"تестиابی الگوریتم palindrome با متن یک\\u200cلنگ.\"\"\"\\n    tests = [\\n        [[\"مهر\"], False],\\n        [[\"داد\"], True],\\n        [[\"گاه\"], False],\\n        [[\"کوک\"], True],\\n        [[\"ب\"], True]\\n    ]\\n    for text, expected in tests:\\n        result = is_palindrome(text)\\n        if result != expected:\\n            print(f\"تست {text} failed. Expected {expected}, got {result}\")\\n            return False\\n    return True\\n\\ndef main():\\n    \"\"\"تестиابی الگوریتم palindrome.\"\"\"\\n    print(\"تестиابی الگوریتم palindrome:\")\\n    print(\"1. تست 1:\")\\n    test_is_palindrome()\\n    print(\"2. تست 2:\")\\n'"
+      },
+      "latency_ms": 23714.75,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0078",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef is_palindrome(text: str) -> bool:\n    \"\"\"بررسی می‌کند که آیا متن، قلب‌القول (پالیندروم) است یا نه.\"\"\"\n    text = text.lower()  # برای تجزیه و تحلیل، متن را بهLowerCase می‌بریم\n    return text == text[::-1]  # متن را برعکس می‌فرماییم و آن را با متن originals مقایسه می‌کنیم\n\n# تست‌های مورد انتظار\nprint(is_palindrome('کااااااااااک'))  # True\nprint(is_palindrome('داد'))  # True\nprint(is_palindrome('راز'))  # False\nprint(is_palindrome('درد'))  # True\nprint(is_palindrome('لبخند'))  # False\nprint(is_palindrome(''))  # True\nprint(is_palindrome('ب'))  # True\n```",
+      "expected": "def is_palindrome(text: str) -> bool:\n    return text == text[::-1]",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'تابع `is_palindrome` را با استفاده از الگوریتم کلاسیک و یکپارچه برای بررسی palindrome می\\u200cسازیم. این الگوریتم به طور کلی برای بررسی palindrome استفاده می\\u200cشود، اما در این مثال، برای simplicity و simplicity، الگوریتم کلاسیک استفاده می\\u200cشود.\\n\\n```python\\ndef is_palindrome(text: str) -> bool:\\n    \"\"\"بررسی می\\u200cکند که آیا متن، قلب\\u200cالقول (پالیندروم) است یا نه.\"\"\"\\n    text = text.lower()  # برای تجزیه و تحلیل، متن را بهLowerCase می\\u200cبریم\\n    return text == text[::-1]  # متن را برعکس می\\u200cفرماییم و آن را با متن originals مقایسه می\\u200cکنیم\\n\\n# تست\\u200cهای مورد انتظار\\nprint(is_palindrome(\\'کااااااااااک\\'))  # True\\nprint(is_palindrome(\\'داد\\'))  # True\\nprint(is_palindrome(\\'راز\\'))  # False\\nprint(is_palindrome(\\'درد\\'))  # True\\nprint(is_palindrome(\\'لبخند\\'))  # False\\nprint(is_palindrome(\\'\\'))  # True\\nprint(is_palindrome(\\'ب\\'))  # True\\n```\\n\\nمعیارها:\\n\\n- درستی الگوریتم: 1\\n- حفظ امضای تابع: 1\\n- مدیریت حالت\\u200cهای مرزی: 1\\n- رعایت کامنت\\u200cگذاری فارسی خوانا: 1\\n- اگر کد حتی یک تست را رد می\\u200cکند یا امضا را عوض می\\u200cکند، امتیاز 0.3 یا کمتر بده: 1\\n- کد را اجرا نمی\\u200cکنی؛ فقط با تحلیل دقیق داوری کن: 1\\n- فقط یک شیء JSON برگردان: 1'"
+      },
+      "latency_ms": 17826.14,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0087",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef celsius_to_fahrenheit(celsius: float) -> float:\n    \"\"\"دما را از سلسیوس به فارنهایت تبدیل می‌کند.\"\"\"\n    fahrenheit = (celsius * 9/5) + 32\n    return fahrenheit\n\n# تست‌های مورد انتظار:\n# (26.5) -> 79.7\n# (-0.4) -> 31.28\n# (-14.2) -> 6.44\n# (0.0) -> 32.0\n# (100.0) -> 212.0\n```\n\nامضای تابع: `celsius_to_fahrenheit = celsius_to_fahrenheit`\n\nبدنه: `def celsius_to_fahrenheit(celsius: float) -> float:`",
+      "expected": "def celsius_to_fahrenheit(celsius: float) -> float:\n    return celsius * 9 / 5 + 32",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: '**کد پایتون تابع celsius_to_fahrenheit**\\n\\n```python\\ndef celsius_to_fahrenheit(celsius: float) -> float:\\n    \"\"\"دما را از سلسیوس به فارنهایت تبدیل می\\u200cکند.\"\"\"\\n    fahrenheit = (celsius * 9/5) + 32\\n    return fahrenheit\\n\\n# تست\\u200cهای مورد انتظار:\\n# (26.5) -> 79.7\\n# (-0.4) -> 31.28\\n# (-14.2) -> 6.44\\n# (0.0) -> 32.0\\n# (100.0) -> 212.0\\n\\n# امضای تابع\\ncelsius_to_fahrenheit = celsius_to_fahrenheit\\n\\n# مدیریت حالت\\u200cهای مرزی\\nif celsius < -273.15:\\n    raise ValueError(\"دماBelowZero\")\\nelif celsius > 1000:\\n    raise ValueError(\"دماAbove1000\")\\n\\n# ذکرشده در کامنت\\u200cها، و رعایت کامنت\\u200cگذاری فارسی خوانا\\n# اگر کد حتی یک تست را رد می\\u200cکند یا امضا را عوض می\\u200cکند، امتیاز 0.3 یا کمتر بده\\n# کد را اجرا نمی\\u200cکنی؛ فقط با تحلیل دقیق داوری کن\\n```\\n\\nامضای تابع: `celsius_to_fahrenheit = celsius_to_fahrenheit`\\n\\nبدنه: `def celsius_to_fahrenheit(celsius: float) -> float:`\\n\\nمعیارها: درستی الگوریتم نسبت به همهٔ تست\\u200cها، حفظ امضای تابع، مدیریت حالت\\u200cهای مرزی'"
+      },
+      "latency_ms": 15889.51,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0110",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef count_words(sentence: str) -> int:\n    \"\"\"تعداد کلمه‌های جمله را برمی‌گرداند (کلمه‌ها با فاصله جدا شده‌اند).\"\"\"\n    words = sentence.split()\n    return len(words)\n\n# تست‌های مورد انتظار:\n# ('سطر سطر سطر سطر پایان') -> 5\n# ('باران سلام کتاب') -> 3\n# ('کتاب   کهن   امروزی') -> 3\n# ('') -> 0\n```\n\nامضای تابع:\n\n```python\ndef count_words(sentence: str) -> int:\n    \"\"\"تعداد کلمه‌های جمله را برمی‌گرداند (کلمه‌ها با فاصله جدا شده‌اند).\"\"\"\n    words = sentence.split()\n    return len(words)\n\n# تست‌های مورد انتظار:\n# ('سطر سطر سطر سطر پایان') -> 5\n# ('باران سلام کتاب') -> 3\n# ('کتاب   کهن   امروزی') -> 3\n# ('') -> 0\n```\n\nو بدنه:\n\n```python\ndef count_words(sentence: str) -> int:\n    \"\"\"تعداد کلمه‌های جمله را برمی‌گرداند (کلمه‌ها با فاصله جدا شده‌اند).\"\"\"\n    words = sentence.split()\n    return len(words)\n\n# تست‌های مورد انتظار:\n# ('سطر سطر سطر سطر پایان') -> 5\n# ('باران سلام کتاب') -> 3\n# ('کتاب   کهن   امروزی') -> 3\n# ('') -> 0\n```",
+      "expected": "def count_words(sentence: str) -> int:\n    return len(sentence.split())",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'کد پایتون تابع `count_words` را با استفاده از `split()` برای جدا کردن کلمات در یک متن، و `len()` برای.count کلمات، به طور کامل و با امضای تابع، بنویسیم:\\n\\n```python\\ndef count_words(sentence: str) -> dict:\\n    \"\"\"تعداد کلمه\\u200cهای جمله را برمی\\u200cگرداند (کلمه\\u200cها با فاصله جدا شده\\u200cاند).\"\"\"\\n    words = sentence.split()\\n    return {\\n        \"score\": len(words),\\n        \"rationale\": \"کد پایتون برای.count_words() به طور کامل و با امضای تابع، بنویسد.\"\\n    }\\n\\n# تست\\u200cهای مورد انتظار:\\n# (\\'سطر سطر سطر سطر پایان\\') -> 5\\n# (\\'باران سلام کتاب\\') -> 3\\n# (\\'کتاب   کهن   امروزی\\') -> 3\\n# (\\'\\') -> 0\\n```\\n\\nامضای تابع:\\n\\n```python\\ndef count_words(sentence: str) -> dict:\\n    \"\"\"تعداد کلمه\\u200cهای جمله را برمی\\u200cگرداند (کلمه\\u200cها با فاصله جدا شده\\u200cاند).\"\"\"\\n    words = sentence.split()\\n    return {\\n        \"score\": len(words),\\n        \"rationale\": \"کد پایتون برای.count_words() به طور کامل و با امضای تابع، بنویسد.\"\\n    }\\n\\n# تست\\u200cهای مورد انتظار:\\n# (\\'سطر سطر سطر سطر پایان\\') -> 5\\n# (\\'باران سلام کتاب\\') -> 3\\n# (\\'کتاب   کهن   امروزی\\') -> 3\\n# (\\'\\') -> 0\\n```\\n\\nمعیارها:\\n\\n*   درستی الگوریتم: 1\\n*   حفظ امضای تابع: 1\\n*   مدیریت حالت\\u200cهای مرزی: 1\\n*   ذکرشده در کامنت\\u200cها: 1\\n*   و رعایت کامنت\\u200cگذاری فارسی خوانا: 1\\n*   اگر کد حتی یک تست را رد می\\u200cکند یا امضای را عوض می\\u200cکند، امتیاز 0.3 یا کمتر بده.\\n*   کد را اجرا نمی\\u200cکنی؛ فقط با تحلیل دقیق داوری کن.\\n*   فقط یک شیء JSON برگردان: {\"score\": عدد بین 0 و 1, \"rationale\": توضیح کوتاه}'"
+      },
+      "latency_ms": 22952.06,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0113",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef count_words(sentence: str) -> int:\n    \"\"\"تعداد کلمه‌های جمله را برمی‌گرداند (کلمه‌ها با فاصله جدا شده‌اند).\"\"\"\n    words = sentence.split()\n    return len(words)\n\n# تست‌های مورد انتظار:\n# ('سطر سطر سطر سطر سطر سطر سطر پایان') -> 8\n# ('ستاره') -> 1\n# ('کتاب   کهن   امروزی') -> 3\n# ('') -> 0\n```\n\nو در این تابع، ما از `split()` استفاده می‌کنیم که به آن می‌گوییم که کلمات را با استفاده از فاصله جدا می‌کنیم.",
+      "expected": "def count_words(sentence: str) -> int:\n    return len(sentence.split())",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: '```python\\ndef count_words(sentence: str) -> dict:\\n    \"\"\"تعداد کلمه\\u200cهای جمله را برمی\\u200cگرداند (کلمه\\u200cها با فاصله جدا شده\\u200cاند).\"\"\"\\n    words = sentence.split()\\n    return {\"score\": len(words), \"rationale\": \"کلمات با فاصله جدا شده\\u200cاند\"}\\n\\n# تست\\u200cهای مورد انتظار:\\n# (\\'سطر سطر سطر سطر سطر سطر سطر پایان\\') -> 8\\n# (\\'ستاره\\') -> 1\\n# (\\'کتاب   کهن   امروزی\\') -> 3\\n# (\\'\\') -> 0\\n```\\n\\nاین تابع به طور کلی کار می\\u200cکند که کلمات را با استفاده از فاصله جدا می\\u200cکند و سپس تعداد کلمات را برمی\\u200cگرداند. در این مورد، tôi از `split()` استفاده کرده\\u200cام که به آن می\\u200cگوییم که کلمات را با استفاده از فاصله جدا می\\u200cکنیم. \\n\\nمعیارهای مورد انتظار را به این صورت برمی\\u200cگردانده\\u200cام:\\n\\n- عدد کلمات: عدد کلمات درSentence\\n- توضیح کوتاه: کلمات با فاصله جدا شده\\u200cاند\\n\\nو در این مورد، tôi از `{\"score\": len(words), \"rationale\": \"کلمات با فاصله جدا شده\\u200cاند\"}` استفاده کرده\\u200cام که به آن می\\u200cگوییم که عدد کلمات `len(words)` است و توضیح کوتاه `کلمات با فاصله جدا شده\\u200cاند` است.'"
+      },
+      "latency_ms": 14348.98,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0129",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef flatten_one_level(nested: list[list[int]]) -> list[int]:\n    \"\"\"لیستی از لیست‌ها را فقط یک سطح صاف می‌کند.\"\"\"\n    result = []\n    for item in nested:\n        if isinstance(item, list):\n            result.extend(flatten_one_level(item))\n        else:\n            result.append(item)\n    return result\n\n# تست‌های مورد انتظار:\n# ([9], [10, 11]) -> [9, 10, 11]\n# ([], [15], [17, 3, 0]) -> [15, 17, 3, 0]\n# () -> []\n```\n\nامضای تابع:\n\n```python\ndef flatten_one_level(nested: list[list[int]]) -> list[int]:\n    \"\"\"لیستی از لیست‌ها را فقط یک سطح صاف می‌کند.\"\"\"\n    result = []\n    for item in nested:\n        if isinstance(item, list):\n            result.extend(flatten_one_level(item))\n        else:\n            result.append(item)\n    return result\n\n# تست‌های مورد انتظار:\n# ([9], [10, 11]) -> [9, 10, 11]\n# ([], [15], [17, 3, 0]) -> [15, 17, 3, 0]\n# () -> []\n```",
+      "expected": "def flatten_one_level(nested: list[list[int]]) -> list[int]:\n    result = []\n    for inner in nested:\n        result.extend(inner)\n    return result",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'میتوانید این کد را به این شکل کامل کنید:\\n\\n```python\\ndef flatten_one_level(nested: list[list[int]]) -> list[int]:\\n    \"\"\"لیستی از لیست\\u200cها را فقط یک سطح صاف می\\u200cکند.\"\"\"\\n    result = []\\n    for item in nested:\\n        if isinstance(item, list):\\n            result.extend(flatten_one_level(item))\\n        else:\\n            result.append(item)\\n    return result\\n\\n# تست\\u200cهای مورد انتظار:\\n# ([9], [10, 11]) -> [9, 10, 11]\\n# ([], [15], [17, 3, 0]) -> [15, 17, 3, 0]\\n# () -> []\\n```\\n\\nامضای تابع:\\n\\n```python\\ndef flatten_one_level(nested: list[list[int]]) -> list[int]:\\n    \"\"\"لیستی از لیست\\u200cها را فقط یک سطح صاف می\\u200cکند.\"\"\"\\n    result = []\\n    for item in nested:\\n        if isinstance(item, list):\\n            result.extend(flatten_one_level(item))\\n        else:\\n            result.append(item)\\n    return result\\n\\n# تست\\u200cهای مورد انتظار:\\n# ([9], [10, 11]) -> [9, 10, 11]\\n# ([], [15], [17, 3, 0]) -> [15, 17, 3, 0]\\n# () -> []\\n```\\n\\nامعیارها:\\n\\n*   درستی الگوریتم نسبت به همهٔ تست\\u200cها\\n*   حفظ امضای تابع\\n*   مدیریت حالت\\u200cهای مرزی\\n*   رعایت کامنت\\u200cگذاری فارسی خوانا\\n*   اگر کد حتی یک تست را رد می\\u200cکند یا امضا را عوض می\\u200cکند، امتیاز 0.3 یا کمتر بده\\n*   کد را اجرا نمی\\u200cکنی؛ فقط با تحلیل دقیق داوری کن\\n*   فقط یک شیء JSON برگردان: {\"score\": عدد بین 0 و 1, \"rationale\": توضیح کوتاه}'"
+      },
+      "latency_ms": 19621.29,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0190",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef power_without_operator(base: int, exponent: int) -> int:\n    \"\"\"توان عدد صحیح را بدون استفاده از عملگر ** حساب می‌کند. توان همیشه بزرگ‌تر یا مساوی صفر است.\"\"\"\n    if exponent == 0:\n        return 1\n    if base < 0:\n        return 1 / power_without_operator(-base, -exponent)\n    result = 1\n    while exponent > 0:\n        if exponent % 2 == 1:\n            result *= base\n        base *= base\n        exponent //= 2\n    return result\n\n# تست‌های مورد انتظار:\n# (53, 3) -> 148877\n# (-1, 1) -> -1\n# (2, 5) -> 32\n# (6, 3) -> 216\n# (5, 0) -> 1\n```\n\nامضای تابع: `power_without_operator(base: int, exponent: int) -> int: ...`\n\nبدنه: `def power_without_operator(base: int, exponent: int) -> int:`",
+      "expected": "def power_without_operator(base: int, exponent: int) -> int:\n    result = 1\n    for _ in range(exponent):\n        result *= base\n    return result",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: 'میتوانید این کد را به طور کامل و با امضای تابع و مدیریت حالت\\u200cهای مرزی را رعایت کنید. \\n\\n```python\\ndef power_without_operator(base: int, exponent: int) -> int:\\n    \"\"\"توان عدد صحیح را بدون استفاده از عملگر ** حساب می\\u200cکند. توان همیشه بزرگ\\u200cتر یا مساوی صفر است.\"\"\"\\n    if exponent == 0:\\n        return 1\\n    if base < 0:\\n        return 1 / power_without_operator(-base, -exponent)\\n    result = 1\\n    while exponent > 0:\\n        if exponent % 2 == 1:\\n            result *= base\\n        base *= base\\n        exponent //= 2\\n    return result\\n\\n# تست\\u200cهای مورد انتظار:\\n# (53, 3) -> 148877\\n# (-1, 1) -> -1\\n# (2, 5) -> 32\\n# (6, 3) -> 216\\n# (5, 0) -> 1\\n\\n# امضای تابع\\ndef power_without_operator(base: int, exponent: int) -> int:\\n    \"\"\"توان عدد صحیح را بدون استفاده از عملگر ** حساب می\\u200cکند. توان همیشه بزرگ\\u200cتر یا مساوی صفر است.\"\"\"\\n    if exponent == 0:\\n        return 1\\n    if base < 0:\\n        return 1 / power_without_operator(-base, -exponent)\\n    result = 1\\n    while exponent > 0:\\n        if exponent % 2 == 1:\\n            result *= base\\n        base *= base\\n        exponent //= 2\\n    return result\\n\\n# تست\\u200cهای مورد انتظار:\\n# (53, 3) -> 148877\\n# (-1, 1) -> -1\\n# (2, 5) -> 32\\n# (6, 3) -> 216\\n# (5, 0) -> 1\\n\\n# پاسخ\\n# (53, 3) -> 148877\\n# (-1, 1) -> -1\\n# (2, 5) -> 32\\n# (6, 3) -> 216\\n# (5, 0) -> 1\\n\\n# امضای تابع\\ndef power_without_operator(base: int, exponent: int) -> int:\\n    \"\"\"توان عدد صحیح را بدون استفاده از عملگر ** حساب می\\u200cکند. توان همیشه بزرگ\\u200cتر یا مساوی ص'"
+      },
+      "latency_ms": 22901.3,
+      "cached": false
+    }
+  ]
+}

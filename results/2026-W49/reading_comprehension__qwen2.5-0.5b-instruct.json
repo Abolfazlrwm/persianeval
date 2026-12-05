@@ -1,0 +1,305 @@
+{
+  "schema_version": "1.0",
+  "run_id": "482b5001be21",
+  "task": "reading_comprehension",
+  "model": "qwen2.5:0.5b-instruct",
+  "provider": "ollama",
+  "judge_model": "",
+  "org": "Qwen",
+  "license": "Apache-2.0",
+  "seed": 202649,
+  "temperature": 0.0,
+  "max_tokens": 512,
+  "concurrency": 1,
+  "started_at": "2026-12-05T09:24:36+00:00",
+  "finished_at": "2026-12-05T09:25:02+00:00",
+  "n_items": 20,
+  "n_cached": 0,
+  "metrics": {
+    "accuracy": 0.45,
+    "mean_score": 0.6196,
+    "avg_latency_ms": 0.1
+  },
+  "items": [
+    {
+      "id": "reading_comprehension-0013",
+      "score": 1.0,
+      "passed": true,
+      "response": "چند سال",
+      "expected": "چند سال",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.09,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0063",
+      "score": 1.0,
+      "passed": true,
+      "response": " شمال کشور",
+      "expected": "شمال کشور",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.09,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0071",
+      "score": 1.0,
+      "passed": true,
+      "response": "قانون در طب",
+      "expected": "قانون در طب",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.08,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0101",
+      "score": 0.2667,
+      "passed": false,
+      "response": "جنگل‌های حرا در جنوب ایران رشد می‌کنند.",
+      "expected": "خلیج فارس",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.2667,
+        "contained": false
+      },
+      "latency_ms": 0.12,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0114",
+      "score": 0.48,
+      "passed": false,
+      "response": "تهرانی شبکهٔ متروی تهران دیگری است.",
+      "expected": "شبکهٔ اتوبوس تندرو",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.48,
+        "contained": false
+      },
+      "latency_ms": 0.14,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0122",
+      "score": 0.9333,
+      "passed": true,
+      "response": "بهار تا پایان تابستان.",
+      "expected": "از بهار تا پایان تابستان",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.9333,
+        "contained": false
+      },
+      "latency_ms": 0.09,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0123",
+      "score": 0.2414,
+      "passed": false,
+      "response": "بناهای تاریخی معروف لاهیجان در متن می‌باشد.",
+      "expected": "مقبرهٔ چهار پادشاه",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.2414,
+        "contained": false
+      },
+      "latency_ms": 0.16,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0132",
+      "score": 0.3704,
+      "passed": false,
+      "response": "کشیدن رنگ‌هایی که چیده‌اند و چندگانه‌ای است.",
+      "expected": "قطعه‌های رنگی بریده‌شده کنار هم چیده می‌شوند",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.3704,
+        "contained": false
+      },
+      "latency_ms": 0.17,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0143",
+      "score": 0.6667,
+      "passed": false,
+      "response": "اییلدا",
+      "expected": "آیین یلدا",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.6667,
+        "contained": false
+      },
+      "latency_ms": 0.08,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0144",
+      "score": 0.4,
+      "passed": false,
+      "response": "کاربرد رنگدانهٔ قرمز انار در صنعت خوراکی است.",
+      "expected": "صنعت خوراکی و رنگ",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.4,
+        "contained": false
+      },
+      "latency_ms": 0.11,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0162",
+      "score": 1.0,
+      "passed": true,
+      "response": "خوزستان",
+      "expected": "خوزستان",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.07,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0172",
+      "score": 1.0,
+      "passed": true,
+      "response": "سال خورشیدی",
+      "expected": "سال خورشیدی",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.08,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0174",
+      "score": 0.2857,
+      "passed": false,
+      "response": "۳۰",
+      "expected": "۲۹ یا ۳۰ روز",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.2857,
+        "contained": false
+      },
+      "latency_ms": 0.08,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0184",
+      "score": 0.1333,
+      "passed": false,
+      "response": "یزد",
+      "expected": "شهرهای کویری",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.1333,
+        "contained": false
+      },
+      "latency_ms": 0.07,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0202",
+      "score": 0.1176,
+      "passed": false,
+      "response": "اینگاه ایران",
+      "expected": "تبریز",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.1176,
+        "contained": false
+      },
+      "latency_ms": 0.08,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0223",
+      "score": 0.1818,
+      "passed": false,
+      "response": "بنی‌آدم در سعدی است.",
+      "expected": "سازمان ملل متحد",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.1818,
+        "contained": false
+      },
+      "latency_ms": 0.1,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0282",
+      "score": 0.3158,
+      "passed": false,
+      "response": "گیاهان",
+      "expected": "پرندگان مهاجر",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.3158,
+        "contained": false
+      },
+      "latency_ms": 0.08,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0291",
+      "score": 1.0,
+      "passed": true,
+      "response": "جنگل‌های هیرکانی در جنوب دریای خزر و بر دامنه‌های البرز گسترده‌اند.",
+      "expected": "دریای خزر",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.25,
+        "contained": true
+      },
+      "latency_ms": 0.1,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0331",
+      "score": 1.0,
+      "passed": true,
+      "response": "کرمان",
+      "expected": "کرمان",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.07,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0482",
+      "score": 1.0,
+      "passed": true,
+      "response": "اردیبهشت",
+      "expected": "اردیبهشت",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.07,
+      "cached": false
+    }
+  ]
+}

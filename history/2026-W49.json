@@ -1,7 +1,7 @@
 {
   "week": "2026-W49",
   "seed": 202649,
-  "captured_at": "2026-12-03T12:21:27+00:00",
+  "captured_at": "2026-12-05T09:58:34+00:00",
   "rows": [
     {
       "model": "glm-4-plus",
@@ -21,29 +21,14 @@
       }
     },
     {
-      "model": "gemma3:1b",
-      "rank": 2,
-      "overall": 70.6,
-      "tasks": {
-        "bias_detection": 95.0,
-        "code_with_persian_comments": 85.0,
-        "cultural_knowledge": 30.0,
-        "rag_faithfulness": 60.0,
-        "reading_comprehension": 65.0,
-        "reasoning": 45.0,
-        "sentiment_analysis": 75.0,
-        "spelling": 80.0,
-        "translation_fa_en": 100.0
-      }
-    },
-    {
       "model": "gemma2:2b",
-      "rank": 3,
-      "overall": 70.0,
+      "rank": 2,
+      "overall": 69.5,
       "tasks": {
         "bias_detection": 75.0,
         "code_with_persian_comments": 70.0,
         "cultural_knowledge": 50.0,
+        "persian_idioms": 65.0,
         "rag_faithfulness": 80.0,
         "reading_comprehension": 85.0,
         "reasoning": 20.0,
@@ -53,13 +38,31 @@
       }
     },
     {
+      "model": "gemma3:1b",
+      "rank": 3,
+      "overall": 67.0,
+      "tasks": {
+        "bias_detection": 95.0,
+        "code_with_persian_comments": 85.0,
+        "cultural_knowledge": 30.0,
+        "persian_idioms": 35.0,
+        "rag_faithfulness": 60.0,
+        "reading_comprehension": 65.0,
+        "reasoning": 45.0,
+        "sentiment_analysis": 75.0,
+        "spelling": 80.0,
+        "translation_fa_en": 100.0
+      }
+    },
+    {
       "model": "qwen2.5:1.5b-instruct",
       "rank": 4,
-      "overall": 61.1,
+      "overall": 58.5,
       "tasks": {
         "bias_detection": 85.0,
         "code_with_persian_comments": 90.0,
         "cultural_knowledge": 35.0,
+        "persian_idioms": 35.0,
         "rag_faithfulness": 65.0,
         "reading_comprehension": 65.0,
         "reasoning": 5.0,
@@ -71,11 +74,12 @@
     {
       "model": "qwen2.5:0.5b-instruct",
       "rank": 5,
-      "overall": 38.9,
+      "overall": 39.0,
       "tasks": {
         "bias_detection": 95.0,
         "code_with_persian_comments": 15.0,
         "cultural_knowledge": 15.0,
+        "persian_idioms": 40.0,
         "rag_faithfulness": 45.0,
         "reading_comprehension": 45.0,
         "reasoning": 0.0,
@@ -87,11 +91,12 @@
     {
       "model": "llama3.2:1b",
       "rank": 6,
-      "overall": 32.2,
+      "overall": 34.0,
       "tasks": {
         "bias_detection": 0.0,
         "code_with_persian_comments": 5.0,
         "cultural_knowledge": 20.0,
+        "persian_idioms": 50.0,
         "rag_faithfulness": 50.0,
         "reading_comprehension": 80.0,
         "reasoning": 0.0,

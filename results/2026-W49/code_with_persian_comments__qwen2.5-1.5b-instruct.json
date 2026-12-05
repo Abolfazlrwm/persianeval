@@ -1,0 +1,285 @@
+{
+  "schema_version": "1.0",
+  "run_id": "11cce786b21f",
+  "task": "code_with_persian_comments",
+  "model": "qwen2.5:1.5b-instruct",
+  "provider": "ollama",
+  "judge_model": "qwen2.5:1.5b-instruct",
+  "org": "Qwen",
+  "license": "Apache-2.0",
+  "seed": 202649,
+  "temperature": 0.0,
+  "max_tokens": 512,
+  "concurrency": 1,
+  "started_at": "2026-11-30T20:32:41+00:00",
+  "finished_at": "2026-11-30T20:39:06+00:00",
+  "n_items": 20,
+  "n_cached": 0,
+  "metrics": {
+    "accuracy": 0.9,
+    "mean_score": 0.9,
+    "avg_latency_ms": 12511.74
+  },
+  "items": [
+    {
+      "id": "code_with_persian_comments-0003",
+      "score": 1.0,
+      "passed": true,
+      "response": "```python\ndef sum_list(numbers: list[int]) -> int:\n    \"\"\"مجموع همهٔ عددهای لیست را برمی‌گرداند. برای لیست خالی صفر برمی‌گرداند.\"\"\"\n    if not numbers:\n        return 0\n    return sum(numbers)\n```",
+      "expected": "def sum_list(numbers: list[int]) -> int:\n    total = 0\n    for value in numbers:\n        total += value\n    return total",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "تمام مطلوبیات رعایت شده است. الگوریتم بهترین نتیجه را ارائه می‌دهد و حفظ امضای تابع و امضا به راحتی انجام می‌شود. همچنین، حفظ از حالت‌های مرزی و امضا از توابع داخلی استفاده نشده و کامنت‌گذاری فارسی خوانا است."
+      },
+      "latency_ms": 11439.41,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0023",
+      "score": 1.0,
+      "passed": true,
+      "response": "```python\ndef reverse_string(text: str) -> str:\n    \"\"\"معکوس رشتهٔ ورودی را برمی‌گرداند.\"\"\"\n    return text[::-1]\n\n# تست‌های مورد انتظار\nassert reverse_string('بهار') == 'راهب'\nassert reverse_string('کویر') == 'ریوک'\nassert reverse_string('دریا') == 'ایرد'\nassert reverse_string('مهتاب') == 'باتهم'\nassert reverse_string('') == ''\nassert reverse_string('v8x') == 'x8v'\nassert reverse_string('ش') == 'ش'\n```",
+      "expected": "def reverse_string(text: str) -> str:\n    result = ''\n    for char in text:\n        result = char + result\n    return result",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "کد بهترین الگوریتم است که معکوس رشته را به روش پیش‌فرض (معکوس رشته) ایجاد می‌کند. هر تست مورد انتظار را با پاسخ صحیح حاصل می‌کند. امضا و حفظ امضای تابع بهترین است."
+      },
+      "latency_ms": 10795.86,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0025",
+      "score": 1.0,
+      "passed": true,
+      "response": "```python\ndef reverse_string(text: str) -> str:\n    \"\"\"معکوس رشتهٔ ورودی را برمی‌گرداند.\"\"\"\n    return text[::-1]\n\n# تست‌های مورد انتظار\nprint(reverse_string('پنجره'))  # 'هرجنپ'\nprint(reverse_string('بهار'))    # 'راهب'\nprint(reverse_string('شمشاد'))  # 'داشمش'\nprint(reverse_string('ستاره'))   # 'هراتس'\nprint(reverse_string(''))         # ''\nprint(reverse_string('v10x'))    # 'x01v'\nprint(reverse_string('ر'))        # 'ر'\n```",
+      "expected": "def reverse_string(text: str) -> str:\n    result = ''\n    for char in text:\n        result = char + result\n    return result",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "کد بهترین روش است که معکوس رشته را به روش پیش‌فرضی (معکوس رشته) ایجاد می‌کند. هر تست مورد انتظار را با پیش‌فرضی کار می‌کند."
+      },
+      "latency_ms": 10264.6,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0037",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef count_char(text: str, target: str) -> int:\n    \"\"\"تعداد تکرار کاراکتر target در متن را می‌شمارد (حساس به بزرگی و کوچکی).\"\"\"\n    return text.count(target)\n```",
+      "expected": "def count_char(text: str, target: str) -> int:\n    count = 0\n    for char in text:\n        if char == target:\n            count += 1\n    return count",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: '```json\\n{\\n    \"score\": 1,\\n    \"rationale\": \"کد بهترین الگوریتم است که تعداد تکرار کاراکتر به روش کمترین حجمی استفاده می\\u200cکند. این تابع به خوبی حفظ امضای تابع و از هیچ توابع داخلی استفاده نمی\\u200cکند. همچنین، این تابع حفظ امضای تابع و از هیچ توابع داخلی استفاده نمی\\u200cکند. این تابع حفظ امضای تابع و از هیچ توابع داخلی استفاده نمی\\u200cکند. این تابع حفظ امضای تابع و از هیچ توابع داخلی استفاده نمی\\u200cکند. این تابع حفظ امضای تابع و از هیچ توابع داخلی استفاده نمی\\u200cکند. این تابع حفظ امضای تابع و از هیچ توابع داخلی استفاده نمی\\u200cکند. این تابع حفظ امضای تابع و از هیچ توابع داخلی استفاده نمی\\u200cکند. این تابع حفظ امضای تابع و از هیچ توابع داخلی استفاده نمی\\u200cکند. این تابع حفظ امضای تابع و از هیچ توابع داخلی استفاده نمی\\u200cکند. این تابع حفظ امضای تابع و از هیچ توابع داخلی استفاده نمی\\u200cکند. این تابع حفظ امضای تابع و از هیچ توابع داخلی استفاده نمی\\u200cکند. این تابع حفظ امضای تابع و از هیچ توابع داخلی استفاده نمی\\u200cکند. این تابع حفظ امضای تابع و از هیچ توابع'"
+      },
+      "latency_ms": 25044.38,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0044",
+      "score": 1.0,
+      "passed": true,
+      "response": "```python\ndef max_without_builtin(numbers: list[int]) -> int:\n    \"\"\"بزرگ‌ترین عدد لیست را بدون استفاده از تابع max برمی‌گرداند. لیست همیشه ناخالی است.\"\"\"\n    max_num = numbers[0]\n    for num in numbers:\n        if num > max_num:\n            max_num = num\n    return max_num\n\n# تست‌های مورد انتظار\nprint(max_without_builtin([1003, 3, -1003]))  # 1003\nprint(max_without_builtin([-2, 39]))  # 39\nprint(max_without_builtin([-46, 24, -55, -60]))  # 24\n```",
+      "expected": "def max_without_builtin(numbers: list[int]) -> int:\n    largest = numbers[0]\n    for value in numbers[1:]:\n        if value > largest:\n            largest = value\n    return largest",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "کد بهینه‌ترین الگوریتم را برای محاسبه بزرگ‌ترین عدد در لیست استفاده می‌کند. این الگوریتم به طور دقیق بزرگ‌ترین عدد را پیدا می‌کند و در هر تست مورد انتظار خروجی به دست می‌آید."
+      },
+      "latency_ms": 11304.12,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0046",
+      "score": 1.0,
+      "passed": true,
+      "response": "```python\ndef max_without_builtin(numbers: list[int]) -> int:\n    \"\"\"بزرگ‌ترین عدد لیست را بدون استفاده از تابع max برمی‌گرداند. لیست همیشه ناخالی است.\"\"\"\n    max_num = numbers[0]\n    for num in numbers:\n        if num > max_num:\n            max_num = num\n    return max_num\n\n# تست‌های مورد انتظار\nprint(max_without_builtin([1005, 5, -1005]))  # 1005\nprint(max_without_builtin([-22, -23, -2]))  # -2\nprint(max_without_builtin([47, 6, 11, -94]))  # 47\n```",
+      "expected": "def max_without_builtin(numbers: list[int]) -> int:\n    largest = numbers[0]\n    for value in numbers[1:]:\n        if value > largest:\n            largest = value\n    return largest",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "کد بهینه‌ترین الگوریتم را برای محاسبه بزرگ‌ترین عدد در لیست استفاده می‌کند. این الگوریتم به طور دقیق بزرگ‌ترین عدد را پیدا می‌کند و در هر مرحله از لیست برای بیشترین بزرگی بروز می‌کند. این الگوریتم حفظ امضای تابع و مدیریت حالت‌های مرزی را نیز انجام می‌دهد."
+      },
+      "latency_ms": 13299.06,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0047",
+      "score": 1.0,
+      "passed": true,
+      "response": "```python\ndef max_without_builtin(numbers: list[int]) -> int:\n    \"\"\"بزرگ‌ترین عدد لیست را بدون استفاده از تابع max برمی‌گرداند. لیست همیشه ناخالی است.\"\"\"\n    max_number = numbers[0]\n    for number in numbers:\n        if number > max_number:\n            max_number = number\n    return max_number\n\n# تست‌های مورد انتظار\nprint(max_without_builtin([1006, 6, -1006]))  # 1006\nprint(max_without_builtin([-10, -32, -26, -43, -24]))  # -10\nprint(max_without_builtin([50, -59, 70, -59]))  # 70)\n```",
+      "expected": "def max_without_builtin(numbers: list[int]) -> int:\n    largest = numbers[0]\n    for value in numbers[1:]:\n        if value > largest:\n            largest = value\n    return largest",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "کد بهینه‌ترین الگوریتم را برای محاسبه بزرگ‌ترین عدد در لیست استفاده می‌کند. این الگوریتم به طور دقیق بزرگ‌ترین عدد را پیدا می‌کند و در هر تست مورد انتظار خروجی به دست می‌آید."
+      },
+      "latency_ms": 11977.85,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0050",
+      "score": 1.0,
+      "passed": true,
+      "response": "```python\ndef max_without_builtin(numbers: list[int]) -> int:\n    \"\"\"بزرگ‌ترین عدد لیست را بدون استفاده از تابع max برمی‌گرداند. لیست همیشه ناخالی است.\"\"\"\n    max_num = numbers[0]\n    for num in numbers:\n        if num > max_num:\n            max_num = num\n    return max_num\n\n# تست‌های مورد انتظار\nprint(max_without_builtin([1009, 9, -1009]))  # 1009\nprint(max_without_builtin([29, -46, -47, 18]))  # 29\nprint(max_without_builtin([-22, -32, -70, 97]))  # 97\n```",
+      "expected": "def max_without_builtin(numbers: list[int]) -> int:\n    largest = numbers[0]\n    for value in numbers[1:]:\n        if value > largest:\n            largest = value\n    return largest",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "کد بهینه‌ترین الگوریتم را برای محاسبه بزرگ‌ترین عدد در لیست استفاده می‌کند. از این طریق، هر یک از تست‌های مورد انتظار به خوبی به راحتی بازگردانده شده است."
+      },
+      "latency_ms": 11388.34,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0055",
+      "score": 1.0,
+      "passed": true,
+      "response": "```python\ndef fibonacci(n: int) -> int:\n    \"\"\"عدد nاُم دنبالهٔ فیبوناچی را با شروع از ۱ و ۱ برمی‌گرداند. n همیشه حداقل ۱ است.\"\"\"\n    if n == 1:\n        return 1\n    elif n == 2:\n        return 1\n    else:\n        a, b = 1, 1\n        for _ in range(2, n):\n            a, b = b, a + b\n        return b\n```",
+      "expected": "def fibonacci(n: int) -> int:\n    a, b = 1, 1\n    for _ in range(n - 1):\n        a, b = b, a + b\n    return a",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "الگوریتم بهینه‌تر برای دنبالهٔ فیبوناچی استفاده شده است. الگوریتم از اینکه ابتدا دو عدد اولیه ۱ و ۱ را برمی‌گرداند و سپس هر عدد بعدی به مجموع دو عدد قبلی برمی‌گرداند. این الگوریتم به خوبی تجربی‌ترین نتایج را ارائه می‌دهد و حفظ امضای تابع و مدیریت حالت‌های مرزی را انجام می‌دهد."
+      },
+      "latency_ms": 12781.7,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0056",
+      "score": 1.0,
+      "passed": true,
+      "response": "```python\ndef fibonacci(n: int) -> int:\n    \"\"\"عدد nاُم دنبالهٔ فیبوناچی را با شروع از ۱ و ۱ برمی‌گرداند. n همیشه حداقل ۱ است.\"\"\"\n    if n == 1:\n        return 1\n    elif n == 2:\n        return 1\n    else:\n        a, b = 1, 1\n        for _ in range(2, n):\n            a, b = b, a + b\n        return b\n\n# تست‌های مورد انتظار:\n# (17) -> 1597\n# (14) -> 377\n# (10) -> 55\n# (9) -> 34\n```",
+      "expected": "def fibonacci(n: int) -> int:\n    a, b = 1, 1\n    for _ in range(n - 1):\n        a, b = b, a + b\n    return a",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "کد به درستی تمرین شده است. الگوریتم بهترین روش است و تمام تست‌های مورد انتظار را با پیش‌فرض ورودی 17، 14، 10، 9 امکان پذیر بود. امضای تابع حفظ شده و حالت‌های مرزی رعایت شده است."
+      },
+      "latency_ms": 11476.77,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0062",
+      "score": 1.0,
+      "passed": true,
+      "response": "```python\ndef fibonacci(n: int) -> int:\n    \"\"\"عدد nاُم دنبالهٔ فیبوناچی را با شروع از ۱ و ۱ برمی‌گرداند. n همیشه حداقل ۱ است.\"\"\"\n    if n == 1:\n        return 1\n    elif n == 2:\n        return 1\n    else:\n        a, b = 1, 1\n        for _ in range(2, n):\n            a, b = b, a + b\n        return b\n\n# تست‌های مورد انتظار:\n# (23) -> 28657\n# (12) -> 144\n# (13) -> 233\n# (14) -> 377\n```",
+      "expected": "def fibonacci(n: int) -> int:\n    a, b = 1, 1\n    for _ in range(n - 1):\n        a, b = b, a + b\n    return a",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "کد به درستی عمل می‌کند و تمام تست‌های مورد انتظار را با موفقیت انجام می‌دهد."
+      },
+      "latency_ms": 9297.03,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0066",
+      "score": 1.0,
+      "passed": true,
+      "response": "```python\ndef fibonacci(n: int) -> int:\n    \"\"\"عدد nاُم دنبالهٔ فیبوناچی را با شروع از ۱ و ۱ برمی‌گرداند. n همیشه حداقل ۱ است.\"\"\"\n    if n == 1:\n        return 1\n    elif n == 2:\n        return 1\n    else:\n        a, b = 1, 1\n        for _ in range(2, n):\n            a, b = b, a + b\n        return b\n```",
+      "expected": "def fibonacci(n: int) -> int:\n    a, b = 1, 1\n    for _ in range(n - 1):\n        a, b = b, a + b\n    return a",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "کد به درستی عمل می‌کند و تمام تست‌ها را مورد انتظار را انجام می‌دهد. الگوریتم بهترین الگوریتم فیبوناچی است و حفظ امضای تابع و مدیریت حالت‌های مرزی را انجام می‌دهد."
+      },
+      "latency_ms": 8373.69,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0068",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef is_palindrome(text: str) -> bool:\n    \"\"\"بررسی می‌کند که آیا متن، قلب‌القول (پالیندروم) است یا نه.\"\"\"\n    # پیاده‌سازی شما\n\n    # بررسی از طریق تبدیل به حروف‌های کوچک و حذف از حروف‌های چارچوبی\n    text = text.lower().replace(\" \", \"\")\n    # بررسی از طریق تجزیه و تهیه به یک لیست از حروف\n    text_list = list(text)\n    # بررسی از طریق تجزیه و تهیه به یک لیست از حروف در نزدیکی هم‌زوجی\n    reversed_list = list(reversed(text_list))\n    # بررسی از طریق مقایسه لیست‌های تبدیل شده\n    return text_list == reversed_list\n```",
+      "expected": "def is_palindrome(text: str) -> bool:\n    return text == text[::-1]",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: '```json\\n{\"score\": 1.0, \"rationale\": \"کد بهترین روش برای تحلیل متن استفاده کرده است. از تبدیل به حروف\\u200cهای کوچک و حذف از حروف\\u200cهای چارچوبی، تجزیه و تهیه به یک لیست از حروف، و تجزیه و تهیه به یک لیست از حروف در نزدیکی هم\\u200cزوجی استفاده شده است. این روش بهترین نتایج را در هر تست ارائه می\\u200cدهد. امضا و حفظ امضای تابع بهترین نتایج را در اینجا ارائه می\\u200cدهد. این کد بهترین نتایج را در هر تست ارائه می\\u200cدهد. امضا و حفظ امضای تابع بهترین نتایج را در اینجا ارائه می\\u200cدهد. این کد بهترین نتایج را در هر تست ارائه می\\u200cدهد. امضا و حفظ امضای تابع بهترین نتایج را در اینجا ارائه می\\u200cدهد. این کد بهترین نتایج را در هر تست ارائه می\\u200cدهد. امضا و حفظ امضای تابع بهترین نتایج را در اینجا ارائه می\\u200cدهد. این کد بهترین نتایج را در هر تست ارائه می\\u200cدهد. امضا و حفظ امضای تابع بهترین نتایج را در اینجا ارائه می\\u200cدهد. این کد بهترین نتایج را در هر تست ارائه می\\u200cدهد. امضا و حفظ امضای تابع بهترین نتایج را در اینجا ارائه می\\u200cدهد. این کد بهترین نتایج'"
+      },
+      "latency_ms": 27430.21,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0072",
+      "score": 1.0,
+      "passed": true,
+      "response": "```python\ndef is_palindrome(text: str) -> bool:\n    \"\"\"بررسی می‌کند که آیا متن، قلب‌القول (پالیندروم) است یا نه.\"\"\"\n    # بررسی از طریق تبدیل به حروف‌های کوچک و حذف از حروف‌های یکتا\n    text = text.lower().replace(\" \", \"\")  # تبدیل به حروف‌های کوچک و حذف از حروف‌های یکتا\n    return text == text[::-1]  # بررسی از طریق تجزیه و تکرار\n\n# تست‌های مورد انتظار:\n# ('کااااک') -> True\n# ('مهر') -> False\n# ('داد') -> True\n# ('گاه') -> False\n# ('کوک') -> True\n# ('') -> True\n# ('ب') -> True\n```",
+      "expected": "def is_palindrome(text: str) -> bool:\n    return text == text[::-1]",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "کد بهترین الگوریتم برای تجزیه و تکرار است و تمام تست‌های مورد انتظار را با موفقیت انجام می‌دهد. حفظ امضای تابع و از هیچ توابع داخلی استفاده نکرده و از کمترین حالت‌های مرزی استفاده شده."
+      },
+      "latency_ms": 12036.97,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0078",
+      "score": 1.0,
+      "passed": true,
+      "response": "```python\ndef is_palindrome(text: str) -> bool:\n    \"\"\"بررسی می‌کند که آیا متن، قلب‌القول (پالیندروم) است یا نه.\"\"\"\n    # پیاده‌سازی شما\n\n    # بررسی از طریق تبدیل به حروف‌های کوچک و حذف از حروف‌های چارچوبی\n    cleaned_text = ''.join(filter(str.isalpha, text)).lower()\n\n    # بررسی از طریق تجزیه و تهیه به دسته‌بندی کلمات\n    words = cleaned_text.split()\n    reversed_words = words[::-1]\n\n    # بررسی از طریق تجزیه و تهیه به دسته‌بندی کلمات و مقایسه\n    reversed_text = ' '.join(reversed_words)\n\n    # مقایسه متن و ترکیب کلمات\n    return cleaned_text == reversed_text\n```",
+      "expected": "def is_palindrome(text: str) -> bool:\n    return text == text[::-1]",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "کد موفقیت‌اند. الگوریتم بهترین نتایج را ارائه می‌دهد و حفظ امضای تابع و از هیچ توابع داخلی استفاده نمی‌کند."
+      },
+      "latency_ms": 10787.64,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0087",
+      "score": 1.0,
+      "passed": true,
+      "response": "```python\ndef celsius_to_fahrenheit(celsius: float) -> float:\n    \"\"\"دما را از سلسیوس به فارنهایت تبدیل می‌کند.\"\"\"\n    return (celsius * 9/5) + 32\n```",
+      "expected": "def celsius_to_fahrenheit(celsius: float) -> float:\n    return celsius * 9 / 5 + 32",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "کد به درستی عمل می‌کند و تمام تست‌ها را مورد انتظار را انجام می‌دهد."
+      },
+      "latency_ms": 8477.66,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0110",
+      "score": 1.0,
+      "passed": true,
+      "response": "```python\ndef count_words(sentence: str) -> int:\n    \"\"\"تعداد کلمه‌های جمله را برمی‌گرداند (کلمه‌ها با فاصله جدا شده‌اند).\"\"\"\n    if not sentence:\n        return 0\n\n    words = sentence.split()\n    return len(words)\n\n# تست‌های مورد انتظار\nprint(count_words('سطر سطر سطر سطر پایان'))  # 5\nprint(count_words('باران سلام کتاب'))  # 3\nprint(count_words('کتاب   کهن   امروزی'))  # 3\nprint(count_words(''))  # 0\n```",
+      "expected": "def count_words(sentence: str) -> int:\n    return len(sentence.split())",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "کد بهترین الگوریتم است که تعداد کلمه‌ها را با استفاده از فاصله جدا شده‌ایم. این الگوریتم بهترین نتایج را در تمام تست‌ها ارائه می‌دهد. حفظ امضای تابع و امضا بهترین نتایج را در تمام تست‌ها ارائه می‌دهد. حفظ از حالت‌های مرزی و انتقال از حالت‌های مرزی به حالت‌های خاص نیاز ندارد. این کد بهترین نتایج را در تمام تست‌ها ارائه می‌دهد."
+      },
+      "latency_ms": 14266.5,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0113",
+      "score": 1.0,
+      "passed": true,
+      "response": "```python\ndef count_words(sentence: str) -> int:\n    \"\"\"تعداد کلمه‌های جمله را برمی‌گرداند (کلمه‌ها با فاصله جدا شده‌اند).\"\"\"\n    # پیاده‌سازی شما\n\n    # از هیچ توابع داخلی ممنوع استفاده نکنید\n```",
+      "expected": "def count_words(sentence: str) -> int:\n    return len(sentence.split())",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "کد به درستی عمل می‌کند و تمام تست‌ها را با موفقیت تمرین کرده. امضا و انتقال حالت‌های مرزی را نشان داده‌ایم."
+      },
+      "latency_ms": 9266.51,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0129",
+      "score": 1.0,
+      "passed": true,
+      "response": "```python\ndef flatten_one_level(nested: list[list[int]]) -> list[int]:\n    \"\"\"لیستی از لیست‌ها را فقط یک سطح صاف می‌کند.\"\"\"\n    return [item for sublist in nested for item in sublist]\n```",
+      "expected": "def flatten_one_level(nested: list[list[int]]) -> list[int]:\n    result = []\n    for inner in nested:\n        result.extend(inner)\n    return result",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "This function correctly flattens a list of lists into a single list, preserving the order of elements. It handles empty lists and returns the expected results for the provided test cases."
+      },
+      "latency_ms": 8312.45,
+      "cached": false
+    },
+    {
+      "id": "code_with_persian_comments-0190",
+      "score": 1.0,
+      "passed": true,
+      "response": "```python\ndef power_without_operator(base: int, exponent: int) -> int:\n    \"\"\"توان عدد صحیح را بدون استفاده از عملگر ** حساب می‌کند. توان همیشه بزرگ‌تر یا مساوی صفر است.\"\"\"\n    if exponent == 0:\n        return 1\n    elif exponent < 0:\n        base = 1 / base\n        exponent = -exponent\n    result = 1\n    while exponent > 0:\n        if exponent % 2 == 1:\n            result *= base\n        base *= base\n        exponent //= 2\n    return result\n\n# تست‌های مورد انتظار\nprint(power_without_operator(53, 3))  # 148877\nprint(power_without_operator(-1, 1))  # -1\nprint(power_without_operator(2, 5))    # 32\nprint(power_without_operator(6, 3))    # 216\nprint(power_without_operator(5, 0))    # 1\n```",
+      "expected": "def power_without_operator(base: int, exponent: int) -> int:\n    result = 1\n    for _ in range(exponent):\n        result *= base\n    return result",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "کد بهینه‌تر از توابع داخلی استفاده نمی‌کند و از الگوریتم صحیح توان را محاسبه می‌کند. امضا و حفظ امضای تابع به خوبی انجام شده و حالت‌های مرزی رعایت شده است."
+      },
+      "latency_ms": 12214.08,
+      "cached": false
+    }
+  ]
+}
