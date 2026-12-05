@@ -21,6 +21,7 @@
 | `code_with_persian_comments.jsonl` | ۲۰۰ | ۱۵ خانوادهٔ تابع با واریانت‌های متفاوت و تست‌های محاسبه‌شده | ۳۰۰ |
 | `sentiment_analysis.jsonl` | ۲۰۰ | ۲۰۰ جملهٔ دست‌نویس سه‌کلاسی (۷۷ مثبت / ۷۵ منفی / ۴۸ خنثی) از ۹ حیطهٔ روزمره؛ کلاس خنثی فقط جملهٔ واقع‌گرایانه بدون ارزیابی | ۳۰۰ |
 | `persian_idioms.jsonl` | ۲۰۰ | ۲۰۰ پرسش چهارگزینه‌ای دست‌نویس از اصطلاحات و ضرب‌المثل‌های رایج در ۶ دسته؛ گزینهٔ انحرافی معنای لغوی یا اصطلاح مشابه | ۳۰۰ |
+| `summarization_faithfulness.jsonl` | ۲۰۰ | ۲۰ متن دست‌نویس × ۱۰ واریانت (۵ نوع خلاصهٔ ناسازگار تایپ‌دار × ۲ جایگاه متوازن A/B)؛ امتیازدهی دقیق بدون داور | ۳۰۰ |
 
 ### روش‌شناسی در یک نگاه
 
@@ -71,6 +72,10 @@ Highlights:
 - **Hand-written native sentences** for sentiment analysis — everyday domains,
   three classes (77/75/48 positive/negative/neutral); the neutral class contains
   only factual, evaluation-free statements so keyword matching is not enough.
+- **Typed unfaithful summaries** for summarization faithfulness — each distractor
+  is a specific rewrite type (entity swap / negation / numeric change / unsupported
+  addition / exaggeration) with balanced A/B positions, so the two-choice answer is
+  exact-scored and judge-free.
 - **Judge prompts are public** — they live in each task class source and in
   `docs/methodology.md`.
 

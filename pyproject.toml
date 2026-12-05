@@ -93,6 +93,7 @@ known-first-party = ["persianeval"]
 "scripts/generate_data/gen_cultural.py" = ["E501"]
 "scripts/generate_data/gen_translation.py" = ["E501"]
 "scripts/generate_data/gen_spelling.py" = ["E501"]
+"scripts/generate_data/gen_summarization_faithfulness.py" = ["E501"]
 
 [tool.mypy]
 python_version = "3.11"

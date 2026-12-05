@@ -25,10 +25,11 @@ EXPECTED_TASKS = {
     "code_with_persian_comments",
     "sentiment_analysis",
     "persian_idioms",
+    "summarization_faithfulness",
 }
 
 
-def test_registry_contains_exactly_the_ten_builtin_tasks() -> None:
+def test_registry_contains_exactly_the_eleven_builtin_tasks() -> None:
     names = {task_class().name for task_class in builtin_task_classes()}
     assert names == EXPECTED_TASKS
     assert set(list_task_names()) == EXPECTED_TASKS
@@ -213,3 +214,25 @@ def test_deterministic_subset_sampling_is_seed_stable() -> None:
         pick_a = sorted(rng_a.sample(samples, 10), key=lambda s: s.id)
         pick_b = sorted(rng_b.sample(samples, 10), key=lambda s: s.id)
         assert [s.id for s in pick_a] == [s.id for s in pick_b]
+
+
+def test_summarization_faithfulness_invariants() -> None:
+    """Position balance, typed corruption coverage and A/B answer format."""
+    task = get_task("summarization_faithfulness")
+    samples = task.load_samples()
+    assert len(samples) == 200
+    positions = [sample.expected for sample in samples]
+    assert positions.count("A") == positions.count("B") == 100
+    types = [sample.metadata["unfaithful_type"] for sample in samples]
+    for unfaithful_type in ("entity_swap", "negation", "numeric_change", "addition", "exaggeration"):
+        assert types.count(unfaithful_type) == 40  # 2 variants x 20 passages
+    for sample in samples:
+        assert sample.expected == sample.metadata["faithful_position"]
+        assert sample.metadata["unfaithful_summary"] != sample.metadata["faithful_summary"]
+        assert sample.metadata["passage_id"] in {other.metadata["passage_id"] for other in samples}
+    passages = {sample.metadata["passage_id"] for sample in samples}
+    assert len(passages) == 20
+    # the two summaries in the prompt must be exactly the stored pair
+    first = samples[0]
+    pair = (first.metadata["faithful_summary"], first.metadata["unfaithful_summary"])
+    assert pair[0] in first.prompt and pair[1] in first.prompt
