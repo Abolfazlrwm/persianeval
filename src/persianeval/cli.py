@@ -365,6 +365,100 @@ def compare(
     )
 
 
+@app.command("validation-sample")
+def validation_sample(
+    task: Annotated[str, typer.Option(help="Task name (see `persianeval tasks`).")],
+    n: Annotated[int, typer.Option(min=1, help="Items to sample for review.")] = 20,
+    seed: Annotated[
+        int, typer.Option(help="Sampling seed; use the weekly protocol seed for traceability.")
+    ] = 42,
+    out_dir: Annotated[Path, typer.Option("--out", help="Directory for the review artifacts.")] = Path(
+        "validation"
+    ),
+    results_dir: Annotated[
+        Path | None,
+        typer.Option(
+            exists=True,
+            file_okay=False,
+            help="Attach the latest recorded response per model from these run results.",
+        ),
+    ] = None,
+) -> None:
+    """Build the human-validation material for one task (ROADMAP item 3).
+
+    Writes three artifacts into ``--out``: a CSV with full provenance for
+    the maintainer, a blind RTL HTML sheet for annotators (prompt, reference
+    and responses only — no model names, no scores), and a JSONL log
+    template with one pre-filled row per sampled item. Sampling is
+    stratified over the item metadata (family/axis/category/...) and
+    deterministic for a given seed.
+    """
+    from persianeval.harness.validation_round import build_review_sheet, write_review_sheet
+
+    try:
+        task_obj = get_task(task)
+    except KeyError as exc:
+        typer.secho(f"error: {exc}", fg=typer.colors.RED, err=True)
+        raise typer.Exit(code=2) from exc
+    sheet = build_review_sheet(task_obj, n=n, seed=seed, results_dir=results_dir)
+    written = write_review_sheet(sheet, out_dir)
+    manifest_path = out_dir / f"{sheet.task}_seed{sheet.seed}_manifest.json"
+    manifest_path.write_text(
+        json.dumps(sheet.to_manifest(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    for kind, path in written.items():
+        typer.echo(f"{kind:<13} {path}")
+    typer.echo(f"manifest     {manifest_path}")
+
+
+@app.command("validation-report")
+def validation_report(
+    paths: Annotated[
+        list[Path], typer.Argument(help="Filled annotator log files (*.jsonl) and/or directories.")
+    ],
+    out: Annotated[Path | None, typer.Option("--out", help="Also write validation_report.json here.")] = None,
+) -> None:
+    """Aggregate filled annotator logs into a validation report.
+
+    Reports per-task verdict counts with the acceptance rate, pairwise
+    Cohen's kappa between annotators over shared items, issue-type counts
+    and the conflicting-item list for adjudication. Unknown verdicts fail
+    loudly — the report must not silently drop rows.
+    """
+    from persianeval.harness.validation_round import aggregate_reviews, format_report, load_review_logs
+
+    jsonl_files: list[Path] = []
+    for path in paths:
+        if path.is_dir():
+            jsonl_files.extend(sorted(path.glob("*.jsonl")))
+        elif path.suffix == ".jsonl":
+            jsonl_files.append(path)
+    if not jsonl_files:
+        typer.secho(
+            "error: no *.jsonl annotator logs found in the given paths",
+            fg=typer.colors.RED,
+            err=True,
+        )
+        raise typer.Exit(code=2)
+    try:
+        rows = load_review_logs(jsonl_files)
+    except ValueError as exc:
+        typer.secho(f"error: {exc}", fg=typer.colors.RED, err=True)
+        raise typer.Exit(code=2) from exc
+    report = aggregate_reviews(rows)
+    if report.n_logs == 0:
+        typer.secho("error: no completed verdicts in the given logs", fg=typer.colors.RED, err=True)
+        raise typer.Exit(code=2)
+    typer.echo(format_report(report))
+    if out is not None:
+        out.mkdir(parents=True, exist_ok=True)
+        report_path = out / "validation_report.json"
+        report_path.write_text(
+            json.dumps(report.to_dict(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        )
+        typer.echo(f"report       {report_path}")
+
+
 @app.command("validate-results")
 def validate_results(
     paths: Annotated[
