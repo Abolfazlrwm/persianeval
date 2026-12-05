@@ -175,14 +175,11 @@ def judge_note(rows: list[dict[str, Any]]) -> str:
     Returns:
         The footnote text (Persian; model names stay in Latin script).
     """
-    external = sorted(
-        {
-            judge
-            for row in rows
-            for task, judge in row.get("judges", {}).items()
-            if judge != row["model"]
-        }
-    )
+    external: set[str] = set()
+    for row in rows:
+        for _task, judge in row.get("judges", {}).items():
+            if judge != row["model"]:
+                external.add(judge)
     if not external:
         return (
             "سلول‌های تسک‌های داوری‌شده با خودِ مدلِ تحت ارزیابی داوری شده‌اند (ADR 0002)؛ "
