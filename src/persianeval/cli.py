@@ -98,8 +98,9 @@ def run(
         bool,
         typer.Option(
             "--sandboxed-code",
-            help="Score items that carry frozen hidden tests by sandboxed execution "
-            "(subprocess with resource limits) instead of the LLM judge. Falls back "
+            help="Experimental trusted-local execution in a resource-limited subprocess, "
+            "not a security sandbox. Never use with untrusted model output or on a host "
+            "with secrets. Public weekly leaderboard does not enable this. Falls back "
             "to the task's own scorer for items without executable tests.",
         ),
     ] = False,
