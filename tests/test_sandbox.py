@@ -93,6 +93,19 @@ def test_static_scan_rejects_dangerous_constructs() -> None:
     assert static_scan("import math\nfrom collections import deque") is None
 
 
+@pytest.mark.parametrize(
+    "code",
+    [
+        "def leak(value): return getattr(value, '__class__')",
+        "def leak(value): return '{}'.format(value)",
+        "import operator\ndef leak(value): return operator.attrgetter('__class__')(value)",
+        "def leak(value): return type(value)",
+    ],
+)
+def test_static_scan_rejects_dynamic_reflection_helpers(code: str) -> None:
+    assert static_scan(code) is not None
+
+
 def test_extract_code_strips_markdown_fence() -> None:
     assert extract_code(_FENCED_CORRECT) == _CORRECT_SUM_LIST.strip()
     assert extract_code(_CORRECT_SUM_LIST) == _CORRECT_SUM_LIST.strip()
