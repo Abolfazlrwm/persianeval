@@ -41,6 +41,16 @@ with a note, never silently.
   task `summarization_faithfulness` (200 items, 20 hand-written passages
   × five typed unfaithful rewrites × balanced A/B positions, exact
   judge-free scoring).
+- **v0.8** — twelfth and thirteenth tasks, both judge-free typed MCQs:
+  `persian_ner` (identify every named entity with its type — person /
+  location / organization — in order of appearance; distractors are five
+  typed NER failures: wrong type, label swap, missing entity,
+  over-extraction, boundary shift) and `persian_dialects` (map between
+  common spoken colloquial and standard written Persian, both directions;
+  distractors are five typed register-mapping failures). Each task: 20
+  hand-written seeds × 10 variants = 200 items, letters الف/ب/ج/د balanced
+  50/50/50/50, every corruption class exactly 120 times; both enter the
+  weekly protocol from week 50. The corpus now totals 2,600 samples.
 
 ## Next up (in order of intent)
 
@@ -48,14 +58,15 @@ with a note, never silently.
    built (see v0.7); what remains is native-speaker annotators actually
    running the round and the published per-item accept/reject quality
    report.
-2. **More tasks.** Persian NER and dialectal variation — each through the
+2. **More tasks.** Ship more through the
    [`docs/adding_a_task.md`](docs/adding_a_task.md)
-   pipeline with provenance and checksums. Proposals welcome via the
+   pipeline with provenance and checksums (`summarization_faithfulness` in v0.7;
+   `persian_ner` and `persian_dialects` in v0.8). Proposals welcome via the
    [task-proposal issue template](https://github.com/Abolfazlrwm/persianeval/issues/new?template=task_proposal.yml).
 3. **Full-corpus API models.** Expand the hosted-API lane beyond GLM: run the
    full 200-item × all-tasks protocol for one or two open-weights models per
    release, so the board mixes small local models with frontier ones.
-4. **v1.0.** Every leaderboard entry re-scored on the full 2,200-item corpus,
+4. **v1.0.** Every leaderboard entry re-scored on the full 2,600-item corpus,
    plus a frozen v1 evaluation report per model.
 
 ## Non-goals

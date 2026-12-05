@@ -30,11 +30,11 @@ Persian is spoken by more than 100 million people, yet the LLM ecosystem has alm
 translated datasets are often machine-translated and leaked into training data, and the
 challenges that are uniquely Persian go unseen in most benchmarks: Arabic/Persian
 homoglyphs (ي/ی، ك/ک), half-space rules (نیم‌فاصله), and the cultural commons of Iran.
-**PersianEval** fills that gap with 11 frozen, checksummed tasks, a reproducible async
+**PersianEval** fills that gap with 13 frozen, checksummed tasks, a reproducible async
 evaluation harness, and an auditable leaderboard pipeline. Everything (code, data,
 prompts, judge prompts, scores) is Apache-2.0 and open.
 
-### Tasks (11)
+### Tasks (13)
 
 | Task | What it measures | Scoring | Min samples |
 |---|---|---|---|
@@ -49,8 +49,10 @@ prompts, judge prompts, scores) is Apache-2.0 and open.
 | `sentiment_analysis` | 3-class sentiment over native everyday Persian sentences | exact | 200 |
 | `persian_idioms` | Figurative meaning of native idioms & proverbs, literal readings as distractors | exact | 200 |
 | `summarization_faithfulness` | Which of two summaries is consistent with a passage? Typed distractors | exact | 200 |
+| `persian_ner` | List all named entities with types (person/loc/org) in order of appearance; typed NER failures as distractors | exact | 200 |
+| `persian_dialects` | Map between common spoken colloquial and standard written Persian; typed register-mapping failures as distractors | exact | 200 |
 
-> Every task ships exactly **200 frozen, checksummed samples** since v0.1.0 (2,200 in total since v0.7) —
+> Every task ships exactly **200 frozen, checksummed samples** since v0.1.0 (2,600 in total since v0.8) —
 > see [data provenance](src/persianeval/data/README.md) for per-task counts and sources.
 
 ### Quickstart
@@ -58,7 +60,7 @@ prompts, judge prompts, scores) is Apache-2.0 and open.
 ```bash
 pip install persianeval
 export OPENAI_API_KEY=sk-...            # or ANTHROPIC_API_KEY / ZAI_API_KEY / local Ollama
-persianeval tasks                       # list the 11 tasks
+persianeval tasks                       # list the 13 tasks
 persianeval run --task reasoning --provider openai --model gpt-4o-mini --rpm 60
 persianeval leaderboard --results-dir results --out leaderboard   # static site
 ```
@@ -69,7 +71,7 @@ Every run is **reproducible**: fixed seed (default 42), temperature 0, responses
 
 ### Docker
 
-No host Python needed — the image verifies all ten dataset checksums at build time:
+No host Python needed — the image verifies all thirteen dataset checksums at build time:
 
 ```bash
 docker build -t persianeval .
@@ -202,13 +204,14 @@ Kept honest in the open — no fake dates, just order of intent:
    `persianeval validation-report` aggregates verdicts with Cohen's-kappa agreement and
    a conflict list. What remains is native-speaker annotators actually running the round
    and publishing the per-item accept/reject quality report.
-2. **More tasks.** Persian NER and dialectal variation follow the `docs/adding_a_task.md`
-   pipeline with provenance and checksums (`summarization_faithfulness` landed in v0.7;
-   proposals welcome via the task-proposal issue template).
+2. **More tasks.** Ship more through the `docs/adding_a_task.md` pipeline with
+   provenance and checksums (`summarization_faithfulness` landed in v0.7; Persian NER
+   and colloquial↔standard mapping landed in v0.8 — proposals welcome via the
+   task-proposal issue template).
 3. **Full-corpus API models.** Expand the hosted-API lane beyond GLM: run the full
    200-item × all-tasks protocol for one or two open-weights models per release,
    so the board mixes small local models with frontier ones.
-4. **v1.0.** Every leaderboard entry re-scored on the full 2,200-item corpus,
+4. **v1.0.** Every leaderboard entry re-scored on the full 2,600-item corpus,
    plus a frozen v1 evaluation report per model.
 
 ### Contributing
@@ -244,11 +247,11 @@ PersianEval, please cite (see [`CITATION.cff`](CITATION.cff)):
 اعتمادی* برای سنجش توانایی فارسی ندارد. لیدربوردهای معروف فارسی را پوشش نمی‌دهند،
 دیتاست‌های ترجمه‌شده اغلب با ماشین ترجمه شده‌اند و احتمالاً به داده‌های آموزشی نشت کرده‌اند،
 و چالش‌های «تک‌فارسی» (هم‌گردانی عربی/فارسی ي/ی، ك/ک؛ قواعد نیم‌فاصله؛ دانش فرهنگی
-ایران) در بیشتر بنچمارک‌ها دیده نمی‌شوند. **PersianEval** این خلأ را پر می‌کند: ۱۱ تسک
+ایران) در بیشتر بنچمارک‌ها دیده نمی‌شوند. **PersianEval** این خلأ را پر می‌کند: ۱۳ تسک
 فریزشده و checksumدار، یک هارنس ارزیابی async و تکرارپذیر، و یک خط لیدربوردِ ممیزی‌پذیر.
 همه‌چیز (کد، داده، پرامپت، پرسش‌های داور و نتایج) با لایسنس Apache-2.0 باز است.
 
-### تسک‌ها (۱۱ تسک)
+### تسک‌ها (۱۳ تسک)
 
 | تسک | چه چیزی را می‌سنجد | امتیازدهی | حداقل نمونه |
 |---|---|---|---|
@@ -263,8 +266,10 @@ PersianEval, please cite (see [`CITATION.cff`](CITATION.cff)):
 | `sentiment_analysis` | دسته‌بندی سه‌کلاسی احساسات در جمله‌های طبیعی فارسی | exact | ۲۰۰ |
 | `persian_idioms` | اصطلاحات و ضرب‌المثل‌های فارسی (چهارگزینه‌ای) | exact | ۲۰۰ |
 | `summarization_faithfulness` | کدام خلاصه با متن سازگار است؟ (انحراف‌های تایپ‌دار) | exact | ۲۰۰ |
+| `persian_ner` | فهرست همهٔ نام‌های اختصاصی با نوع هر یک (شخص/مکان/سازمان) به ترتیب ظهور؛ خطاهای تایپ‌دار NER به‌عنوان گزینهٔ انحرافی | exact | ۲۰۰ |
+| `persian_dialects` | نگاشت میان محاورهٔ رایج و فارسی معیار؛ خطاهای تایپ‌دار نگاشت رجیستر به‌عنوان گزینهٔ انحرافی | exact | ۲۰۰ |
 
-> هر ۱۱ تسک دقیقاً **۲۰۰ نمونهٔ فریزشده و checksumدار** دارند (مجموعاً از v0.7: ۲۲۰۰ نمونه) — شمارش دقیق و منبع هر تسک در
+> هر ۱۳ تسک دقیقاً **۲۰۰ نمونهٔ فریزشده و checksumدار** دارند (مجموعاً از v0.8: ۲۶۰۰ نمونه) — شمارش دقیق و منبع هر تسک در
 > [مستند داده‌ها](src/persianeval/data/README.md) آمده است.
 
 ### شروع سریع
@@ -272,7 +277,7 @@ PersianEval, please cite (see [`CITATION.cff`](CITATION.cff)):
 ```bash
 pip install persianeval
 export OPENAI_API_KEY=sk-...            # یا ANTHROPIC_API_KEY / ZAI_API_KEY / مدل محلی با Ollama
-persianeval tasks                       # فهرست ۱۱ تسک
+persianeval tasks                       # فهرست ۱۳ تسک
 persianeval run --task reasoning --provider openai --model gpt-4o-mini --rpm 60
 persianeval leaderboard --results-dir results --out leaderboard   # صفحهٔ استاتیک
 ```
@@ -312,7 +317,8 @@ Llama 3.2 یک‌میلیارد، Gemma 2 دو‌میلیارد، Gemma 3 یک�
 gemma2:2b با **۶۷٫۵** (با رسیدن ستون اصطلاحات، جای دوم را از gemma3:1b با **۶۷٫۰** پس گرفت)،
 qwen2.5:1.5b با **۵۸٫۵**، qwen2.5:0.5b با **۳۹٫۰** و llama3.2:1b با **۳۵٫۰**
 (۱۰ تسک امتیازگرفته، ۲۰ نمونه در هر تسک، seed ۲۰۲۶۴۹ = هفتهٔ ۴۹ ISO؛ سلول کدِ GLM-4-Plus همچنان از نمونهٔ هفتهٔ ۴۸ است —
-تسک یازدهم، وفاداری خلاصه‌سازی، از هفتهٔ ۵۰ امتیاز می‌گیرد).
+تسک یازدهم، وفاداری خلاصه‌سازی، از هفتهٔ ۵۰ امتیاز می‌گیرد و تسک‌های دوازدهم و سیزدهم
+(نام‌های اختصاصی و محاوره↔معیار) نیز از همان هفته وارد پروتکل هفتگی می‌شوند).
 فاصلهٔ امتیازها خودِ ماجراست: تسک تازهٔ اصطلاحات برای مدل‌های کوچک سخت‌ترین است (۸۰ ← ۶۵ ← ۵۰ ← ۴۰ ← ۳۵ ← ۳۵،
 در برابر باند کلی ۳۵ تا ۶۷)، گرادیان تحلیل احساسات سر جایش است (۹۵ ← ۷۵ ← ۷۰ ← ۵۵ ← ۴۵ ← ۴۵)،
 استدلال برای مدل‌های زیر یک‌میلیارد صفر می‌شود و llama3.2:1b در ترجمهٔ فارسی←
@@ -396,13 +402,14 @@ persianeval compare glm-4-plus qwen2.5:1.5b-instruct
    `persianeval validation-report` حکم‌ها را با توافق کاپا و فهرست تعارض جمع می‌کند؛
    باقی‌مانده، اجرای واقعی دور بازبینی توسط فارسی‌زبان‌ها و انتشار گزارش پذیرش/رد
    آیتم‌به‌آیتم است.
-۲. **تسک‌های بیشتر.** NER فارسی و تنوع گویشی از مسیر
-   `docs/adding_a_task.md` با منبع و checksum می‌آیند (وفاداری خلاصه‌سازی در v0.7
-   اضافه شد؛ پیشنهادها از قالب issue «پیشنهاد تسک»).
+۲. **تسک‌های بیشتر.** انتشار از مسیر
+   `docs/adding_a_task.md` با منبع و checksum ادامه دارد (وفاداری خلاصه‌سازی در v0.7؛
+   NER فارسی و نگاشت محاوره↔معیار در v0.8 رسیدند — پیشنهادها از قالب issue
+   «پیشنهاد تسک»).
 ۳. **مدل‌های API روی کورپوس کامل.** گسترش مسیر مدل‌های میزبانی‌شده فراتر از GLM: اجرای
    پروتکل کامل ۲۰۰ نمونه × همهٔ تسک‌ها برای یکی دو مدل open-weights در هر انتشار،
    تا جدول مدل‌های محلی کوچک را با مدل‌های مرزی ترکیب کند.
-۴. **نسخهٔ ۱٫۰.** بازامتیازدهی همهٔ ردیف‌های لیدربورد روی کورپوس کامل ۲۲۰۰ نمونه‌ای،
+۴. **نسخهٔ ۱٫۰.** بازامتیازدهی همهٔ ردیف‌های لیدربورد روی کورپوس کامل ۲۶۰۰ نمونه‌ای،
    به‌همراه یک گزارش ارزیابی منجمد v1 برای هر مدل.
 
 ### مشارکت

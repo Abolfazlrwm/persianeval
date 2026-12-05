@@ -22,6 +22,8 @@
 | `sentiment_analysis.jsonl` | ۲۰۰ | ۲۰۰ جملهٔ دست‌نویس سه‌کلاسی (۷۷ مثبت / ۷۵ منفی / ۴۸ خنثی) از ۹ حیطهٔ روزمره؛ کلاس خنثی فقط جملهٔ واقع‌گرایانه بدون ارزیابی | ۳۰۰ |
 | `persian_idioms.jsonl` | ۲۰۰ | ۲۰۰ پرسش چهارگزینه‌ای دست‌نویس از اصطلاحات و ضرب‌المثل‌های رایج در ۶ دسته؛ گزینهٔ انحرافی معنای لغوی یا اصطلاح مشابه | ۳۰۰ |
 | `summarization_faithfulness.jsonl` | ۲۰۰ | ۲۰ متن دست‌نویس × ۱۰ واریانت (۵ نوع خلاصهٔ ناسازگار تایپ‌دار × ۲ جایگاه متوازن A/B)؛ امتیازدهی دقیق بدون داور | ۳۰۰ |
+| `persian_ner.jsonl` | ۲۰۰ | ۲۰ جملهٔ دست‌نویس × ۱۰ واریانت (زیرمجموعه‌های چرخشی ۳تایی از ۵ نوع خطای تایپ‌دار NER: نوع غلط، جابه‌جایی برچسب، نهاد جاافتاده، استخراج اضافه، مرز غلط)؛ حروف پاسخ ۵۰/۵۰/۵۰/۵۰ | ۳۰۰ |
+| `persian_dialects.jsonl` | ۲۰۰ | ۲۰ جفت جملهٔ معیار↔محاورهٔ دست‌نویس × ۱۰ واریانت (۵ در هر جهت؛ ۵ نوع خطای نگاشت رجیستر)؛ جهت‌ها ۱۰۰/۱۰۰ و حروف ۵۰/۵۰/۵۰/۵۰ متوازن | ۳۰۰ |
 
 ### روش‌شناسی در یک نگاه
 
@@ -32,6 +34,11 @@
   واقعیتی هم جلوگیری می‌کند.
 - **حقایق با اطمینان بالا برای دانش فرهنگی:** پرسش‌های `cultural_knowledge` به حقایق
   سطح کتاب‌های درسی محدود شده‌اند.
+- **تسک‌های دوازدهم و سیزدهم بدون داور (v0.8):** `persian_ner` فهرست کامل نهادها با نوع
+  (شخص/مکان/سازمان) به ترتیب ظهور را می‌سنجد و گزینه‌های انحرافی خطاهای تایپ‌دار NER
+  هستند؛ `persian_dialects` نگاشت میان محاورهٔ رایج و فارسی معیار را در دو جهت می‌سنجد و
+  پاسخِ درستِ هر جهت دقیقاً طرف دیگر همان جفتِ دست‌نویس است. هر دو با امتیازدهی دقیق
+  چهارگزینه‌ای و بدون داور کار می‌کنند.
 - **داوری شفاف:** پرامپت داورِ هر تسک LLM-judge در سورس همان کلاس تسک و در
   `docs/methodology.md` عمومی است.
 
@@ -76,6 +83,13 @@ Highlights:
   is a specific rewrite type (entity swap / negation / numeric change / unsupported
   addition / exaggeration) with balanced A/B positions, so the two-choice answer is
   exact-scored and judge-free.
+- **Twelfth and thirteenth judge-free tasks (v0.8)** — `persian_ner` measures the
+  complete entity list with types (person / location / organization) in order of
+  appearance, with typed NER failures as distractors; `persian_dialects` measures
+  mapping between common spoken colloquial and standard written Persian in both
+  directions, where the gold of each direction is exactly the other side of the
+  hand-written pair. Both are exact-scored four-choice tasks with balanced answer
+  letters (50/50/50/50).
 - **Judge prompts are public** — they live in each task class source and in
   `docs/methodology.md`.
 

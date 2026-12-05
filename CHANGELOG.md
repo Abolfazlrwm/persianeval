@@ -6,6 +6,34 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-06
+
+### Added
+
+- **Twelfth task `persian_ner`**: 200 frozen, checksummed items — 20
+  hand-written Persian sentences (literature, history, geography, media,
+  sport; high-confidence textbook facts only) × 10 variants. Each item
+  asks for the full list of named entities with their types (شخص / مکان /
+  سازمان) in order of appearance, as a four-choice question. Distractors
+  are five typed NER failures (wrong_type, swap, missing, extra
+  over-extraction, boundary shift) chosen as cyclic 3-subsets so every
+  class appears exactly 120 times and never repeats within one item.
+  Answer letters الف/ب/ج/د are balanced 50/50/50/50 via per-seed position
+  rotation. Exact scoring, no judge.
+- **Thirteenth task `persian_dialects`**: 200 frozen, checksummed items —
+  20 hand-written standard↔colloquial sentence pairs × 10 variants (five
+  per direction). The model maps a sentence between common spoken
+  colloquial Persian (محاورهٔ رایج) and standard written Persian (فارسی
+  معیار); the gold of each direction is exactly the other side of the
+  pair. Distractors are five typed register-mapping failures
+  (register_leak, pronoun_swap, verb_morph, lexicon_swap, content_drop),
+  directions balanced 100/100, letters balanced 50/50/50/50. Exact
+  scoring, no judge.
+- Both tasks enter the weekly workflow's task loop from week 50 and are
+  registered in the leaderboard site's task labels (NER / محاوره و معیار).
+  The corpus now totals 2,600 samples across 13 tasks; docs, roadmap,
+  citation metadata and data-provenance notes are updated accordingly.
+
 ## [0.7.0] - 2026-12-05
 
 ### Added

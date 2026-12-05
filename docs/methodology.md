@@ -42,6 +42,13 @@ directional, and ADR 0002 plans a fixed cross-judge model for v0.2. Translation
 references are expert-written but a single reference; judges are instructed to accept
 reasonable paraphrases.
 
+**Scoring update (v0.7–v0.8).** Three changes close those gaps: the fixed weekly judge
+(ADR 0005), sandboxed code execution (ADR 0006), and three judge-free exact-MCQ tasks —
+`summarization_faithfulness` (v0.7), then `persian_ner` and `persian_dialects` (v0.8):
+typed distractors (five corruption classes each), balanced answer letters
+(الف/ب/ج/د = 50/50/50/50) and balanced directions make them fully reproducible with no
+judge in the loop.
+
 ### Reproducing the leaderboard pipeline
 
 ```bash
@@ -52,7 +59,7 @@ persianeval leaderboard --results-dir results --out site
 
 The weekly action (ADR 0003) evaluates a seeded 20-item subsample per task per model;
 seeds follow the ISO week (`date +%G%V`) so each week's subset is deterministic and
-publishable. Full 2000-item runs are done per release.
+publishable. Full 2,600-item runs (13 tasks) are done per release.
 
 </div>
 
@@ -109,6 +116,11 @@ ASCII؛ حذف جداکنندهٔ هزارگان بین ارقام؛ حذف اع
 - **تسک یازدهم بدون داور:** `summarization_faithfulness` با امتیازدهی دقیق A/B کار می‌کند؛
   خلاصهٔ ناسازگار هر آیتم یک نوع مشخصِ خطا دارد (جابه‌جایی نهاد، نفی، تغییر عدد، افزودنِ بدون
   پشتوانه، اغراق) و جایگاه A/B در هر متن متوازن است.
+- **تسک‌های دوازدهم و سیزدهم بدون داور (v0.8):** `persian_ner` و `persian_dialects` با
+  امتیازدهی دقیق چهارگزینه‌ای کار می‌کنند؛ گزینه‌های انحرافی هر آیتم از پنج نوع خطای تایپ‌دار
+  مشخص‌اند (در NER: نوع غلط، جابه‌جایی برچسب، نهاد جاافتاده، استخراج اضافه، مرز غلط؛ در
+  نگاشت رجیستر: ریزش رجیستر، ضمیر/توافق غلط، صرف غلط، جایگزینی واژگانی، افت محتوا)،
+  حروف پاسخ ۵۰/۵۰/۵۰/۵۰ و جهت‌ها ۱۰۰/۱۰۰ متوازن‌اند.
 
 ### بازتولید خط لولهٔ لیدربورد
 
