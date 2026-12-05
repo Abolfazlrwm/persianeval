@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "run_id": "e9018600e734",
+  "run_id": "668215e1b703",
   "task": "reasoning",
   "model": "gemma3:1b",
   "provider": "ollama",
@@ -11,8 +11,8 @@
   "temperature": 0.0,
   "max_tokens": 512,
   "concurrency": 1,
-  "started_at": "2026-11-30T20:16:20+00:00",
-  "finished_at": "2026-11-30T20:18:40+00:00",
+  "started_at": "2026-12-05T09:24:15+00:00",
+  "finished_at": "2026-12-05T09:26:33+00:00",
   "n_items": 20,
   "n_cached": 0,
   "metrics": {
@@ -29,7 +29,7 @@
       "expected": "۱۰۰٬۰۰۰",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 0.12,
+      "latency_ms": 0.09,
       "cached": false
     },
     {
@@ -62,7 +62,7 @@
       "expected": "۹۶٬۰۰۰",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 0.13,
+      "latency_ms": 0.09,
       "cached": false
     },
     {
@@ -73,7 +73,7 @@
       "expected": "۸",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 0.09,
+      "latency_ms": 0.1,
       "cached": false
     },
     {
@@ -84,7 +84,7 @@
       "expected": "۸",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 0.11,
+      "latency_ms": 0.1,
       "cached": false
     },
     {
@@ -95,7 +95,7 @@
       "expected": "۳۰۰",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 0.21,
+      "latency_ms": 0.22,
       "cached": false
     },
     {
@@ -106,7 +106,7 @@
       "expected": "۸",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 0.11,
+      "latency_ms": 0.08,
       "cached": false
     },
     {
@@ -117,7 +117,7 @@
       "expected": "۴۲۰",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 0.23,
+      "latency_ms": 0.32,
       "cached": false
     },
     {
@@ -139,7 +139,7 @@
       "expected": "۲",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 0.11,
+      "latency_ms": 0.09,
       "cached": false
     },
     {
@@ -150,7 +150,7 @@
       "expected": "۳",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 0.12,
+      "latency_ms": 0.08,
       "cached": false
     },
     {
@@ -161,7 +161,7 @@
       "expected": "۴",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 0.1,
+      "latency_ms": 0.12,
       "cached": false
     },
     {
@@ -172,7 +172,7 @@
       "expected": "۵۲۰٬۰۰۰",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 0.13,
+      "latency_ms": 0.11,
       "cached": false
     },
     {
@@ -216,7 +216,7 @@
       "expected": "۲۰",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 0.19,
+      "latency_ms": 0.27,
       "cached": false
     },
     {
@@ -227,7 +227,7 @@
       "expected": "۴۸۶",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 0.27,
+      "latency_ms": 0.24,
       "cached": false
     },
     {
@@ -238,7 +238,7 @@
       "expected": "۷",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 0.12,
+      "latency_ms": 0.1,
       "cached": false
     }
   ]

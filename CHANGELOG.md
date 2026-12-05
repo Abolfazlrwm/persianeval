@@ -4,6 +4,23 @@ All notable changes to PersianEval are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- **Week-49 matrix completed in a single CI run** (workflow dispatch, 5
+  Ollama models × 10 tasks × 20 items, seed 202649): the `persian_idioms`
+  column is filled for every Ollama model — gemma2:2b 0.65, llama3.2:1b
+  0.50, qwen2.5:0.5b 0.40, qwen2.5:1.5b 0.35, gemma3:1b 0.35 — the hardest
+  task for small models against a 35–67 overall band. 34/45 re-run task
+  files reproduced their committed score vectors exactly; the 11 others
+  show ±1-item CPU-inference noise at temperature 0. GLM-4-Plus re-run on
+  the weekly seed brings 9/10 of its tasks to seed 202649 (overall 83.5 →
+  86.0) and, with idioms, Gemma 2 2B reclaims second place from
+  Gemma 3 1B (67.5 vs 67.0). The GLM-4-Plus `code_with_persian_comments`
+  cell remains from the earlier week-48 sample — upstream quota exhausted
+  before the re-run could complete.
+
 ## [0.6.0] - 2026-12-03
 
 ### Added

@@ -19,7 +19,9 @@ with a note, never silently.
   kept off the board after a verified probe showed the provider serves
   `glm-4-plus` regardless of the requested model name (honest attribution
   over a fuller-looking table); Dockerfile + devcontainer for one-click
-  reproduction.
+  reproduction; week-49 matrix finished in one CI run — 6 models × 10
+  tasks, and with the idioms column Gemma 2 2B reclaims second place from
+  Gemma 3 1B (67.5 vs 67.0).
 
 ## Next up (in order of intent)
 

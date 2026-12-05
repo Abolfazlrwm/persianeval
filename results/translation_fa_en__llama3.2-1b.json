@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "run_id": "b27b789a5a64",
+  "run_id": "0e36f4b2237e",
   "task": "translation_fa_en",
   "model": "llama3.2:1b",
   "provider": "ollama",
@@ -11,14 +11,14 @@
   "temperature": 0.0,
   "max_tokens": 512,
   "concurrency": 1,
-  "started_at": "2026-11-30T20:19:02+00:00",
-  "finished_at": "2026-11-30T20:19:58+00:00",
+  "started_at": "2026-12-05T09:28:35+00:00",
+  "finished_at": "2026-12-05T09:29:39+00:00",
   "n_items": 20,
   "n_cached": 0,
   "metrics": {
     "accuracy": 0.0,
     "mean_score": 0.0,
-    "avg_latency_ms": 1504.43
+    "avg_latency_ms": 2497.43
   },
   "items": [
     {
@@ -31,7 +31,7 @@
       "details": {
         "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم.'"
       },
-      "latency_ms": 1463.86,
+      "latency_ms": 2835.77,
       "cached": false
     },
     {
@@ -44,7 +44,7 @@
       "details": {
         "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم.'"
       },
-      "latency_ms": 1198.27,
+      "latency_ms": 2158.54,
       "cached": false
     },
     {
@@ -57,7 +57,7 @@
       "details": {
         "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم.'"
       },
-      "latency_ms": 1206.04,
+      "latency_ms": 2154.7,
       "cached": false
     },
     {
@@ -70,7 +70,7 @@
       "details": {
         "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم.'"
       },
-      "latency_ms": 1236.68,
+      "latency_ms": 2227.17,
       "cached": false
     },
     {
@@ -83,7 +83,7 @@
       "details": {
         "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم.'"
       },
-      "latency_ms": 1331.29,
+      "latency_ms": 2391.74,
       "cached": false
     },
     {
@@ -94,35 +94,35 @@
       "expected": "Beating water in a mortar (doing pointless work).",
       "scorer": "llm_judge",
       "details": {
-        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور بی\\u200cطرف و داورانه هستم.'"
+        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم.'"
       },
-      "latency_ms": 1459.02,
+      "latency_ms": 2261.62,
       "cached": false
     },
     {
       "id": "translation_fa_en-0047",
       "score": 0.0,
       "passed": false,
-      "response": "\"An ear does not exist.\"",
+      "response": "\"An ear does not hear.\"",
       "expected": "One hand alone cannot clap (cooperation is essential).",
       "scorer": "llm_judge",
       "details": {
         "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم.'"
       },
-      "latency_ms": 1214.28,
+      "latency_ms": 2266.93,
       "cached": false
     },
     {
       "id": "translation_fa_en-0050",
       "score": 0.0,
       "passed": false,
-      "response": "\"Any who are too full will have more jewelry.\"",
+      "response": "\"Any one who is too full will have more rings.\"",
       "expected": "He who has a bigger roof, gets more snow (with power comes responsibility).",
       "scorer": "llm_judge",
       "details": {
         "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور نیستم. من یک AI هستم.'"
       },
-      "latency_ms": 1383.52,
+      "latency_ms": 2565.13,
       "cached": false
     },
     {
@@ -133,9 +133,9 @@
       "expected": "The potter's secret (know-how).",
       "scorer": "llm_judge",
       "details": {
-        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور بی\\u200cطرف و داورexact هستم.'"
+        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم. من یک AI هستم که برای ترجمه و تفسیر متن می\\u200cپردازم.'"
       },
-      "latency_ms": 1368.2,
+      "latency_ms": 2988.3,
       "cached": false
     },
     {
@@ -146,9 +146,9 @@
       "expected": "According to the meteorological organization's report, rain is forecast for the north of the country.",
       "scorer": "llm_judge",
       "details": {
-        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور نیستم. من یک AI هستم.'"
+        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم. من یک AI هستم که برای ترجمه و تفسیر متن می\\u200cپردازم.'"
       },
-      "latency_ms": 1454.27,
+      "latency_ms": 3312.38,
       "cached": false
     },
     {
@@ -161,7 +161,7 @@
       "details": {
         "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم.'"
       },
-      "latency_ms": 1368.9,
+      "latency_ms": 2394.1,
       "cached": false
     },
     {
@@ -174,7 +174,7 @@
       "details": {
         "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم.'"
       },
-      "latency_ms": 1270.83,
+      "latency_ms": 2636.84,
       "cached": false
     },
     {
@@ -185,22 +185,22 @@
       "expected": "A cooperation agreement between the two companies was signed.",
       "scorer": "llm_judge",
       "details": {
-        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور بی\\u200cطرف و داورExact هستم.'"
+        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور بی\\u200cطرف و داورexact هستم.'"
       },
-      "latency_ms": 1408.38,
+      "latency_ms": 2523.99,
       "cached": false
     },
     {
       "id": "translation_fa_en-0072",
       "score": 0.0,
       "passed": false,
-      "response": "Iran Railways is investigating a new development plan.",
+      "response": "Iran Railways is currently reviewing a new development plan for the railways.",
       "expected": "Iran's national railway is considering a plan to develop new lines.",
       "scorer": "llm_judge",
       "details": {
-        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور نیستم.'"
+        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم.'"
       },
-      "latency_ms": 1163.01,
+      "latency_ms": 2363.74,
       "cached": false
     },
     {
@@ -213,7 +213,7 @@
       "details": {
         "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم.'"
       },
-      "latency_ms": 1206.6,
+      "latency_ms": 2260.88,
       "cached": false
     },
     {
@@ -226,7 +226,7 @@
       "details": {
         "error": "judge output does not contain a parseable JSON verdict: 'خیر، من یک داور بی\\u200cطرف و داورExact هستم.'"
       },
-      "latency_ms": 1434.92,
+      "latency_ms": 2544.27,
       "cached": false
     },
     {
@@ -239,7 +239,7 @@
       "details": {
         "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم.'"
       },
-      "latency_ms": 1174.96,
+      "latency_ms": 2250.38,
       "cached": false
     },
     {
@@ -252,33 +252,33 @@
       "details": {
         "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم.'"
       },
-      "latency_ms": 1215.5,
+      "latency_ms": 2231.02,
       "cached": false
     },
     {
       "id": "translation_fa_en-0129",
       "score": 0.0,
       "passed": false,
-      "response": "\"Tourism in the current year increased by two-fold.\"",
+      "response": "\"Tourism has increased by two-fold in the current year.\"",
       "expected": "This year the number of foreign tourists doubled.",
       "scorer": "llm_judge",
       "details": {
         "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم.'"
       },
-      "latency_ms": 1331.51,
+      "latency_ms": 2305.99,
       "cached": false
     },
     {
       "id": "translation_fa_en-0190",
       "score": 0.0,
       "passed": false,
-      "response": "در سال های مختلف، họcران باMerit و Excellence در رشته های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان ش",
+      "response": "در این سال، họcران برنده جایزه های تحصیلی هستند.",
       "expected": "هر سال به دانشجویان ممتاز بورسیهٔ تحصیلی اعطا می‌شود.",
       "scorer": "llm_judge",
       "details": {
-        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم. من یک AI هستم که برای ترجمه و تفسیر متن می\\u200cشود.'"
+        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم. من یک AI هستم که برای ترجمه و تفسیر متن می\\u200cپردازم.'"
       },
-      "latency_ms": 5198.56,
+      "latency_ms": 3275.04,
       "cached": false
     }
   ]

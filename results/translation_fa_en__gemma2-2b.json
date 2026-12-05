@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "run_id": "97cc8b50879f",
+  "run_id": "91cd1c51dcda",
   "task": "translation_fa_en",
   "model": "gemma2:2b",
   "provider": "ollama",
@@ -11,14 +11,14 @@
   "temperature": 0.0,
   "max_tokens": 512,
   "concurrency": 1,
-  "started_at": "2026-11-30T20:24:17+00:00",
-  "finished_at": "2026-11-30T20:28:50+00:00",
+  "started_at": "2026-12-05T09:29:21+00:00",
+  "finished_at": "2026-12-05T09:32:15+00:00",
   "n_items": 20,
   "n_cached": 0,
   "metrics": {
     "accuracy": 0.95,
     "mean_score": 0.8825,
-    "avg_latency_ms": 11399.29
+    "avg_latency_ms": 7266.31
   },
   "items": [
     {
@@ -29,22 +29,22 @@
       "expected": "The weather is very hot today.",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The translation is faithful to the original meaning and maintains the natural flow of the language. The tone of the sentence is preserved, and there are no errors in the translation. The only minor difference is in the style of the translation, which is acceptable."
+        "rationale": "The translation is faithful to the original meaning and maintains the natural flow of the language. The tone of the sentence is preserved, and there are no errors in the translation. The only minor difference is in the style, which is acceptable."
       },
-      "latency_ms": 9806.58,
+      "latency_ms": 6085.32,
       "cached": false
     },
     {
       "id": "translation_fa_en-0023",
-      "score": 0.9,
+      "score": 0.95,
       "passed": true,
-      "response": "My eyes are burning out. \n",
+      "response": "My eyes are burning with fatigue. \n",
       "expected": "My eyes sting from tiredness.",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The translation accurately captures the meaning of the original sentence while maintaining the natural flow and tone of the English translation. The use of 'burning out' is a common and appropriate idiom for describing tired eyes. The translation is faithful to the original meaning and avoids any additions or deletions of information. Minor stylistic differences are acceptable, but the overall accuracy and faithfulness to the original meaning are prioritized."
+        "rationale": "The translation accurately captures the meaning of the original sentence while maintaining a natural and fluent tone in the target language. The change from 'sting' to 'burning' effectively conveys the feeling of fatigue. Minor stylistic differences are acceptable, but the overall accuracy and faithfulness to the original meaning are excellent."
       },
-      "latency_ms": 11446.91,
+      "latency_ms": 6612.92,
       "cached": false
     },
     {
@@ -55,9 +55,9 @@
       "expected": "They traveled to the north by bus.",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The translation accurately conveys the meaning of the original sentence, using the correct verb tense and maintaining the natural flow of the English sentence. The translation is faithful to the original meaning and avoids any additions or deletions of information. Minor stylistic differences are acceptable."
+        "rationale": "The translation accurately conveys the meaning of the original sentence, using the correct verb tense and maintaining the natural flow of the English sentence. The only minor stylistic difference is the use of 'by bus' instead of 'on the bus' which is a stylistic choice. This is a minor difference and does not affect the meaning of the sentence. "
       },
-      "latency_ms": 10041.23,
+      "latency_ms": 7135.1,
       "cached": false
     },
     {
@@ -68,9 +68,9 @@
       "expected": "The cafes open late during Ramadan.",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The provided translation is accurate and faithful to the meaning of the original sentence. It maintains the natural flow and tone of the English translation while adhering to the original sentence's meaning. Minor stylistic differences are acceptable. The translation is a good example of a faithful and accurate translation."
+        "rationale": "The provided translation is accurate and faithful to the meaning of the original sentence. It maintains the natural flow and tone of the English translation while adhering to the original sentence's meaning. The only minor stylistic difference is the use of 'Cafes' instead of 'cafe' which is a stylistic choice.  "
       },
-      "latency_ms": 10092.73,
+      "latency_ms": 6828.09,
       "cached": false
     },
     {
@@ -81,9 +81,9 @@
       "expected": "When you see a camel, pretend you did not (mind what is better left unmentioned).",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The translation accurately captures the meaning and tone of the original sentence. It maintains the original phrasing and avoids any unnecessary additions or deletions. The use of 'Have you seen a camel?' is a natural and appropriate way to ask the question in English. The translation is faithful to the original meaning and avoids any ambiguity or misinterpretation."
+        "rationale": "The translation accurately captures the meaning and tone of the original sentence. It maintains the original phrasing and avoids adding or removing information. The use of 'Have you seen a camel?' is a natural and appropriate way to ask the question in English. The only minor stylistic difference is the use of 'Have you seen a camel?' instead of 'Have you seen a camel?' which is a more natural way to ask the question in English.  "
       },
-      "latency_ms": 11235.91,
+      "latency_ms": 8330.33,
       "cached": false
     },
     {
@@ -94,9 +94,9 @@
       "expected": "Beating water in a mortar (doing pointless work).",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The provided translation is a bit off. While it captures the general meaning, it lacks the nuance of the original phrase. 'Water in the water bowl' is a literal translation that doesn't convey the same sense of futility and pointless effort as 'beating water in a mortar'.  The original phrase implies a repetitive, futile action with no real outcome.  A better translation would be something like 'Water in the bowl, endlessly swirling' or 'Water in the bowl, endlessly splashing' to capture the sense of futility and the repetitive action."
+        "rationale": "The provided translation is a bit too literal and doesn't capture the nuance of the original phrase. While 'Water in the water bowl' is a valid translation, it lacks the metaphorical meaning of 'beating water in a mortar' which implies futility and pointless effort. A better translation would be something like 'Water in the bowl' or 'Water in the basin' which captures the essence of the original phrase.  "
       },
-      "latency_ms": 14332.53,
+      "latency_ms": 8043.75,
       "cached": false
     },
     {
@@ -107,9 +107,9 @@
       "expected": "One hand alone cannot clap (cooperation is essential).",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The provided translation is not accurate and misses the essence of the original sentence. The translation should focus on the meaning of the sentence, not just the literal translation. The provided translation is a simple and literal translation that does not capture the meaning of the original sentence. The correct translation should be: 'A hand cannot clap alone.'"
+        "rationale": "The provided translation is not faithful to the meaning of the original sentence. While it attempts to capture the essence of the sentence, it misses the key point of the original sentence, which is the importance of cooperation. The translation should emphasize the need for collaboration, not the lack of voice.  The provided translation is not a faithful and accurate translation of the original sentence."
       },
-      "latency_ms": 11039.31,
+      "latency_ms": 7420.12,
       "cached": false
     },
     {
@@ -120,9 +120,9 @@
       "expected": "He who has a bigger roof, gets more snow (with power comes responsibility).",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The provided translation accurately captures the meaning of the original sentence, but it lacks the nuance and natural flow of the original. The phrase 'The more snow someone gets, the more snow they'll get' is a direct translation but doesn't convey the same level of metaphorical depth as the original.  The original sentence uses the imagery of 'bigger roof' to represent power and responsibility, which is not reflected in the translation.  A more accurate translation would be: 'The more power someone has, the more responsibility they will face.'"
+        "rationale": "The provided translation is a bit too literal and doesn't capture the nuance of the original sentence. The original sentence implies a sense of responsibility that comes with power, which is not conveyed in the translated version. The translation should focus on the idea of 'getting more snow' and the implication of responsibility that comes with it. For example, 'The more snow someone gets, the more responsibility they'll have' would be a better translation."
       },
-      "latency_ms": 14388.03,
+      "latency_ms": 8487.74,
       "cached": false
     },
     {
@@ -133,22 +133,22 @@
       "expected": "The potter's secret (know-how).",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The translation 'Foot-kicking' captures the essence of 'The potter's secret (know-how)' in a concise and natural way. It conveys the idea of a hidden skill or technique, similar to the way a potter uses their hands to create something beautiful. However, it lacks the specific nuance of the original phrase. A more accurate translation might be 'The potter's touch' or 'The potter's craft', which directly reflects the skill and knowledge involved in pottery.  "
+        "rationale": "The translation 'Foot-kicking' captures the essence of 'The potter's secret (know-how)' in a concise and natural way. It conveys the idea of a hidden skill or technique, similar to the way a potter uses their hands to create something beautiful. However, it lacks the specific nuance of the original phrase. A more accurate translation might be 'The potter's touch' or 'The potter's craft' which would better reflect the depth of the secret knowledge.  "
       },
-      "latency_ms": 13381.86,
+      "latency_ms": 8813.02,
       "cached": false
     },
     {
       "id": "translation_fa_en-0056",
-      "score": 0.95,
+      "score": 0.9,
       "passed": true,
       "response": "According to the Meteorological Organization, rain is expected in the northern part of the country. \n",
       "expected": "According to the meteorological organization's report, rain is forecast for the north of the country.",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The provided translation is accurate and faithful to the source text. It maintains the original meaning and tone, using appropriate language and structure. The only minor stylistic difference is the use of 'expected' instead of 'forecast' which is a common stylistic choice in English.  The translation is a good example of accurate and natural-sounding translation."
+        "rationale": "The provided translation is a good translation, but it could be improved by using the correct term 'Meteorological Organization' instead of 'Meteorological Organization' in the sentence. The sentence is also a bit wordy, and could be made more concise. "
       },
-      "latency_ms": 11865.45,
+      "latency_ms": 6804.35,
       "cached": false
     },
     {
@@ -159,9 +159,9 @@
       "expected": "The Tehran Stock Exchange ended the week's trading with a slight rise.",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The provided translation is a near-perfect match for the source text, maintaining the original meaning and tone. The only minor change is the use of 'closed' instead of 'ended', which is a more natural and concise way to express the action in English. This slight change does not affect the overall accuracy or faithfulness to the source text."
+        "rationale": "The provided translation is a near-perfect match for the source text, maintaining the original meaning and tone. The only minor change is the use of 'closed' instead of 'ended', which is a more natural and concise way to express the action in English.  The translation is faithful to the source text and adheres to the provided criteria."
       },
-      "latency_ms": 11821.79,
+      "latency_ms": 7651.41,
       "cached": false
     },
     {
@@ -172,9 +172,9 @@
       "expected": "The new production line was launched with private-sector investment.",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The provided translation is accurate and faithful to the source text. It maintains the original meaning and tone, and uses natural language in the target language. Minor stylistic differences are acceptable. The only potential improvement is to use a more concise and direct phrasing, such as 'A new production line has been launched with private-sector funding.'"
+        "rationale": "The provided translation is accurate and faithful to the source text. It maintains the original meaning and tone, and uses natural language in the target language. Minor stylistic differences are acceptable. The translation is a good example of a faithful and accurate translation."
       },
-      "latency_ms": 11022.68,
+      "latency_ms": 6310.68,
       "cached": false
     },
     {
@@ -185,9 +185,9 @@
       "expected": "A cooperation agreement between the two companies was signed.",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The provided translation is accurate and faithful to the source text. It maintains the original meaning and tone, and uses a natural and concise language. The only minor stylistic difference is the use of 'was signed' instead of 'was signed by' which is a common practice in English. This minor difference does not affect the overall accuracy or faithfulness of the translation. "
+        "rationale": "The provided translation is accurate and faithful to the source text. It maintains the original meaning and tone, and uses a natural and concise language. The only minor stylistic difference is the use of 'was signed' instead of 'was signed by' which is a common and appropriate choice in this context.  The translation is a good example of a faithful and accurate translation."
       },
-      "latency_ms": 11325.47,
+      "latency_ms": 7511.65,
       "cached": false
     },
     {
@@ -198,9 +198,9 @@
       "expected": "Iran's national railway is considering a plan to develop new lines.",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The translation accurately conveys the meaning of the original sentence and maintains the natural flow of the language. It adheres to the provided criteria, including faithfulness to the original meaning, natural language, and the same tone. Minor stylistic differences are acceptable."
+        "rationale": "The translation accurately conveys the meaning of the original sentence and maintains the natural flow of the language. It adheres to the provided criteria by providing a faithful and objective translation, with minor stylistic differences. The provided rationale explains the reasoning behind the score."
       },
-      "latency_ms": 9990.98,
+      "latency_ms": 6549.33,
       "cached": false
     },
     {
@@ -211,9 +211,9 @@
       "expected": "The university's faculty published a joint statement.",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The provided translation is accurate and faithful to the meaning of the source sentence. It maintains the natural flow and tone of the original sentence in the target language. Minor stylistic differences are acceptable. The translation accurately reflects the meaning of the source sentence and adheres to the provided criteria. "
+        "rationale": "The provided translation is accurate and faithful to the original meaning. It maintains the natural flow and tone of the English sentence, while adhering to the original meaning. Minor stylistic differences are acceptable. The translation accurately reflects the meaning of the original sentence. "
       },
-      "latency_ms": 10209.81,
+      "latency_ms": 6325.67,
       "cached": false
     },
     {
@@ -224,9 +224,9 @@
       "expected": "Why didn't you call last night?",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The translation accurately reflects the meaning and tone of the original sentence, maintaining faithfulness to the source text. There are no errors in the translation, and the language used is natural and appropriate for the target audience."
+        "rationale": "The translation accurately reflects the meaning and tone of the original sentence, maintaining faithfulness to the source language. There are no errors in the translation, and the language used is natural and appropriate for the target language. The translation is concise and accurate."
       },
-      "latency_ms": 9169.09,
+      "latency_ms": 6122.01,
       "cached": false
     },
     {
@@ -237,9 +237,9 @@
       "expected": "I will send you the photos of the trip.",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The translation accurately captures the meaning and tone of the original sentence. It uses natural language and maintains the original sentence's structure. The only minor stylistic difference is the use of 'travel photos' instead of 'photos of the trip'. This is a common and appropriate choice in English. "
+        "rationale": "The translation accurately captures the meaning and tone of the original sentence. It uses natural language and maintains the original sentence's flow. The only minor stylistic difference is the use of 'travel photos' instead of 'photos of the trip'. This is a common and appropriate choice in English. "
       },
-      "latency_ms": 10220.92,
+      "latency_ms": 6645.62,
       "cached": false
     },
     {
@@ -250,9 +250,9 @@
       "expected": "I had left my umbrella at home.",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The provided translation is a good approximation of the meaning of the original sentence. However, it misses a crucial nuance of the original sentence. The original sentence implies a sense of leaving the house and not just the umbrella. The translation should be more specific to the context of leaving the house. For example, 'I left my house behind' implies a sense of moving away from the house.  "
+        "rationale": "The provided translation is a good approximation of the meaning of the original sentence. However, it could be improved by using a more natural and idiomatic expression. The original sentence implies leaving the umbrella behind, while the translation suggests leaving the house behind. This change in meaning is subtle but important.  Here's a revised translation:  'I left my house behind.'"
       },
-      "latency_ms": 11646.48,
+      "latency_ms": 7456.18,
       "cached": false
     },
     {
@@ -263,9 +263,9 @@
       "expected": "This year the number of foreign tourists doubled.",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The provided translation is accurate and faithful to the original meaning. It maintains the natural flow and tone of the sentence, and adheres to the criteria of complete fidelity to the meaning, and minimal stylistic differences. The only minor stylistic difference is the use of 'This year' instead of 'This year, the number of foreign tourists doubled.'  This is a stylistic choice, not a change in meaning.  The translation is accurate and well-suited for a formal context."
+        "rationale": "The provided translation is accurate and faithful to the original meaning. It maintains the natural flow and tone of the sentence, and adheres to the criteria of complete fidelity and minimal stylistic differences. The only minor stylistic difference is the use of 'This year' instead of 'This year, the number of foreign tourists doubled.'  This is a stylistic choice, not a change in meaning.  The translation is accurate and well-suited for a formal context."
       },
-      "latency_ms": 13015.01,
+      "latency_ms": 8366.57,
       "cached": false
     },
     {
@@ -276,9 +276,9 @@
       "expected": "هر سال به دانشجویان ممتاز بورسیهٔ تحصیلی اعطا می‌شود.",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The translation accurately conveys the meaning of the original sentence and maintains the natural flow of the English language. It also adheres to the provided criteria, including faithfulness to the original meaning, appropriate tone, and minimal stylistic differences. The only minor improvement would be to use 'scholars' instead of 'students' in the final sentence for a more formal tone.  "
+        "rationale": "The translation accurately conveys the meaning of the original sentence and maintains the natural flow of the language. It also adheres to the provided criteria, including faithfulness to the original meaning, appropriate tone, and minimal stylistic differences. The only minor improvement would be to use a more concise and direct phrasing in the second sentence, such as 'Students receive scholarships annually for outstanding performance.'"
       },
-      "latency_ms": 11933.09,
+      "latency_ms": 7826.3,
       "cached": false
     }
   ]

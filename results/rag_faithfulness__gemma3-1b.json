@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "run_id": "189d02b53b0c",
+  "run_id": "f50347ebffe3",
   "task": "rag_faithfulness",
   "model": "gemma3:1b",
   "provider": "ollama",
@@ -11,8 +11,8 @@
   "temperature": 0.0,
   "max_tokens": 512,
   "concurrency": 1,
-  "started_at": "2026-11-30T20:21:15+00:00",
-  "finished_at": "2026-11-30T20:21:39+00:00",
+  "started_at": "2026-12-05T09:29:06+00:00",
+  "finished_at": "2026-12-05T09:29:29+00:00",
   "n_items": 20,
   "n_cached": 0,
   "metrics": {
@@ -40,7 +40,7 @@
       "expected": "بله",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 0.03,
+      "latency_ms": 0.04,
       "cached": false
     },
     {
@@ -51,7 +51,7 @@
       "expected": "بله",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 0.03,
+      "latency_ms": 0.04,
       "cached": false
     },
     {

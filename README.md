@@ -105,13 +105,14 @@ inside the runner budget; the postmortems live as comments in the workflow file.
 
 ![Live leaderboard — six real models compared across the ten tasks](docs/assets/leaderboard_preview.png)
 
-**Status: six real models published (2026-11-30).** GLM-4-Plus (Z.ai hosted API) leads
-at **83.9**; the second weekly CPU run added Gemma 3 1B, which **edges out its bigger
-sibling Gemma 2 2B at 70.6 vs 70.0**, with qwen2.5:1.5b at **61.1**, qwen2.5:0.5b at
-**38.9** and llama3.2:1b at **32.2** (all nine weekly tasks, 20 items each, seed 202649 =
-ISO week 49). The spread is the point: on the new sentiment task the same gradient
-appears (95 → 75 → 70 → 55 → 45 → 45), reasoning still collapses to 0 for the sub-1B
-models, and llama3.2:1b translates Persian→English at 0 while reading Persian at 80.
+**Status: six real models published (2026-12-05, complete ten-task matrix).** GLM-4-Plus (Z.ai hosted API) leads
+at **86.0**; the weekly CPU matrix now covers all ten tasks for every model — gemma2:2b at **67.5**
+(reclaiming second place from gemma3:1b at **67.0** once the idioms column landed), qwen2.5:1.5b at **58.5**,
+qwen2.5:0.5b at **39.0** and llama3.2:1b at **35.0** (10 tasks, 20 items each, seed 202649 = ISO week 49;
+the GLM-4-Plus code cell still comes from the earlier week-48 sample). The spread is the point: the new
+idioms task is the hardest for small models (80 → 65 → 50 → 40 → 35 → 35 against a 35–67 overall band),
+the sentiment gradient persists (95 → 75 → 70 → 55 → 45 → 45), reasoning still collapses to 0 for the sub-1B
+models, and llama3.2:1b translates Persian→English at 0 while reading Persian at 75.
 Judge-scored tasks are self-judged by the model under evaluation (ADR 0002), so read
 those cells as directional — the judge actually used is recorded in every result file
 (`judge_model`). Every published score is auditable: the per-item result files are
@@ -134,10 +135,10 @@ persianeval compare glm-4-plus qwen2.5:1.5b-instruct
 
 ```text
 task                              n      A%      B%   delta%   95% CI of delta     p(perm)  sig
-bias_detection                   20    92.0    76.0    +16.0   [+10.8, +25.5]        0.000  ***
+bias_detection                   20    91.2    69.0    +22.2   [+11.7, +35.0]        0.000  ***
 ...
-translation_fa_en                20    59.0    93.5    -34.5   [-55.5, -14.5]        0.005  **
-OVERALL (8 shared tasks)        160    83.5    71.7    +11.9   [+6.1, +17.8]         0.001  ***
+translation_fa_en                20    79.5    81.5     -2.0   [-26.0, +21.0]        0.902
+OVERALL (10 shared tasks)       183    87.4    59.4    +28.0   [+22.1, +33.9]        0.000  ***
 ```
 
 Items are paired by id (frozen tasks share ids across models), differences carry a
@@ -301,16 +302,17 @@ results  : results/reasoning__demo.parquet
 Llama 3.2 یک‌میلیارد، Gemma 2 دو‌میلیارد، Gemma 3 یک‌میلیارد) — ماتریس قبلی ۷ تا ۹ میلیاردی هیچ‌وقت یک
 اجرای هفتگی کامل را به پایان نرساند؛ شرح پس‌مورت‌ها به‌صورت کامنت داخل فایل ورک‌فلوست.
 
-![لیدربورد زنده — شش مدل واقعی روی نه تسک](docs/assets/leaderboard_preview.png)
+![لیدربورد زنده — شش مدل واقعی روی ده تسک](docs/assets/leaderboard_preview.png)
 
-**وضعیت: شش مدل واقعی منتشر شد (۲۰۲۶-۱۱-۳۰).** GLM-4-Plus (API میزبانی‌شدهٔ Z.ai) با
-**۸۳٫۹** صدرنشین است؛ دومین اجرای هفتگیِ کاملِ CPU ماتریس Ollama این نتایج را زمین گذاشت:
-gemma3:1b با **۷۰٫۶** (نیم‌اندازهٔ gemma2:2b و باز هم بالاتر از آن با **۷۰٫۰**)،
-qwen2.5:1.5b با **۶۱٫۱**، qwen2.5:0.5b با **۳۸٫۹** و llama3.2:1b با **۳۲٫۲**
-(هر نه تسک، ۲۰ نمونه در هر تسک، seed ۲۰۲۶۴۹ = هفتهٔ ۴۹ ISO). فاصلهٔ امتیازها خودِ
-ماجراست: در تسک جدیدِ تحلیل احساسات همان گرادیان دیده می‌شود (۹۵ ← ۷۵ ← ۷۰ ← ۵۵ ← ۴۵ ← ۴۵)،
+**وضعیت: شش مدل واقعی منتشر شد (۲۰۲۶-۱۲-۰۵، ماتریس کامل ده‌تسکی).** GLM-4-Plus (API میزبانی‌شدهٔ Z.ai) با
+**۸۶٫۰** صدرنشین است؛ ماتریس هفتگی CPU حالا برای همهٔ مدل‌ها هر ده تسک را پوشش می‌دهد —
+gemma2:2b با **۶۷٫۵** (با رسیدن ستون اصطلاحات، جای دوم را از gemma3:1b با **۶۷٫۰** پس گرفت)،
+qwen2.5:1.5b با **۵۸٫۵**، qwen2.5:0.5b با **۳۹٫۰** و llama3.2:1b با **۳۵٫۰**
+(۱۰ تسک، ۲۰ نمونه در هر تسک، seed ۲۰۲۶۴۹ = هفتهٔ ۴۹ ISO؛ سلول کدِ GLM-4-Plus همچنان از نمونهٔ هفتهٔ ۴۸ است).
+فاصلهٔ امتیازها خودِ ماجراست: تسک تازهٔ اصطلاحات برای مدل‌های کوچک سخت‌ترین است (۸۰ ← ۶۵ ← ۵۰ ← ۴۰ ← ۳۵ ← ۳۵،
+در برابر باند کلی ۳۵ تا ۶۷)، گرادیان تحلیل احساسات سر جایش است (۹۵ ← ۷۵ ← ۷۰ ← ۵۵ ← ۴۵ ← ۴۵)،
 استدلال برای مدل‌های زیر یک‌میلیارد صفر می‌شود و llama3.2:1b در ترجمهٔ فارسی←
-انگلیسی صفر می‌گیرد ولی درکِ مطلب فارسی‌اش ۸۰ است. در تسک‌های داوری، همان مدلِ تحت ارزیابی
+انگلیسی صفر می‌گیرد ولی درکِ مطلب فارسی‌اش ۷۵ است. در تسک‌های داوری، همان مدلِ تحت ارزیابی
 داوری کرده است (ADR 0002)؛ پس آن سلول‌ها را جهت‌نما بدانید — داورِ استفاده‌شده
 در فیلد `judge_model` هر فایل نتیجه ثبت می‌شود. هر امتیاز منتشرشده قابل ممیزی است:
 فایل‌های نتیجهٔ تک‌تک آیتم‌ها در [`results/`](results/) کامیت شده‌اند.
