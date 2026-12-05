@@ -6,6 +6,14 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+### Security
+
+- Disable model-generated code execution in the public weekly leaderboard until a kernel-isolated runner exists. The optional local executor is now documented as trusted-only, not a security sandbox, and its AST filter rejects common dynamic-reflection helpers.
+
+### Changed
+
+- Keep judge-based scoring for `code_with_persian_comments` in the public leaderboard; reserve the resource-limited subprocess option for trusted local experiments.
+
 ### Fixed
 
 - The development Docker stage no longer masks a failed dependency install
