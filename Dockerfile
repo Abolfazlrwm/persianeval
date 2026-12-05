@@ -46,8 +46,7 @@ CMD ["--help"]
 FROM base AS dev
 
 USER root
-RUN pip install --no-cache-dir pytest mypy ruff \
-    && useradd --create-home --shell /bin/bash dev || true
+RUN pip install --no-cache-dir pytest mypy ruff
 COPY tests/ tests/
 RUN chown -R evaluator:evaluator /app
 USER evaluator
