@@ -26,10 +26,12 @@ EXPECTED_TASKS = {
     "sentiment_analysis",
     "persian_idioms",
     "summarization_faithfulness",
+    "persian_ner",
+    "persian_dialects",
 }
 
 
-def test_registry_contains_exactly_the_eleven_builtin_tasks() -> None:
+def test_registry_contains_exactly_the_thirteen_builtin_tasks() -> None:
     names = {task_class().name for task_class in builtin_task_classes()}
     assert names == EXPECTED_TASKS
     assert set(list_task_names()) == EXPECTED_TASKS
@@ -236,3 +238,65 @@ def test_summarization_faithfulness_invariants() -> None:
     first = samples[0]
     pair = (first.metadata["faithful_summary"], first.metadata["unfaithful_summary"])
     assert pair[0] in first.prompt and pair[1] in first.prompt
+
+
+def test_persian_ner_invariants() -> None:
+    """Letter balance, typed corruption coverage and MCQ consistency."""
+    task = get_task("persian_ner")
+    samples = task.load_samples()
+    assert len(samples) == 200
+    letters = [sample.expected for sample in samples]
+    assert all(letter in {"الف", "ب", "ج", "د"} for letter in letters)
+    assert {letter: letters.count(letter) for letter in set(letters)} == {
+        "الف": 50,
+        "ب": 50,
+        "ج": 50,
+        "د": 50,
+    }
+    classes = [error for sample in samples for error in sample.metadata["error_types"]]
+    for error_class in ("wrong_type", "swap", "missing", "extra", "boundary"):
+        assert classes.count(error_class) == 120, error_class
+    sentence_ids = {sample.metadata["sentence_id"] for sample in samples}
+    assert len(sentence_ids) == 20
+    for sample in samples:
+        options = sample.metadata["options"]
+        assert len(options) == 4 and len(set(options)) == 4
+        letter = ["الف", "ب", "ج", "د"][options.index(sample.metadata["answer_text"])]
+        assert sample.expected == letter
+        entities = sample.metadata["entities"]
+        assert 2 <= len(entities) <= 4
+        # every gold span must occur verbatim in the prompt
+        for entity in entities:
+            assert entity["span"] in sample.prompt
+            assert entity["type"] in {"person", "loc", "org"}
+
+
+def test_persian_dialects_invariants() -> None:
+    """Direction/letter balance, typed corruption coverage and MCQ consistency."""
+    task = get_task("persian_dialects")
+    samples = task.load_samples()
+    assert len(samples) == 200
+    directions = [sample.metadata["direction"] for sample in samples]
+    assert directions.count("colloquial_to_standard") == 100
+    assert directions.count("standard_to_colloquial") == 100
+    letters = [sample.expected for sample in samples]
+    assert {letter: letters.count(letter) for letter in set(letters)} == {
+        "الف": 50,
+        "ب": 50,
+        "ج": 50,
+        "د": 50,
+    }
+    classes = [error for sample in samples for error in sample.metadata["error_types"]]
+    for error_class in ("register_leak", "pronoun_swap", "verb_morph", "lexicon_swap", "content_drop"):
+        assert classes.count(error_class) == 120, error_class
+    sentence_ids = {sample.metadata["sentence_id"] for sample in samples}
+    assert len(sentence_ids) == 20
+    for sample in samples:
+        options = sample.metadata["options"]
+        assert len(options) == 4 and len(set(options)) == 4
+        letter = ["الف", "ب", "ج", "د"][options.index(sample.metadata["answer_text"])]
+        assert sample.expected == letter
+        # the gold is the opposite-register target, so it must never leak
+        # into the prompt before the options
+        assert sample.metadata["gold_text"] not in sample.prompt.split("الف")[0]
+        assert sample.metadata["gold_text"] in options

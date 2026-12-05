@@ -26,6 +26,8 @@ GENERATORS: tuple[str, ...] = (
     "gen_sentiment.py",
     "gen_idioms.py",
     "gen_summarization_faithfulness.py",
+    "gen_ner.py",
+    "gen_dialects.py",
 )
 
 
