@@ -43,7 +43,7 @@ references are expert-written but a single reference; judges are instructed to a
 reasonable paraphrases.
 
 **Scoring update (v0.7–v0.8).** Three changes close those gaps: the fixed weekly judge
-(ADR 0005), sandboxed code execution (ADR 0006), and three judge-free exact-MCQ tasks —
+(ADR 0005), experimental resource-limited code execution for trusted local use (ADR 0006; not enabled in the public weekly workflow), and three judge-free exact-MCQ tasks —
 `summarization_faithfulness` (v0.7), then `persian_ner` and `persian_dialects` (v0.8):
 typed distractors (five corruption classes each), balanced answer letters
 (الف/ب/ج/د = 50/50/50/50) and balanced directions make them fully reproducible with no
@@ -108,11 +108,7 @@ ASCII؛ حذف جداکنندهٔ هزارگان بین ارقام؛ حذف اع
 - **داور ثابت هفتگی (ADR 0005):** ورک‌فلوی هفتگی `--judge-model gemma2:2b` را روی همهٔ اجراها
   تثبیت می‌کند؛ داورِ هر سلول در `judge_model` فایل نتیجه و روی سایت ثبت می‌شود و ردیفِ خودِ داور
   همچنان خودداوری‌شده است (صادقانه اعلام می‌شود).
-- **اجرای سندباکس‌شدهٔ کد (ADR 0006):** با `--sandboxed-code`، آیتم‌های دارای تستِ مخفیِ فریزشده
-  به‌جای داوری در یک زیرپروسسهٔ محدودشده (سقف CPU/حافظه/فایل، مهلت زمانی، اسکن استاتیک AST)
-  اجرا و با کسرِ تست‌های پاس‌شده امتیاز می‌گیرند؛ راه‌حل مرجعِ فریزشده ابتدا قرارداد فراخوانی هر
-  خانوادهٔ تابع را تأیید می‌کند و اگر تأیید نشد، آیتم به داور برمی‌گردد. از هفتهٔ ۵۰ ورک‌فلوی هفتگی
-  این فلگ را پاس می‌دهد.
+- **اجرای آزمایشی کد با محدودیت منابع (ADR 0006):** گزینهٔ `--sandboxed-code` کد را در یک زیرپروسس با سقف CPU/حافظه/فایل و مهلت زمانی اجرا می‌کند، اما جداسازی کرنل/شبکه ندارد و sandbox امنیتی نیست. فقط با خروجی مورداعتماد روی میزبان disposable و جداشده استفاده شود؛ ورک‌فلوی عمومی هفتگی این گزینه را فعال نمی‌کند و برای این تسک داوری LLM را نگه می‌دارد.
 - **تسک یازدهم بدون داور:** `summarization_faithfulness` با امتیازدهی دقیق A/B کار می‌کند؛
   خلاصهٔ ناسازگار هر آیتم یک نوع مشخصِ خطا دارد (جابه‌جایی نهاد، نفی، تغییر عدد، افزودنِ بدون
   پشتوانه، اغراق) و جایگاه A/B در هر متن متوازن است.
