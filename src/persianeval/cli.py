@@ -94,6 +94,15 @@ def run(
     ] = None,
     max_tokens: Annotated[int, typer.Option(help="Completion budget per item.")] = 1024,
     concurrency: Annotated[int, typer.Option(help="Maximum in-flight API requests.")] = 4,
+    sandboxed_code: Annotated[
+        bool,
+        typer.Option(
+            "--sandboxed-code",
+            help="Score items that carry frozen hidden tests by sandboxed execution "
+            "(subprocess with resource limits) instead of the LLM judge. Falls back "
+            "to the task's own scorer for items without executable tests.",
+        ),
+    ] = False,
     request_timeout: Annotated[
         float,
         typer.Option(
@@ -131,7 +140,8 @@ def run(
     typer.echo(
         f"task={task_obj.name} provider={provider_obj.provider_name} model={model} "
         f"judge={judge_provider_obj.model if judge_provider_obj is not None else model} "
-        f"seed={seed} temperature={temperature} concurrency={concurrency}"
+        f"seed={seed} temperature={temperature} concurrency={concurrency} "
+        f"sandbox={sandboxed_code}"
     )
 
     async def _run_and_close() -> RunResult:
@@ -159,6 +169,7 @@ def run(
                 cache_root=None if no_cache else cache_dir,
                 org=org,
                 license_id=license_id,
+                sandbox_code=sandboxed_code,
             )
         finally:
             await provider_obj.aclose()

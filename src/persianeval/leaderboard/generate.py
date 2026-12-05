@@ -211,9 +211,7 @@ def radar_svg(rows: list[dict[str, Any]], *, size: int = 420) -> str:
         return ""
     rows = rows[:MAX_CHART_MODELS]
     all_task_names = [task_class().name for task_class in builtin_task_classes()]
-    task_names = [
-        name for name in all_task_names if any(row["tasks"].get(name) is not None for row in rows)
-    ]
+    task_names = [name for name in all_task_names if any(row["tasks"].get(name) is not None for row in rows)]
     center = size / 2
     radius = size / 2 - 70
     axes = len(task_names)
@@ -365,9 +363,7 @@ def history_color_map(history: list[dict[str, Any]]) -> dict[str, str]:
     for snapshot in history:
         for row in snapshot["rows"]:
             latest_overall[row["model"]] = float(row["overall"])
-    ranked = sorted(latest_overall, key=lambda model: latest_overall[model], reverse=True)[
-        :MAX_CHART_MODELS
-    ]
+    ranked = sorted(latest_overall, key=lambda model: latest_overall[model], reverse=True)[:MAX_CHART_MODELS]
     return {model: PALETTE[i % len(PALETTE)] for i, model in enumerate(ranked)}
 
 
@@ -513,7 +509,7 @@ def task_trend_svg(
         parts.append(
             f'<text x="{x_at(index):.1f}" y="{height - 6}" text-anchor="middle" font-size="9" '
             f'direction="ltr" unicode-bidi="embed" fill="currentColor" fill-opacity="0.55">'
-            f'{week.replace("2026-", "")}</text>'
+            f"{week.replace('2026-', '')}</text>"
         )
     for model, points in series.items():
         color = color_of.get(model, PALETTE[0])
@@ -536,9 +532,7 @@ def task_trend_svg(
     return "".join(parts)
 
 
-def model_trend_svg(
-    history: list[dict[str, Any]], model: str, *, width: int = 560, height: int = 200
-) -> str:
+def model_trend_svg(history: list[dict[str, Any]], model: str, *, width: int = 560, height: int = 200) -> str:
     """Render one model's overall-score trend as a single filled line chart.
 
     Args:
@@ -598,9 +592,11 @@ def model_trend_svg(
         )
     if len(coords) > 1:
         baseline = top + plot_h
-        area_points = f"{coords[0][0]:.1f},{baseline:.1f} " + " ".join(
-            f"{x:.1f},{y:.1f}" for x, y in coords
-        ) + f" {coords[-1][0]:.1f},{baseline:.1f}"
+        area_points = (
+            f"{coords[0][0]:.1f},{baseline:.1f} "
+            + " ".join(f"{x:.1f},{y:.1f}" for x, y in coords)
+            + f" {coords[-1][0]:.1f},{baseline:.1f}"
+        )
         parts.append(f'<polygon points="{area_points}" fill="{color}" fill-opacity="0.12"/>')
     line_points = " ".join(f"{x:.1f},{y:.1f}" for x, y in coords)
     parts.append(

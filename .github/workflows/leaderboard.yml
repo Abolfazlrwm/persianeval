@@ -184,6 +184,7 @@ jobs:
                   --provider ollama \
                   --model "${{ matrix.model }}" \
                   --judge-model "$JUDGE_MODEL" \
+                  --sandboxed-code \
                   --org "${{ steps.meta.outputs.org }}" \
                   --license "${{ steps.meta.outputs.license }}" \
                   --limit "$WEEKLY_LIMIT" \

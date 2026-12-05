@@ -8,6 +8,27 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ### Added
 
+- **Per-model trend lines on the leaderboard site** (ROADMAP item 1): the
+  weekly archive snapshots now live in `history/` on main, so trend charts
+  render from the repo alone; the index page gains a per-task
+  small-multiples grid (one polyline per model, colors shared with the
+  overall chart via `history_color_map`), and every model detail page gains
+  its own filled overall-trend chart plus a dynamic task count (the template
+  previously hard-coded "8 tasks"). The radar chart now draws axes only for
+  tasks with recorded scores, so a newly shipped task cannot drag every
+  polygon to the center before its first weekly run.
+- **Sandboxed code scoring** (ADR
+  [0006](docs/adr/0006-sandboxed-code-scoring.md)): `persianeval run
+  --sandboxed-code` executes submitted code against the frozen hidden tests
+  (`metadata["tests"]`) in an isolated subprocess — static AST allowlist
+  scan first, then RLIMIT ceilings (CPU/memory/file-size/nproc), its own
+  process group and a hard timeout. The frozen reference solution
+  self-calibrates the generator's per-family calling convention before the
+  submission runs, and a reference that verifies nothing falls back to the
+  judge instead of scoring 0. Items record `scorer="sandbox"`; a fully
+  sandbox-scored run records an empty `judge_model`. The weekly workflow
+  passes `--sandboxed-code` from week 50, moving the code column from judge
+  opinion to measured execution.
 - **Fixed cross-model judge in the weekly workflow** (ADR
   [0005](docs/adr/0005-fixed-weekly-judge.md)): the weekly matrix pins
   `JUDGE_MODEL: gemma2:2b` and passes `--judge-model` on every run, so the

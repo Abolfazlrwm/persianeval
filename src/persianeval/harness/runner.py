@@ -14,6 +14,7 @@ from typing import Any
 
 from persianeval.harness.providers import BaseProvider, LLMResponse
 from persianeval.harness.results import ItemResult, RunResult, utc_now_iso
+from persianeval.harness.sandbox import sandbox_score
 from persianeval.harness.scorers import (
     ExactScorer,
     FuzzyScorer,
@@ -102,12 +103,27 @@ async def _score_item(
     sample: Sample,
     response_text: str,
     judge_provider: BaseProvider | None,
+    *,
+    sandbox_code: bool = False,
 ) -> tuple[float, bool, dict[str, Any], str]:
     """Score one response according to the task's scoring spec.
+
+    Args:
+        task: The task being scored.
+        sample: The frozen item.
+        response_text: Raw model response.
+        judge_provider: Judge provider (``JUDGE`` tasks only).
+        sandbox_code: When ``True``, items carrying frozen executable
+            tests (``metadata["tests"]`` + ``metadata["signature"]``) are
+            scored by sandboxed execution instead of the LLM judge.
 
     Returns:
         Tuple ``(score, passed, details, scorer_name)``.
     """
+    if sandbox_code:
+        sandboxed = sandbox_score(sample.metadata, response_text, expected=sample.expected)
+        if sandboxed is not None:
+            return sandboxed.score, sandboxed.passed, sandboxed.details, "sandbox"
     spec = task.scoring
     if spec.kind is ScoringKind.EXACT:
         result: ScoreResult = ExactScorer(task.exact_strip_tokens, keep_zwnj=spec.normalize_keep_zwnj).score(
@@ -155,6 +171,7 @@ async def run_task(
     cache_root: Path | None = None,
     org: str = "",
     license_id: str = "",
+    sandbox_code: bool = False,
 ) -> RunResult:
     """Evaluate a task against a provider and return the full run result.
 
@@ -176,6 +193,9 @@ async def run_task(
         cache_root: Enables the response cache when given.
         org: Organization metadata recorded in the result.
         license_id: License metadata recorded in the result.
+        sandbox_code: Opt-in sandboxed execution for items that carry
+            frozen hidden tests (see ``harness.sandbox``); items without
+            executable test data fall back to the task's own scorer.
 
     Returns:
         The aggregated :class:`RunResult`.
@@ -236,7 +256,7 @@ async def run_task(
                     )
             item_start = time.perf_counter()
             score, passed, details, scorer_name = await _score_item(
-                task, sample, response.text, effective_judge
+                task, sample, response.text, effective_judge, sandbox_code=sandbox_code
             )
             return ItemResult(
                 id=sample.id,
@@ -262,6 +282,10 @@ async def run_task(
     n_passed = sum(1 for item in items if item.passed)
     mean_score = sum(item.score for item in items) / len(items) if items else 0.0
     avg_latency = sum(item.latency_ms for item in items) / len(items) if items else 0.0
+    # Sandbox provenance: when sandboxed execution replaced the judge for
+    # every item, no LLM judged anything — an honest judge_model is empty.
+    if sandbox_code and items and all(item.scorer == "sandbox" for item in items):
+        judge_model = ""
 
     return RunResult(
         run_id=uuid.uuid4().hex[:12],
