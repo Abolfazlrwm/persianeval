@@ -50,12 +50,10 @@ jobs:
 
       - name: Publish to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
-        # One-time setup on PyPI is still required: register this repository
-        # + workflow file + environment `pypi` as a "trusted publisher" under
-        # https://pypi.org/manage/account/publishing/. Until that is done the
-        # OIDC exchange fails, so the step is marked continue-on-error to keep
-        # the release pipeline green; it publishes automatically afterwards.
-        continue-on-error: true
+        # Enable this job only after registering this repository, workflow
+        # file, and `pypi` environment as a trusted publisher on PyPI.
+        # Once ENABLE_PYPI_PUBLISH is true, an OIDC/publish failure must fail
+        # the release rather than leave a misleading green result.
 
   github-release:
     name: Create GitHub release
