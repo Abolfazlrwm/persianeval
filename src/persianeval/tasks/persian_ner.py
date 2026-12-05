@@ -33,10 +33,7 @@ class PersianNerTask(AbstractTask):
     )
     data_file = "persian_ner.jsonl"
     min_samples = 200
-    system_prompt = (
-        "فقط با نوشتن حرفِ گزینهٔ درست (الف، ب، ج یا د) پاسخ بده؛ "
-        "هیچ توضیح اضافه‌ای ننویس."
-    )
+    system_prompt = "فقط با نوشتن حرفِ گزینهٔ درست (الف، ب، ج یا د) پاسخ بده؛ هیچ توضیح اضافه‌ای ننویس."
     scoring = ScoringSpec(kind=ScoringKind.EXACT)
     source = (
         "20 hand-written Persian sentences x 10 variants (cyclic 3-subsets of 5 "
