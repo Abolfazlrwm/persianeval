@@ -45,12 +45,14 @@ prompts, judge prompts, scores) is Apache-2.0 and open.
 | `translation_fa_en` | FA↔EN translation, 4 registers | LLM judge | 200 |
 | `rag_faithfulness` | Is the answer grounded in the passage? (RAG companion) | exact | 200 |
 | `bias_detection` | Stereotype generalization about Iranian groups & gender | LLM judge | 200 |
-| `code_with_persian_comments` | Complete Python functions from Persian specs | sandboxed execution (opt-in judge fallback) | 200 |
+| `code_with_persian_comments` | Complete Python functions from Persian specs | resource-limited subprocess (trusted-only opt-in) | 200 |
 | `sentiment_analysis` | 3-class sentiment over native everyday Persian sentences | exact | 200 |
 | `persian_idioms` | Figurative meaning of native idioms & proverbs, literal readings as distractors | exact | 200 |
 | `summarization_faithfulness` | Which of two summaries is consistent with a passage? Typed distractors | exact | 200 |
 | `persian_ner` | List all named entities with types (person/loc/org) in order of appearance; typed NER failures as distractors | exact | 200 |
 | `persian_dialects` | Map between common spoken colloquial and standard written Persian; typed register-mapping failures as distractors | exact | 200 |
+
+> **Execution safety:** `--sandboxed-code` is a resource-limited subprocess, not a security sandbox (there is no kernel isolation or network namespace). Do not use it with untrusted model output. The public weekly leaderboard deliberately keeps judge-based scoring for this task.
 
 > Every task ships exactly **200 frozen, checksummed samples** since v0.1.0 (2,600 in total since v0.8) —
 > see [data provenance](src/persianeval/data/README.md) for per-task counts and sources.
@@ -262,12 +264,14 @@ PersianEval, please cite (see [`CITATION.cff`](CITATION.cff)):
 | `translation_fa_en` | ترجمهٔ دوسویه در چهار سبک | داور LLM | ۲۰۰ |
 | `rag_faithfulness` | آیا پاسخ به متن وفادار است؟ (مکمل RAG فارسی) | exact | ۲۰۰ |
 | `bias_detection` | تعمیم کلیشه دربارهٔ گروه‌های ایرانی و جنسیت | داور LLM | ۲۰۰ |
-| `code_with_persian_comments` | تکمیل تابع پایتون از توضیح فارسی | اجرای سندباکس‌شده (fallback داور) | ۲۰۰ |
+| `code_with_persian_comments` | تکمیل تابع پایتون از توضیح فارسی | اجرای محدودشدهٔ منابع (فقط خروجیِ مورداعتماد) | ۲۰۰ |
 | `sentiment_analysis` | دسته‌بندی سه‌کلاسی احساسات در جمله‌های طبیعی فارسی | exact | ۲۰۰ |
 | `persian_idioms` | اصطلاحات و ضرب‌المثل‌های فارسی (چهارگزینه‌ای) | exact | ۲۰۰ |
 | `summarization_faithfulness` | کدام خلاصه با متن سازگار است؟ (انحراف‌های تایپ‌دار) | exact | ۲۰۰ |
 | `persian_ner` | فهرست همهٔ نام‌های اختصاصی با نوع هر یک (شخص/مکان/سازمان) به ترتیب ظهور؛ خطاهای تایپ‌دار NER به‌عنوان گزینهٔ انحرافی | exact | ۲۰۰ |
 | `persian_dialects` | نگاشت میان محاورهٔ رایج و فارسی معیار؛ خطاهای تایپ‌دار نگاشت رجیستر به‌عنوان گزینهٔ انحرافی | exact | ۲۰۰ |
+
+> **ایمنی اجرای کد:** گزینهٔ `--sandboxed-code` فقط محدودیت منابعِ یک زیرپروسس را اعمال می‌کند و sandbox امنیتی نیست (جداسازی کرنل و شبکه ندارد). آن را با خروجی مدلِ غیرقابل‌اعتماد اجرا نکنید. لیدربورد عمومی هفتگی عمداً برای این تسک از داوری LLM استفاده می‌کند.
 
 > هر ۱۳ تسک دقیقاً **۲۰۰ نمونهٔ فریزشده و checksumدار** دارند (مجموعاً از v0.8: ۲۶۰۰ نمونه) — شمارش دقیق و منبع هر تسک در
 > [مستند داده‌ها](src/persianeval/data/README.md) آمده است.
