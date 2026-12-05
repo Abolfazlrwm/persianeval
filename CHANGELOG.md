@@ -24,7 +24,11 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
   the local evaluation gateway was found to drop the requested model name
   (all traffic was served by the default model), so those early runs were
   withdrawn rather than mislabeled; the gateway now forwards and logs the
-  served model for every request.
+  served model for every request. A live probe (2026-12-03) settled the
+  question upstream-side too: the provider serves `glm-4-plus` for *every*
+  request and silently ignores the requested model name, so those variants
+  cannot be evaluated from this environment until a real model selector
+  exists.
 - **Docker + devcontainer.** Multi-stage `Dockerfile` (runtime image
   verifies all ten dataset checksums at build time and ships the
   `persianeval` CLI as entrypoint) and a Codespaces-ready
