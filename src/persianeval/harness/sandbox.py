@@ -63,10 +63,29 @@ _ALLOWED_IMPORTS: Final[frozenset[str]] = frozenset(
 #: Builtins that must never be called inside the sandbox.
 _DENIED_NAMES: Final[frozenset[str]] = frozenset(
     {
-        "open", "eval", "exec", "compile", "__import__", "input", "breakpoint",
-        "globals", "locals", "vars", "getattr", "setattr", "delattr", "hasattr",
-        "dir", "help", "type", "object", "super", "format", "format_map",
-        "attrgetter", "methodcaller",
+        "open",
+        "eval",
+        "exec",
+        "compile",
+        "__import__",
+        "input",
+        "breakpoint",
+        "globals",
+        "locals",
+        "vars",
+        "getattr",
+        "setattr",
+        "delattr",
+        "hasattr",
+        "dir",
+        "help",
+        "type",
+        "object",
+        "super",
+        "format",
+        "format_map",
+        "attrgetter",
+        "methodcaller",
     }
 )
 
