@@ -6,8 +6,24 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-05
+
 ### Added
 
+- **Eleventh task `summarization_faithfulness`**: 200 frozen, checksummed
+  items from 20 hand-written Persian passages × 10 variants — five typed
+  unfaithful rewrites (entity swap, negation, numeric change, unsupported
+  addition, exaggeration) × two balanced positions, so position bias is
+  neutralized per passage. Exact A/B scoring, no judge, fully reproducible.
+  The weekly workflow runs it on the seeded subsample from week 50; the
+  corpus now totals 2,200 samples across 11 tasks.
+- **Human-validation instrumentation** (ROADMAP item 3): `persianeval
+  validation-sample` writes stratified, blind review material (maintainer
+  CSV with provenance, RTL HTML sheet without model names or scores, JSONL
+  log template, manifest); `persianeval validation-report` aggregates filled
+  logs into per-task verdict counts with acceptance rates, pairwise Cohen's
+  kappa, issue counts and the conflicting-item list for adjudication. The
+  actual native-speaker round still needs humans, by definition.
 - **Per-model trend lines on the leaderboard site** (ROADMAP item 1): the
   weekly archive snapshots now live in `history/` on main, so trend charts
   render from the repo alone; the index page gains a per-task

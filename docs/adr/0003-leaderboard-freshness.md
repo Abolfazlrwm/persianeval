@@ -1,12 +1,14 @@
 # ADR 0003: Leaderboard Freshness — Weekly seeded subsample
 
-- **Status:** Accepted (amended 2026-11-17) · **Date:** 2026-11-12
+- **Status:** Accepted (amended 2026-11-17, 2026-12-05) · **Date:** 2026-11-12
 
 <div dir="ltr">
 
 ## Context
 
-The full benchmark is 200 items × 10 tasks per model (2,000 in total). Running it weekly on GitHub-hosted
+The full benchmark is 200 items × 10 tasks per model (2,000 in total).
+(Amended 2026-12-05, v0.7: the corpus grew to 11 tasks × 200 = 2,200 items;
+the weekly protocol below is unchanged.) Running it weekly on GitHub-hosted
 runners with 7-9B local models would take many hours per model and risk flaky,
 incomplete runs; running it never would make the leaderboard stale.
 
@@ -22,7 +24,7 @@ incomplete runs; running it never would make the leaderboard stale.
   subsample exactly reproducible.
 - The seed and limit are recorded in every run result, so any subsample can be
   reproduced exactly and audited.
-- **Full 2,000-item runs** run at every release (v0.x tags) and are marked as the
+- **Full 2,200-item runs** (11 tasks × 200) run at every release (v0.x tags) and are marked as the
   authoritative numbers in `data.json` (`"scope": "full"` vs `"weekly"`).
 - Model list lives in the workflow env; adding a model is a one-line PR.
 - Raw results are published as `data.json` next to the page, so every number on the
