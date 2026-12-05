@@ -237,10 +237,15 @@ def static_scan(code: str) -> str | None:
             if isinstance(name, str) and name in _DENIED_NAMES:
                 return f"call to '{name}()' is not allowed in the sandbox"
         elif isinstance(node, ast.Attribute):
+            if node.attr in {"format", "format_map", "attrgetter", "methodcaller"}:
+                return f"access to reflection helper '{node.attr}' is not allowed in the sandbox"
             if node.attr.startswith("__") and node.attr not in _ALLOWED_DUNDERS:
                 return f"access to attribute '{node.attr}' is not allowed in the sandbox"
-        elif isinstance(node, ast.Name) and node.id.startswith("__") and node.id not in _ALLOWED_DUNDERS:
-            return f"reference to '{node.id}' is not allowed in the sandbox"
+        elif isinstance(node, ast.Name):
+            if node.id in _DENIED_NAMES:
+                return f"reference to helper '{node.id}' is not allowed in the sandbox"
+            if node.id.startswith("__") and node.id not in _ALLOWED_DUNDERS:
+                return f"reference to '{node.id}' is not allowed in the sandbox"
     return None
 
 
