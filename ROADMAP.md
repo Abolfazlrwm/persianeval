@@ -14,18 +14,22 @@ with a note, never silently.
   added (and beating Gemma 2 2B); corrupted-artifact resilience; citation
   blocks + CSV export + JSON-LD on the leaderboard site.
 - **v0.6** — tenth task `persian_idioms` (figurative meaning of native
-  اصطلاحات و ضرب‌المثل‌ها with literal readings as distractors); GLM-4.6 and
-  GLM-4.5-Air join the board via the hosted-API lane; Dockerfile +
-  devcontainer for one-click reproduction.
+  اصطلاحات و ضرب‌المثل‌ها with literal readings as distractors); GLM-4-Plus
+  completes the ten-task set on the weekly protocol; GLM-4.6 / GLM-4.5-Air
+  kept off the board after a verified probe showed the provider serves
+  `glm-4-plus` regardless of the requested model name (honest attribution
+  over a fuller-looking table); Dockerfile + devcontainer for one-click
+  reproduction.
 
 ## Next up (in order of intent)
 
 1. **Score history in-repo.** Weekly snapshots already accumulate on the
    `data` branch via `scripts/archive_weekly_data.sh`; next step is surfacing
    per-model trend lines directly from that archive instead of single points.
-2. **An independent judge.** `run_task` already accepts a separate judge
-   provider; expose it as `--judge-model` and pin a fixed judge in the weekly
-   workflow, removing the self-judging caveat from every judge-scored cell.
+2. **A fixed independent judge.** The harness already accepts a separate
+   judge provider (`--judge-model`, judge provenance recorded per result);
+   the remaining step is pinning a fixed, cross-provider judge in the weekly
+   workflow so judge-scored cells stop relying on self-judging.
 3. **Sandboxed code scoring.** `code_with_persian_comments` moves from
    judge-only to executing the submitted code against the task's hidden tests
    in an isolated subprocess with resource limits.
