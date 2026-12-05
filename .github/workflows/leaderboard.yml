@@ -180,12 +180,13 @@ jobs:
             # explicitly and fail the step honestly.
             TASK_OK=0
             for ATTEMPT in 1 2 3; do
+              # Never execute model-generated code on hosted runners: the optional
+              # resource-limited subprocess has no kernel-level isolation.
               if persianeval run \
                   --task "$TASK" \
                   --provider ollama \
                   --model "${{ matrix.model }}" \
                   --judge-model "$JUDGE_MODEL" \
-                  --sandboxed-code \
                   --org "${{ steps.meta.outputs.org }}" \
                   --license "${{ steps.meta.outputs.license }}" \
                   --limit "$WEEKLY_LIMIT" \
