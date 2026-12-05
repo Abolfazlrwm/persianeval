@@ -44,6 +44,13 @@ env:
   # mid-run); 20 items keeps the full weekly matrix inside the window.
   WEEKLY_LIMIT: "20"
   RPM: "60"
+  # Fixed cross-model judge for the three JUDGE-scored tasks (translation,
+  # bias, code) — ADR 0005. Every matrix job uses the same judge instead of
+  # the evaluated model judging itself, so judge-scored cells become
+  # comparable across models. gemma2:2b is the strongest Persian-capable
+  # model that fits the 2-core runner RAM budget; its own row remains
+  # self-judged (judge == model, recorded honestly in judge_model).
+  JUDGE_MODEL: "gemma2:2b"
 
 jobs:
   evaluate:
@@ -114,6 +121,22 @@ jobs:
           echo "ollama pull failed after 5 attempts" >&2
           exit 1
 
+      - name: Pull fixed judge model (ADR 0005)
+        run: |
+          # The judge is called between eval turns, so Ollama swaps weights
+          # from disk cache — no concurrent model RAM is needed. Fail early
+          # here rather than three judge tasks failing mid-loop later.
+          for ATTEMPT in 1 2 3; do
+            if ollama pull "$JUDGE_MODEL"; then
+              echo "judge model pulled (attempt $ATTEMPT)"
+              exit 0
+            fi
+            echo "judge pull attempt $ATTEMPT failed - retrying in 60s"
+            sleep 60
+          done
+          echo "judge model pull failed after 3 attempts" >&2
+          exit 1
+
       - name: Resolve metadata for the model
         id: meta
         run: |
@@ -160,6 +183,7 @@ jobs:
                   --task "$TASK" \
                   --provider ollama \
                   --model "${{ matrix.model }}" \
+                  --judge-model "$JUDGE_MODEL" \
                   --org "${{ steps.meta.outputs.org }}" \
                   --license "${{ steps.meta.outputs.license }}" \
                   --limit "$WEEKLY_LIMIT" \

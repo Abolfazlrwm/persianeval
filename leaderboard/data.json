@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T13:19:52+00:00",
+  "generated_at": "2026-12-05T13:59:12+00:00",
   "rows": [
     {
       "model": "glm-4-plus",
@@ -66,6 +66,10 @@
         ]
       },
       "seed": 202649,
+      "judges": {
+        "bias_detection": "glm-4-plus",
+        "translation_fa_en": "glm-4-plus"
+      },
       "colors": "#f59e0b",
       "rank": 1,
       "page": "models/glm-4-plus.html"
@@ -135,6 +139,11 @@
         ]
       },
       "seed": 202649,
+      "judges": {
+        "bias_detection": "gemma2:2b",
+        "code_with_persian_comments": "gemma2:2b",
+        "translation_fa_en": "gemma2:2b"
+      },
       "colors": "#0ea5a4",
       "rank": 2,
       "page": "models/gemma2-2b.html"
@@ -204,6 +213,11 @@
         ]
       },
       "seed": 202649,
+      "judges": {
+        "bias_detection": "gemma3:1b",
+        "code_with_persian_comments": "gemma3:1b",
+        "translation_fa_en": "gemma3:1b"
+      },
       "colors": "#6366f1",
       "rank": 3,
       "page": "models/gemma3-1b.html"
@@ -273,6 +287,11 @@
         ]
       },
       "seed": 202649,
+      "judges": {
+        "bias_detection": "qwen2.5:1.5b-instruct",
+        "code_with_persian_comments": "qwen2.5:1.5b-instruct",
+        "translation_fa_en": "qwen2.5:1.5b-instruct"
+      },
       "colors": "#a855f7",
       "rank": 4,
       "page": "models/qwen2.5-1.5b-instruct.html"
@@ -342,6 +361,11 @@
         ]
       },
       "seed": 202649,
+      "judges": {
+        "bias_detection": "qwen2.5:0.5b-instruct",
+        "code_with_persian_comments": "qwen2.5:0.5b-instruct",
+        "translation_fa_en": "qwen2.5:0.5b-instruct"
+      },
       "colors": "#10b981",
       "rank": 5,
       "page": "models/qwen2.5-0.5b-instruct.html"
@@ -411,6 +435,11 @@
         ]
       },
       "seed": 202649,
+      "judges": {
+        "bias_detection": "llama3.2:1b",
+        "code_with_persian_comments": "llama3.2:1b",
+        "translation_fa_en": "llama3.2:1b"
+      },
       "colors": "#ef4444",
       "rank": 6,
       "page": "models/llama3.2-1b.html"

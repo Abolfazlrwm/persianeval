@@ -101,7 +101,9 @@ def build_rows(results: list[RunResult]) -> list[dict[str, Any]]:
         Rows sorted by overall score (descending), each with ``rank``,
         ``model``, ``org``, ``license``, ``overall``, ``overall_ci``,
         ``overall_pm``, per-task scores with ``task_cis``, the protocol
-        ``seed`` and the detail-page path ``page``.
+        ``seed``, the detail-page path ``page`` and the judge provenance
+        ``judges`` (task -> judge_model, empty when no external judge was
+        used — an empty dict means the evaluated model judged itself).
     """
     latest: dict[tuple[str, str], RunResult] = {}
     for result in results:
@@ -112,10 +114,13 @@ def build_rows(results: list[RunResult]) -> list[dict[str, Any]]:
 
     per_model: dict[str, dict[str, float]] = defaultdict(dict)
     item_scores: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
+    judge_by_model: dict[str, dict[str, str]] = defaultdict(dict)
     meta: dict[str, tuple[str, str]] = {}
     for (model, task), result in latest.items():
         per_model[model][task] = float(result.metrics.get("accuracy", 0.0))
         item_scores[model][task] = [float(item.score) for item in result.items]
+        if result.judge_model:
+            judge_by_model[model][task] = result.judge_model
         meta[model] = (result.org, result.license)
 
     rows: list[dict[str, Any]] = []
@@ -144,6 +149,9 @@ def build_rows(results: list[RunResult]) -> list[dict[str, Any]]:
                     for task, (low, high) in task_cis.items()
                 },
                 "seed": seeds.most_common(1)[0][0],
+                "judges": {
+                    task: judge_by_model[model][task] for task in sorted(judge_by_model.get(model, {}))
+                },
                 "colors": PALETTE[len(rows) % len(PALETTE)],
             }
         )
@@ -152,6 +160,39 @@ def build_rows(results: list[RunResult]) -> list[dict[str, Any]]:
         row["rank"] = index
         row["page"] = f"models/{model_slug(row['model'])}.html"
     return rows
+
+
+def judge_note(rows: list[dict[str, Any]]) -> str:
+    """Build the judge-provenance footnote for the leaderboard page.
+
+    Data-driven and deterministic: with no external judge recorded the note
+    explains self-judging (ADR 0002); otherwise it names the external
+    judge(s) actually recorded in the result files (ADR 0005).
+
+    Args:
+        rows: Leaderboard rows as produced by :func:`build_rows`.
+
+    Returns:
+        The footnote text (Persian; model names stay in Latin script).
+    """
+    external = sorted(
+        {
+            judge
+            for row in rows
+            for task, judge in row.get("judges", {}).items()
+            if judge != row["model"]
+        }
+    )
+    if not external:
+        return (
+            "سلول‌های تسک‌های داوری‌شده با خودِ مدلِ تحت ارزیابی داوری شده‌اند (ADR 0002)؛ "
+            "داورِ هر تسک در صفحهٔ مدل و در فیلد judge_model فایل نتیجه ثبت است."
+        )
+    return (
+        "داورِ هر سلولِ داوری‌شده در فیلد judge_model فایل نتیجه ثبت می‌شود؛ داور خارجیِ فعال: "
+        + "، ".join(external)
+        + " — داور ثابت ورک‌فلوی هفتگی (ADR 0005)."
+    )
 
 
 def radar_svg(rows: list[dict[str, Any]], *, size: int = 420) -> str:
@@ -519,6 +560,7 @@ def generate_site(
         task_names=task_names,
         generated_at=datetime.now(UTC).isoformat(timespec="seconds"),
         has_results=bool(rows),
+        judges_note=judge_note(rows),
     )
     out_dir.mkdir(parents=True, exist_ok=True)
     index_path = out_dir / "index.html"

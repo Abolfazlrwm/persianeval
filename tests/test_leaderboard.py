@@ -13,6 +13,7 @@ from persianeval.leaderboard.generate import (
     current_snapshot,
     generate_site,
     history_svg,
+    judge_note,
     load_history,
     seed_label,
 )
@@ -26,6 +27,7 @@ def write_result(
     accuracy: float,
     name: str | None = None,
     seed: int = 42,
+    judge_model: str = "",
 ) -> Path:
     """Persist one valid run result and return its path."""
     items = [
@@ -55,6 +57,7 @@ def write_result(
         n_items=len(items),
         metrics={"accuracy": accuracy / 10.0, "mean_score": accuracy / 10.0, "avg_latency_ms": 1.0},
         items=items,
+        judge_model=judge_model,
     )
     return save_json(result, tmp_path / (name or f"{task}__{model}.json"))
 
@@ -65,6 +68,33 @@ def test_collect_results_skips_unparsable_files(tmp_path: Path) -> None:
     results = collect_results(tmp_path)
     assert len(results) == 1
     assert results[0].model == "model-a"
+
+
+def test_build_rows_records_judge_provenance(tmp_path: Path) -> None:
+    """Judge provenance lands per row; self-judged cells yield an empty dict."""
+    write_result(tmp_path, "m-a", "translation_fa_en", 8, judge_model="gemma2:2b")
+    write_result(tmp_path, "m-a", "reasoning", 9)  # exact-scored, no judge
+    write_result(tmp_path, "m-b", "translation_fa_en", 5)  # self-judged ("" judge)
+    rows = build_rows(collect_results(tmp_path))
+    by_model = {row["model"]: row for row in rows}
+    assert by_model["m-a"]["judges"] == {"translation_fa_en": "gemma2:2b"}
+    assert by_model["m-b"]["judges"] == {}
+
+
+def test_judge_note_self_vs_external() -> None:
+    """Footnote switches wording on whether an external judge is recorded."""
+    self_rows = [{"model": "m", "judges": {"t": "m"}}]
+    note_self = judge_note(self_rows)
+    assert "ADR 0002" in note_self
+    assert "gemma2:2b" not in note_self
+
+    external_rows = [
+        {"model": "m-a", "judges": {"t1": "gemma2:2b"}},
+        {"model": "m-b", "judges": {}},
+    ]
+    note_ext = judge_note(external_rows)
+    assert "gemma2:2b" in note_ext
+    assert "ADR 0005" in note_ext
 
 
 def test_collect_results_skips_non_utf8_files(tmp_path: Path) -> None:

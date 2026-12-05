@@ -22,30 +22,32 @@ with a note, never silently.
   reproduction; week-49 matrix finished in one CI run — 6 models × 10
   tasks, and with the idioms column Gemma 2 2B reclaims second place from
   Gemma 3 1B (67.5 vs 67.0).
+- **Unreleased (post-0.6)** — fixed cross-model judge pinned in the weekly
+  workflow (`--judge-model gemma2:2b`,
+  [ADR 0005](docs/adr/0005-fixed-weekly-judge.md)): judge-scored cells stop
+  being self-judged everywhere except the judge's own row, and judge
+  provenance is surfaced per row in `data.json` and as a data-driven footnote
+  on the site.
 
 ## Next up (in order of intent)
 
 1. **Score history in-repo.** Weekly snapshots already accumulate on the
    `data` branch via `scripts/archive_weekly_data.sh`; next step is surfacing
    per-model trend lines directly from that archive instead of single points.
-2. **A fixed independent judge.** The harness already accepts a separate
-   judge provider (`--judge-model`, judge provenance recorded per result);
-   the remaining step is pinning a fixed, cross-provider judge in the weekly
-   workflow so judge-scored cells stop relying on self-judging.
-3. **Sandboxed code scoring.** `code_with_persian_comments` moves from
+2. **Sandboxed code scoring.** `code_with_persian_comments` moves from
    judge-only to executing the submitted code against the task's hidden tests
    in an isolated subprocess with resource limits.
-4. **A human validation round.** Native-speaker review of a stratified sample
+3. **A human validation round.** Native-speaker review of a stratified sample
    per task, published as an ambiguity/quality report with a per-item
    accept/reject log.
-5. **More tasks.** Persian NER, summarization faithfulness, dialectal
+4. **More tasks.** Persian NER, summarization faithfulness, dialectal
    variation — each through the [`docs/adding_a_task.md`](docs/adding_a_task.md)
    pipeline with provenance and checksums. Proposals welcome via the
    [task-proposal issue template](https://github.com/Abolfazlrwm/persianeval/issues/new?template=task_proposal.yml).
-6. **Full-corpus API models.** Expand the hosted-API lane beyond GLM: run the
+5. **Full-corpus API models.** Expand the hosted-API lane beyond GLM: run the
    full 200-item × all-tasks protocol for one or two open-weights models per
    release, so the board mixes small local models with frontier ones.
-7. **v1.0.** Every leaderboard entry re-scored on the full 2,000-item corpus,
+6. **v1.0.** Every leaderboard entry re-scored on the full 2,000-item corpus,
    plus a frozen v1 evaluation report per model.
 
 ## Non-goals

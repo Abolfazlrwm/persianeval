@@ -113,9 +113,11 @@ the GLM-4-Plus code cell still comes from the earlier week-48 sample). The sprea
 idioms task is the hardest for small models (80 → 65 → 50 → 40 → 35 → 35 against a 35–67 overall band),
 the sentiment gradient persists (95 → 75 → 70 → 55 → 45 → 45), reasoning still collapses to 0 for the sub-1B
 models, and llama3.2:1b translates Persian→English at 0 while reading Persian at 75.
-Judge-scored tasks are self-judged by the model under evaluation (ADR 0002), so read
-those cells as directional — the judge actually used is recorded in every result file
-(`judge_model`). Every published score is auditable: the per-item result files are
+Judge-scored tasks were self-judged by the model under evaluation through week 49
+(ADR 0002), so read those historical cells as directional — the judge actually used is
+recorded in every result file (`judge_model`); from week 50 the weekly workflow pins a
+fixed cross-model judge (`gemma2:2b`, ADR 0005), so the cells become comparable. Every
+published score is auditable: the per-item result files are
 committed under [`results/`](results/).
 
 ### Statistical rigor
@@ -198,22 +200,18 @@ Kept honest in the open — no fake dates, just order of intent:
    [`data` branch](https://github.com/Abolfazlrwm/persianeval/tree/data)
    (`history/<ISO-week>.json`); next step is surfacing per-model trend lines
    directly from that archive instead of single points.
-2. **A fixed independent judge.** The harness already accepts a separate judge
-   provider (`--judge-model`, provenance recorded per result); the remaining
-   step is pinning a fixed, cross-provider judge in the weekly workflow so
-   judge-scored cells stop relying on self-judging.
-3. **Sandboxed code scoring.** `code_with_persian_comments` moves from judge-only to
+2. **Sandboxed code scoring.** `code_with_persian_comments` moves from judge-only to
    executing the submitted code against the task's hidden tests in an isolated
    subprocess with resource limits.
-4. **A human validation round.** Native-speaker review of a stratified sample per
+3. **A human validation round.** Native-speaker review of a stratified sample per
    task, published as an ambiguity/quality report with a per-item accept/reject log.
-5. **More tasks.** Persian NER, summarization faithfulness, dialectal variation —
+4. **More tasks.** Persian NER, summarization faithfulness, dialectal variation —
    each through the `docs/adding_a_task.md` pipeline with provenance and checksums
    (proposals welcome via the task-proposal issue template).
-6. **Full-corpus API models.** Expand the hosted-API lane beyond GLM: run the full
+5. **Full-corpus API models.** Expand the hosted-API lane beyond GLM: run the full
    200-item × all-tasks protocol for one or two open-weights models per release,
    so the board mixes small local models with frontier ones.
-7. **v1.0.** Every leaderboard entry re-scored on the full 2,000-item corpus,
+6. **v1.0.** Every leaderboard entry re-scored on the full 2,000-item corpus,
    plus a frozen v1 evaluation report per model.
 
 ### Contributing
@@ -320,10 +318,11 @@ qwen2.5:1.5b با **۵۸٫۵**، qwen2.5:0.5b با **۳۹٫۰** و llama3.2:1b �
 فاصلهٔ امتیازها خودِ ماجراست: تسک تازهٔ اصطلاحات برای مدل‌های کوچک سخت‌ترین است (۸۰ ← ۶۵ ← ۵۰ ← ۴۰ ← ۳۵ ← ۳۵،
 در برابر باند کلی ۳۵ تا ۶۷)، گرادیان تحلیل احساسات سر جایش است (۹۵ ← ۷۵ ← ۷۰ ← ۵۵ ← ۴۵ ← ۴۵)،
 استدلال برای مدل‌های زیر یک‌میلیارد صفر می‌شود و llama3.2:1b در ترجمهٔ فارسی←
-انگلیسی صفر می‌گیرد ولی درکِ مطلب فارسی‌اش ۷۵ است. در تسک‌های داوری، همان مدلِ تحت ارزیابی
-داوری کرده است (ADR 0002)؛ پس آن سلول‌ها را جهت‌نما بدانید — داورِ استفاده‌شده
-در فیلد `judge_model` هر فایل نتیجه ثبت می‌شود. هر امتیاز منتشرشده قابل ممیزی است:
-فایل‌های نتیجهٔ تک‌تک آیتم‌ها در [`results/`](results/) کامیت شده‌اند.
+انگلیسی صفر می‌گیرد ولی درکِ مطلب فارسی‌اش ۷۵ است. تا هفتهٔ ۴۹، در تسک‌های داوری، همان مدلِ تحت ارزیابی داوری کرده است (ADR 0002)؛ پس
+سلول‌های تاریخی را جهت‌نما بدانید — داورِ استفاده‌شده در فیلد `judge_model` هر فایل
+نتیجه ثبت می‌شود؛ از هفتهٔ ۵۰ ورک‌فلوی هفتگی داور ثابت بین‌مدلی را تثبیت می‌کند
+(`gemma2:2b`، ADR 0005) تا سلول‌ها بین مدل‌ها قابل مقایسه شوند. هر امتیاز منتشرشده
+قابل ممیزی است: فایل‌های نتیجهٔ تک‌تک آیتم‌ها در [`results/`](results/) کامیت شده‌اند.
 
 ### دقت آماری
 
@@ -397,19 +396,16 @@ persianeval compare glm-4-plus qwen2.5:1.5b-instruct
 ۱. **نمودار روند از آرشیو.** اسنپ‌شات‌های هفتگی از قبل روی [شاخهٔ `data`](https://github.com/Abolfazlrwm/persianeval/tree/data)
    انباشته می‌شوند (`history/<هفتهٔ-ISO>.json`)؛ گام بعدی، رسم روند امتیاز هر مدل
    مستقیماً از همان آرشیو است، نه از تک‌نقطه.
-۲. **داور مستقل ثابت.** هارنس از قبل داور جدا را می‌پذیرد (`--judge-model`؛ منشأ داور
-   در هر نتیجه ثبت می‌شود)؛ گام باقی‌مانده، تثبیت داور ثابتِ بین‌پروایدری در
-   ورک‌فلوی هفتگی است تا سلول‌های داوری‌شده به «داوری از خود» وابسته نمانند.
-۳. **امتیازدهی اجرایی کد.** `code_with_persian_comments` از داوریِ صرف به اجرای کد
+۲. **امتیازدهی اجرایی کد.** `code_with_persian_comments` از داوریِ صرف به اجرای کد
    ارسالی روی تست‌های مخفی تسک در زیرپروسسهٔ ایزوله با محدودیت منابع می‌رسد.
-۴. **دور اعتبارسنجی انسانی.** بازبینی نمونه‌ای لایه‌بندی‌شده از هر تسک توسط فارسی‌زبان‌ها
+۳. **دور اعتبارسنجی انسانی.** بازبینی نمونه‌ای لایه‌بندی‌شده از هر تسک توسط فارسی‌زبان‌ها
    و انتشار گزارش ابهام/کیفیت با گزارش پذیرش/رد آیتم‌به‌آیتم.
-۵. **تسک‌های بیشتر.** NER فارسی، وفاداری خلاصه‌سازی، تنوع گویشی — هر کدام از مسیر
+۴. **تسک‌های بیشتر.** NER فارسی، وفاداری خلاصه‌سازی، تنوع گویشی — هر کدام از مسیر
    `docs/adding_a_task.md` با منبع و checksum (پیشنهادها از قالب issue «پیشنهاد تسک»).
-۶. **مدل‌های API روی کورپوس کامل.** گسترش مسیر مدل‌های میزبانی‌شده فراتر از GLM: اجرای
+۵. **مدل‌های API روی کورپوس کامل.** گسترش مسیر مدل‌های میزبانی‌شده فراتر از GLM: اجرای
    پروتکل کامل ۲۰۰ نمونه × همهٔ تسک‌ها برای یکی دو مدل open-weights در هر انتشار،
    تا جدول مدل‌های محلی کوچک را با مدل‌های مرزی ترکیب کند.
-۷. **نسخهٔ ۱٫۰.** بازامتیازدهی همهٔ ردیف‌های لیدربورد روی کورپوس کامل ۲۰۰۰ نمونه‌ای،
+۶. **نسخهٔ ۱٫۰.** بازامتیازدهی همهٔ ردیف‌های لیدربورد روی کورپوس کامل ۲۰۰۰ نمونه‌ای،
    به‌همراه یک گزارش ارزیابی منجمد v1 برای هر مدل.
 
 ### مشارکت

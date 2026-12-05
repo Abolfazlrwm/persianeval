@@ -6,6 +6,19 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+### Added
+
+- **Fixed cross-model judge in the weekly workflow** (ADR
+  [0005](docs/adr/0005-fixed-weekly-judge.md)): the weekly matrix pins
+  `JUDGE_MODEL: gemma2:2b` and passes `--judge-model` on every run, so the
+  three judge-scored tasks (`translation_fa_en`, `bias_detection`,
+  `code_with_persian_comments`) stop relying on self-judging from week 50
+  onward — everywhere except the judge's own row, which stays self-judged and
+  says so. Judge provenance is surfaced on the site too: `data.json` rows now
+  carry a `judges` map (task → judge), and the index page renders a
+  data-driven footnote that states whether cells were self-judged or which
+  fixed judge was used.
+
 ### Changed
 
 - **Week-49 matrix completed in a single CI run** (workflow dispatch, 5
