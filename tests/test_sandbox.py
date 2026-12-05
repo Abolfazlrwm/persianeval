@@ -100,6 +100,9 @@ def test_static_scan_rejects_dangerous_constructs() -> None:
         "def leak(value): return '{}'.format(value)",
         "import operator\ndef leak(value): return operator.attrgetter('__class__')(value)",
         "def leak(value): return type(value)",
+        "def leak(value): getter = getattr; return getter(value, '__class__')",
+        "def leak(value): formatter = '{}'.format; return formatter(value)",
+        "import operator\ndef leak(value): getter = operator.attrgetter; return getter('__class__')(value)",
     ],
 )
 def test_static_scan_rejects_dynamic_reflection_helpers(code: str) -> None:
