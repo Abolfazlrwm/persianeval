@@ -55,3 +55,9 @@ jobs:
         run: |
           cd src/persianeval/data/v1
           sha256sum -c SHA256SUMS
+
+      - name: Build production and development Docker stages
+        if: matrix.python == '3.12'
+        run: |
+          docker build --target base -t persianeval:ci .
+          docker build --target dev -t persianeval:dev .
