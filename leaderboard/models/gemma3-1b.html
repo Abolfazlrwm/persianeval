@@ -7,7 +7,7 @@
 <meta name="description" content="PersianEval model detail — per-task scores with 95% bootstrap confidence intervals, judge provenance and run configuration. جزئیات مدل در بنچمارک فارسی‌اِول.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="gemma3:1b — PersianEval">
-<meta property="og:description" content="Overall 67.0 (95% CI 61.5–71.8), rank 3 across 8 Persian tasks.">
+<meta property="og:description" content="Overall 67.0 (95% CI 61.5–71.8), rank 3 across 10 Persian tasks.">
 <meta property="og:image" content="https://github.com/Abolfazlrwm/persianeval/raw/main/docs/assets/social_preview.png">
 <meta property="og:url" content="https://abolfazlrwm.github.io/persianeval/">
 <meta name="twitter:card" content="summary">
@@ -56,6 +56,8 @@
   footer { margin-top: 2.5rem; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--border); padding-top: 1rem; }
   footer a { color: var(--accent); }
   .radar-box svg { max-width: 340px; width: 100%; height: auto; display: block; margin: 0 auto; }
+  .trend-box { margin-top: 1.25rem; }
+  .trend-box svg { width: 100%; max-width: 640px; height: auto; display: block; margin: 0 auto; }
 </style>
 </head>
 <body>
@@ -73,7 +75,7 @@
       <div class="v">67.0 <small>± 5.1</small></div>
       <div class="k">95% CI: <bdi>61.5–71.8</bdi></div>
     </div>
-    <div class="card"><div class="k">تسک‌های ارزیابی‌شده · Tasks run</div><div class="v">10 <small>/ 8</small></div></div>
+    <div class="card"><div class="k">تسک‌های ارزیابی‌شده · Tasks run</div><div class="v">10 <small>/ 10</small></div></div>
     <div class="card"><div class="k">پروتکل هفتگی · Weekly seed</div><div class="v"><bdi>202649</bdi></div></div>
   </div>
 
@@ -95,6 +97,13 @@
          بازتولید صفحه، همان بازه‌ها را می‌دهد.</p>
     </div>
   </div>
+
+  
+  <div class="box trend-box">
+    <h2>روند امتیاز کل این مدل در طول هفته‌ها · Overall score trend</h2>
+    <svg viewBox="0 0 560 200" role="img" aria-label="Overall score trend for gemma3:1b" xmlns="http://www.w3.org/2000/svg"><rect width="560" height="200" fill="transparent"/><line x1="34.0" y1="170.0" x2="548.0" y2="170.0" stroke="currentColor" stroke-opacity="0.12" stroke-width="1"/><text x="28.0" y="170.0" text-anchor="end" dominant-baseline="middle" font-size="10" fill="currentColor" fill-opacity="0.55">0</text><line x1="34.0" y1="131.0" x2="548.0" y2="131.0" stroke="currentColor" stroke-opacity="0.12" stroke-width="1"/><text x="28.0" y="131.0" text-anchor="end" dominant-baseline="middle" font-size="10" fill="currentColor" fill-opacity="0.55">25</text><line x1="34.0" y1="92.0" x2="548.0" y2="92.0" stroke="currentColor" stroke-opacity="0.12" stroke-width="1"/><text x="28.0" y="92.0" text-anchor="end" dominant-baseline="middle" font-size="10" fill="currentColor" fill-opacity="0.55">50</text><line x1="34.0" y1="53.0" x2="548.0" y2="53.0" stroke="currentColor" stroke-opacity="0.12" stroke-width="1"/><text x="28.0" y="53.0" text-anchor="end" dominant-baseline="middle" font-size="10" fill="currentColor" fill-opacity="0.55">75</text><line x1="34.0" y1="14.0" x2="548.0" y2="14.0" stroke="currentColor" stroke-opacity="0.12" stroke-width="1"/><text x="28.0" y="14.0" text-anchor="end" dominant-baseline="middle" font-size="10" fill="currentColor" fill-opacity="0.55">100</text><text x="34.0" y="192" text-anchor="middle" font-size="10" direction="ltr" unicode-bidi="embed" fill="currentColor" fill-opacity="0.55">2026-W48</text><text x="548.0" y="192" text-anchor="middle" font-size="10" direction="ltr" unicode-bidi="embed" fill="currentColor" fill-opacity="0.55">2026-W49</text><polyline points="548.0,65.5" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="548.0" cy="65.5" r="3" fill="#f59e0b"/></svg>
+  </div>
+  
 
   <table>
     <thead>
@@ -231,7 +240,7 @@
     <a href="https://github.com/Abolfazlrwm/persianeval/blob/main/docs/methodology.md">methodology.md</a>
     · نتایج خام:
     <a href="https://github.com/Abolfazlrwm/persianeval/tree/main/results">results/</a>
-    · ساخته‌شده در <bdi>2026-12-05T13:59:14+00:00</bdi>
+    · ساخته‌شده در <bdi>2026-12-05T14:37:59+00:00</bdi>
   </footer>
 </div>
 </body>

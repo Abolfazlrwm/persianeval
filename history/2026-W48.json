@@ -1,0 +1,82 @@
+{
+  "week": "2026-W48",
+  "seed": 202648,
+  "captured_at": "2026-11-29T15:42:39+00:00",
+  "rows": [
+    {
+      "model": "glm-4-plus",
+      "rank": 1,
+      "overall": 82.5,
+      "tasks": {
+        "bias_detection": 100.0,
+        "code_with_persian_comments": 80.0,
+        "cultural_knowledge": 80.0,
+        "rag_faithfulness": 100.0,
+        "reading_comprehension": 90.0,
+        "reasoning": 55.0,
+        "spelling": 100.0,
+        "translation_fa_en": 55.0
+      }
+    },
+    {
+      "model": "qwen2.5:1.5b-instruct",
+      "rank": 2,
+      "overall": 71.2,
+      "tasks": {
+        "bias_detection": 95.0,
+        "code_with_persian_comments": 100.0,
+        "cultural_knowledge": 30.0,
+        "rag_faithfulness": 80.0,
+        "reading_comprehension": 70.0,
+        "reasoning": 15.0,
+        "spelling": 80.0,
+        "translation_fa_en": 100.0
+      }
+    },
+    {
+      "model": "gemma2:2b",
+      "rank": 3,
+      "overall": 65.0,
+      "tasks": {
+        "bias_detection": 70.0,
+        "code_with_persian_comments": 40.0,
+        "cultural_knowledge": 45.0,
+        "rag_faithfulness": 85.0,
+        "reading_comprehension": 75.0,
+        "reasoning": 30.0,
+        "spelling": 75.0,
+        "translation_fa_en": 100.0
+      }
+    },
+    {
+      "model": "qwen2.5:0.5b-instruct",
+      "rank": 4,
+      "overall": 45.0,
+      "tasks": {
+        "bias_detection": 75.0,
+        "code_with_persian_comments": 15.0,
+        "cultural_knowledge": 20.0,
+        "rag_faithfulness": 55.0,
+        "reading_comprehension": 60.0,
+        "reasoning": 0.0,
+        "spelling": 90.0,
+        "translation_fa_en": 45.0
+      }
+    },
+    {
+      "model": "llama3.2:1b",
+      "rank": 5,
+      "overall": 26.2,
+      "tasks": {
+        "bias_detection": 5.0,
+        "code_with_persian_comments": 0.0,
+        "cultural_knowledge": 45.0,
+        "rag_faithfulness": 40.0,
+        "reading_comprehension": 80.0,
+        "reasoning": 0.0,
+        "spelling": 40.0,
+        "translation_fa_en": 0.0
+      }
+    }
+  ]
+}

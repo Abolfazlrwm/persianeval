@@ -7,7 +7,7 @@
 <meta name="description" content="PersianEval model detail — per-task scores with 95% bootstrap confidence intervals, judge provenance and run configuration. جزئیات مدل در بنچمارک فارسی‌اِول.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{{ details.model }} — PersianEval">
-<meta property="og:description" content="Overall {{ details.overall }} (95% CI {{ details.overall_ci[0] }}–{{ details.overall_ci[1] }}), rank {{ details.rank }} across 8 Persian tasks.">
+<meta property="og:description" content="Overall {{ details.overall }} (95% CI {{ details.overall_ci[0] }}–{{ details.overall_ci[1] }}), rank {{ details.rank }} across {{ details.task_count }} Persian tasks.">
 <meta property="og:image" content="https://github.com/Abolfazlrwm/persianeval/raw/main/docs/assets/social_preview.png">
 <meta property="og:url" content="https://abolfazlrwm.github.io/persianeval/">
 <meta name="twitter:card" content="summary">
@@ -56,6 +56,8 @@
   footer { margin-top: 2.5rem; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--border); padding-top: 1rem; }
   footer a { color: var(--accent); }
   .radar-box svg { max-width: 340px; width: 100%; height: auto; display: block; margin: 0 auto; }
+  .trend-box { margin-top: 1.25rem; }
+  .trend-box svg { width: 100%; max-width: 640px; height: auto; display: block; margin: 0 auto; }
 </style>
 </head>
 <body>
@@ -73,7 +75,7 @@
       <div class="v">{{ "%.1f" | format(details.overall) }} <small>± {{ details.overall_pm }}</small></div>
       <div class="k">95% CI: <bdi>{{ details.overall_ci[0] }}–{{ details.overall_ci[1] }}</bdi></div>
     </div>
-    <div class="card"><div class="k">تسک‌های ارزیابی‌شده · Tasks run</div><div class="v">{{ details.tasks_detail | length }} <small>/ 8</small></div></div>
+    <div class="card"><div class="k">تسک‌های ارزیابی‌شده · Tasks run</div><div class="v">{{ details.tasks_detail | length }} <small>/ {{ details.task_count }}</small></div></div>
     <div class="card"><div class="k">پروتکل هفتگی · Weekly seed</div><div class="v"><bdi>{{ details.config.seed }}</bdi></div></div>
   </div>
 
@@ -95,6 +97,13 @@
          بازتولید صفحه، همان بازه‌ها را می‌دهد.</p>
     </div>
   </div>
+
+  {% if model_trend %}
+  <div class="box trend-box">
+    <h2>روند امتیاز کل این مدل در طول هفته‌ها · Overall score trend</h2>
+    {{ model_trend | safe }}
+  </div>
+  {% endif %}
 
   <table>
     <thead>

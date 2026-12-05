@@ -195,6 +195,11 @@ def judge_note(rows: list[dict[str, Any]]) -> str:
 def radar_svg(rows: list[dict[str, Any]], *, size: int = 420) -> str:
     """Render a pure-SVG radar chart comparing up to six models.
 
+    Only tasks with a recorded score for at least one model become axes, so
+    a newly added task without archived results does not drag every polygon
+    to the chart center (2026-12-05: ``summarization_faithfulness`` shipped
+    before the first weekly run scored it).
+
     Args:
         rows: Leaderboard rows (only the first six are drawn).
         size: Square canvas size in pixels.
@@ -205,7 +210,10 @@ def radar_svg(rows: list[dict[str, Any]], *, size: int = 420) -> str:
     if not rows:
         return ""
     rows = rows[:MAX_CHART_MODELS]
-    task_names = [task_class().name for task_class in builtin_task_classes()]
+    all_task_names = [task_class().name for task_class in builtin_task_classes()]
+    task_names = [
+        name for name in all_task_names if any(row["tasks"].get(name) is not None for row in rows)
+    ]
     center = size / 2
     radius = size / 2 - 70
     axes = len(task_names)
@@ -227,7 +235,7 @@ def radar_svg(rows: list[dict[str, Any]], *, size: int = 420) -> str:
             f'<polygon points="{ring_points}" fill="none" stroke="currentColor" '
             f'stroke-opacity="0.15" stroke-width="1"/>'
         )
-    for index, _task_name in enumerate(task_names):
+    for index, task_name in enumerate(task_names):
         x, y = (float(v) for v in point_at(index / axes, 1.0).split(","))
         parts.append(
             f'<line x1="{center}" y1="{center}" x2="{x:.1f}" y2="{y:.1f}" '
@@ -239,7 +247,7 @@ def radar_svg(rows: list[dict[str, Any]], *, size: int = 420) -> str:
         parts.append(
             f'<text x="{label_x:.1f}" y="{label_y:.1f}" text-anchor="{anchor}" '
             f'dominant-baseline="middle" font-size="12" fill="currentColor" fill-opacity="0.7">'
-            f"{TASK_LABELS[index][2]}</text>"
+            f"{TASK_META[task_name][1]}</text>"
         )
     for row in rows:
         values = [row["tasks"].get(task_name, 0.0) / 100.0 for task_name in task_names]
@@ -339,6 +347,30 @@ def load_history(history_dir: Path) -> list[dict[str, Any]]:
     return [by_week[week] for week in sorted(by_week)]
 
 
+def history_color_map(history: list[dict[str, Any]]) -> dict[str, str]:
+    """Assign one color per model, shared by every chart on the site.
+
+    Models are ranked by their latest archived overall score and the top
+    :data:`MAX_CHART_MODELS` get consecutive palette entries. Sharing this
+    mapping between the overall chart, the per-task small multiples and the
+    per-model page keeps a model's color stable across the whole page.
+
+    Args:
+        history: Snapshots sorted oldest to newest.
+
+    Returns:
+        Mapping from model name to hex color.
+    """
+    latest_overall: dict[str, float] = {}
+    for snapshot in history:
+        for row in snapshot["rows"]:
+            latest_overall[row["model"]] = float(row["overall"])
+    ranked = sorted(latest_overall, key=lambda model: latest_overall[model], reverse=True)[
+        :MAX_CHART_MODELS
+    ]
+    return {model: PALETTE[i % len(PALETTE)] for i, model in enumerate(ranked)}
+
+
 def history_svg(history: list[dict[str, Any]], *, width: int = 560, height: int = 260) -> str:
     """Render the weekly overall-score history as a pure-SVG line chart.
 
@@ -355,12 +387,8 @@ def history_svg(history: list[dict[str, Any]], *, width: int = 560, height: int 
     """
     if not history:
         return ""
-    latest_overall: dict[str, float] = {}
-    for snapshot in history:
-        for row in snapshot["rows"]:
-            latest_overall[row["model"]] = float(row["overall"])
-    ranked = sorted(latest_overall, key=lambda model: latest_overall[model], reverse=True)[:MAX_CHART_MODELS]
-    color_of = {model: PALETTE[i % len(PALETTE)] for i, model in enumerate(ranked)}
+    color_of = history_color_map(history)
+    ranked = list(color_of)
 
     weeks = [str(snapshot["week"]) for snapshot in history]
     left, right_margin, top, bottom = 34.0, 12.0, 14.0, 30.0
@@ -420,6 +448,190 @@ def history_svg(history: list[dict[str, Any]], *, width: int = 560, height: int 
             parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3" fill="{color_of[model]}"/>')
     parts.append("</svg>")
     return "".join(parts)
+
+
+def task_trend_svg(
+    history: list[dict[str, Any]], task_name: str, *, width: int = 240, height: int = 150
+) -> str:
+    """Render one task's weekly score trend as a pure-SVG small multiple.
+
+    One polyline per model (same colors as the overall chart); models that
+    miss a week simply break their line. The score domain is fixed to
+    0-100 so small multiples stay visually comparable.
+
+    Args:
+        history: Snapshots sorted oldest to newest.
+        task_name: ``AbstractTask.name`` whose per-task scores are drawn.
+        width: SVG width in pixels.
+        height: SVG height in pixels.
+
+    Returns:
+        SVG markup (empty string when no snapshot records this task).
+    """
+    series: dict[str, list[tuple[int, float]]] = defaultdict(list)
+    for index, snapshot in enumerate(history):
+        for row in snapshot["rows"]:
+            value = row.get("tasks", {}).get(task_name)
+            if value is not None:
+                series[row["model"]].append((index, float(value)))
+    if not series:
+        return ""
+    color_of = history_color_map(history)
+
+    weeks = [str(snapshot["week"]) for snapshot in history]
+    left, right_margin, top, bottom = 26.0, 8.0, 10.0, 22.0
+    plot_w = width - left - right_margin
+    plot_h = height - top - bottom
+
+    def x_at(index: int) -> float:
+        if len(weeks) == 1:
+            return left + plot_w / 2
+        return left + plot_w * index / (len(weeks) - 1)
+
+    def y_at(value: float) -> float:
+        return top + plot_h * (1.0 - max(0.0, min(100.0, value)) / 100.0)
+
+    parts: list[str] = [
+        f'<svg viewBox="0 0 {width} {height}" role="img" aria-label="Score trend for {task_name}" '
+        f'xmlns="http://www.w3.org/2000/svg">',
+        f'<rect width="{width}" height="{height}" fill="transparent"/>',
+    ]
+    for level in (0, 50, 100):
+        y = y_at(float(level))
+        parts.append(
+            f'<line x1="{left}" y1="{y:.1f}" x2="{width - right_margin}" y2="{y:.1f}" '
+            f'stroke="currentColor" stroke-opacity="0.12" stroke-width="1"/>'
+        )
+        parts.append(
+            f'<text x="{left - 4}" y="{y:.1f}" text-anchor="end" dominant-baseline="middle" '
+            f'font-size="9" fill="currentColor" fill-opacity="0.55">{level}</text>'
+        )
+    label_every = max(1, math.ceil(len(weeks) / 4))
+    for index, week in enumerate(weeks):
+        if index % label_every != 0 and index != len(weeks) - 1:
+            continue
+        parts.append(
+            f'<text x="{x_at(index):.1f}" y="{height - 6}" text-anchor="middle" font-size="9" '
+            f'direction="ltr" unicode-bidi="embed" fill="currentColor" fill-opacity="0.55">'
+            f'{week.replace("2026-", "")}</text>'
+        )
+    for model, points in series.items():
+        color = color_of.get(model, PALETTE[0])
+        for start in range(len(points)):
+            run: list[tuple[int, float]] = [points[start]]
+            for point in points[start + 1 :]:
+                if point[0] == run[-1][0] + 1:
+                    run.append(point)
+                else:
+                    break
+            if len(run) > 1 or len(points) == 1:
+                coords = " ".join(f"{x_at(i):.1f},{y_at(v):.1f}" for i, v in run)
+                parts.append(
+                    f'<polyline points="{coords}" fill="none" stroke="{color}" '
+                    f'stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'
+                )
+            x, y = x_at(points[-1][0]), y_at(points[-1][1])
+            parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.5" fill="{color}"/>')
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+def model_trend_svg(
+    history: list[dict[str, Any]], model: str, *, width: int = 560, height: int = 200
+) -> str:
+    """Render one model's overall-score trend as a single filled line chart.
+
+    Args:
+        history: Snapshots sorted oldest to newest.
+        model: Model whose archived overall scores are drawn.
+        width: SVG width in pixels.
+        height: SVG height in pixels.
+
+    Returns:
+        SVG markup (empty string when the model has no archived weeks).
+    """
+    points: list[tuple[int, float]] = []
+    for index, snapshot in enumerate(history):
+        row = next((r for r in snapshot["rows"] if r["model"] == model), None)
+        if row is not None:
+            points.append((index, float(row["overall"])))
+    if not points:
+        return ""
+    color = history_color_map(history).get(model, PALETTE[0])
+
+    weeks = [str(snapshot["week"]) for snapshot in history]
+    left, right_margin, top, bottom = 34.0, 12.0, 14.0, 30.0
+    plot_w = width - left - right_margin
+    plot_h = height - top - bottom
+
+    def x_at(index: int) -> float:
+        if len(weeks) == 1:
+            return left + plot_w / 2
+        return left + plot_w * index / (len(weeks) - 1)
+
+    def y_at(value: float) -> float:
+        return top + plot_h * (1.0 - max(0.0, min(100.0, value)) / 100.0)
+
+    coords = [(x_at(index), y_at(value)) for index, value in points]
+    parts: list[str] = [
+        f'<svg viewBox="0 0 {width} {height}" role="img" aria-label="Overall score trend for {model}" '
+        f'xmlns="http://www.w3.org/2000/svg">',
+        f'<rect width="{width}" height="{height}" fill="transparent"/>',
+    ]
+    for level in (0, 25, 50, 75, 100):
+        y = y_at(float(level))
+        parts.append(
+            f'<line x1="{left}" y1="{y:.1f}" x2="{width - right_margin}" y2="{y:.1f}" '
+            f'stroke="currentColor" stroke-opacity="0.12" stroke-width="1"/>'
+        )
+        parts.append(
+            f'<text x="{left - 6}" y="{y:.1f}" text-anchor="end" dominant-baseline="middle" '
+            f'font-size="10" fill="currentColor" fill-opacity="0.55">{level}</text>'
+        )
+    label_every = max(1, math.ceil(len(weeks) / 8))
+    for index, week in enumerate(weeks):
+        if index % label_every != 0 and index != len(weeks) - 1:
+            continue
+        parts.append(
+            f'<text x="{x_at(index):.1f}" y="{height - 8}" text-anchor="middle" font-size="10" '
+            f'direction="ltr" unicode-bidi="embed" fill="currentColor" fill-opacity="0.55">{week}</text>'
+        )
+    if len(coords) > 1:
+        baseline = top + plot_h
+        area_points = f"{coords[0][0]:.1f},{baseline:.1f} " + " ".join(
+            f"{x:.1f},{y:.1f}" for x, y in coords
+        ) + f" {coords[-1][0]:.1f},{baseline:.1f}"
+        parts.append(f'<polygon points="{area_points}" fill="{color}" fill-opacity="0.12"/>')
+    line_points = " ".join(f"{x:.1f},{y:.1f}" for x, y in coords)
+    parts.append(
+        f'<polyline points="{line_points}" fill="none" stroke="{color}" '
+        f'stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>'
+    )
+    for x, y in coords:
+        parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3" fill="{color}"/>')
+    parts.append("</svg>")
+    return "".join(parts)
+
+
+def task_trend_grid(history: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Build the per-task small-multiple cards for the leaderboard page.
+
+    Args:
+        history: Snapshots sorted oldest to newest.
+
+    Returns:
+        One dict per builtin task with ``name``, ``en``, ``fa`` and the
+        rendered ``svg`` (empty string when the task has no archived data).
+    """
+    return [
+        {
+            "name": cls().name,
+            "en": cls().title_en,
+            "fa": cls().title_fa,
+            "svg": task_trend_svg(history, cls().name),
+        }
+        for cls in builtin_task_classes()
+    ]
 
 
 def build_model_details(
@@ -482,6 +694,7 @@ def build_model_details(
         "overall": row["overall"],
         "overall_ci": row["overall_ci"],
         "overall_pm": row["overall_pm"],
+        "task_count": len(task_names),
         "tasks_detail": tasks_detail,
         "config": {
             "provider": newest_run.provider,
@@ -554,6 +767,7 @@ def generate_site(
         radar=radar_svg(rows),
         history_markup=history_svg(history),
         history=history,
+        trend_grid=task_trend_grid(history),
         task_names=task_names,
         generated_at=datetime.now(UTC).isoformat(timespec="seconds"),
         has_results=bool(rows),
@@ -585,6 +799,7 @@ def generate_site(
             page_html = model_template.render(
                 title=f"{row['model']} — {title}",
                 details=details,
+                model_trend=model_trend_svg(history, str(row["model"])),
                 generated_at=datetime.now(UTC).isoformat(timespec="seconds"),
             )
             (models_dir / f"{model_slug(str(row['model']))}.html").write_text(page_html, encoding="utf-8")

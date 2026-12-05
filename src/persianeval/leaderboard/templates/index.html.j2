@@ -51,6 +51,15 @@
                padding: 1.25rem; color: var(--text); }
   .radar-box h2, .history-box h2 { margin: 0 0 .75rem; font-size: 1.05rem; }
   .history-box .note { color: var(--muted); font-size: .8rem; margin-top: .5rem; }
+  .trends { margin: 0 0 2rem; }
+  .trends h2 { font-size: 1.05rem; margin: 0 0 .8rem; }
+  .trend-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: .8rem; }
+  .trend-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: .75rem .85rem; }
+  .trend-card h3 { margin: 0 0 .35rem; font-size: .88rem; }
+  .trend-card h3 small { color: var(--muted); font-weight: 500; direction: ltr; unicode-bidi: embed; }
+  .trend-card svg { width: 100%; height: auto; display: block; }
+  .trend-card .note { color: var(--muted); font-size: .75rem; margin: .5rem 0 0; }
+  .trends .legend-note { color: var(--muted); font-size: .8rem; margin: .7rem 0 0; }
   .ci-note { color: var(--muted); font-size: .82rem; margin: .9rem 0 0; }
   .legend { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .75rem; font-size: .85rem; color: var(--muted); }
   .legend span::before { content: ""; display: inline-block; width: .8em; height: .8em; margin-inline-end: .35em;
@@ -144,6 +153,21 @@
     </div>
     {% endif %}
   </div>
+
+  {% if trend_grid and history %}
+  <section class="trends">
+    <h2>روند امتیاز هر تسک در طول هفته‌ها · Per-task score trends</h2>
+    <div class="trend-grid">
+      {% for card in trend_grid %}
+      <div class="trend-card">
+        <h3>{{ card.fa }} <small>{{ card.en }}</small></h3>
+        {% if card.svg %}{{ card.svg | safe }}{% else %}<p class="note">هنوز دادهٔ آرشیو‌شده ندارد · No archived data yet.</p>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    <p class="legend-note">هر خط یک مدل است؛ رنگ هر مدل در همهٔ نمودارها یکسان است · One line per model; a model keeps the same color across all charts.</p>
+  </section>
+  {% endif %}
 
   <table id="board">
     <thead>

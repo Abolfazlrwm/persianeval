@@ -8,14 +8,20 @@ from pathlib import Path
 
 from persianeval.harness.results import ItemResult, RunResult, save_json, utc_now_iso
 from persianeval.leaderboard.generate import (
+    TASK_META,
     build_rows,
     collect_results,
     current_snapshot,
     generate_site,
+    history_color_map,
     history_svg,
     judge_note,
     load_history,
+    model_trend_svg,
+    radar_svg,
     seed_label,
+    task_trend_grid,
+    task_trend_svg,
 )
 from persianeval.tasks import builtin_task_classes
 
@@ -296,3 +302,117 @@ def test_history_svg_renders_lines_and_labels(tmp_path: Path) -> None:
     assert "<polyline" in svg
     assert "2026-W48" in svg and "2026-W49" in svg
     assert history_svg([]) == ""
+
+
+def _snap(week: str, seed: int, rows: list[dict[str, object]]) -> dict[str, object]:
+    return {"week": week, "seed": seed, "captured_at": "x", "rows": rows}
+
+
+def test_history_color_map_ranks_by_latest_overall(tmp_path: Path) -> None:
+    """Colors follow latest overall ranking and are shared across all charts."""
+    history = [
+        _snap("2026-W48", 202648, [{"model": "m-b", "rank": 1, "overall": 70.0, "tasks": {}}]),
+        _snap(
+            "2026-W49",
+            202649,
+            [
+                {"model": "m-a", "rank": 1, "overall": 80.0, "tasks": {}},
+                {"model": "m-b", "rank": 2, "overall": 65.0, "tasks": {}},
+            ],
+        ),
+    ]
+    colors = history_color_map(history)
+    assert list(colors) == ["m-a", "m-b"]  # ranked by latest overall
+    assert colors["m-a"] != colors["m-b"]
+
+
+def test_task_trend_svg_draws_one_line_per_model(tmp_path: Path) -> None:
+    history = [
+        _snap(
+            "2026-W48",
+            202648,
+            [
+                {"model": "m-a", "rank": 1, "overall": 80.0, "tasks": {"reasoning": 70.0}},
+                {"model": "m-b", "rank": 2, "overall": 65.0, "tasks": {"reasoning": 50.0}},
+            ],
+        ),
+        _snap(
+            "2026-W49",
+            202649,
+            [{"model": "m-a", "rank": 1, "overall": 82.0, "tasks": {"reasoning": 75.0}}],
+        ),
+    ]
+    svg = task_trend_svg(history, "reasoning")
+    assert "<polyline" in svg
+    assert "Score trend for reasoning" in svg
+    assert task_trend_svg(history, "spelling") == ""  # task never archived
+    assert task_trend_svg([], "reasoning") == ""
+    grid = task_trend_grid(history)
+    by_name = {card["name"]: card for card in grid}
+    assert by_name["reasoning"]["svg"] != ""
+    assert by_name["spelling"]["svg"] == ""
+
+
+def test_model_trend_svg_renders_single_filled_line(tmp_path: Path) -> None:
+    history = [
+        _snap("2026-W48", 202648, [{"model": "m-a", "rank": 1, "overall": 55.0, "tasks": {}}]),
+        _snap("2026-W49", 202649, [{"model": "m-a", "rank": 1, "overall": 62.0, "tasks": {}}]),
+    ]
+    svg = model_trend_svg(history, "m-a")
+    assert "<polyline" in svg
+    assert "<polygon" in svg  # area fill
+    assert model_trend_svg(history, "missing-model") == ""
+    assert model_trend_svg([], "m-a") == ""
+
+
+def test_radar_only_draws_axes_with_data() -> None:
+    """Tasks without any recorded score must not appear as zero axes.
+
+    When a new task ships before its first weekly run, every model's polygon
+    would otherwise be dragged to the chart center on that axis.
+    """
+    rows = [
+        {"model": "m-a", "colors": "#111111", "tasks": {"reasoning": 70.0}},
+        {"model": "m-b", "colors": "#222222", "tasks": {"reasoning": 50.0}},
+    ]
+    svg = radar_svg(rows)
+    all_names = [cls().name for cls in builtin_task_classes()]
+    if len(all_names) > 1:  # the second task has no data in either row
+        # the axis label of a scored task appears (TASK_META short form);
+        # unscored tasks must not appear at all
+        scored_label = TASK_META["reasoning"][1]
+        assert scored_label in svg
+        unscored = [name for name in all_names if name != "reasoning"]
+        assert all(TASK_META[name][1] not in svg for name in unscored)
+
+
+def test_generate_site_renders_trends_and_model_trend(tmp_path: Path) -> None:
+    write_result(tmp_path, "model-a", "reasoning", 8, seed=202648)
+    history = _history_dir(tmp_path)
+    (history / "2026-W48.json").write_text(
+        json.dumps(
+            {
+                "week": "2026-W48",
+                "seed": 202648,
+                "captured_at": "x",
+                "rows": [
+                    {
+                        "model": "model-a",
+                        "rank": 1,
+                        "overall": 80.0,
+                        "tasks": {"reasoning": 80.0},
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    out = tmp_path / "site"
+    generate_site(tmp_path, out, history_dir=history)
+    index_html = (out / "index.html").read_text(encoding="utf-8")
+    assert "trend-card" in index_html
+    assert "Per-task score trends" in index_html
+    page_html = (out / "models" / "model-a.html").read_text(encoding="utf-8")
+    assert "Overall score trend" in page_html
+    task_count = len(builtin_task_classes())
+    assert f"/ {task_count}" in page_html  # dynamic task count on the detail card
