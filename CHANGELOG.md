@@ -6,6 +6,13 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+### Fixed
+
+- The development Docker stage no longer masks a failed dependency install
+  behind `|| true`; CI now builds both the production and development stages.
+- When trusted PyPI publishing is enabled, an OIDC/publish failure now fails
+  the release instead of being silently marked successful.
+
 ## [0.8.0] - 2026-12-06
 
 ### Added
