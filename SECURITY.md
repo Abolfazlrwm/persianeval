@@ -1,5 +1,15 @@
 # Security Policy
 
+## Supported Versions
+
+PersianEval is currently at **0.8.x**. Security fixes are made against
+the current release line; older release lines are unsupported.
+
+| Version | Supported |
+| ------- | --------- |
+| 0.8.x   | yes |
+| 0.7.x and earlier | no (upgrade to 0.8.x) |
+
 ## Reporting a vulnerability
 
 Please do **not** open a public issue for a security vulnerability.

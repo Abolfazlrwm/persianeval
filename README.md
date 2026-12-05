@@ -40,7 +40,7 @@ prompts, judge prompts, scores) is Apache-2.0 and open.
 |---|---|---|---|
 | `reasoning` | Multi-step arithmetic & logic in Persian (GSM8K-style, nativized) | exact | 200 |
 | `reading_comprehension` | Passage + short literal questions | fuzzy ≥ 0.85 | 200 |
-| `spelling` | ي/ی، ك/ك confusion, Arabic digits, ZWNJ (نیم‌فاصله) | fuzzy ≥ 0.90 | 200 |
+| `spelling` | ي/ی، ك/ک confusion, Arabic digits, ZWNJ (نیم‌فاصله) | fuzzy ≥ 0.90 | 200 |
 | `cultural_knowledge` | Iranian history, literature, geography (MCQ) | exact | 200 |
 | `translation_fa_en` | FA↔EN translation, 4 registers | LLM judge | 200 |
 | `rag_faithfulness` | Is the answer grounded in the passage? (RAG companion) | exact | 200 |
