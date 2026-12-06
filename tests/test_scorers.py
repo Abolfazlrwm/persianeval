@@ -107,3 +107,20 @@ def test_llm_judge_scorer_builds_prompt_and_scores() -> None:
     broken = scorer.score("گاربرج")
     assert broken.score == 0.0 and not broken.passed
     assert "error" in broken.details
+
+
+def test_exact_strip_tokens_never_mangle_words() -> None:
+    """Regression: strip tokens were removed as substrings («فیروز» lost its «روز»)."""
+    scorer = ExactScorer(strip_tokens=("روز", "سال", "پاسخ", "تومان"))
+    assert scorer.score("فیروز", "فیروز").passed
+    assert scorer.score("فیروز", "پاسخ: فیروز").passed
+    assert scorer.score("سالار", "سالار").passed
+    assert not scorer.score("فی", "فیروز").passed
+
+
+def test_exact_strip_tokens_still_handle_units_and_prefixes() -> None:
+    scorer = ExactScorer(strip_tokens=("تومان", "روز", "پاسخ"))
+    assert scorer.score("۱۲۰۰۰", "۱۲٬۰۰۰ تومان").passed
+    assert scorer.score("۱۲۰۰۰", "۱۲۰۰۰تومان").passed  # unit glued to the number
+    assert scorer.score("۵", "۵ روز").passed
+    assert scorer.score("۱۲", "پاسخ: ۱۲").passed
