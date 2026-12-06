@@ -28,6 +28,23 @@ DEFAULT_RESAMPLES: Final[int] = 10_000
 #: Default confidence level published on the leaderboard.
 DEFAULT_LEVEL: Final[float] = 0.95
 
+#: Relative tolerance for "at least as extreme as observed" comparisons.
+#: Permuted statistics are summed in a different order than the observed
+#: one (math.fsum), so an exact tie can land a few ULPs below it; without a
+#: tolerance ties are dropped and p-values are biased low.
+_TIE_RTOL: Final[float] = 1e-9
+
+
+#: Mean differences this close to zero are zero: a vector of decimal scores
+#: whose differences cancel exactly (0.3 - 0.1 - 0.2) leaves ~1e-17 in binary
+#: floating point, which must not turn "no difference" into a random p-value.
+_ZERO_ATOL: Final[float] = 1e-12
+
+
+def _at_least_as_extreme(statistic: float, observed: float) -> bool:
+    """Whether ``|statistic| >= |observed|`` up to floating-point summation error."""
+    return abs(statistic) >= abs(observed) * (1.0 - _TIE_RTOL)
+
 
 def stable_seed(text: str) -> int:
     """Return a stable 32-bit RNG seed derived from ``text`` (crc32).
@@ -183,12 +200,12 @@ def permutation_paired_p(
         seed: RNG seed.
 
     Returns:
-        Estimated two-sided p-value in [0, 1]; exactly 1.0 when every
-        paired difference is zero.
+        Estimated two-sided p-value in [0, 1]; exactly 1.0 when the mean
+        paired difference is zero (up to floating-point noise).
     """
     diffs = _paired_diffs(scores_a, scores_b)
     observed = math.fsum(diffs) / len(diffs)
-    if observed == 0.0:
+    if abs(observed) <= _ZERO_ATOL:
         return 1.0
     rng = random.Random(seed)
     hits = 0
@@ -196,7 +213,7 @@ def permutation_paired_p(
         total = 0.0
         for diff in diffs:
             total += diff if rng.random() < 0.5 else -diff
-        if abs(total / len(diffs)) >= abs(observed):
+        if _at_least_as_extreme(total / len(diffs), observed):
             hits += 1
     return (hits + 1) / (n_permutations + 1)
 
@@ -227,7 +244,7 @@ def permutation_paired_p_stratified(
     tasks = {name: _validate(d, name=f"diffs_by_task[{name!r}]") for name, d in diffs_by_task.items()}
     task_means = [math.fsum(d) / len(d) for d in tasks.values()]
     observed = math.fsum(task_means) / len(task_means)
-    if observed == 0.0:
+    if abs(observed) <= _ZERO_ATOL:
         return 1.0
     rng = random.Random(seed)
     lengths = [len(d) for d in tasks.values()]
@@ -239,7 +256,7 @@ def permutation_paired_p_stratified(
             for diff in diffs:
                 task_total += diff if rng.random() < 0.5 else -diff
             total += task_total / n
-        if abs(total / len(tasks)) >= abs(observed):
+        if _at_least_as_extreme(total / len(tasks), observed):
             hits += 1
     return (hits + 1) / (n_permutations + 1)
 

@@ -106,3 +106,51 @@ def test_significance_marker_thresholds() -> None:
     assert significance_marker(0.04) == "*"
     assert significance_marker(0.06) == ""
     assert significance_marker(1.0) == ""
+
+
+def _exact_reference_p(diffs: list[float], n_permutations: int, seed: int) -> float:
+    """Same RNG stream as permutation_paired_p, but exact decimal arithmetic.
+
+    Scores are decimal quantities (0.7, 0.05, ...), so ties are decided on
+    their decimal values, not on their nearest binary floats.
+    """
+    import random
+    from fractions import Fraction
+
+    exact = [Fraction(repr(d)) for d in diffs]
+    observed = abs(sum(exact, Fraction(0)) / len(exact))
+    rng = random.Random(seed)
+    hits = 0
+    for _ in range(n_permutations):
+        total = sum(((d if rng.random() < 0.5 else -d) for d in exact), Fraction(0))
+        if abs(total / len(exact)) >= observed:
+            hits += 1
+    return (hits + 1) / (n_permutations + 1)
+
+
+def test_permutation_p_counts_float_ties() -> None:
+    """Regression: ties a few ULPs below the fsum-observed value were dropped (p biased low)."""
+    import math
+    import random
+
+    rng = random.Random(1)
+    checked = 0
+    while checked < 25:
+        n = rng.randint(5, 15)
+        diffs = [rng.choice([0.1, 0.2, 0.3, -0.1, 0.7, -1.0, 0.05]) for _ in range(n)]
+        naive = 0.0
+        for diff in diffs:
+            naive += diff
+        if math.fsum(diffs) == 0.0 or abs(naive) >= abs(math.fsum(diffs)):
+            continue  # only vectors where naive summation undershoots
+        checked += 1
+        zeros = [0.0] * n
+        p = permutation_paired_p(diffs, zeros, n_permutations=400, seed=checked)
+        assert p == _exact_reference_p(diffs, 400, checked)
+
+
+def test_permutation_p_treats_float_noise_as_zero_difference() -> None:
+    """0.3 - 0.1 - 0.2 is ~1e-17 in binary floats; the mean difference is still zero."""
+    diffs = [0.3, -0.1, -0.2]
+    assert permutation_paired_p(diffs, [0.0, 0.0, 0.0], n_permutations=200, seed=3) == 1.0
+    assert permutation_paired_p_stratified({"t": diffs}, n_permutations=200, seed=3) == 1.0
