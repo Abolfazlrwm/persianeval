@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 from pathlib import Path
 from typing import Any
@@ -121,4 +122,6 @@ def test_cli_doctor_text_json_and_exit_codes(monkeypatch: pytest.MonkeyPatch, tm
 
 def test_shell_completion_is_offered() -> None:
     outcome = runner.invoke(app, ["--help"])
-    assert "--install-completion" in outcome.output
+    # rich colors the help on CI (it detects GITHUB_ACTIONS); escape codes can split option names.
+    plain = re.sub(r"\x1b\[[0-9;]*m", "", outcome.output)
+    assert "--install-completion" in plain
