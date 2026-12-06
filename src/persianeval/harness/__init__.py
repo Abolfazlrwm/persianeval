@@ -3,9 +3,12 @@
 from __future__ import annotations
 
 from persianeval.harness.providers import (
+    OPENAI_COMPATIBLE_PRESETS,
+    PROVIDER_NAMES,
     BaseProvider,
     DummyProvider,
     LLMResponse,
+    OpenAICompatibleProvider,
     ProviderError,
     RateLimiter,
     ScriptedProvider,
@@ -26,6 +29,8 @@ from persianeval.harness.scorers import (
 
 __all__ = [
     "JUDGE_SYSTEM_PROMPT",
+    "OPENAI_COMPATIBLE_PRESETS",
+    "PROVIDER_NAMES",
     "SCHEMA_VERSION",
     "BaseProvider",
     "Cache",
@@ -36,6 +41,7 @@ __all__ = [
     "JudgeParseError",
     "LLMJudgeScorer",
     "LLMResponse",
+    "OpenAICompatibleProvider",
     "ProviderError",
     "RateLimiter",
     "RunResult",
