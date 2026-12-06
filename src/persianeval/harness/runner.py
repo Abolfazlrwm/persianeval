@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from persianeval.harness.providers import BaseProvider, LLMResponse
-from persianeval.harness.results import ItemResult, RunResult, utc_now_iso
+from persianeval.harness.results import ItemResult, RunResult, harness_version, utc_now_iso
 from persianeval.harness.sandbox import SANDBOX_SUPPORTED, sandbox_score
 from persianeval.harness.scorers import (
     JUDGE_SYSTEM_PROMPT,
@@ -395,4 +395,5 @@ async def run_task(
             "avg_latency_ms": round(avg_latency, 2),
         },
         items=items,
+        harness_version=harness_version(),
     )

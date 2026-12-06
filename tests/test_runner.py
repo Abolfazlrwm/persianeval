@@ -828,3 +828,11 @@ def test_cli_run_model_name_cannot_escape_out_dir(tmp_path: Path) -> None:
 def test_run_task_rejects_zero_concurrency() -> None:
     with pytest.raises(ValueError, match="concurrency"):
         asyncio.run(run_task(get_task("reasoning"), DummyProvider(), concurrency=0))
+
+
+def test_run_result_records_the_harness_version(tmp_path: Path) -> None:
+    from persianeval.harness.results import harness_version
+
+    result = asyncio.run(run_task(get_task("reasoning"), DummyProvider(), limit=1, cache_root=None))
+    assert result.harness_version == harness_version()
+    assert result.harness_version  # never empty for new runs
