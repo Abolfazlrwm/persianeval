@@ -47,7 +47,7 @@ app: Final[typer.Typer] = typer.Typer(
     name="persianeval",
     help="Open-source benchmark for Persian (Farsi) LLMs.",
     no_args_is_help=True,
-    add_completion=False,
+    add_completion=True,
     pretty_exceptions_show_locals=False,
 )
 
@@ -58,6 +58,39 @@ def _version_callback(value: bool) -> None:
     if value:
         typer.echo(f"persianeval {metadata.version('persianeval')}")
         raise typer.Exit
+
+
+@app.command()
+def doctor(
+    cache_dir: Annotated[Path, typer.Option(help="Response cache directory to inspect.")] = Path(
+        ".persianeval_cache"
+    ),
+    network: Annotated[
+        bool,
+        typer.Option("--network", help="Also check that the Ollama server (OLLAMA_BASE_URL) is reachable."),
+    ] = False,
+    as_json: Annotated[bool, typer.Option("--json", help="Print the checks as JSON.")] = False,
+) -> None:
+    """Check the installation: versions, dataset integrity, API keys, sandbox, cache.
+
+    Dataset files are verified against the published SHA256SUMS, so a
+    modified local corpus is caught before it produces incomparable scores.
+    API keys are reported as set or unset, never printed. Exits 1 if any
+    check fails.
+    """
+    from persianeval.harness.doctor import as_dicts, run_checks
+
+    checks = run_checks(cache_dir=cache_dir, network=network)
+    if as_json:
+        typer.echo(json.dumps(as_dicts(checks), ensure_ascii=False, indent=2))
+    else:
+        colors = {"ok": typer.colors.GREEN, "warn": typer.colors.YELLOW, "fail": typer.colors.RED}
+        width = max(len(check.name) for check in checks)
+        for check in checks:
+            label = typer.style(f"{check.status.upper():<4}", fg=colors[check.status], bold=True)
+            typer.echo(f"{label}  {check.name:<{width}}  {check.detail}")
+    if any(check.status == "fail" for check in checks):
+        raise typer.Exit(code=1)
 
 
 @app.command()

@@ -61,6 +61,7 @@
   .trend-card .note { color: var(--muted); font-size: .75rem; margin: .5rem 0 0; }
   .trends .legend-note { color: var(--muted); font-size: .8rem; margin: .7rem 0 0; }
   .ci-note { color: var(--muted); font-size: .82rem; margin: .9rem 0 0; }
+  .ci-note.en { margin-top: .2rem; text-align: left; }
   .legend { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .75rem; font-size: .85rem; color: var(--muted); }
   .legend span::before { content: ""; display: inline-block; width: .8em; height: .8em; margin-inline-end: .35em;
                          border-radius: 2px; background: var(--c); }
@@ -128,6 +129,27 @@
     header h1 { font-size: 1.5rem; }
     th, td { padding: .5rem .45rem; }
   }
+  .compare { margin-top: 2.25rem; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.25rem; }
+  .compare h2 { margin: 0 0 .9rem; font-size: 1.05rem; }
+  .compare-pick { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
+  .compare-pick label { display: flex; flex-direction: column; gap: .3rem; font-size: .82rem; color: var(--muted); }
+  .compare-pick select { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border);
+                         border-radius: 10px; padding: .4rem .6rem; min-width: 14rem; direction: ltr; }
+  .compare-pick select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .compare-wrap { overflow-x: auto; }
+  .compare-table { border: 0; border-radius: 0; min-width: 560px; }
+  .compare-table th, .compare-table td { padding: .5rem .6rem; }
+  .compare-table td.task { text-align: right; }
+  .compare-table td.task small { display: block; color: var(--muted); direction: ltr; }
+  .compare-table td.num { direction: ltr; font-variant-numeric: tabular-nums; }
+  .delta { display: flex; align-items: center; gap: .5rem; direction: ltr; min-width: 9rem; }
+  .delta .axis { position: relative; flex: 1; height: .55rem; background: var(--border); border-radius: 999px; }
+  .delta .bar { position: absolute; top: 0; bottom: 0; border-radius: 999px; }
+  .delta .bar.pos { left: 50%; background: var(--accent); }
+  .delta .bar.neg { right: 50%; background: #f97316; }
+  .delta span { font-variant-numeric: tabular-nums; min-width: 3.2rem; text-align: right; }
+  .sep { font-size: .75rem; border-radius: 999px; padding: .05rem .5rem; border: 1px solid var(--border); color: var(--muted); }
+  .sep.yes { color: var(--accent); border-color: var(--accent); font-weight: 700; }
 </style>
 </head>
 <body>
@@ -219,11 +241,39 @@
     </tbody>
   </table>
   </div>
-  {% if coverage_note %}<p class="ci-note">{{ coverage_note }}</p>{% endif %}
-  <p class="ci-note">± ستون‌ها نیم‌عرض فاصلهٔ اطمینان ۹۵٪ بوت‌استپ (seed ثابت) است؛ بازهٔ کامل و دادهٔ هر هفته در
-     <a href="data.json">data.json</a> و <a href="https://github.com/Abolfazlrwm/persianeval/tree/data">آرشیو هفتگی</a> ·
-     ± values are 95% bootstrap CI half-widths (fixed seed); full intervals and weekly archives are in data.json and the archive branch.</p>
+  {% if coverage_note %}<p class="ci-note">{{ coverage_note }}</p>
+  <p class="ci-note en" dir="ltr">The overall score averages the tasks each model ran; flagged rows (⚠) cover fewer
+     tasks, so their overall is not directly comparable.</p>{% endif %}
+  <p class="ci-note">± ستون‌ها نیم‌عرض فاصلهٔ اطمینان ۹۵٪ بوت‌استرپ (seed ثابت) است؛ بازهٔ کامل و دادهٔ هر هفته در
+     <a href="data.json">data.json</a> و <a href="https://github.com/Abolfazlrwm/persianeval/tree/data">آرشیو هفتگی</a> آمده است.</p>
+  <p class="ci-note en" dir="ltr">± values are 95% bootstrap CI half-widths (fixed seed); full intervals and weekly archives
+     are in data.json and the archive branch.</p>
   <p class="ci-note">{{ judges_note }}</p>
+
+  {% if rows|length > 1 %}
+  <section class="compare" id="compare" aria-labelledby="compare-title">
+    <h2 id="compare-title">مقایسهٔ دو مدل · Head-to-head</h2>
+    <div class="compare-pick">
+      <label>مدل الف · Model A
+        <select id="cmp-a">{% for row in rows %}<option value="{{ loop.index0 }}"{% if loop.index0 == 0 %} selected{% endif %}>{{ row.model }}</option>{% endfor %}</select>
+      </label>
+      <label>مدل ب · Model B
+        <select id="cmp-b">{% for row in rows %}<option value="{{ loop.index0 }}"{% if loop.index0 == 1 %} selected{% endif %}>{{ row.model }}</option>{% endfor %}</select>
+      </label>
+    </div>
+    <div class="compare-wrap" role="region" aria-live="polite" aria-label="Per-task comparison" tabindex="0">
+      <table class="compare-table" id="cmp-table">
+        <thead><tr><th scope="col">تسک · Task</th><th scope="col">A</th><th scope="col">B</th><th scope="col">A − B</th><th scope="col">بازه‌ها · Intervals</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="ci-note">«جدا» یعنی بازه‌های ۹۵٪ دو مدل هم‌پوشانی ندارند (معیاری محتاطانه)؛ برای آزمون جفتی آیتم‌به‌آیتم
+      از <code>persianeval compare</code> استفاده کنید.</p>
+    <p class="ci-note en" dir="ltr">“Separate” means the two 95% intervals do not overlap (a conservative criterion);
+      run <code>persianeval compare</code> for the paired per-item test.</p>
+  </section>
+  <script type="application/json" id="board-data">{{ compare_data | tojson }}</script>
+  {% endif %}
   {% else %}
   <div class="empty">
     هنوز نتیجه‌ای ثبت نشده است. اولین اجرای هفتگی (<code>leaderboard.yml</code>) این جدول را پر می‌کند —
@@ -356,6 +406,68 @@
     URL.revokeObjectURL(a.href);
     a.remove();
   });
+})();
+(function () {
+  "use strict";
+  var dataNode = document.getElementById("board-data");
+  var pickA = document.getElementById("cmp-a");
+  var pickB = document.getElementById("cmp-b");
+  var table = document.getElementById("cmp-table");
+  if (!dataNode || !pickA || !pickB || !table) { return; }
+  var data = JSON.parse(dataNode.textContent);
+  var body = table.tBodies[0];
+  function cell(row, text, className) {
+    var td = document.createElement("td");
+    if (className) { td.className = className; }
+    if (text !== null) { td.textContent = text; }
+    row.appendChild(td);
+    return td;
+  }
+  function render() {
+    var a = data.rows[Number(pickA.value)];
+    var b = data.rows[Number(pickB.value)];
+    while (body.firstChild) { body.removeChild(body.firstChild); }
+    data.tasks.forEach(function (task) {
+      var name = task[0];
+      if (!(name in a.tasks) || !(name in b.tasks)) { return; }
+      var scoreA = a.tasks[name];
+      var scoreB = b.tasks[name];
+      var delta = scoreA - scoreB;
+      var ciA = a.task_cis[name];
+      var ciB = b.task_cis[name];
+      var separate = ciA[0] > ciB[1] || ciB[0] > ciA[1];
+      var row = document.createElement("tr");
+      var label = cell(row, task[2], "task");
+      var small = document.createElement("small");
+      small.textContent = task[1];
+      label.appendChild(small);
+      cell(row, scoreA.toFixed(1), "num");
+      cell(row, scoreB.toFixed(1), "num");
+      var deltaCell = cell(row, null, "");
+      var wrap = document.createElement("div");
+      wrap.className = "delta";
+      var axis = document.createElement("div");
+      axis.className = "axis";
+      var bar = document.createElement("div");
+      bar.className = "bar " + (delta >= 0 ? "pos" : "neg");
+      bar.style.width = Math.min(50, Math.abs(delta) / 2).toFixed(1) + "%";
+      axis.appendChild(bar);
+      var number = document.createElement("span");
+      number.textContent = (delta > 0 ? "+" : "") + delta.toFixed(1);
+      wrap.appendChild(axis);
+      wrap.appendChild(number);
+      deltaCell.appendChild(wrap);
+      var sepCell = cell(row, null, "");
+      var badge = document.createElement("span");
+      badge.className = "sep" + (separate ? " yes" : "");
+      badge.textContent = separate ? "جدا · separate" : "هم‌پوشان · overlap";
+      sepCell.appendChild(badge);
+      body.appendChild(row);
+    });
+  }
+  pickA.addEventListener("change", render);
+  pickB.addEventListener("change", render);
+  render();
 })();
 </script>
 </body>

@@ -542,3 +542,43 @@ def test_generated_files_use_lf_on_every_platform(tmp_path: Path) -> None:
     assert written
     for path in written:
         assert b"\r\n" not in path.read_bytes(), path.name
+
+
+def test_compare_panel_embeds_safe_json(tmp_path: Path) -> None:
+    hostile = "evil</script><script>alert(1)</script>"
+    write_result(tmp_path, "model-a", "reasoning", 8)
+    write_result(tmp_path, hostile, "reasoning", 3, name="hostile.json")
+    html = generate_site(tmp_path, tmp_path / "site").read_text(encoding="utf-8")
+    assert 'id="compare"' in html
+    payload = re.search(r'<script type="application/json" id="board-data">(.*?)</script>', html, re.S)
+    assert payload is not None
+    data = json.loads(payload.group(1))
+    assert {row["model"] for row in data["rows"]} == {"model-a", hostile}
+    assert "<script>alert(1)" not in html  # the name never appears as live markup
+
+
+def test_compare_panel_needs_two_models(tmp_path: Path) -> None:
+    write_result(tmp_path, "solo", "reasoning", 8)
+    html = generate_site(tmp_path, tmp_path / "site").read_text(encoding="utf-8")
+    assert 'id="compare"' not in html
+
+
+def test_model_details_list_strengths_and_weaknesses(tmp_path: Path) -> None:
+    write_result(tmp_path, "m-a", "reasoning", 9)
+    write_result(tmp_path, "m-a", "spelling", 2)
+    write_result(tmp_path, "m-b", "reasoning", 3)
+    write_result(tmp_path, "m-b", "spelling", 8)
+    results = collect_results(tmp_path)
+    rows = build_rows(results)
+    latest = {(r.model, r.task): r for r in results}
+    details = build_model_details("m-a", latest, rows)
+    assert details is not None
+    assert [(e["task"], e["delta"]) for e in details["strengths"]] == [("reasoning", 30.0)]
+    assert [(e["task"], e["delta"]) for e in details["weaknesses"]] == [("spelling", -30.0)]
+
+    solo_dir = tmp_path / "solo"
+    solo_dir.mkdir()
+    write_result(solo_dir, "only", "reasoning", 5)
+    solo_results = collect_results(solo_dir)
+    solo = build_model_details("only", {(r.model, r.task): r for r in solo_results}, build_rows(solo_results))
+    assert solo is not None and solo["strengths"] == [] and solo["weaknesses"] == []

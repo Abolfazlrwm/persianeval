@@ -50,6 +50,9 @@ Week 2026-W49 · seeded 20-item subsample per task · 10 of 13 tasks scored · 9
 | 5 | qwen2.5:0.5b-instruct | Qwen | **39.0** | 35.0 – 45.6 |
 | 6 | llama3.2:1b | Meta | **35.0** | 30.9 – 40.5 |
 
+The live board adds a head-to-head view (pick two models, see per-task gaps and whether their
+intervals separate) and a strengths/weaknesses summary on each model page.
+
 The weekly matrix runs sub-2B open models through Ollama on CPU runners; larger matrices did
 not finish inside the runner budget (postmortems are kept as comments in
 [`leaderboard.yml`](.github/workflows/leaderboard.yml)). Judge-scored cells up to W49 were
@@ -65,6 +68,10 @@ pip install persianeval          # Python 3.11+, Linux / macOS / Windows
 
 Or without a local Python: `docker build -t persianeval .` — the image verifies all dataset
 checksums at build time.
+
+`persianeval doctor` checks an installation: Python version, the corpus against its published
+checksums, which API key variables are set (values are never printed), sandbox support and the
+cache. `persianeval --install-completion` adds shell completion.
 
 ## Quickstart
 
@@ -119,6 +126,7 @@ judge together.
 
 | Command | Purpose |
 |---|---|
+| `persianeval doctor` | Check the installation, corpus integrity and provider configuration. |
 | `persianeval tasks` | List registered tasks, including plugins. |
 | `persianeval run` | Evaluate one or more tasks (`--task a,b`, `--task all`); writes JSON + Parquet. |
 | `persianeval report FILE` | Accuracy per item category (weakest first), worst failures, bootstrap CI; `--html` writes a shareable page. |
@@ -257,7 +265,7 @@ Apache-2.0, including the data. If you use PersianEval, please cite it
   author  = {PersianEval Contributors},
   year    = {2026},
   url     = {https://github.com/Abolfazlrwm/persianeval},
-  version = {v0.11.0}
+  version = {v0.12.0}
 }
 ```
 
@@ -282,7 +290,8 @@ PersianEval چیزهایی را می‌سنجد که لیدربوردهای عم
 هفتهٔ ۲۰۲۶-W49، زیرنمونهٔ ۲۰تایی با seed ثابت برای هر تسک، ۱۰ تسک از ۱۳ تسک:
 GLM-4-Plus با **۸۶٫۰**، gemma2:2b با **۶۷٫۵**، gemma3:1b با **۶۷٫۰**، qwen2.5:1.5b با **۵۸٫۵**،
 qwen2.5:0.5b با **۳۹٫۰** و llama3.2:1b با **۳۵٫۰**. جدول کامل با بازه‌های اطمینان در
-[صفحهٔ لیدربورد](https://abolfazlrwm.github.io/persianeval/) است. سلول‌های داوری‌شده تا هفتهٔ ۴۹ را
+[صفحهٔ لیدربورد](https://abolfazlrwm.github.io/persianeval/) است؛ در همان صفحه می‌توانید دو مدل را
+تسک‌به‌تسک مقایسه کنید و در صفحهٔ هر مدل نقاط قوت و ضعفش نسبت به میانگین آمده است. سلول‌های داوری‌شده تا هفتهٔ ۴۹ را
 خود مدل داوری کرده و از هفتهٔ ۵۰ یک داور ثابت استفاده می‌شود؛ داور هر سلول در فایل نتیجه ثبت است.
 
 ### نصب و شروع سریع
@@ -313,7 +322,8 @@ persianeval scores results --tasks
 `run` برای ارزیابی (یک یا چند تسک یا `all`)، `report` برای تحلیل خطا به تفکیک دستهٔ آیتم‌ها
 (با `--html` یک گزارش مستقل و قابل اشتراک می‌سازد)، `scores` برای رتبه‌بندی مدل‌های یک پوشهٔ نتیجه،
 `compare` برای مقایسهٔ جفتی دو مدل، `validate-results` برای اعتبارسنجی فایل‌های نتیجه پیش از ارسال،
-`leaderboard` و `history` برای ساخت سایت و آرشیو هفتگی، و `validation-sample` / `validation-report`
+`leaderboard` و `history` برای ساخت سایت و آرشیو هفتگی، `doctor` برای بررسی نصب و سلامت داده‌ها
+(تطبیق با checksumهای منتشرشده و وضعیت کلیدها بدون نمایش مقدارشان)، و `validation-sample` / `validation-report`
 برای دور اعتبارسنجی انسانی. جزئیات هر دستور با `--help`.
 
 ### تحلیل خطا و API پایتون
