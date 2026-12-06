@@ -9,8 +9,10 @@ from pathlib import Path
 from persianeval.harness.results import ItemResult, RunResult, save_json, utc_now_iso
 from persianeval.leaderboard.generate import (
     TASK_META,
+    build_model_details,
     build_rows,
     collect_results,
+    coverage_note,
     current_snapshot,
     generate_site,
     history_color_map,
@@ -416,3 +418,127 @@ def test_generate_site_renders_trends_and_model_trend(tmp_path: Path) -> None:
     assert "Overall score trend" in page_html
     task_count = len(builtin_task_classes())
     assert f"/ {task_count}" in page_html  # dynamic task count on the detail card
+
+
+# ------------------------------------------------------- v0.9 site regressions
+def test_csv_export_uses_a_real_byte_order_mark(tmp_path: Path) -> None:
+    """Regression: the template emitted the 6-character text \\ufeff, not a BOM escape."""
+    write_result(tmp_path, "m-a", "reasoning", 8)
+    html = generate_site(tmp_path, tmp_path / "site").read_text(encoding="utf-8")
+    assert 'new Blob(["\\ufeff" +' in html  # JS escape sequence -> U+FEFF at runtime
+    assert '"\\\\ufeff"' not in html  # never an escaped backslash
+
+
+def test_meta_descriptions_track_the_task_count(tmp_path: Path) -> None:
+    write_result(tmp_path, "m-a", "reasoning", 8)
+    html = generate_site(tmp_path, tmp_path / "site").read_text(encoding="utf-8")
+    total = len(builtin_task_classes())
+    assert "11 frozen tasks" not in html
+    assert f"{total} frozen tasks" in html
+
+
+def test_rows_report_coverage_and_flag_partial_rows(tmp_path: Path) -> None:
+    write_result(tmp_path, "full", "reasoning", 5)
+    write_result(tmp_path, "full", "spelling", 5)
+    write_result(tmp_path, "partial", "reasoning", 9)
+    rows = {row["model"]: row for row in build_rows(collect_results(tmp_path))}
+    total = len(builtin_task_classes())
+    assert (rows["full"]["n_tasks"], rows["full"]["total_tasks"], rows["full"]["partial"]) == (
+        2,
+        total,
+        False,
+    )
+    assert (rows["partial"]["n_tasks"], rows["partial"]["partial"]) == (1, True)
+    assert coverage_note(list(rows.values()))
+    assert coverage_note([rows["full"]]) == ""
+
+
+def test_site_renders_coverage_column_and_note(tmp_path: Path) -> None:
+    write_result(tmp_path, "full", "reasoning", 5)
+    write_result(tmp_path, "full", "spelling", 5)
+    write_result(tmp_path, "partial", "reasoning", 9)
+    html = generate_site(tmp_path, tmp_path / "site").read_text(encoding="utf-8")
+    total = len(builtin_task_classes())
+    assert f"<bdi>2/{total}</bdi>" in html
+    assert 'class=" partial"' in html or 'partial">' in html or " partial" in html
+    assert "not directly comparable" in html
+
+
+def test_missing_cells_have_empty_sort_values(tmp_path: Path) -> None:
+    """Missing task cells carry data-v="" so the sorter can keep them last."""
+    write_result(tmp_path, "m-a", "reasoning", 8)
+    html = generate_site(tmp_path, tmp_path / "site").read_text(encoding="utf-8")
+    assert 'data-v=""' in html
+    assert 'data-v="-"' not in html
+
+
+def test_sortable_headers_are_keyboard_accessible(tmp_path: Path) -> None:
+    write_result(tmp_path, "m-a", "reasoning", 8)
+    html = generate_site(tmp_path, tmp_path / "site").read_text(encoding="utf-8")
+    headers = re.findall(r"<th scope=\"col\" data-key=\"[^\"]+\"[^>]*>", html)
+    assert headers, "expected sortable column headers"
+    assert all('tabindex="0"' in th and "aria-sort=" in th for th in headers)
+    assert "<caption" in html
+    assert 'class="table-wrap"' in html
+    assert 'event.key === "Enter"' in html
+
+
+def test_model_page_hides_latency_for_pre_v09_results(tmp_path: Path) -> None:
+    """Files without harness_version recorded scorer time, so no latency is shown."""
+    write_result(tmp_path, "legacy", "reasoning", 8)
+    results = collect_results(tmp_path)
+    rows = build_rows(results)
+    latest = {(r.model, r.task): r for r in results}
+    details = build_model_details("legacy", latest, rows)
+    assert details is not None
+    assert details["tasks_detail"][0]["mean_latency_ms"] is None
+
+    modern = results[0].model_copy(update={"harness_version": "0.9.0"})
+    details = build_model_details("legacy", {("legacy", "reasoning"): modern}, rows)
+    assert details is not None
+    assert details["tasks_detail"][0]["mean_latency_ms"] == 0.0
+
+    generate_site(tmp_path, tmp_path / "site")
+    page = (tmp_path / "site" / "models" / "legacy.html").read_text(encoding="utf-8")
+    assert '<td class="mono">—</td>' in page
+
+
+def test_week_axis_edge_labels_are_anchored_inside_the_canvas() -> None:
+    """Regression: centered edge labels were clipped ("2026-W" instead of "2026-W49")."""
+    history = [
+        {"week": "2026-W48", "rows": [{"model": "m", "overall": 50.0, "tasks": {"reasoning": 50.0}}]},
+        {"week": "2026-W49", "rows": [{"model": "m", "overall": 60.0, "tasks": {"reasoning": 60.0}}]},
+        {"week": "2027-W01", "rows": [{"model": "m", "overall": 70.0, "tasks": {"reasoning": 70.0}}]},
+    ]
+    for svg in (history_svg(history), model_trend_svg(history, "m")):
+        assert (
+            'text-anchor="start" font-size="10" direction="ltr" unicode-bidi="embed" fill="currentColor" '
+            'fill-opacity="0.55">2026-W48' in svg
+        )
+        assert 'text-anchor="end"' in svg and ">2027-W01</text>" in svg
+    small = task_trend_svg(history, "reasoning")
+    assert ">W48</text>" in small and ">W01</text>" in small  # year dropped for every year
+
+
+def test_generated_files_use_lf_on_every_platform(tmp_path: Path) -> None:
+    """Regeneration must be byte-identical across OSes (no CRLF on Windows)."""
+    from typer.testing import CliRunner
+
+    from persianeval.cli import app
+
+    write_result(tmp_path, "m-a", "reasoning", 8)
+    site = tmp_path / "site"
+    generate_site(tmp_path, site)
+    outcome = CliRunner().invoke(
+        app, ["history", "--results-dir", str(tmp_path), "--out", str(tmp_path / "hist")]
+    )
+    assert outcome.exit_code == 0, outcome.output
+    written = [
+        *site.rglob("*.html"),
+        site / "data.json",
+        *(tmp_path / "hist").glob("*.json"),
+        *tmp_path.glob("*.json"),
+    ]
+    assert written
+    for path in written:
+        assert b"\r\n" not in path.read_bytes(), path.name

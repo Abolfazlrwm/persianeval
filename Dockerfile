@@ -46,7 +46,9 @@ CMD ["--help"]
 FROM base AS dev
 
 USER root
-RUN pip install --no-cache-dir pytest mypy ruff
+# Install the dev extra so the image uses exactly the tool versions pinned in
+# pyproject.toml (ruff is pinned: its formatter output is version-sensitive).
+RUN pip install --no-cache-dir ".[dev]"
 COPY tests/ tests/
 RUN chown -R evaluator:evaluator /app
 USER evaluator

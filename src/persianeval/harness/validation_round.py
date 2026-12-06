@@ -47,13 +47,29 @@ _STRATA_KEYS: Final[tuple[str, ...]] = (
 _VALID_VERDICTS: Final[frozenset[str]] = frozenset({"accept", "reject", "ambiguous"})
 
 
-def _stratum_of(sample: Sample) -> str:
-    """Return the stratum label for a sample (first known metadata key)."""
-    for key in _STRATA_KEYS:
-        value = sample.metadata.get(key)
-        if isinstance(value, str) and value:
-            return value
+def stratum_of(sample: Sample, *, key: str | None = None) -> str:
+    """Return the stratum label for a sample.
+
+    Args:
+        sample: The frozen sample.
+        key: Metadata key to group by; when ``None`` the first present key
+            of the default list (family, axis, category, ...) wins.
+
+    Returns:
+        The stratum label, ``"(unstratified)"`` when no key applies.
+    """
+    for candidate in (key,) if key is not None else _STRATA_KEYS:
+        value = sample.metadata.get(candidate)
+        if isinstance(value, (str, int, float)) and not isinstance(value, bool) and str(value):
+            return str(value)
     return "(unstratified)"
+
+
+#: Backwards-compatible private alias.
+_stratum_of = stratum_of
+
+#: Public view of the default stratification keys, in priority order.
+STRATA_KEYS: Final[tuple[str, ...]] = _STRATA_KEYS
 
 
 def stratified_sample(samples: Iterable[Sample], n: int, *, seed: int) -> list[Sample]:
@@ -222,10 +238,10 @@ def write_review_sheet(sheet: ReviewSheet, out_dir: Path) -> dict[str, Path]:
                 )
 
     html_path = out_dir / f"{base}_review.html"
-    html_path.write_text(_render_blind_html(sheet), encoding="utf-8")
+    html_path.write_text(_render_blind_html(sheet), encoding="utf-8", newline="\n")
 
     template_path = out_dir / f"{base}_log_template.jsonl"
-    with template_path.open("w", encoding="utf-8") as handle:
+    with template_path.open("w", encoding="utf-8", newline="\n") as handle:
         for row in sheet.rows:
             handle.write(
                 json.dumps(

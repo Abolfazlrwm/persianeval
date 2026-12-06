@@ -64,12 +64,21 @@ pip install persianeval
 export OPENAI_API_KEY=sk-...            # or ANTHROPIC_API_KEY / ZAI_API_KEY / local Ollama
 persianeval tasks                       # list the 13 tasks
 persianeval run --task reasoning --provider openai --model gpt-4o-mini --rpm 60
+persianeval run --task all --provider ollama --model qwen2.5:1.5b-instruct --limit 20   # every task
+persianeval report results/reasoning__gpt-4o-mini.json   # where did the model fail?
 persianeval leaderboard --results-dir results --out leaderboard   # static site
 ```
 
-Every run is **reproducible**: fixed seed (default 42), temperature 0, responses cached per
-`provider+model+task+seed+prompt` in `.persianeval_cache/`. Cost is controlled with
-`--max-tokens`, `--max-requests-per-minute` and `--max-requests`.
+Every run is **reproducible**: fixed seed (default 42), temperature 0, responses and LLM-judge
+verdicts cached per request in `.persianeval_cache/` — re-running a failed command only pays for
+what is missing. Cost is controlled with `--max-tokens`, `--rpm` (`--max-requests-per-minute`)
+and `--max-requests`. `--task` is repeatable, accepts comma-separated names and `all`; each
+task's results are written as soon as it finishes. Linux, macOS and Windows are supported
+(the optional `--sandboxed-code` executor needs POSIX).
+
+`persianeval report <result.json> [--by KEY] [--json]` breaks a run down by item category
+(family, category, label, direction, …) weakest first, with the lowest-scoring failures and a
+95% bootstrap interval — the first step of any error analysis.
 
 ### Docker
 
@@ -88,8 +97,9 @@ one-click environment with ruff / mypy / pytest preinstalled.
 
 ```text
 $ persianeval run --task reasoning --provider dummy --model demo --limit 5
-task=reasoning provider=dummy model=demo seed=42 temperature=0.0 concurrency=4
+tasks=reasoning provider=dummy model=demo judge=demo seed=42 temperature=0.0 concurrency=4 sandbox=False
 --------------------------------------------------------
+task     : reasoning
 accuracy : 0.00%   mean score: 0.000
 items    : 5 (0 served from cache)
 results  : results/reasoning__demo.json
@@ -97,7 +107,8 @@ results  : results/reasoning__demo.parquet
 ```
 
 Results are written with an explicit pydantic schema (`RunResult`, schema version 1.0) to
-both **JSON** and **Parquet**.
+both **JSON** and **Parquet**; since v0.9 every file also records the `harness_version`
+that produced it.
 
 ### Leaderboard
 
@@ -144,7 +155,7 @@ persianeval compare glm-4-plus qwen2.5:1.5b-instruct
 task                              n      A%      B%   delta%   95% CI of delta     p(perm)  sig
 bias_detection                   20    91.2    69.0    +22.2   [+11.7, +35.0]        0.000  ***
 ...
-translation_fa_en                20    79.5    81.5     -2.0   [-26.0, +21.0]        0.902
+translation_fa_en                20    79.5    81.5     -2.0   [-26.0, +21.0]        0.904
 OVERALL (10 shared tasks)       183    87.4    59.4    +28.0   [+22.1, +33.9]        0.000  ***
 ```
 
@@ -165,7 +176,9 @@ from week 48 (2026-11-29) onward the board's drift is visible week over week.
 Two paths: a one-line addition to the weekly model matrix
 (`.github/workflows/leaderboard.yml`) for models reachable from CI runners, or
 a results PR from your own run — validated locally with
-`persianeval validate-results` before you submit. Full walkthrough:
+`persianeval validate-results` before you submit. The validator checks every item against the
+frozen corpus and re-scores exact/fuzzy verdicts from the recorded responses, so a hand-edited
+score cannot reach the board. Full walkthrough:
 [`docs/submissions.md`](docs/submissions.md).
 
 ### Adding a task in 15 minutes
@@ -221,6 +234,7 @@ Kept honest in the open — no fake dates, just order of intent:
 PRs welcome — data additions must carry a documented source and a permissive license;
 code must pass `ruff`, `mypy --strict` and `pytest ≥ 80%` coverage (CI enforces all
 three). See [`CONTRIBUTING.md`](CONTRIBUTING.md).
+Changes per release: [`CHANGELOG.md`](CHANGELOG.md).
 
 ### License & citation
 
@@ -233,7 +247,7 @@ PersianEval, please cite (see [`CITATION.cff`](CITATION.cff)):
   author = {PersianEval Contributors},
   year   = {2026},
   url    = {https://github.com/Abolfazlrwm/persianeval},
-  version= {v0.7.0}
+  version= {v0.9.0}
 }
 ```
 
@@ -283,19 +297,27 @@ pip install persianeval
 export OPENAI_API_KEY=sk-...            # یا ANTHROPIC_API_KEY / ZAI_API_KEY / مدل محلی با Ollama
 persianeval tasks                       # فهرست ۱۳ تسک
 persianeval run --task reasoning --provider openai --model gpt-4o-mini --rpm 60
+persianeval run --task all --provider ollama --model qwen2.5:1.5b-instruct --limit 20   # همهٔ تسک‌ها
+persianeval report results/reasoning__gpt-4o-mini.json   # مدل کجا خطا کرده؟
 persianeval leaderboard --results-dir results --out leaderboard   # صفحهٔ استاتیک
 ```
 
-هر اجرا **تکرارپذیر** است: seed ثابت (پیش‌فرض ۴۲)، دمای صفر، و کشِ پاسخ به‌ازای
-`provider+model+task+seed+prompt` در `.persianeval_cache/`. هزینه با `--max-tokens`،
-`--max-requests-per-minute` و `--max-requests` کنترل می‌شود.
+هر اجرا **تکرارپذیر** است: seed ثابت (پیش‌فرض ۴۲)، دمای صفر، و کشِ پاسخ‌ها و حکم‌های داور
+در `.persianeval_cache/` — اجرای دوبارهٔ یک دستورِ ناموفق فقط هزینهٔ بخش‌های باقی‌مانده را دارد.
+هزینه با `--max-tokens`، `--rpm` و `--max-requests` کنترل می‌شود. گزینهٔ `--task` تکرارپذیر
+است، نام‌های جداشده با کاما و `all` را می‌پذیرد و نتیجهٔ هر تسک بلافاصله پس از پایانش نوشته
+می‌شود. لینوکس، مک و ویندوز پشتیبانی می‌شوند (اجرای اختیاری `--sandboxed-code` فقط روی POSIX).
+
+دستور `persianeval report` نتیجهٔ یک اجرا را بر اساس دستهٔ آیتم‌ها (خانواده، دسته، برچسب، جهت و …)
+از ضعیف‌ترین به قوی‌ترین تفکیک می‌کند و خطاهای کم‌امتیاز را با بازهٔ اطمینان ۹۵٪ نشان می‌دهد.
 
 ### خروجی نمونهٔ CLI
 
 ```text
 $ persianeval run --task reasoning --provider dummy --model demo --limit 5
-task=reasoning provider=dummy model=demo seed=42 temperature=0.0 concurrency=4
+tasks=reasoning provider=dummy model=demo judge=demo seed=42 temperature=0.0 concurrency=4 sandbox=False
 --------------------------------------------------------
+task     : reasoning
 accuracy : 0.00%   mean score: 0.000
 items    : 5 (0 served from cache)
 results  : results/reasoning__demo.json

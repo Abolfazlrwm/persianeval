@@ -32,7 +32,7 @@ import contextlib
 import json
 import os
 import re
-import resource
+import secrets
 import signal
 import subprocess
 import sys
@@ -40,6 +40,15 @@ import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Final
+
+if sys.platform != "win32":  # POSIX-only: rlimits and process groups
+    import resource
+
+#: Whether this platform provides the POSIX primitives the executor relies
+#: on (``resource`` rlimits, ``start_new_session`` and ``os.killpg``). On
+#: other platforms the executor refuses to run instead of silently dropping
+#: its resource ceilings.
+SANDBOX_SUPPORTED: Final[bool] = sys.platform != "win32"
 
 #: Modules a function-completion solution may legitimately import.
 _ALLOWED_IMPORTS: Final[frozenset[str]] = frozenset(
@@ -94,6 +103,27 @@ _ALLOWED_DUNDERS: Final[frozenset[str]] = frozenset({"__name__"})
 
 _WORKER_TEMPLATE: Final[str] = """\
 import json, math, sys
+
+# The spec arrives on stdin (argv is capped at 128 KiB per argument on Linux).
+spec = json.loads(sys.stdin.read())
+
+# Result channel: only lines tagged with the parent's per-run nonce count.
+# Submission output (debug prints, example calls) goes to a sink, so it can
+# neither corrupt nor forge the verdict the parent parses.
+_result_stream = sys.stdout
+
+class _Sink:
+    def write(self, text):
+        return len(text)
+
+    def flush(self):
+        pass
+
+sys.stdout = _Sink()
+
+def _emit(payload):
+    _result_stream.write(spec["nonce"] + json.dumps(payload) + "\\n")
+    _result_stream.flush()
 
 def _canon(value):
     # Canonical form: tuples/lists compare equal; floats with tolerance.
@@ -150,7 +180,6 @@ def _pick_convention(fn, tests, param_count=None, strict=False):
             return "single"
     return "star"
 
-spec = json.loads(sys.argv[1])
 tests = spec["tests"]
 function_name = spec["function_name"]
 param_count = spec.get("param_count")
@@ -166,21 +195,21 @@ exec(compile(spec["solution"], "<solution>", "exec"), namespace)
 function = namespace.get(function_name)
 
 if not callable(function):
-    print(json.dumps({"fatal": f"no callable '{function_name}' found in submission"}))
+    _emit({"fatal": f"no callable '{function_name}' found in submission"})
     raise SystemExit(0)
 
 convention = None
 if callable(reference):
     convention = _pick_convention(reference, tests, strict=True)
     if convention is None:
-        print(json.dumps({"fatal": "reference verification failed: the frozen reference "
-                                  "solution does not reproduce the stored expected outputs"}))
+        _emit({"fatal": "reference verification failed: the frozen reference "
+                        "solution does not reproduce the stored expected outputs"})
         raise SystemExit(0)
 else:
     convention = _pick_convention(function, tests, param_count)
 
 if convention is None:
-    print(json.dumps({"fatal": "could not establish a calling convention that satisfies any test"}))
+    _emit({"fatal": "could not establish a calling convention that satisfies any test"})
     raise SystemExit(0)
 
 results = []
@@ -190,7 +219,7 @@ for args, expected in tests:
         results.append([_eq(value, expected), None])
     except BaseException as exc:  # noqa: BLE001 - the sandbox reports, never crashes
         results.append([False, f"{type(exc).__name__}: {exc}"])
-print(json.dumps({"results": results, "convention": convention}))
+_emit({"results": results, "convention": convention})
 """
 
 _FUNCTION_NAME_RE: Final[re.Pattern[str]] = re.compile(r"def\s+([A-Za-z_]\w*)\s*\(")
@@ -270,17 +299,52 @@ def static_scan(code: str) -> str | None:
 
 def _limit_resources() -> None:  # pragma: no cover - runs inside the child
     """Child-side resource ceilings (preexec_fn; POSIX only)."""
-    cpu_seconds = 5
-    memory_bytes = 512 * 1024 * 1024
-    file_bytes = 4 * 1024 * 1024
-    resource.setrlimit(resource.RLIMIT_CPU, (cpu_seconds, cpu_seconds))
-    resource.setrlimit(resource.RLIMIT_AS, (memory_bytes, memory_bytes))
-    resource.setrlimit(resource.RLIMIT_FSIZE, (file_bytes, file_bytes))
-    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
-    # Some kernels/containers refuse low nproc ceilings.
-    with contextlib.suppress(ValueError, OSError):
-        resource.setrlimit(resource.RLIMIT_NPROC, (64, 64))
-    signal.signal(signal.SIGINT, signal.SIG_IGN)
+    if sys.platform != "win32":
+        cpu_seconds = 5
+        memory_bytes = 512 * 1024 * 1024
+        file_bytes = 4 * 1024 * 1024
+        resource.setrlimit(resource.RLIMIT_CPU, (cpu_seconds, cpu_seconds))
+        resource.setrlimit(resource.RLIMIT_FSIZE, (file_bytes, file_bytes))
+        resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+        # macOS commonly refuses RLIMIT_AS and some kernels/containers refuse
+        # low nproc ceilings; the CPU, file-size and wall-clock limits still
+        # apply, so these two are best effort rather than a hard failure.
+        with contextlib.suppress(ValueError, OSError):
+            resource.setrlimit(resource.RLIMIT_AS, (memory_bytes, memory_bytes))
+        with contextlib.suppress(ValueError, OSError):
+            resource.setrlimit(resource.RLIMIT_NPROC, (64, 64))
+        signal.signal(signal.SIGINT, signal.SIG_IGN)
+
+
+def _kill_process_group(process: subprocess.Popen[str]) -> None:
+    """Kill the worker *and* anything it spawned.
+
+    The worker runs in its own session (``start_new_session=True``), so its
+    process-group id equals its pid. ``Popen.kill`` alone would only reach
+    the direct child and leave grandchildren running past the timeout.
+    """
+    if sys.platform != "win32":
+        with contextlib.suppress(ProcessLookupError, PermissionError):
+            os.killpg(process.pid, signal.SIGKILL)
+    with contextlib.suppress(ProcessLookupError):
+        process.kill()
+
+
+def _parse_worker_output(stdout: str, nonce: str) -> dict[str, Any] | None:
+    """Return the last nonce-tagged JSON payload written by the worker.
+
+    Only lines that start with the per-run ``nonce`` are trusted; anything
+    else on stdout is ignored. Returns ``None`` when no valid payload exists.
+    """
+    for line in reversed(stdout.splitlines()):
+        if not line.startswith(nonce):
+            continue
+        try:
+            payload = json.loads(line[len(nonce) :])
+        except json.JSONDecodeError:
+            return None
+        return payload if isinstance(payload, dict) else None
+    return None
 
 
 def _param_count(code: str, function_name: str) -> int | None:
@@ -322,7 +386,14 @@ def run_code_tests(
     reason = static_scan(code)
     if reason is not None:
         return SandboxResult(0.0, False, {"sandbox": "rejected", "reason": reason})
+    if not SANDBOX_SUPPORTED:
+        return SandboxResult(
+            0.0,
+            False,
+            {"sandbox": "unsupported", "reason": f"code execution requires POSIX (platform: {sys.platform})"},
+        )
 
+    nonce = f"@@persianeval-result-{secrets.token_hex(16)}@@"
     spec = json.dumps(
         {
             "tests": tests,
@@ -330,42 +401,53 @@ def run_code_tests(
             "solution": code,
             "reference": reference_code,
             "param_count": _param_count(code, function_name),
+            "nonce": nonce,
         }
     )
     total = max(1, len(tests))
     try:
         with tempfile.TemporaryDirectory(prefix="persianeval-sandbox-") as tmp:
             worker_path = Path(tmp) / "worker.py"
-            worker_path.write_text(_WORKER_TEMPLATE, encoding="utf-8")
-            completed = subprocess.run(
-                [sys.executable, str(worker_path), spec],
-                capture_output=True,
+            worker_path.write_text(_WORKER_TEMPLATE, encoding="utf-8", newline="\n")
+            process = subprocess.Popen(
+                [sys.executable, "-I", str(worker_path)],
+                stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
                 text=True,
-                timeout=timeout_s,
+                encoding="utf-8",
+                errors="replace",
                 cwd=tmp,
                 env={"PATH": os.environ.get("PATH", ""), "PYTHONIOENCODING": "utf-8"},
                 start_new_session=True,
                 preexec_fn=_limit_resources,
-                check=False,
             )
-    except subprocess.TimeoutExpired:
-        return SandboxResult(
-            0.0,
-            False,
-            {"sandbox": "timeout", "reason": f"execution exceeded {timeout_s:g}s", "n_tests": len(tests)},
-        )
-    except OSError as exc:
+            try:
+                stdout, stderr = process.communicate(input=spec, timeout=timeout_s)
+            except subprocess.TimeoutExpired:
+                _kill_process_group(process)
+                process.communicate()
+                return SandboxResult(
+                    0.0,
+                    False,
+                    {
+                        "sandbox": "timeout",
+                        "reason": f"execution exceeded {timeout_s:g}s",
+                        "n_tests": len(tests),
+                    },
+                )
+    except (OSError, subprocess.SubprocessError) as exc:
+        # SubprocessError covers a failure inside preexec_fn (rlimit setup).
         return SandboxResult(0.0, False, {"sandbox": "error", "reason": f"subprocess failed: {exc}"})
 
-    try:
-        payload = json.loads(completed.stdout)
-    except json.JSONDecodeError:
+    payload = _parse_worker_output(stdout, nonce)
+    if payload is None:
         return SandboxResult(
             0.0,
             False,
             {
                 "sandbox": "error",
-                "reason": (completed.stderr.strip().splitlines() or ["no parseable worker output"])[-1],
+                "reason": (stderr.strip().splitlines() or ["no parseable worker output"])[-1],
             },
         )
     if "fatal" in payload:
@@ -382,7 +464,7 @@ def run_code_tests(
         "n_tests": len(tests),
         "n_passed": n_passed,
         "convention": payload.get("convention", ""),
-        "return_code": completed.returncode,
+        "return_code": process.returncode,
     }
     if errors:
         details["first_errors"] = errors[:3]

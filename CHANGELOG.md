@@ -6,16 +6,97 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-06
+
+Engineering-audit release: platform support, scoring integrity, harness
+correctness and leaderboard polish. Every published leaderboard score is
+unchanged — all 60 committed result files re-score identically under the
+new code (now enforced by CI).
+
 ### Security
 
 - Disable model-generated code execution in the public weekly leaderboard until a kernel-isolated runner exists. The optional local executor is now documented as trusted-only, not a security sandbox, and its AST filter rejects common dynamic-reflection helpers.
+- Sandboxed execution trusts only result lines tagged with a per-run random
+  nonce and discards submission stdout. Previously a module-level `print()`
+  in a correct solution made it score 0, and a printed fake payload followed
+  by `SystemExit` could forge an all-pass verdict.
+- On timeout the executor kills the worker's whole process group, as
+  documented; it previously killed only the direct child.
+- Output file names are built with `model_slug`, so a model identifier can no
+  longer inject a path separator (Windows `\\`) into the results path.
+- `validate-results` checks every item against the frozen corpus (known id,
+  unmodified reference answer) and re-scores exact/fuzzy items from the
+  recorded response; hand-edited verdicts now fail CI.
+
+### Added
+
+- `persianeval run --task` is repeatable, accepts comma-separated names and
+  `all`; tasks share one provider, results are written per task as soon as
+  it finishes, a summary table follows, and the exit code is 1 if any task
+  failed.
+- `persianeval report <result.json> [--by KEY] [--failures N] [--json]`:
+  per-category error analysis (weakest group first) with failure samples and
+  a 95% bootstrap interval.
+- LLM-judge verdicts are cached next to model responses, so a retried run no
+  longer re-bills the judge for identical requests (`--no-cache` disables both).
+- `RunResult.harness_version` records the persianeval version that produced
+  a run (optional field; schema 1.0 stays compatible in both directions).
+- Leaderboard: a task-coverage column, a warning marker and explanation for
+  rows averaged over fewer tasks than others (`n_tasks`, `total_tasks`,
+  `partial` in `data.json`).
+- `--rpm` alias for `--max-requests-per-minute` (the README quickstart has
+  always used it; it previously failed with "No such option").
+- CI: Windows and macOS test jobs, a `pip-audit` dependency audit and
+  validation of the committed results on every push.
 
 ### Changed
 
 - Keep judge-based scoring for `code_with_persian_comments` in the public leaderboard; reserve the resource-limited subprocess option for trusted local experiments.
+- **`ItemResult.latency_ms` now records the evaluated model's API latency.**
+  It previously timed the scorer (≈0.1 ms for exact tasks). Files from earlier
+  versions keep their values; the model pages show latency only for results
+  that carry a `harness_version`.
+- `JUDGE_SYSTEM_PROMPT` now holds the exact string the runner has always sent
+  to judges (the exported constant was previously unused and different).
+  Judge behavior is unchanged.
+- Numeric CLI options are bounded (concurrency/limit/max-tokens/rpm ≥ 1,
+  0 ≤ temperature ≤ 2, timeout ≥ 1 s).
+- Provider HTTP handling is unified; `Retry-After` is honored (capped at
+  60 s) and 408 / 529 ("overloaded") are retried.
+- Line endings are normalized to LF via `.gitattributes`; the Docker dev
+  stage installs the pinned `.[dev]` extra.
 
 ### Fixed
 
+- **The package could not be imported on Windows** (`import resource` at
+  module level in the sandbox), so every CLI command crashed there.
+- `--concurrency 0` deadlocked forever.
+- OpenAI-compatible `content: null` was scored as the literal answer
+  `"None"`; content-part lists are joined.
+- A non-JSON response body (gateway error page) raised a raw
+  `JSONDecodeError` traceback; it is retried, then reported as `ProviderError`.
+- A provider failure in `persianeval run` printed a traceback and discarded
+  nothing useful; it now prints one error line and keeps finished tasks.
+- Exact-match strip tokens were removed as substrings, so an answer such as
+  «فیروز» would lose «روز»; they are now removed only as whole words or
+  number suffixes.
+- Permutation p-values dropped floating-point ties (biased low for judge
+  scores) and turned an exactly-zero mean difference with ~1e-17 float noise
+  into a random p-value instead of 1.0.
+- Sandboxed scoring no longer blocks the event loop; specs travel on stdin
+  (Linux caps a single argv entry at 128 KiB); a refused `RLIMIT_AS` (macOS)
+  or other `preexec_fn` failure is a recorded error instead of a crash.
+- Leaderboard CSV export emitted the literal text `\\ufeff` instead of a
+  byte-order mark; missing cells now sort last; the week axis no longer clips
+  its edge labels; `86.0 ± 3.9` no longer renders as `3.9 86.0±` in RTL;
+  meta descriptions follow the task count instead of "11 frozen tasks".
+- Leaderboard accessibility: keyboard-sortable headers with `aria-sort`, a
+  table caption, scoped headers, visible focus rings, and tables that scroll
+  inside their own region on narrow screens.
+- Concurrent cache writers of the same key no longer share a temp file.
+- Generated files (results, history snapshots, `data.json`, the site, review
+  sheets) are written with LF on every OS; on Windows they were CRLF, so
+  "byte-identical regeneration" did not hold across platforms.
 - The development Docker stage no longer masks a failed dependency install
   behind `|| true`; CI now builds both the production and development stages.
 - When trusted PyPI publishing is enabled, an OIDC/publish failure now fails
@@ -375,6 +456,13 @@ Initial public release.
 - **Docs**: bilingual README/methodology/CONTRIBUTING, task-authoring guide,
   three ADRs, CITATION.cff, Code of Conduct.
 
+[Unreleased]: https://github.com/Abolfazlrwm/persianeval/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/Abolfazlrwm/persianeval/releases/tag/v0.9.0
+[0.8.0]: https://github.com/Abolfazlrwm/persianeval/releases/tag/v0.8.0
+[0.7.0]: https://github.com/Abolfazlrwm/persianeval/releases/tag/v0.7.0
+[0.6.0]: https://github.com/Abolfazlrwm/persianeval/releases/tag/v0.6.0
+[0.5.0]: https://github.com/Abolfazlrwm/persianeval/releases/tag/v0.5.0
+[0.4.0]: https://github.com/Abolfazlrwm/persianeval/releases/tag/v0.4.0
 [0.3.0]: https://github.com/Abolfazlrwm/persianeval/releases/tag/v0.3.0
 [0.2.1]: https://github.com/Abolfazlrwm/persianeval/releases/tag/v0.2.1
 [0.2.0]: https://github.com/Abolfazlrwm/persianeval/releases/tag/v0.2.0

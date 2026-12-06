@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ title }}</title>
-<meta name="description" content="PersianEval — the open benchmark for Persian (Farsi) LLMs: 11 frozen tasks, reproducible harness, weekly leaderboard. بنچمارک متن‌باز ارزیابی مدل‌های زبانی فارسی.">
+<meta name="description" content="PersianEval — the open benchmark for Persian (Farsi) LLMs: {{ task_sources|length }} frozen tasks, reproducible harness, weekly leaderboard. بنچمارک متن‌باز ارزیابی مدل‌های زبانی فارسی.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{{ title }}">
-<meta property="og:description" content="Open benchmark for Persian LLMs: 11 frozen tasks, reproducible harness, weekly leaderboard. بنچمارک متن‌باز ارزیابی مدل‌های زبانی فارسی.">
+<meta property="og:description" content="Open benchmark for Persian LLMs: {{ task_sources|length }} frozen tasks, reproducible harness, weekly leaderboard. بنچمارک متن‌باز ارزیابی مدل‌های زبانی فارسی.">
 <meta property="og:image" content="https://github.com/Abolfazlrwm/persianeval/raw/main/docs/assets/social_preview.png">
 <meta property="og:url" content="https://abolfazlrwm.github.io/persianeval/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ title }}">
-<meta name="twitter:description" content="Open benchmark for Persian LLMs: 11 frozen tasks, reproducible harness, weekly leaderboard.">
+<meta name="twitter:description" content="Open benchmark for Persian LLMs: {{ task_sources|length }} frozen tasks, reproducible harness, weekly leaderboard.">
 <meta name="twitter:image" content="https://github.com/Abolfazlrwm/persianeval/raw/main/docs/assets/social_preview.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230ea5a4'/%3E%3Ctext x='16' y='22' font-size='15' font-weight='700' text-anchor='middle' fill='white' font-family='sans-serif'%3EPE%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">
@@ -74,11 +74,11 @@
   td .bar { display: block; height: 6px; border-radius: 3px; background: var(--accent); margin-top: .3rem; }
   td .cellbar { display: block; height: 4px; border-radius: 2px; background: var(--accent);
                 opacity: .55; margin-top: .25rem; }
-  td.overall { font-weight: 800; color: var(--accent); }
+  td.overall { font-weight: 800; color: var(--accent); white-space: nowrap; direction: ltr; }
   td.overall .pm { font-size: .72rem; font-weight: 600; color: var(--muted); margin-inline-start: .3rem; }
   td.model a { color: inherit; text-decoration: none; }
   td.model a:hover { color: var(--accent); }
-  td .citip { display: block; font-size: .68rem; color: var(--muted); margin-top: .1rem; }
+  td .citip { display: block; font-size: .68rem; color: var(--muted); margin-top: .1rem; direction: ltr; }
   td.rank { font-weight: 700; }
   tr.top td.rank { color: var(--surface); }
   tr.top td.rank .medal { display: inline-flex; width: 1.5rem; height: 1.5rem; align-items: center;
@@ -114,6 +114,20 @@
                    padding: .8rem; overflow-x: auto; font-size: .8rem; line-height: 1.55; margin: 0; }
   .cite-link { color: var(--accent); font-size: .85rem; }
   #csv-btn { font: inherit; cursor: pointer; }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 14px; }
+  .table-wrap:focus-visible, th[data-key]:focus-visible, .cta:focus-visible, a:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 2px; }
+  .table-wrap table { min-width: 960px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+             clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  td.coverage { color: var(--muted); font-size: .85rem; white-space: nowrap; }
+  tr.partial td.coverage { color: #b45309; font-weight: 700; }
+  @media (prefers-color-scheme: dark) { tr.partial td.coverage { color: #f59e0b; } }
+  @media (max-width: 640px) {
+    .wrap { padding: 1.5rem .75rem 3rem; }
+    header h1 { font-size: 1.5rem; }
+    th, td { padding: .5rem .45rem; }
+  }
 </style>
 </head>
 <body>
@@ -169,28 +183,32 @@
   </section>
   {% endif %}
 
+  <div class="table-wrap" role="region" aria-labelledby="board-caption" tabindex="0">
   <table id="board">
+    <caption id="board-caption" class="sr-only">جدول امتیاز مدل‌ها؛ برای مرتب‌سازی روی سرستون‌ها کلیک کنید یا Enter بزنید · Model scores; activate a column header to sort.</caption>
     <thead>
       <tr>
-        <th data-key="rank"># <span class="arrow"></span></th>
-        <th data-key="model">Model</th>
-        <th data-key="org">Org</th>
-        <th data-key="license">License</th>
-        <th data-key="overall">Overall % <span class="arrow"></span></th>
-        {% for name, en, fa in task_labels %}<th data-key="{{ name }}">{{ fa }}<br><small>{{ en }}</small></th>{% endfor %}
+        <th scope="col" data-key="rank" data-label="Rank" tabindex="0" aria-sort="ascending"># <span class="arrow" aria-hidden="true"></span></th>
+        <th scope="col" data-key="model" data-label="Model" tabindex="0" aria-sort="none">Model <span class="arrow" aria-hidden="true"></span></th>
+        <th scope="col" data-key="org" data-label="Org" tabindex="0" aria-sort="none">Org <span class="arrow" aria-hidden="true"></span></th>
+        <th scope="col" data-key="license" data-label="License" tabindex="0" aria-sort="none">License <span class="arrow" aria-hidden="true"></span></th>
+        <th scope="col" data-key="overall" data-label="Overall %" tabindex="0" aria-sort="none">Overall % <span class="arrow" aria-hidden="true"></span></th>
+        <th scope="col" data-key="coverage" data-label="Tasks" tabindex="0" aria-sort="none">تسک‌ها<br><small>Tasks</small> <span class="arrow" aria-hidden="true"></span></th>
+        {% for name, en, fa in task_labels %}<th scope="col" data-key="{{ name }}" data-label="{{ en }}" tabindex="0" aria-sort="none">{{ fa }}<br><small>{{ en }}</small> <span class="arrow" aria-hidden="true"></span></th>{% endfor %}
       </tr>
     </thead>
     <tbody>
       {% for row in rows %}
-      <tr class="{% if row.rank == 1 %}top top1{% elif row.rank == 2 %}top top2{% elif row.rank == 3 %}top top3{% endif %}">
+      <tr class="{% if row.rank == 1 %}top top1{% elif row.rank == 2 %}top top2{% elif row.rank == 3 %}top top3{% endif %}{% if row.partial %} partial{% endif %}">
         <td class="rank" data-v="{{ row.rank }}"><span class="medal">{{ row.rank }}</span></td>
         <td class="model" data-v="{{ row.model }}"><a href="{{ row.page }}">{{ row.model }}</a></td>
         <td data-v="{{ row.org }}">{{ row.org or "—" }}</td>
         <td data-v="{{ row.license }}">{{ row.license or "—" }}</td>
         <td class="overall" data-v="{{ row.overall }}">{{ "%.1f" | format(row.overall) }}<span class="pm">± {{ row.overall_pm }}</span>
           <span class="bar" style="width: {{ row.overall }}%"></span></td>
+        <td class="coverage" data-v="{{ row.n_tasks }}"{% if row.partial %} title="fewer tasks than other models — overall not directly comparable"{% endif %}>{% if row.partial %}<span aria-hidden="true">⚠ </span>{% endif %}<bdi>{{ row.n_tasks }}/{{ row.total_tasks }}</bdi>{% if row.partial %}<span class="sr-only"> (partial coverage)</span>{% endif %}</td>
         {% for name, en, fa in task_labels %}
-          <td data-v="{{ row.tasks.get(name, '-') }}">
+          <td data-v="{{ row.tasks.get(name, '') }}">
             {{ "%.1f" | format(row.tasks[name]) if name in row.tasks else "—" }}
             {% if name in row.tasks %}<span class="citip">± {{ ((row.task_cis[name][1] - row.task_cis[name][0]) / 2) | round(1) }}</span>
               <span class="cellbar" style="width: {{ row.tasks[name] }}%"></span>{% endif %}
@@ -200,6 +218,8 @@
       {% endfor %}
     </tbody>
   </table>
+  </div>
+  {% if coverage_note %}<p class="ci-note">{{ coverage_note }}</p>{% endif %}
   <p class="ci-note">± ستون‌ها نیم‌عرض فاصلهٔ اطمینان ۹۵٪ بوت‌استپ (seed ثابت) است؛ بازهٔ کامل و دادهٔ هر هفته در
      <a href="data.json">data.json</a> و <a href="https://github.com/Abolfazlrwm/persianeval/tree/data">آرشیو هفتگی</a> ·
      ± values are 95% bootstrap CI half-widths (fixed seed); full intervals and weekly archives are in data.json and the archive branch.</p>
@@ -265,32 +285,44 @@
   if (!table) { return; }
   var tbody = table.tBodies[0];
   var headers = table.querySelectorAll("th[data-key]");
+  function cellValue(cell) {
+    return cell.dataset.v !== undefined ? cell.dataset.v : cell.textContent.trim();
+  }
+  function sortBy(th) {
+    var rows = Array.prototype.slice.call(tbody.rows);
+    var index = th.cellIndex;
+    var ascending = th.getAttribute("aria-sort") !== "ascending";
+    headers.forEach(function (other) {
+      other.setAttribute("aria-sort", "none");
+      var otherArrow = other.querySelector(".arrow");
+      if (otherArrow) { otherArrow.textContent = ""; }
+    });
+    th.setAttribute("aria-sort", ascending ? "ascending" : "descending");
+    var arrow = th.querySelector(".arrow");
+    if (arrow) { arrow.textContent = ascending ? "▲" : "▼"; }
+    rows.sort(function (a, b) {
+      var rawA = cellValue(a.cells[index]);
+      var rawB = cellValue(b.cells[index]);
+      // Missing cells always sort last, whatever the direction.
+      if (rawA === "" && rawB === "") { return 0; }
+      if (rawA === "") { return 1; }
+      if (rawB === "") { return -1; }
+      var numA = parseFloat(rawA);
+      var numB = parseFloat(rawB);
+      if (!isNaN(numA) && !isNaN(numB)) {
+        return ascending ? numA - numB : numB - numA;
+      }
+      return ascending ? rawA.localeCompare(rawB, "fa") : rawB.localeCompare(rawA, "fa");
+    });
+    rows.forEach(function (row) { tbody.appendChild(row); });
+  }
   headers.forEach(function (th) {
-    th.addEventListener("click", function () {
-      var rows = Array.prototype.slice.call(tbody.rows);
-      var index = th.cellIndex;
-      var ascending = th.dataset.dir !== "asc";
-      headers.forEach(function (other) {
-        other.dataset.dir = "";
-        var arrow = other.querySelector(".arrow");
-        if (arrow) { arrow.textContent = ""; }
-      });
-      th.dataset.dir = ascending ? "asc" : "desc";
-      var arrow = th.querySelector(".arrow");
-      if (arrow) { arrow.textContent = ascending ? "▲" : "▼"; }
-      rows.sort(function (a, b) {
-        var cellA = a.cells[index];
-        var cellB = b.cells[index];
-        var rawA = cellA.dataset.v !== undefined ? cellA.dataset.v : cellA.textContent.trim();
-        var rawB = cellB.dataset.v !== undefined ? cellB.dataset.v : cellB.textContent.trim();
-        var numA = parseFloat(rawA);
-        var numB = parseFloat(rawB);
-        if (!isNaN(numA) && !isNaN(numB)) {
-          return ascending ? numA - numB : numB - numA;
-        }
-        return ascending ? rawA.localeCompare(rawB, "fa") : rawB.localeCompare(rawA, "fa");
-      });
-      rows.forEach(function (row) { tbody.appendChild(row); });
+    th.addEventListener("click", function () { sortBy(th); });
+    th.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        sortBy(th);
+      }
     });
   });
 })();
@@ -299,17 +331,23 @@
   var btn = document.getElementById("csv-btn");
   var table = document.getElementById("board");
   if (!btn || !table) { return; }
+  function csvCell(raw) {
+    return '"' + String(raw).replace(/"/g, '""') + '"';
+  }
   btn.addEventListener("click", function () {
     var lines = [];
-    var rows = table.querySelectorAll("tr");
-    rows.forEach(function (tr) {
+    var head = Array.prototype.map.call(table.tHead.rows[0].cells, function (th) {
+      return csvCell(th.dataset.label || th.textContent.trim());
+    });
+    lines.push(head.join(","));
+    Array.prototype.forEach.call(table.tBodies[0].rows, function (tr) {
       var cells = Array.prototype.map.call(tr.cells, function (td) {
-        var raw = td.dataset.v !== undefined ? td.dataset.v : td.textContent.trim();
-        return '"' + String(raw).replace(/"/g, '""') + '"';
+        return csvCell(td.dataset.v !== undefined ? td.dataset.v : td.textContent.trim());
       });
       lines.push(cells.join(","));
     });
-    var blob = new Blob(["\\ufeff" + lines.join("\n")], { type: "text/csv;charset=utf-8" });
+    // A real U+FEFF byte-order mark makes Excel open the UTF-8 file correctly.
+    var blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = "persianeval_leaderboard.csv";

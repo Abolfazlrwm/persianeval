@@ -10,7 +10,8 @@ from typer.testing import CliRunner
 
 from persianeval.cli import app
 from persianeval.harness.results import ItemResult, RunResult, save_json, utc_now_iso
-from persianeval.harness.validation import check_result, collect_json_files, validate_file
+from persianeval.harness.validation import MAX_ITEM_ERRORS, check_result, collect_json_files, validate_file
+from persianeval.tasks import get_task
 
 runner = CliRunner()
 
@@ -18,19 +19,23 @@ runner = CliRunner()
 FIXTURE_TASK = "reasoning"
 
 
+#: Real frozen samples: item ids and references must match the corpus.
+_CORPUS = sorted(get_task(FIXTURE_TASK).load_samples(), key=lambda sample: sample.id)
+
+
 def make_items(n: int, *, score: float = 1.0) -> list[ItemResult]:
-    """Build n deterministic, uniquely-identified items."""
+    """Build n items over real corpus samples, consistent with exact re-scoring."""
     return [
         ItemResult(
-            id=f"item-{i:04d}",
+            id=sample.id,
             score=score,
             passed=score >= 0.5,
-            response=f"response {i}",
-            expected=f"expected {i}",
-            scorer="exact_match",
+            response=sample.expected if score >= 0.5 else "پاسخ نادرست",
+            expected=sample.expected,
+            scorer="exact",
             latency_ms=10.0,
         )
-        for i in range(n)
+        for sample in _CORPUS[:n]
     ]
 
 
@@ -272,7 +277,8 @@ def test_cli_validate_results_no_files_found(tmp_path: Path) -> None:
 
 
 # ---------------------------------------------------------------------------
-# Real committed results must validate cleanly (structure, not scores).
+# Real committed results must validate cleanly: structure, frozen-corpus
+# consistency and deterministic re-scoring of every exact/fuzzy verdict.
 # ---------------------------------------------------------------------------
 
 
@@ -284,3 +290,51 @@ def test_cli_validate_results_no_files_found(tmp_path: Path) -> None:
 def test_committed_results_have_no_errors(result_file: Path) -> None:
     errors, _ = validate_file(result_file)
     assert errors == []
+
+
+# ---------------------------------------------------------------------------
+# frozen-corpus integrity and offline re-scoring (v0.9)
+# ---------------------------------------------------------------------------
+
+
+def test_check_result_flags_item_outside_the_corpus() -> None:
+    items = make_items(2)
+    items[1] = items[1].model_copy(update={"id": "reasoning-9999"})
+    errors, _ = check_result(make_result(items=items))
+    assert any("not part of the frozen 'reasoning' corpus" in error for error in errors)
+
+
+def test_check_result_flags_edited_expected_answer() -> None:
+    items = make_items(2)
+    items[0] = items[0].model_copy(update={"expected": "۴۲"})
+    errors, _ = check_result(make_result(items=items))
+    assert any("differs from the frozen reference" in error for error in errors)
+
+
+def test_check_result_flags_hand_edited_verdict() -> None:
+    """A wrong response marked as passed is caught by deterministic re-scoring."""
+    items = make_items(2)
+    items[0] = items[0].model_copy(update={"response": "پاسخ نادرست"})  # still score=1, passed=True
+    errors, _ = check_result(make_result(items=items))
+    assert any("re-scoring the recorded response gives score=0.0 passed=False" in error for error in errors)
+
+
+def test_check_result_flags_scorer_mismatch() -> None:
+    items = [item.model_copy(update={"scorer": "fuzzy@0.50"}) for item in make_items(1)]
+    errors, _ = check_result(make_result(items=items))
+    assert any("but the task scores with 'exact'" in error for error in errors)
+
+
+def test_check_result_skips_rescoring_for_judge_verdicts() -> None:
+    items = [
+        item.model_copy(update={"scorer": "llm_judge", "response": "anything"}) for item in make_items(2)
+    ]
+    errors, _ = check_result(make_result(items=items))
+    assert errors == []
+
+
+def test_check_result_caps_item_level_errors() -> None:
+    items = [item.model_copy(update={"response": "غلط"}) for item in make_items(MAX_ITEM_ERRORS + 5)]
+    errors, _ = check_result(make_result(items=items))
+    assert sum("re-scoring" in error for error in errors) == MAX_ITEM_ERRORS
+    assert any("and 5 more item-level integrity error(s)" in error for error in errors)

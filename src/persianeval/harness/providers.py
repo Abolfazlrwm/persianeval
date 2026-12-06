@@ -20,7 +20,11 @@ import httpx
 
 _DEFAULT_TIMEOUT_S: Final[float] = 120.0
 _DEFAULT_MAX_RETRIES: Final[int] = 5
-_RETRYABLE_STATUS: Final[frozenset[int]] = frozenset({429, 500, 502, 503, 504})
+#: 408 request timeout, 429 rate limit, 5xx server errors and Anthropic's
+#: 529 "overloaded" are transient and worth retrying.
+_RETRYABLE_STATUS: Final[frozenset[int]] = frozenset({408, 429, 500, 502, 503, 504, 529})
+#: Upper bound for a server-requested ``Retry-After`` wait, in seconds.
+_MAX_RETRY_AFTER_S: Final[float] = 60.0
 
 
 class ProviderError(RuntimeError):
@@ -162,9 +166,41 @@ class BaseProvider(ABC):
                 if attempt >= self._max_retries:
                     break
                 delay = 0.5 * (2**attempt) + random.uniform(0.0, 0.25)
+                if isinstance(exc, _RetryableStatusError) and exc.retry_after is not None:
+                    delay = max(delay, exc.retry_after)
                 await asyncio.sleep(delay)
         msg = f"{self.provider_name}:{self.model} failed after {self._max_retries + 1} attempts: {last_error}"
         raise ProviderError(msg) from last_error
+
+    async def _post_json(
+        self, url: str, payload: dict[str, Any], *, headers: dict[str, str] | None = None
+    ) -> tuple[dict[str, Any], float]:
+        """POST a JSON payload and return ``(decoded body, latency_ms)``.
+
+        Raises:
+            _RetryableStatusError: On transient HTTP statuses or a body that
+                is not valid JSON (typically a proxy/gateway error page).
+            ProviderError: On any other HTTP error or a non-object body.
+        """
+        client = self._ensure_client()
+        start = time.perf_counter()
+        response = await client.post(url, json=payload, headers=headers or {})
+        latency_ms = (time.perf_counter() - start) * 1000.0
+        status = response.status_code
+        if status >= 400:
+            detail = f"HTTP {status}: {response.text[:200]}"
+            if status in _RETRYABLE_STATUS:
+                raise _RetryableStatusError(detail, retry_after=_retry_after_seconds(response))
+            raise ProviderError(detail)
+        try:
+            data: Any = response.json()
+        except ValueError as exc:
+            msg = f"HTTP {status} with a body that is not valid JSON: {response.text[:200]!r}"
+            raise _RetryableStatusError(msg) from exc
+        if not isinstance(data, dict):
+            msg = f"HTTP {status}: expected a JSON object, got {type(data).__name__}"
+            raise ProviderError(msg)
+        return data, latency_ms
 
     @abstractmethod
     async def _complete_once(
@@ -179,7 +215,52 @@ class BaseProvider(ABC):
 
 
 class _RetryableStatusError(RuntimeError):
-    """Internal signal for HTTP statuses worth retrying."""
+    """Internal signal for HTTP statuses worth retrying.
+
+    Args:
+        message: Human-readable description of the failure.
+        retry_after: Server-requested wait in seconds (``Retry-After``).
+    """
+
+    def __init__(self, message: str, *, retry_after: float | None = None) -> None:
+        super().__init__(message)
+        self.retry_after = retry_after
+
+
+def _retry_after_seconds(response: httpx.Response) -> float | None:
+    """Parse a numeric ``Retry-After`` header, capped at a sane maximum.
+
+    HTTP-date values and garbage are ignored (``None``): the exponential
+    backoff still applies, so ignoring them is safe.
+    """
+    raw = response.headers.get("retry-after")
+    if raw is None:
+        return None
+    try:
+        seconds = float(raw)
+    except ValueError:
+        return None
+    if seconds < 0 or seconds != seconds:  # negative or NaN
+        return None
+    return min(seconds, _MAX_RETRY_AFTER_S)
+
+
+def _text_content(value: Any) -> str:
+    """Coerce a provider ``content`` field to text.
+
+    ``None`` (refusals, tool-call-only turns) must become an empty answer,
+    never the literal string ``"None"`` that would then be scored.
+    OpenAI-style content-part lists are joined by their ``text`` fields.
+    """
+    if value is None:
+        return ""
+    if isinstance(value, list):
+        return "".join(
+            str(part.get("text", ""))
+            for part in value
+            if isinstance(part, dict) and part.get("type") == "text"
+        )
+    return str(value)
 
 
 class OpenAIProvider(BaseProvider):
@@ -228,38 +309,24 @@ class OpenAIProvider(BaseProvider):
         }
         if max_tokens is not None:
             payload["max_tokens"] = max_tokens
-        response = await self._post_json("/chat/completions", payload)
-        choices = response.get("choices") or []
-        if not choices:
-            msg = f"OpenAI returned no choices: {response}"
-            raise ProviderError(msg)
-        usage = response.get("usage") or {}
-        return LLMResponse(
-            text=str(choices[0].get("message", {}).get("content", "")),
-            input_tokens=usage.get("prompt_tokens"),
-            output_tokens=usage.get("completion_tokens"),
-            latency_ms=response.get("_latency_ms", 0.0),  # replaced below
-            raw=response,
-        )
-
-    async def _post_json(self, path: str, payload: dict[str, Any]) -> dict[str, Any]:
-        """POST JSON to the OpenAI-compatible API and parse the response."""
-        client = self._ensure_client()
-        start = time.perf_counter()
-        response = await client.post(
-            f"{self._base_url.rstrip('/')}{path}",
-            json=payload,
+        data, latency_ms = await self._post_json(
+            f"{self._base_url.rstrip('/')}/chat/completions",
+            payload,
             headers={"Authorization": f"Bearer {self._api_key}"},
         )
-        latency_ms = (time.perf_counter() - start) * 1000.0
-        if response.status_code >= 400:
-            if response.status_code in _RETRYABLE_STATUS:
-                raise _RetryableStatusError(f"HTTP {response.status_code}: {response.text[:200]}")
-            msg = f"HTTP {response.status_code}: {response.text[:200]}"
+        choices = data.get("choices") or []
+        if not choices or not isinstance(choices[0], dict):
+            msg = f"OpenAI-compatible endpoint returned no choices: {str(data)[:200]}"
             raise ProviderError(msg)
-        data: dict[str, Any] = response.json()
-        data["_latency_ms"] = latency_ms
-        return data
+        message = choices[0].get("message") or {}
+        usage = data.get("usage") or {}
+        return LLMResponse(
+            text=_text_content(message.get("content")),
+            input_tokens=usage.get("prompt_tokens"),
+            output_tokens=usage.get("completion_tokens"),
+            latency_ms=latency_ms,
+            raw=data,
+        )
 
 
 class ZaiProvider(OpenAIProvider):
@@ -341,25 +408,20 @@ class AnthropicProvider(BaseProvider):
         }
         if system:
             payload["system"] = system
-        client = self._ensure_client()
-        start = time.perf_counter()
-        response = await client.post(
+        data, latency_ms = await self._post_json(
             f"{self._base_url.rstrip('/')}/v1/messages",
-            json=payload,
+            payload,
             headers={
                 "x-api-key": self._api_key,
                 "anthropic-version": "2023-06-01",
             },
         )
-        latency_ms = (time.perf_counter() - start) * 1000.0
-        if response.status_code >= 400:
-            if response.status_code in _RETRYABLE_STATUS:
-                raise _RetryableStatusError(f"HTTP {response.status_code}: {response.text[:200]}")
-            msg = f"HTTP {response.status_code}: {response.text[:200]}"
-            raise ProviderError(msg)
-        data: dict[str, Any] = response.json()
         blocks = data.get("content") or []
-        text = "".join(str(block.get("text", "")) for block in blocks if block.get("type") == "text")
+        text = "".join(
+            str(block.get("text", ""))
+            for block in blocks
+            if isinstance(block, dict) and block.get("type") == "text"
+        )
         usage = data.get("usage") or {}
         return LLMResponse(
             text=text,
@@ -400,22 +462,13 @@ class OllamaProvider(BaseProvider):
         options: dict[str, Any] = {"temperature": temperature}
         if max_tokens is not None:
             options["num_predict"] = max_tokens
-        client = self._ensure_client()
-        start = time.perf_counter()
-        response = await client.post(
+        data, latency_ms = await self._post_json(
             f"{self._base_url}/api/chat",
-            json={"model": self.model, "messages": messages, "stream": False, "options": options},
+            {"model": self.model, "messages": messages, "stream": False, "options": options},
         )
-        latency_ms = (time.perf_counter() - start) * 1000.0
-        if response.status_code >= 400:
-            if response.status_code in _RETRYABLE_STATUS:
-                raise _RetryableStatusError(f"HTTP {response.status_code}: {response.text[:200]}")
-            msg = f"HTTP {response.status_code}: {response.text[:200]}"
-            raise ProviderError(msg)
-        data: dict[str, Any] = response.json()
         message = data.get("message") or {}
         return LLMResponse(
-            text=str(message.get("content", "")),
+            text=_text_content(message.get("content")),
             input_tokens=data.get("prompt_eval_count"),
             output_tokens=data.get("eval_count"),
             latency_ms=latency_ms,

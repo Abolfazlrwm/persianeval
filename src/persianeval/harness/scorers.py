@@ -117,6 +117,23 @@ class ExactScorer:
     def __init__(self, strip_tokens: tuple[str, ...] = (), *, keep_zwnj: bool = False) -> None:
         self._strip_tokens = strip_tokens
         self._keep_zwnj = keep_zwnj
+        # Strip tokens are removed only as whole words or when glued to a
+        # number ("۱۲۰۰۰تومان"), never as substrings of another word: a
+        # name such as «فیروز» must not lose its «روز».
+        normalized = sorted(
+            {normalize_text(token, keep_zwnj=keep_zwnj) for token in strip_tokens} - {""},
+            key=len,
+            reverse=True,
+        )
+        self._strip_pattern: re.Pattern[str] | None = (
+            re.compile(
+                r"(?:^|(?<=[\s\d]))(?:"
+                + "|".join(re.escape(token) for token in normalized)
+                + r")(?=$|[\s\d])"
+            )
+            if normalized
+            else None
+        )
 
     @property
     def name(self) -> str:
@@ -134,8 +151,8 @@ class ExactScorer:
             A :class:`ScoreResult` with score 1.0 or 0.0.
         """
         candidate = normalize_text(response, keep_zwnj=self._keep_zwnj)
-        for token in self._strip_tokens:
-            candidate = candidate.replace(f" {token}", "").replace(token, "")
+        if self._strip_pattern is not None:
+            candidate = " ".join(self._strip_pattern.sub(" ", candidate).split())
         reference = normalize_text(expected, keep_zwnj=self._keep_zwnj)
         tokens = candidate.split()
         candidates = {candidate, tokens[0] if tokens else "", tokens[-1] if tokens else ""}
@@ -300,9 +317,9 @@ class LLMJudgeScorer:
         )
 
 
-#: System prompt used for every judge call in the harness.
-JUDGE_SYSTEM_PROMPT: Final[str] = (
-    "تو داور دقیق، بی‌طرف و منصف ارزیابی مدل‌های زبانی هستی. "
-    "پاسخ مدل را صرفاً بر اساس معیارهای اعلام‌شده بسنج و تحت تأثیر لحن یا طول پاسخ قرار نگیر. "
-    'همیشه فقط یک شیء JSON معتبر با کلیدهای "score" و "rationale" برگردان.'
-)
+#: System prompt sent with every judge call by the harness runner.
+#:
+#: This is the exact string every published judge-scored result was produced
+#: with. Changing it changes judge behavior and breaks week-over-week
+#: comparability (ADR 0005), so treat any edit as a protocol change.
+JUDGE_SYSTEM_PROMPT: Final[str] = "تو داور دقیق و بی‌طرف هستی و همیشه فقط JSON معتبر برمی‌گردانی."

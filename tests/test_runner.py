@@ -476,3 +476,363 @@ def test_cli_judge_model_flag(tmp_path: Path) -> None:
     (json_path,) = (tmp_path / "results").glob("*.json")
     loaded = load_json(json_path)
     assert loaded.judge_model == "judge-demo"
+
+
+# ------------------------------------------------- v0.9 audit regression tests
+class _LatencyProvider(ScriptedProvider):
+    """Scripted provider that reports a fixed per-call API latency."""
+
+    async def _complete_once(
+        self, prompt: str, *, system: str | None, max_tokens: int | None, temperature: float
+    ) -> LLMResponse:
+        base = await super()._complete_once(
+            prompt, system=system, max_tokens=max_tokens, temperature=temperature
+        )
+        return LLMResponse(text=base.text, latency_ms=250.0)
+
+
+def test_item_latency_is_the_model_api_latency(tmp_path: Path) -> None:
+    """Regression: latency_ms used to time the *scorer* (~0.1 ms), not the model call."""
+    task = get_task("cultural_knowledge")
+    result = asyncio.run(run_task(task, _LatencyProvider(["الف"]), max_requests=3, cache_root=None))
+    assert [item.latency_ms for item in result.items] == [250.0, 250.0, 250.0]
+    assert result.metrics["avg_latency_ms"] == 250.0
+
+
+def test_cached_items_keep_their_recorded_latency(tmp_path: Path) -> None:
+    task = get_task("cultural_knowledge")
+    cache_root = tmp_path / "cache"
+    asyncio.run(run_task(task, _LatencyProvider(["الف"]), max_requests=2, cache_root=cache_root))
+    rerun = asyncio.run(run_task(task, _LatencyProvider(["الف"]), max_requests=2, cache_root=cache_root))
+    assert rerun.n_cached == 2
+    assert all(item.latency_ms == 250.0 for item in rerun.items)
+
+
+class _RecordingJudge(ScriptedProvider):
+    """Scripted judge that records the system prompt of every call."""
+
+    def __init__(self, responses: list[str]) -> None:
+        super().__init__(responses, model="judge-model")
+        self.systems: list[str | None] = []
+
+    async def _complete_once(
+        self, prompt: str, *, system: str | None, max_tokens: int | None, temperature: float
+    ) -> LLMResponse:
+        self.systems.append(system)
+        return await super()._complete_once(
+            prompt, system=system, max_tokens=max_tokens, temperature=temperature
+        )
+
+
+def test_judge_verdicts_are_cached_across_reruns(tmp_path: Path) -> None:
+    """A retried judge-scored run must not re-bill the judge for identical requests."""
+    from persianeval.harness.scorers import JUDGE_SYSTEM_PROMPT
+
+    task = get_task("translation_fa_en")
+    cache_root = tmp_path / "cache"
+    judge = _RecordingJudge(['{"score": 0.9, "rationale": "ok"}'])
+    first = asyncio.run(
+        run_task(
+            task, ScriptedProvider(["answer"]), judge_provider=judge, max_requests=3, cache_root=cache_root
+        )
+    )
+    assert judge.calls == 3
+    assert judge.systems == [JUDGE_SYSTEM_PROMPT] * 3
+    assert first.judge_model == "judge-model"
+    assert not any(item.details.get("judge_cached") for item in first.items)
+
+    second = asyncio.run(
+        run_task(
+            task, ScriptedProvider(["answer"]), judge_provider=judge, max_requests=3, cache_root=cache_root
+        )
+    )
+    assert judge.calls == 3  # every verdict served from the cache
+    assert all(item.details.get("judge_cached") for item in second.items)
+    assert [item.score for item in second.items] == [item.score for item in first.items]
+
+
+def test_judge_cache_is_disabled_without_a_cache_root() -> None:
+    task = get_task("translation_fa_en")
+    judge = _RecordingJudge(['{"score": 0.9, "rationale": "ok"}'])
+    for _ in range(2):
+        asyncio.run(
+            run_task(
+                task, ScriptedProvider(["answer"]), judge_provider=judge, max_requests=2, cache_root=None
+            )
+        )
+    assert judge.calls == 4
+
+
+def test_judge_cache_key_separates_judge_models(tmp_path: Path) -> None:
+    cache = Cache(tmp_path)
+    key = {"provider_name": "ollama", "system": "s", "prompt": "p"}
+    cache.put_judge(model="judge-a", **key, response=LLMResponse(text="A"))
+    assert cache.get_judge(model="judge-b", **key) is None
+    hit = cache.get_judge(model="judge-a", **key)
+    assert hit is not None and hit.text == "A"
+
+
+def test_openai_null_content_is_an_empty_answer(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Regression: ``content: null`` used to be scored as the literal text "None"."""
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, json={"choices": [{"message": {"content": None, "refusal": "no"}}]})
+
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+    provider = OpenAIProvider("gpt-4o")
+    provider._client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
+    response = asyncio.run(provider.complete("x"))
+    assert response.text == ""
+    assert response.latency_ms >= 0.0
+    assert response.raw is not None and "_latency_ms" not in response.raw
+    asyncio.run(provider.aclose())
+
+
+def test_openai_content_part_lists_are_joined(monkeypatch: pytest.MonkeyPatch) -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        parts = [{"type": "text", "text": "سلام"}, {"type": "image_url"}, {"type": "text", "text": " دنیا"}]
+        return httpx.Response(200, json={"choices": [{"message": {"content": parts}}]})
+
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+    provider = OpenAIProvider("gpt-4o")
+    provider._client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
+    assert asyncio.run(provider.complete("x")).text == "سلام دنیا"
+    asyncio.run(provider.aclose())
+
+
+def _no_sleep(monkeypatch: pytest.MonkeyPatch) -> list[float]:
+    """Replace asyncio.sleep (used by the retry backoff) with a recorder."""
+    slept: list[float] = []
+
+    async def fake_sleep(delay: float) -> None:
+        slept.append(delay)
+
+    monkeypatch.setattr(asyncio, "sleep", fake_sleep)
+    return slept
+
+
+def test_retry_after_header_is_honored(monkeypatch: pytest.MonkeyPatch) -> None:
+    slept = _no_sleep(monkeypatch)
+    attempts = {"count": 0}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        attempts["count"] += 1
+        if attempts["count"] == 1:
+            return httpx.Response(429, headers={"Retry-After": "7"}, text="slow down")
+        return httpx.Response(200, json={"choices": [{"message": {"content": "ok"}}]})
+
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+    provider = OpenAIProvider("gpt-4o", max_retries=2)
+    provider._client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
+    assert asyncio.run(provider.complete("x")).text == "ok"
+    assert slept and slept[0] >= 7.0
+    asyncio.run(provider.aclose())
+
+
+def test_retry_after_is_capped_and_garbage_ignored(monkeypatch: pytest.MonkeyPatch) -> None:
+    slept = _no_sleep(monkeypatch)
+    responses = iter(
+        [
+            httpx.Response(503, headers={"Retry-After": "86400"}),
+            httpx.Response(503, headers={"Retry-After": "Wed, 21 Oct 2026 07:28:00 GMT"}),
+            httpx.Response(200, json={"choices": [{"message": {"content": "ok"}}]}),
+        ]
+    )
+
+    monkeypatch.setenv("OPENAI_API_KEY", "test-key")
+    provider = OpenAIProvider("gpt-4o", max_retries=3)
+    provider._client = httpx.AsyncClient(transport=httpx.MockTransport(lambda request: next(responses)))
+    assert asyncio.run(provider.complete("x")).text == "ok"
+    assert slept[0] == 60.0  # capped
+    assert slept[1] < 2.0  # HTTP-date ignored -> plain backoff
+    asyncio.run(provider.aclose())
+
+
+def test_anthropic_overloaded_529_is_retried(monkeypatch: pytest.MonkeyPatch) -> None:
+    _no_sleep(monkeypatch)
+    responses = iter(
+        [
+            httpx.Response(529, json={"type": "error", "error": {"type": "overloaded_error"}}),
+            httpx.Response(200, json={"content": [{"type": "text", "text": "ok"}]}),
+        ]
+    )
+    provider = AnthropicProvider("claude-sonnet-4-5", api_key="k", max_retries=2)
+    provider._client = httpx.AsyncClient(transport=httpx.MockTransport(lambda request: next(responses)))
+    assert asyncio.run(provider.complete("x")).text == "ok"
+    assert provider.stats["retries"] == 1
+    asyncio.run(provider.aclose())
+
+
+def test_non_json_body_is_retried_then_reported(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A gateway HTML page must surface as ProviderError, not a raw JSONDecodeError."""
+    _no_sleep(monkeypatch)
+    provider = OllamaProvider("m", base_url="http://mock", max_retries=1)
+    provider._client = httpx.AsyncClient(
+        transport=httpx.MockTransport(lambda request: httpx.Response(200, text="<html>bad gateway</html>"))
+    )
+    with pytest.raises(ProviderError, match="not valid JSON"):
+        asyncio.run(provider.complete("x"))
+    assert provider.stats["retries"] == 2
+    asyncio.run(provider.aclose())
+
+
+def test_non_object_json_body_is_a_provider_error(monkeypatch: pytest.MonkeyPatch) -> None:
+    provider = OllamaProvider("m", base_url="http://mock")
+    provider._client = httpx.AsyncClient(
+        transport=httpx.MockTransport(lambda request: httpx.Response(200, json=[1]))
+    )
+    with pytest.raises(ProviderError, match="expected a JSON object"):
+        asyncio.run(provider.complete("x"))
+    asyncio.run(provider.aclose())
+
+
+# --------------------------------------------------------- CLI: multi-task run
+def _invoke(args: list[str]) -> Any:
+    from typer.testing import CliRunner
+
+    from persianeval.cli import app
+
+    return CliRunner().invoke(app, args)
+
+
+def test_cli_run_multiple_tasks_dedupes_and_summarizes(tmp_path: Path) -> None:
+    out = tmp_path / "results"
+    outcome = _invoke(
+        [
+            "run",
+            "--task",
+            "reasoning,cultural_knowledge",
+            "--task",
+            "reasoning",
+            "--provider",
+            "dummy",
+            "--model",
+            "demo",
+            "--limit",
+            "2",
+            "--no-cache",
+            "--out",
+            str(out),
+        ]
+    )
+    assert outcome.exit_code == 0, outcome.output
+    assert sorted(path.name for path in out.glob("*.json")) == [
+        "cultural_knowledge__demo.json",
+        "reasoning__demo.json",
+    ]
+    assert "task                            accuracy" in outcome.output
+
+
+def test_cli_run_all_expands_to_every_task(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    from persianeval import cli as cli_module
+    from persianeval.tasks import all_task_classes
+
+    seen: list[str] = []
+
+    async def fake_run_task(task: Any, provider: Any, **kwargs: Any) -> Any:
+        seen.append(task.name)
+        raise ProviderError("offline test")  # short-circuit: no scoring needed
+
+    monkeypatch.setattr(cli_module, "run_task", fake_run_task)
+    outcome = _invoke(
+        ["run", "--task", "all", "--provider", "dummy", "--model", "demo", "--out", str(tmp_path)]
+    )
+    assert seen == list(all_task_classes())
+    assert outcome.exit_code == 1
+    assert f"{len(seen)} of {len(seen)} task(s) failed" in outcome.output
+
+
+def test_cli_run_keeps_finished_tasks_when_a_later_task_fails(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    from persianeval import cli as cli_module
+
+    real_run_task = run_task
+
+    async def flaky_run_task(task: Any, provider: Any, **kwargs: Any) -> Any:
+        if task.name == "spelling":
+            raise ProviderError("ollama:demo failed after 6 attempts: boom")
+        return await real_run_task(task, provider, **kwargs)
+
+    monkeypatch.setattr(cli_module, "run_task", flaky_run_task)
+    out = tmp_path / "results"
+    outcome = _invoke(
+        [
+            "run",
+            "--task",
+            "reasoning,spelling",
+            "--provider",
+            "dummy",
+            "--model",
+            "demo",
+            "--limit",
+            "1",
+            "--no-cache",
+            "--out",
+            str(out),
+        ]
+    )
+    assert outcome.exit_code == 1
+    assert (out / "reasoning__demo.json").exists()  # earlier work is kept
+    assert not (out / "spelling__demo.json").exists()
+    assert "task spelling failed" in outcome.output
+    assert "Traceback" not in outcome.output
+
+
+@pytest.mark.parametrize(
+    "extra",
+    [
+        ["--concurrency", "0"],
+        ["--limit", "0"],
+        ["--max-tokens", "0"],
+        ["--rpm", "0"],
+        ["--temperature", "-1"],
+    ],
+)
+def test_cli_run_rejects_invalid_numbers(extra: list[str]) -> None:
+    outcome = _invoke(["run", "--task", "reasoning", "--provider", "dummy", "--model", "demo", *extra])
+    assert outcome.exit_code == 2
+
+
+def test_cli_run_unknown_task_lists_choices() -> None:
+    outcome = _invoke(["run", "--task", "nope", "--provider", "dummy", "--model", "demo"])
+    assert outcome.exit_code == 2
+    assert "reasoning" in outcome.output
+
+
+def test_cli_run_model_name_cannot_escape_out_dir(tmp_path: Path) -> None:
+    out = tmp_path / "results"
+    outcome = _invoke(
+        [
+            "run",
+            "--task",
+            "reasoning",
+            "--provider",
+            "dummy",
+            "--model",
+            "../../../evil\\..\\x",
+            "--limit",
+            "1",
+            "--no-cache",
+            "--out",
+            str(out),
+        ]
+    )
+    assert outcome.exit_code == 0, outcome.output
+    written = list(out.glob("*.json"))
+    assert len(written) == 1
+    assert written[0].parent == out
+    assert "/" not in written[0].name and "\\" not in written[0].name
+
+
+def test_run_task_rejects_zero_concurrency() -> None:
+    with pytest.raises(ValueError, match="concurrency"):
+        asyncio.run(run_task(get_task("reasoning"), DummyProvider(), concurrency=0))
+
+
+def test_run_result_records_the_harness_version(tmp_path: Path) -> None:
+    from persianeval.harness.results import harness_version
+
+    result = asyncio.run(run_task(get_task("reasoning"), DummyProvider(), limit=1, cache_root=None))
+    assert result.harness_version == harness_version()
+    assert result.harness_version  # never empty for new runs

@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 from datetime import UTC, datetime
+from functools import cache
+from importlib import metadata
 from pathlib import Path
 from typing import Any, Final
 
@@ -48,6 +50,19 @@ class RunResult(BaseModel):
     n_cached: int = 0
     metrics: dict[str, float] = Field(default_factory=dict)
     items: list[ItemResult] = Field(default_factory=list)
+    #: persianeval version that produced the run (empty for files written
+    #: before v0.9.0, which did not record it). Additive and optional, so
+    #: schema 1.0 readers and writers stay compatible in both directions.
+    harness_version: str = ""
+
+
+@cache
+def harness_version() -> str:
+    """Return the installed persianeval version (``0.0.0.dev0`` from a bare checkout)."""
+    try:
+        return metadata.version("persianeval")
+    except metadata.PackageNotFoundError:  # pragma: no cover - source checkout without install
+        return "0.0.0.dev0"
 
 
 def utc_now_iso() -> str:
@@ -66,7 +81,7 @@ def save_json(result: RunResult, path: Path) -> Path:
         The written path.
     """
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(result.model_dump_json(indent=2), encoding="utf-8")
+    path.write_text(result.model_dump_json(indent=2), encoding="utf-8", newline="\n")
     return path
 
 
@@ -114,6 +129,7 @@ def save_parquet(result: RunResult, path: Path) -> Path:
                 "license": result.license,
                 "seed": result.seed,
                 "temperature": result.temperature,
+                "harness_version": result.harness_version,
                 "item_id": item.id,
                 "score": item.score,
                 "passed": item.passed,
