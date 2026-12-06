@@ -836,3 +836,95 @@ def test_run_result_records_the_harness_version(tmp_path: Path) -> None:
     result = asyncio.run(run_task(get_task("reasoning"), DummyProvider(), limit=1, cache_root=None))
     assert result.harness_version == harness_version()
     assert result.harness_version  # never empty for new runs
+
+
+class _UsageProvider(ScriptedProvider):
+    """Scripted provider that reports token usage."""
+
+    async def _complete_once(
+        self, prompt: str, *, system: str | None, max_tokens: int | None, temperature: float
+    ) -> LLMResponse:
+        base = await super()._complete_once(
+            prompt, system=system, max_tokens=max_tokens, temperature=temperature
+        )
+        return LLMResponse(text=base.text, input_tokens=100, output_tokens=7)
+
+
+def test_token_usage_is_recorded_per_item_and_totaled(tmp_path: Path) -> None:
+    cache_root = tmp_path / "cache"
+    task = get_task("cultural_knowledge")
+    first = asyncio.run(run_task(task, _UsageProvider(["الف"]), max_requests=3, cache_root=cache_root))
+    assert [(item.input_tokens, item.output_tokens) for item in first.items] == [(100, 7)] * 3
+    assert first.metrics["input_tokens"] == 300
+    assert first.metrics["output_tokens"] == 21
+    cached = asyncio.run(run_task(task, _UsageProvider(["الف"]), max_requests=3, cache_root=cache_root))
+    assert cached.n_cached == 3 and cached.metrics["input_tokens"] == 300  # usage survives the cache
+
+
+def test_token_totals_are_omitted_when_usage_is_unknown() -> None:
+    result = asyncio.run(run_task(get_task("reasoning"), DummyProvider(), limit=2, cache_root=None))
+    assert "input_tokens" not in result.metrics
+    assert "output_tokens" not in result.metrics
+
+
+def test_on_item_receives_every_scored_item() -> None:
+    seen: list[str] = []
+    result = asyncio.run(
+        run_task(
+            get_task("reasoning"),
+            DummyProvider(),
+            limit=4,
+            cache_root=None,
+            on_item=lambda item: seen.append(item.id),
+        )
+    )
+    assert sorted(seen) == sorted(item.id for item in result.items)
+
+
+def test_cli_run_prints_token_usage(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    from persianeval import cli as cli_module
+
+    monkeypatch.setattr(cli_module, "create_provider", lambda *args, **kwargs: _UsageProvider(["الف"]))
+    outcome = _invoke(
+        [
+            "run",
+            "--task",
+            "cultural_knowledge",
+            "--model",
+            "m",
+            "--limit",
+            "2",
+            "--no-cache",
+            "--out",
+            str(tmp_path),
+        ]
+    )
+    assert outcome.exit_code == 0, outcome.output
+    assert "tokens   : 200 in / 14 out" in outcome.output
+
+
+def test_progress_bar_is_silent_without_a_terminal() -> None:
+    from persianeval.cli import _ProgressBar
+    from persianeval.harness.results import ItemResult
+
+    bar = _ProgressBar("reasoning", 2, enabled=True)  # pytest's stderr is not a TTY
+    bar.advance(ItemResult(id="x", score=1.0, passed=True, response="r", expected="e", scorer="exact"))
+    bar.close()
+    assert bar._progress is None
+
+
+def test_progress_bar_tracks_items_on_a_terminal(monkeypatch: pytest.MonkeyPatch) -> None:
+    import sys
+
+    from persianeval.cli import _ProgressBar
+    from persianeval.harness.results import ItemResult
+
+    monkeypatch.setattr(sys.stderr, "isatty", lambda: True, raising=False)
+    bar = _ProgressBar("reasoning", 2, enabled=True)
+    assert bar._progress is not None and bar._task_id is not None
+    item = ItemResult(id="x", score=1.0, passed=True, response="r", expected="e", scorer="exact", cached=True)
+    bar.advance(item)
+    task = bar._progress.tasks[0]
+    assert (task.completed, task.total, task.fields["cached"]) == (1, 2, 1)
+    bar.close()
+    assert bar._progress is None

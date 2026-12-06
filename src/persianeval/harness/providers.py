@@ -14,7 +14,7 @@ import time
 from abc import ABC, abstractmethod
 from collections import deque
 from dataclasses import dataclass
-from typing import Any, ClassVar, Final
+from typing import Any, Final
 
 import httpx
 
@@ -100,8 +100,9 @@ class BaseProvider(ABC):
         max_retries: Number of retries after the first failed attempt.
     """
 
-    #: Short name used in result files and the cache key.
-    provider_name: ClassVar[str] = "base"
+    #: Short name used in result files and the cache key. A plain attribute
+    #: (not a ClassVar) so preset-driven instances can carry their own name.
+    provider_name: str = "base"
 
     def __init__(
         self,
@@ -117,6 +118,14 @@ class BaseProvider(ABC):
         self._timeout_s = timeout_s
         self._max_retries = max_retries
         self._client: httpx.AsyncClient | None = None
+
+    def share_rate_limit(self, other: BaseProvider) -> None:
+        """Draw request slots from ``other``'s limiter instead of a private one.
+
+        Used for a judge served by the same endpoint as the evaluated model,
+        so ``--rpm`` caps the combined traffic rather than each client alone.
+        """
+        self._limiter = other._limiter
 
     def _ensure_client(self) -> httpx.AsyncClient:
         if self._client is None:
@@ -156,6 +165,7 @@ class BaseProvider(ABC):
         last_error: Exception | None = None
         for attempt in range(self._max_retries + 1):
             await self._limiter.acquire()
+            self.stats["requests"] += 1
             try:
                 return await self._complete_once(
                     prompt, system=system, max_tokens=max_tokens, temperature=temperature
@@ -272,7 +282,7 @@ class OpenAIProvider(BaseProvider):
         api_key: Bearer token; defaults to ``OPENAI_API_KEY``.
     """
 
-    provider_name: ClassVar[str] = "openai"
+    provider_name: str = "openai"
 
     def __init__(
         self,
@@ -343,7 +353,7 @@ class ZaiProvider(OpenAIProvider):
         api_key: Bearer token; defaults to ``ZAI_API_KEY``.
     """
 
-    provider_name: ClassVar[str] = "zai"
+    provider_name: str = "zai"
 
     def __init__(
         self,
@@ -365,6 +375,43 @@ class ZaiProvider(OpenAIProvider):
         )
 
 
+@dataclass(frozen=True, slots=True)
+class EndpointPreset:
+    """A hosted OpenAI-compatible endpoint: default base URL and key variable."""
+
+    base_url: str
+    api_key_env: str
+
+
+#: Hosted services that speak the OpenAI chat-completions protocol. Base URLs
+#: are taken from each service's API documentation; an explicit ``--base-url``
+#: always wins. ``zai`` keeps its dedicated class for backwards compatibility.
+OPENAI_COMPATIBLE_PRESETS: Final[dict[str, EndpointPreset]] = {
+    "openrouter": EndpointPreset("https://openrouter.ai/api/v1", "OPENROUTER_API_KEY"),
+    "deepseek": EndpointPreset("https://api.deepseek.com", "DEEPSEEK_API_KEY"),
+    "groq": EndpointPreset("https://api.groq.com/openai/v1", "GROQ_API_KEY"),
+    "gemini": EndpointPreset("https://generativelanguage.googleapis.com/v1beta/openai", "GEMINI_API_KEY"),
+}
+
+
+class OpenAICompatibleProvider(OpenAIProvider):
+    """Any OpenAI-compatible chat-completions endpoint under its own name.
+
+    The name is what result files and the cache key record, so a run against
+    OpenRouter or a local vLLM server is never mislabeled as ``openai``.
+
+    Args:
+        model: Model identifier as the endpoint expects it.
+        name: Provider label recorded in results (e.g. ``"openrouter"``).
+        base_url: API root, the part before ``/chat/completions``.
+        api_key: Bearer token (some local servers accept any value).
+    """
+
+    def __init__(self, model: str, *, name: str, base_url: str, api_key: str, **kwargs: Any) -> None:
+        super().__init__(model, base_url=base_url, api_key=api_key, **kwargs)
+        self.provider_name = name
+
+
 class AnthropicProvider(BaseProvider):
     """Anthropic Messages API provider.
 
@@ -374,7 +421,7 @@ class AnthropicProvider(BaseProvider):
         api_key: API key; defaults to ``ANTHROPIC_API_KEY``.
     """
 
-    provider_name: ClassVar[str] = "anthropic"
+    provider_name: str = "anthropic"
 
     def __init__(
         self,
@@ -441,7 +488,7 @@ class OllamaProvider(BaseProvider):
             ``http://localhost:11434``.
     """
 
-    provider_name: ClassVar[str] = "ollama"
+    provider_name: str = "ollama"
 
     def __init__(self, model: str, *, base_url: str | None = None, **kwargs: Any) -> None:
         super().__init__(model, **kwargs)
@@ -487,7 +534,7 @@ class ScriptedProvider(BaseProvider):
         responses: The canned responses to replay.
     """
 
-    provider_name: ClassVar[str] = "scripted"
+    provider_name: str = "scripted"
 
     def __init__(self, responses: list[str], model: str = "scripted", **kwargs: Any) -> None:
         super().__init__(model=model, **kwargs)
@@ -521,7 +568,7 @@ class DummyProvider(ScriptedProvider):
     Returns a single fixed Persian string; never intended for real scoring.
     """
 
-    provider_name: ClassVar[str] = "dummy"
+    provider_name: str = "dummy"
 
     def __init__(self, model: str = "demo", **kwargs: Any) -> None:
         super().__init__(
@@ -531,11 +578,33 @@ class DummyProvider(ScriptedProvider):
         )
 
 
+#: Every name accepted by :func:`create_provider`, in help-text order.
+PROVIDER_NAMES: Final[tuple[str, ...]] = (
+    "openai",
+    "anthropic",
+    "ollama",
+    "vllm",
+    "zai",
+    *OPENAI_COMPATIBLE_PRESETS,
+    "compatible",
+    "dummy",
+)
+
+
+def _require_key(env_var: str, provider: str) -> str:
+    key = os.environ.get(env_var)
+    if not key:
+        msg = f"{provider} API key missing: set {env_var}"
+        raise ProviderError(msg)
+    return key
+
+
 def create_provider(
     provider: str,
     model: str,
     *,
     base_url: str | None = None,
+    api_key_env: str | None = None,
     rpm: int | None = None,
     timeout_s: float = _DEFAULT_TIMEOUT_S,
     max_retries: int = _DEFAULT_MAX_RETRIES,
@@ -543,12 +612,13 @@ def create_provider(
     """Factory mapping CLI provider names to provider instances.
 
     Args:
-        provider: One of ``openai``, ``anthropic``, ``ollama``, ``vllm``,
-            ``zai``, ``dummy``.
+        provider: One of :data:`PROVIDER_NAMES`.
         model: Model identifier.
-        base_url: Optional endpoint override (``vllm`` requires it or the
-            ``VLLM_BASE_URL`` environment variable; ``zai`` accepts it or
-            ``ZAI_BASE_URL``).
+        base_url: Endpoint override. Required for ``compatible``; ``vllm``
+            also accepts ``VLLM_BASE_URL``.
+        api_key_env: Environment variable holding the API key, overriding the
+            provider's default (required for ``compatible`` unless the server
+            needs no key, in which case it may be omitted).
         rpm: Requests-per-minute cap for this provider instance.
         timeout_s: HTTP timeout in seconds.
         max_retries: Retry budget per request.
@@ -561,9 +631,11 @@ def create_provider(
     """
     common: dict[str, Any] = {"rpm": rpm, "timeout_s": timeout_s, "max_retries": max_retries}
     if provider == "openai":
-        return OpenAIProvider(model, **common)
+        key = _require_key(api_key_env, "OpenAI") if api_key_env else None
+        return OpenAIProvider(model, base_url=base_url, api_key=key, **common)
     if provider == "anthropic":
-        return AnthropicProvider(model, **common)
+        key = _require_key(api_key_env, "Anthropic") if api_key_env else None
+        return AnthropicProvider(model, base_url=base_url, api_key=key, **common)
     if provider == "ollama":
         return OllamaProvider(model, base_url=base_url, **common)
     if provider == "vllm":
@@ -571,15 +643,34 @@ def create_provider(
         if not resolved_url:
             msg = "vLLM requires --base-url or the VLLM_BASE_URL environment variable"
             raise ProviderError(msg)
-        return OpenAIProvider(
+        return OpenAICompatibleProvider(
             model,
+            name="vllm",
             base_url=resolved_url.rstrip("/"),
-            api_key=os.environ.get("VLLM_API_KEY", "EMPTY"),
+            api_key=os.environ.get(api_key_env or "VLLM_API_KEY", "EMPTY"),
             **common,
         )
     if provider == "zai":
-        return ZaiProvider(model, base_url=base_url, **common)
+        key = _require_key(api_key_env, "Z.ai") if api_key_env else None
+        return ZaiProvider(model, base_url=base_url, api_key=key, **common)
+    if provider in OPENAI_COMPATIBLE_PRESETS:
+        preset = OPENAI_COMPATIBLE_PRESETS[provider]
+        return OpenAICompatibleProvider(
+            model,
+            name=provider,
+            base_url=(base_url or preset.base_url).rstrip("/"),
+            api_key=_require_key(api_key_env or preset.api_key_env, provider),
+            **common,
+        )
+    if provider == "compatible":
+        if not base_url:
+            msg = "the 'compatible' provider requires --base-url (the part before /chat/completions)"
+            raise ProviderError(msg)
+        key = _require_key(api_key_env, "endpoint") if api_key_env else "EMPTY"
+        return OpenAICompatibleProvider(
+            model, name="compatible", base_url=base_url.rstrip("/"), api_key=key, **common
+        )
     if provider == "dummy":
         return DummyProvider(model=model, **common)
-    msg = f"unknown provider '{provider}'; expected one of: openai, anthropic, ollama, vllm, zai, dummy"
+    msg = f"unknown provider '{provider}'; expected one of: {', '.join(PROVIDER_NAMES)}"
     raise ProviderError(msg)

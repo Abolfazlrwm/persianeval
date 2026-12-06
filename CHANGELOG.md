@@ -6,6 +6,35 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-06
+
+### Added
+
+- Provider presets for OpenRouter, DeepSeek, Groq and Gemini (OpenAI-compatible
+  endpoints), and `--provider compatible --base-url …` for any other
+  OpenAI-compatible server.
+- `--api-key-env` to read the API key from a different environment variable.
+- Token usage per item (`input_tokens`, `output_tokens`) and per run
+  (`metrics.input_tokens` / `metrics.output_tokens` when every item reported
+  usage); shown in the run summary and checked by `validate-results`.
+- A progress bar on stderr for interactive runs (`--no-progress` to disable)
+  and `-v/--verbose` for request-level logging.
+
+### Changed
+
+- The judge shares the evaluated model's rate limiter when both use the same
+  endpoint, so `--rpm` caps their combined traffic.
+- httpx request logs are hidden unless `-v` is given.
+- `rich` is now a declared dependency (it was already installed through typer).
+- README rewritten: current leaderboard, provider and command reference,
+  Python API example.
+
+### Fixed
+
+- vLLM runs were recorded (and cached) under provider `openai`; they are now
+  recorded as `vllm`. Existing vLLM cache entries are not reused.
+- The `requests` counter in provider stats was never incremented.
+
 ## [0.9.0] - 2026-12-06
 
 Engineering-audit release: platform support, scoring integrity, harness
@@ -456,7 +485,8 @@ Initial public release.
 - **Docs**: bilingual README/methodology/CONTRIBUTING, task-authoring guide,
   three ADRs, CITATION.cff, Code of Conduct.
 
-[Unreleased]: https://github.com/Abolfazlrwm/persianeval/compare/v0.9.0...HEAD
+[Unreleased]: https://github.com/Abolfazlrwm/persianeval/compare/v0.10.0...HEAD
+[0.10.0]: https://github.com/Abolfazlrwm/persianeval/releases/tag/v0.10.0
 [0.9.0]: https://github.com/Abolfazlrwm/persianeval/releases/tag/v0.9.0
 [0.8.0]: https://github.com/Abolfazlrwm/persianeval/releases/tag/v0.8.0
 [0.7.0]: https://github.com/Abolfazlrwm/persianeval/releases/tag/v0.7.0

@@ -8,6 +8,7 @@ import json
 import logging
 import random
 import uuid
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -248,6 +249,7 @@ async def run_task(
     org: str = "",
     license_id: str = "",
     sandbox_code: bool = False,
+    on_item: Callable[[ItemResult], None] | None = None,
 ) -> RunResult:
     """Evaluate a task against a provider and return the full run result.
 
@@ -272,6 +274,8 @@ async def run_task(
         sandbox_code: Opt-in sandboxed execution for items that carry
             frozen hidden tests (see ``harness.sandbox``); items without
             executable test data fall back to the task's own scorer.
+        on_item: Called with every scored item as soon as it completes
+            (progress reporting); must not block.
 
     Returns:
         The aggregated :class:`RunResult`.
@@ -342,7 +346,7 @@ async def run_task(
             score, passed, details, scorer_name = await _score_item(
                 task, sample, response.text, effective_judge, sandbox_code=sandbox_code, cache=cache
             )
-            return ItemResult(
+            item = ItemResult(
                 id=sample.id,
                 score=score,
                 passed=passed,
@@ -354,7 +358,12 @@ async def run_task(
                 # the latency recorded when the response was first produced).
                 latency_ms=round(response.latency_ms, 2),
                 cached=was_cached,
+                input_tokens=response.input_tokens,
+                output_tokens=response.output_tokens,
             )
+            if on_item is not None:
+                on_item(item)
+            return item
 
     _LOGGER.info(
         "running task '%s' on %s:%s (%d items)",
@@ -368,6 +377,17 @@ async def run_task(
     n_passed = sum(1 for item in items if item.passed)
     mean_score = sum(item.score for item in items) / len(items) if items else 0.0
     avg_latency = sum(item.latency_ms for item in items) / len(items) if items else 0.0
+    metrics: dict[str, float] = {
+        "accuracy": round(n_passed / len(items), 4) if items else 0.0,
+        "mean_score": round(mean_score, 4),
+        "avg_latency_ms": round(avg_latency, 2),
+    }
+    # Token totals only when the provider reported usage for every item;
+    # a partial sum would understate cost without saying so.
+    if items and all(item.input_tokens is not None for item in items):
+        metrics["input_tokens"] = sum(item.input_tokens or 0 for item in items)
+    if items and all(item.output_tokens is not None for item in items):
+        metrics["output_tokens"] = sum(item.output_tokens or 0 for item in items)
     # Sandbox provenance: when sandboxed execution replaced the judge for
     # every item, no LLM judged anything — an honest judge_model is empty.
     if sandbox_code and items and all(item.scorer == "sandbox" for item in items):
@@ -389,11 +409,7 @@ async def run_task(
         finished_at=utc_now_iso(),
         n_items=len(items),
         n_cached=n_cached,
-        metrics={
-            "accuracy": round(n_passed / len(items), 4) if items else 0.0,
-            "mean_score": round(mean_score, 4),
-            "avg_latency_ms": round(avg_latency, 2),
-        },
+        metrics=metrics,
         items=items,
         harness_version=harness_version(),
     )
