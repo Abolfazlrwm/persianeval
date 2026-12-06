@@ -2,13 +2,13 @@
 
 ## Supported Versions
 
-PersianEval is currently at **0.11.x**. Security fixes are made against
+PersianEval is currently at **0.12.x**. Security fixes are made against
 the current release line; older release lines are unsupported.
 
 | Version | Supported |
 | ------- | --------- |
-| 0.11.x  | yes |
-| 0.10.x and earlier | no (upgrade to 0.11.x) |
+| 0.12.x  | yes |
+| 0.11.x and earlier | no (upgrade to 0.12.x) |
 
 ## Verifying release files
 

@@ -6,6 +6,24 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-06
+
+### Added
+
+- `persianeval doctor`: checks the Python version, verifies the installed
+  corpus against `SHA256SUMS` and loads every task, reports which API key
+  variables are set (never their values), plugin, sandbox and cache state;
+  `--network` also probes the Ollama server. Exits 1 when a check fails.
+- Shell completion (`persianeval --install-completion`).
+- Leaderboard: a head-to-head panel comparing any two models per task, with
+  a diverging delta bar and whether their 95% intervals separate.
+- Model pages: the tasks furthest above and below the field average.
+
+### Fixed
+
+- Bilingual notes on the leaderboard pages are split into separate RTL and
+  LTR paragraphs; English sentences were reordered by the bidi algorithm.
+
 ## [0.11.0] - 2026-12-06
 
 ### Added
@@ -508,7 +526,8 @@ Initial public release.
 - **Docs**: bilingual README/methodology/CONTRIBUTING, task-authoring guide,
   three ADRs, CITATION.cff, Code of Conduct.
 
-[Unreleased]: https://github.com/Abolfazlrwm/persianeval/compare/v0.11.0...HEAD
+[Unreleased]: https://github.com/Abolfazlrwm/persianeval/compare/v0.12.0...HEAD
+[0.12.0]: https://github.com/Abolfazlrwm/persianeval/releases/tag/v0.12.0
 [0.11.0]: https://github.com/Abolfazlrwm/persianeval/releases/tag/v0.11.0
 [0.10.0]: https://github.com/Abolfazlrwm/persianeval/releases/tag/v0.10.0
 [0.9.0]: https://github.com/Abolfazlrwm/persianeval/releases/tag/v0.9.0
