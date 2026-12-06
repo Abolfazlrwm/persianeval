@@ -130,6 +130,33 @@ class Cache:
         self._write(self._judge_parts(provider_name, model, system, prompt), response)
 
 
+def score_deterministic(
+    task: AbstractTask, expected: str, response_text: str
+) -> tuple[ScoreResult, str] | None:
+    """Score a response with the task's deterministic scorer, if it has one.
+
+    Exact and fuzzy scoring need no model, so the same function serves the
+    runner and offline re-verification of submitted result files
+    (``persianeval validate-results``).
+
+    Args:
+        task: The task whose scoring spec applies.
+        expected: Frozen reference answer.
+        response_text: Raw model response.
+
+    Returns:
+        ``(score_result, scorer_name)``, or ``None`` for judge-scored tasks.
+    """
+    spec = task.scoring
+    if spec.kind is ScoringKind.EXACT:
+        exact = ExactScorer(task.exact_strip_tokens, keep_zwnj=spec.normalize_keep_zwnj)
+        return exact.score(expected, response_text), exact.name
+    if spec.kind is ScoringKind.FUZZY:
+        fuzzy = FuzzyScorer(spec.fuzzy_threshold, keep_zwnj=spec.normalize_keep_zwnj)
+        return fuzzy.score(expected, response_text), fuzzy.name
+    return None
+
+
 async def _score_item(
     task: AbstractTask,
     sample: Sample,
@@ -164,18 +191,13 @@ async def _score_item(
         )
         if sandboxed is not None:
             return sandboxed.score, sandboxed.passed, sandboxed.details, "sandbox"
-    spec = task.scoring
-    if spec.kind is ScoringKind.EXACT:
-        result: ScoreResult = ExactScorer(task.exact_strip_tokens, keep_zwnj=spec.normalize_keep_zwnj).score(
-            sample.expected, response_text
-        )
-        return result.score, result.passed, result.details, "exact"
-    if spec.kind is ScoringKind.FUZZY:
-        fuzzy = FuzzyScorer(spec.fuzzy_threshold, keep_zwnj=spec.normalize_keep_zwnj)
-        fuzzy_result = fuzzy.score(sample.expected, response_text)
-        return fuzzy_result.score, fuzzy_result.passed, fuzzy_result.details, fuzzy.name
+    deterministic = score_deterministic(task, sample.expected, response_text)
+    if deterministic is not None:
+        scored, scorer_name = deterministic
+        return scored.score, scored.passed, scored.details, scorer_name
 
     # ScoringKind.JUDGE
+    spec = task.scoring
     if spec.judge_prompt is None:  # guarded by ScoringSpec validation
         msg = f"task '{task.name}' has a judge spec without a prompt"
         raise RuntimeError(msg)

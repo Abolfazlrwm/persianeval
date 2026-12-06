@@ -10,6 +10,11 @@
 * reported ``accuracy`` / ``mean_score`` must match the per-item data
   (beyond the 4-decimal rounding tolerance used by the runner)
 * timestamps must be ISO-8601 and ordered (``finished_at >= started_at``)
+* every item id must exist in the task's frozen corpus and its recorded
+  ``expected`` must equal the frozen reference
+* items scored by a deterministic scorer (exact / fuzzy) are re-scored
+  offline from the recorded response; a different verdict is an error, so a
+  hand-edited ``passed`` flag or score cannot reach the leaderboard
 
 Anything that cannot be verified objectively (sampling temperature, cached
 responses, subset runs, missing metadata) is reported as a *warning*, never
@@ -25,11 +30,69 @@ from typing import Final
 from pydantic import ValidationError
 
 from persianeval.harness.results import SCHEMA_VERSION, RunResult, load_json
-from persianeval.tasks import all_task_classes
+from persianeval.harness.runner import score_deterministic
+from persianeval.tasks import AbstractTask, SampleValidationError, all_task_classes
 
 #: Max drift between reported and recomputed metrics caused by the runner
 #: rounding metrics to four decimal places.
 ROUNDING_TOLERANCE: Final[float] = 5e-4
+
+#: Tolerance when comparing a recorded per-item score with its re-computed
+#: value (the fuzzy scorer rounds to four decimals).
+RESCORE_TOLERANCE: Final[float] = 1e-4
+
+#: Cap on per-item integrity errors reported per file, so one bad file
+#: cannot flood the CI log; the summary line still counts every problem.
+MAX_ITEM_ERRORS: Final[int] = 10
+
+
+def _check_against_corpus(result: RunResult, task: AbstractTask) -> list[str]:
+    """Compare every item with the frozen corpus and re-score deterministic items.
+
+    Args:
+        result: The run result under validation (task already known).
+        task: Instance of the result's registered task.
+
+    Returns:
+        Error messages (empty when the file is consistent with the corpus).
+    """
+    try:
+        samples = {sample.id: sample for sample in task.load_samples()}
+    except (OSError, SampleValidationError) as exc:
+        return [f"frozen corpus for task {result.task!r} could not be loaded: {exc}"]
+
+    problems: list[str] = []
+    for item in result.items:
+        sample = samples.get(item.id)
+        if sample is None:
+            problems.append(f"item {item.id!r} is not part of the frozen {result.task!r} corpus")
+            continue
+        if item.expected != sample.expected:
+            problems.append(f"item {item.id!r}: recorded expected answer differs from the frozen reference")
+            continue
+        if item.scorer != "exact" and not item.scorer.startswith("fuzzy@"):
+            continue  # judge / sandbox verdicts cannot be re-derived offline
+        rescored = score_deterministic(task, sample.expected, item.response)
+        if rescored is None:
+            problems.append(
+                f"item {item.id!r}: scorer {item.scorer!r} does not match the task's judge-based scoring"
+            )
+            continue
+        verdict, scorer_name = rescored
+        if scorer_name != item.scorer:
+            problems.append(
+                f"item {item.id!r}: scorer {item.scorer!r} but the task scores with {scorer_name!r}"
+            )
+        elif verdict.passed != item.passed or abs(verdict.score - item.score) > RESCORE_TOLERANCE:
+            problems.append(
+                f"item {item.id!r}: recorded score={item.score} passed={item.passed}, but re-scoring the "
+                f"recorded response gives score={verdict.score} passed={verdict.passed}"
+            )
+
+    if len(problems) > MAX_ITEM_ERRORS:
+        hidden = len(problems) - MAX_ITEM_ERRORS
+        problems = [*problems[:MAX_ITEM_ERRORS], f"... and {hidden} more item-level integrity error(s)"]
+    return problems
 
 
 def _parse_timestamp(raw: str) -> datetime:
@@ -72,10 +135,12 @@ def check_result(result: RunResult) -> tuple[list[str], list[str]]:
 
     tasks = all_task_classes()
     min_samples: int | None = None
+    task: AbstractTask | None = None
     if result.task not in tasks:
         errors.append(f"unknown task {result.task!r}; registered tasks: {', '.join(sorted(tasks))}")
     else:
-        min_samples = tasks[result.task]().min_samples
+        task = tasks[result.task]()
+        min_samples = task.min_samples
 
     if result.n_items == 0:
         errors.append("run has no scored items")
@@ -121,6 +186,9 @@ def check_result(result: RunResult) -> tuple[list[str], list[str]]:
     else:
         if finished < started:
             errors.append(f"finished_at {result.finished_at} is before started_at {result.started_at}")
+
+    if task is not None and result.items:
+        errors.extend(_check_against_corpus(result, task))
 
     if result.temperature != 0.0:
         warnings.append(

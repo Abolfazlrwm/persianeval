@@ -89,6 +89,14 @@ Everything printed as `FAIL` must be fixed — CI runs the same command and
 will reject the PR. `WARN` lines are informational: cache hits, subset
 runs below the task minimum, nonzero temperature, empty metadata.
 
+Besides schema and metric checks, the validator compares every item with
+the frozen corpus: each item id must exist in the task's dataset and its
+recorded `expected` must equal the frozen reference. Items scored by a
+deterministic scorer (`exact`, `fuzzy@…`) are re-scored offline from the
+recorded `response`; any verdict that does not reproduce is a `FAIL`.
+Judge- and sandbox-scored items cannot be re-derived offline and are
+checked structurally only.
+
 ### 4. What to commit
 
 ```bash
@@ -126,7 +134,10 @@ build picks the files up automatically.
 بماند و `--org`/`--license` را تنظیم کنید.
 
 **۳. قبل از PR اعتبارسنجی کنید:** `persianeval validate-results results` —
-هر خط `FAIL` باید رفع شود، چون CI همین دستور را اجرا می‌کند.
+هر خط `FAIL` باید رفع شود، چون CI همین دستور را اجرا می‌کند. اعتبارسنج هر
+آیتم را با کورپوس فریزشده مقایسه می‌کند (شناسه و پاسخ مرجع) و آیتم‌های
+امتیازدهی‌شده با exact/fuzzy را از روی `response` ثبت‌شده دوباره امتیاز می‌دهد؛
+هر حکمی که بازتولید نشود `FAIL` است.
 
 **۴. چه چیزی کامیت شود:** فقط JSON. فایل‌های parquet و کش محلی می‌مانند.
 ویرایش دستی متریک‌ها ممنوع است؛ اعتبارسنج دقت را از دادهٔ آیتم‌ها
