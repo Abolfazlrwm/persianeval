@@ -304,10 +304,13 @@ def _limit_resources() -> None:  # pragma: no cover - runs inside the child
         memory_bytes = 512 * 1024 * 1024
         file_bytes = 4 * 1024 * 1024
         resource.setrlimit(resource.RLIMIT_CPU, (cpu_seconds, cpu_seconds))
-        resource.setrlimit(resource.RLIMIT_AS, (memory_bytes, memory_bytes))
         resource.setrlimit(resource.RLIMIT_FSIZE, (file_bytes, file_bytes))
         resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
-        # Some kernels/containers refuse low nproc ceilings.
+        # macOS commonly refuses RLIMIT_AS and some kernels/containers refuse
+        # low nproc ceilings; the CPU, file-size and wall-clock limits still
+        # apply, so these two are best effort rather than a hard failure.
+        with contextlib.suppress(ValueError, OSError):
+            resource.setrlimit(resource.RLIMIT_AS, (memory_bytes, memory_bytes))
         with contextlib.suppress(ValueError, OSError):
             resource.setrlimit(resource.RLIMIT_NPROC, (64, 64))
         signal.signal(signal.SIGINT, signal.SIG_IGN)
@@ -433,7 +436,8 @@ def run_code_tests(
                         "n_tests": len(tests),
                     },
                 )
-    except OSError as exc:
+    except (OSError, subprocess.SubprocessError) as exc:
+        # SubprocessError covers a failure inside preexec_fn (rlimit setup).
         return SandboxResult(0.0, False, {"sandbox": "error", "reason": f"subprocess failed: {exc}"})
 
     payload = _parse_worker_output(stdout, nonce)

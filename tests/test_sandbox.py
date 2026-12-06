@@ -308,3 +308,16 @@ def test_runner_rejects_sandbox_on_unsupported_platform(monkeypatch: pytest.Monk
     monkeypatch.setattr(runner_module, "SANDBOX_SUPPORTED", False)
     with pytest.raises(RuntimeError, match="POSIX"):
         asyncio.run(run_task(_SandboxDemoTask(), ScriptedProvider([_CORRECT_SUM_LIST]), sandbox_code=True))
+
+
+@requires_posix
+def test_rlimit_setup_failure_is_a_scored_error(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A failing preexec_fn (SubprocessError) is recorded, not raised into the run."""
+
+    def broken_limits() -> None:
+        raise ValueError("setrlimit refused")
+
+    monkeypatch.setattr(sandbox_module, "_limit_resources", broken_limits)
+    result = run_code_tests(_CORRECT_SUM_LIST, _TESTS, function_name="sum_list")
+    assert result.details["sandbox"] == "error"
+    assert "subprocess failed" in result.details["reason"]
