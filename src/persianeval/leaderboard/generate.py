@@ -106,7 +106,9 @@ def build_rows(results: list[RunResult]) -> list[dict[str, Any]]:
         ``overall_pm``, per-task scores with ``task_cis``, the protocol
         ``seed``, the detail-page path ``page`` and the judge provenance
         ``judges`` (task -> judge_model, empty when no external judge was
-        used — an empty dict means the evaluated model judged itself).
+        used — an empty dict means the evaluated model judged itself), the
+        task coverage ``n_tasks`` / ``total_tasks`` and ``partial`` (fewer
+        tasks than the best-covered row, so the overall is not comparable).
     """
     latest: dict[tuple[str, str], RunResult] = {}
     for result in results:
@@ -126,6 +128,7 @@ def build_rows(results: list[RunResult]) -> list[dict[str, Any]]:
             judge_by_model[model][task] = result.judge_model
         meta[model] = (result.org, result.license)
 
+    total_tasks = len(builtin_task_classes())
     rows: list[dict[str, Any]] = []
     for model, task_scores in per_model.items():
         overall = sum(task_scores.values()) / len(task_scores) if task_scores else 0.0
@@ -152,6 +155,8 @@ def build_rows(results: list[RunResult]) -> list[dict[str, Any]]:
                     for task, (low, high) in task_cis.items()
                 },
                 "seed": seeds.most_common(1)[0][0],
+                "n_tasks": len(task_scores),
+                "total_tasks": total_tasks,
                 "judges": {
                     task: judge_by_model[model][task] for task in sorted(judge_by_model.get(model, {}))
                 },
@@ -159,10 +164,35 @@ def build_rows(results: list[RunResult]) -> list[dict[str, Any]]:
             }
         )
     rows.sort(key=lambda row: row["overall"], reverse=True)
+    max_tasks = max((row["n_tasks"] for row in rows), default=0)
     for index, row in enumerate(rows, start=1):
         row["rank"] = index
         row["page"] = f"models/{model_slug(row['model'])}.html"
+        # The overall score is a mean over the tasks a model actually ran, so
+        # rows covering fewer tasks than the best-covered row are not
+        # directly comparable; the page flags them instead of hiding it.
+        row["partial"] = row["n_tasks"] < max_tasks
     return rows
+
+
+def coverage_note(rows: list[dict[str, Any]]) -> str:
+    """Explain task coverage when rows are averaged over different task sets.
+
+    Args:
+        rows: Leaderboard rows as produced by :func:`build_rows`.
+
+    Returns:
+        A bilingual note, or an empty string when every row covers the same
+        number of tasks.
+    """
+    counts = sorted({int(row["n_tasks"]) for row in rows})
+    if len(counts) < 2:
+        return ""
+    return (
+        "امتیاز کل میانگینِ تسک‌هایی است که هر مدل اجرا کرده؛ ردیف‌های علامت‌دار (⚠) تسک‌های کمتری "
+        "دارند و امتیاز کلشان مستقیماً قابل مقایسه نیست · The overall score averages the tasks each "
+        "model ran; flagged rows (⚠) cover fewer tasks, so their overall is not directly comparable."
+    )
 
 
 def judge_note(rows: list[dict[str, Any]]) -> str:
@@ -259,6 +289,21 @@ def radar_svg(rows: list[dict[str, Any]], *, size: int = 420) -> str:
         )
     parts.append("</svg>")
     return "".join(parts)
+
+
+def _edge_anchor(index: int, count: int) -> str:
+    """SVG ``text-anchor`` for an x-axis label so edge labels stay inside the canvas.
+
+    The first and last labels sit on the plot's outer edges; centering them
+    clipped half the text ("2026-W" instead of "2026-W49").
+    """
+    if count < 2:
+        return "middle"
+    if index == 0:
+        return "start"
+    if index == count - 1:
+        return "end"
+    return "middle"
 
 
 def seed_label(seed: int) -> str:
@@ -424,8 +469,9 @@ def history_svg(history: list[dict[str, Any]], *, width: int = 560, height: int 
         # direction=ltr keeps the ISO week label from being bidi-reordered
         # inside the RTL page ("2026-W48" must not display as "W48-2026").
         parts.append(
-            f'<text x="{x_at(index):.1f}" y="{height - 8}" text-anchor="middle" font-size="10" '
-            f'direction="ltr" unicode-bidi="embed" fill="currentColor" fill-opacity="0.55">{week}</text>'
+            f'<text x="{x_at(index):.1f}" y="{height - 8}" text-anchor="{_edge_anchor(index, len(weeks))}" '
+            f'font-size="10" direction="ltr" unicode-bidi="embed" fill="currentColor" fill-opacity="0.55">'
+            f"{week}</text>"
         )
     for model in ranked:
         segments: list[list[tuple[int, float]]] = []
@@ -509,10 +555,12 @@ def task_trend_svg(
     for index, week in enumerate(weeks):
         if index % label_every != 0 and index != len(weeks) - 1:
             continue
+        # Drop the year prefix ("2026-W48" -> "W48") for any year, not just 2026.
+        short = week.split("-", 1)[1] if "-W" in week else week
         parts.append(
-            f'<text x="{x_at(index):.1f}" y="{height - 6}" text-anchor="middle" font-size="9" '
-            f'direction="ltr" unicode-bidi="embed" fill="currentColor" fill-opacity="0.55">'
-            f"{week.replace('2026-', '')}</text>"
+            f'<text x="{x_at(index):.1f}" y="{height - 6}" text-anchor="{_edge_anchor(index, len(weeks))}" '
+            f'font-size="9" direction="ltr" unicode-bidi="embed" fill="currentColor" fill-opacity="0.55">'
+            f"{short}</text>"
         )
     for model, points in series.items():
         color = color_of.get(model, PALETTE[0])
@@ -590,8 +638,9 @@ def model_trend_svg(history: list[dict[str, Any]], model: str, *, width: int = 5
         if index % label_every != 0 and index != len(weeks) - 1:
             continue
         parts.append(
-            f'<text x="{x_at(index):.1f}" y="{height - 8}" text-anchor="middle" font-size="10" '
-            f'direction="ltr" unicode-bidi="embed" fill="currentColor" fill-opacity="0.55">{week}</text>'
+            f'<text x="{x_at(index):.1f}" y="{height - 8}" text-anchor="{_edge_anchor(index, len(weeks))}" '
+            f'font-size="10" direction="ltr" unicode-bidi="embed" fill="currentColor" fill-opacity="0.55">'
+            f"{week}</text>"
         )
     if len(coords) > 1:
         baseline = top + plot_h
@@ -673,9 +722,11 @@ def build_model_details(
                 "ci": [round(low * 100.0, 1), round(high * 100.0, 1)],
                 "n_items": result.n_items,
                 "n_cached": result.n_cached,
+                # Before v0.9.0 item latency timed the scorer, not the model
+                # call; such files carry no harness_version and show no latency.
                 "mean_latency_ms": round(sum(item.latency_ms for item in result.items) / len(result.items), 1)
-                if result.items
-                else 0.0,
+                if result.items and result.harness_version
+                else None,
                 "scorer": scorers.most_common(1)[0][0] if scorers else "—",
                 "judge_model": result.judge_model or "—",
                 "seed": result.seed,
@@ -771,6 +822,7 @@ def generate_site(
         generated_at=datetime.now(UTC).isoformat(timespec="seconds"),
         has_results=bool(rows),
         judges_note=judge_note(rows),
+        coverage_note=coverage_note(rows),
     )
     out_dir.mkdir(parents=True, exist_ok=True)
     index_path = out_dir / "index.html"
