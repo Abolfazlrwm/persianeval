@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "persianeval"
-version = "0.10.0"
+version = "0.11.0"
 description = "Open benchmark for evaluating LLMs on Persian (Farsi): 13 frozen tasks, a reproducible async harness and a weekly leaderboard."
 readme = "README.md"
 requires-python = ">=3.11"

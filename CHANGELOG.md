@@ -6,6 +6,29 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-06
+
+### Added
+
+- `persianeval scores [DIR]`: the leaderboard ranking (overall, stratified
+  95% CI, task coverage) for any results directory, as an aligned table,
+  Markdown, CSV or JSON; `--tasks` adds per-task columns.
+- `persianeval report … --html FILE`: a self-contained, right-to-left HTML
+  report (category accuracy, CI, expandable failures) that follows the
+  reader's light/dark preference and loads nothing external.
+- Reports count failures whose final line states the reference answer —
+  likely output-format misses. On the published results: 21 of 100
+  reasoning failures. Scoring is unchanged.
+- `persianeval.evaluate()` / `aevaluate()`: one call from a task name and a
+  provider name (or instance) to a `RunResult`.
+- Release files carry signed build provenance
+  (`gh attestation verify …`, see SECURITY.md).
+
+### Changed
+
+- CI builds the wheel and exercises it in a clean environment on every PR;
+  the release workflow repeats the check before publishing.
+
 ## [0.10.0] - 2026-12-06
 
 ### Added
@@ -485,7 +508,8 @@ Initial public release.
 - **Docs**: bilingual README/methodology/CONTRIBUTING, task-authoring guide,
   three ADRs, CITATION.cff, Code of Conduct.
 
-[Unreleased]: https://github.com/Abolfazlrwm/persianeval/compare/v0.10.0...HEAD
+[Unreleased]: https://github.com/Abolfazlrwm/persianeval/compare/v0.11.0...HEAD
+[0.11.0]: https://github.com/Abolfazlrwm/persianeval/releases/tag/v0.11.0
 [0.10.0]: https://github.com/Abolfazlrwm/persianeval/releases/tag/v0.10.0
 [0.9.0]: https://github.com/Abolfazlrwm/persianeval/releases/tag/v0.9.0
 [0.8.0]: https://github.com/Abolfazlrwm/persianeval/releases/tag/v0.8.0
