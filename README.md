@@ -29,7 +29,7 @@ register, idioms, and knowledge of Iranian history and culture. It ships
 
 - **13 tasks, 2,600 items**, written for Persian rather than machine-translated, frozen and
   SHA-256 checksummed;
-- an **async evaluation harness** with caching, rate limiting, retries and nine provider
+- an **async evaluation harness** with caching, rate limiting, retries and ten provider
   integrations;
 - a **weekly leaderboard** with bootstrap confidence intervals, paired significance tests
   and an archived score history.
@@ -73,7 +73,8 @@ export OPENROUTER_API_KEY=...                       # or any provider below
 persianeval tasks                                   # list the 13 tasks
 persianeval run --task reasoning --provider openrouter --model qwen/qwen-2.5-72b-instruct --limit 50
 persianeval run --task all --provider ollama --model qwen2.5:1.5b-instruct --limit 20
-persianeval report results/reasoning__qwen-qwen-2.5-72b-instruct.json
+persianeval report results/reasoning__qwen-qwen-2.5-72b-instruct.json --html report.html
+persianeval scores results --tasks                  # rank every model in results/
 ```
 
 Output of an offline run (`--provider dummy` returns a fixed string, useful for checking a setup):
@@ -120,7 +121,8 @@ judge together.
 |---|---|
 | `persianeval tasks` | List registered tasks, including plugins. |
 | `persianeval run` | Evaluate one or more tasks (`--task a,b`, `--task all`); writes JSON + Parquet. |
-| `persianeval report FILE` | Accuracy per item category (weakest first), worst failures, bootstrap CI. |
+| `persianeval report FILE` | Accuracy per item category (weakest first), worst failures, bootstrap CI; `--html` writes a shareable page. |
+| `persianeval scores [DIR]` | Rank the models in a results directory like the leaderboard; table, Markdown, CSV or JSON. |
 | `persianeval compare A B` | Paired per-item comparison of two models with CIs and permutation p-values. |
 | `persianeval validate-results PATH` | Check result files against the schema and the frozen corpus; re-score deterministic items. |
 | `persianeval leaderboard` | Build the static leaderboard site from result files. |
@@ -128,6 +130,16 @@ judge together.
 | `persianeval validation-sample` / `validation-report` | Blind human-review sheets and inter-annotator agreement. |
 
 `persianeval COMMAND --help` lists every option.
+
+## Error analysis
+
+`persianeval report` answers *where* a model fails: accuracy per item category, the
+lowest-scoring failures side by side with the reference, and a count of failures whose final
+line already states the correct answer — usually an output-format problem rather than a wrong
+answer (21 of the 100 published reasoning failures). `--html` turns the same report into a
+single self-contained file you can send to a colleague:
+
+<img src="docs/assets/report_preview.png" alt="HTML evaluation report for gemma2:2b on the reasoning task" width="640">
 
 ## Tasks
 
@@ -207,26 +219,15 @@ per item: response, reference, score, scorer, latency and token usage.
 ## Python API
 
 ```python
-import asyncio
-from pathlib import Path
+from persianeval import evaluate
 
-from persianeval import get_task
-from persianeval.harness import create_provider, run_task
-
-
-async def main() -> None:
-    provider = create_provider("openrouter", "qwen/qwen-2.5-72b-instruct", rpm=60)
-    try:
-        result = await run_task(
-            get_task("reasoning"), provider, limit=50, cache_root=Path(".persianeval_cache")
-        )
-    finally:
-        await provider.aclose()
-    print(result.metrics)
-
-
-asyncio.run(main())
+result = evaluate("reasoning", provider="openrouter", model="qwen/qwen-2.5-72b-instruct", limit=50)
+print(result.metrics["accuracy"], result.metrics.get("output_tokens"))
 ```
+
+In a notebook or other async code, use `await aevaluate(...)` with the same arguments.
+`persianeval.harness` exposes the building blocks (`create_provider`, `run_task`, scorers) for
+custom pipelines.
 
 ## Contributing
 
@@ -256,7 +257,7 @@ Apache-2.0, including the data. If you use PersianEval, please cite it
   author  = {PersianEval Contributors},
   year    = {2026},
   url     = {https://github.com/Abolfazlrwm/persianeval},
-  version = {v0.10.0}
+  version = {v0.11.0}
 }
 ```
 
@@ -271,7 +272,7 @@ PersianEval چیزهایی را می‌سنجد که لیدربوردهای عم
 ضرب‌المثل‌ها، و دانش تاریخ و فرهنگ ایران.
 
 - **۱۳ تسک و ۲٬۶۰۰ نمونه** که برای فارسی نوشته شده‌اند (نه ترجمهٔ ماشینی)، فریز و با SHA-256 امضا شده‌اند؛
-- **هارنس ارزیابی async** با کش، محدودیت نرخ، تلاش مجدد و ۹ ارائه‌دهنده؛
+- **هارنس ارزیابی async** با کش، محدودیت نرخ، تلاش مجدد و ۱۰ ارائه‌دهنده؛
 - **لیدربورد هفتگی** با بازهٔ اطمینان بوت‌استرپ، آزمون معناداری جفتی و آرشیو تاریخچهٔ امتیازها.
 
 کد، داده، پرامپت‌ها، پرامپت‌های داور و همهٔ نتایج آیتم‌به‌آیتم با مجوز Apache-2.0 منتشر می‌شوند.
@@ -292,7 +293,8 @@ export OPENROUTER_API_KEY=...
 persianeval tasks
 persianeval run --task reasoning --provider openrouter --model qwen/qwen-2.5-72b-instruct --limit 50
 persianeval run --task all --provider ollama --model qwen2.5:1.5b-instruct --limit 20
-persianeval report results/reasoning__qwen-qwen-2.5-72b-instruct.json
+persianeval report results/reasoning__qwen-qwen-2.5-72b-instruct.json --html report.html
+persianeval scores results --tasks
 ```
 
 اجراها تکرارپذیرند: seed ثابت زیرنمونه را انتخاب می‌کند، دمای پیش‌فرض صفر است و همهٔ پاسخ‌ها و
@@ -308,10 +310,18 @@ persianeval report results/reasoning__qwen-qwen-2.5-72b-instruct.json
 
 ### دستورها
 
-`run` برای ارزیابی (یک یا چند تسک یا `all`)، `report` برای تحلیل خطا به تفکیک دستهٔ آیتم‌ها،
+`run` برای ارزیابی (یک یا چند تسک یا `all`)، `report` برای تحلیل خطا به تفکیک دستهٔ آیتم‌ها
+(با `--html` یک گزارش مستقل و قابل اشتراک می‌سازد)، `scores` برای رتبه‌بندی مدل‌های یک پوشهٔ نتیجه،
 `compare` برای مقایسهٔ جفتی دو مدل، `validate-results` برای اعتبارسنجی فایل‌های نتیجه پیش از ارسال،
 `leaderboard` و `history` برای ساخت سایت و آرشیو هفتگی، و `validation-sample` / `validation-report`
 برای دور اعتبارسنجی انسانی. جزئیات هر دستور با `--help`.
+
+### تحلیل خطا و API پایتون
+
+گزارش `report` خطاهایی را که پاسخ درست در خط آخرشان آمده جدا می‌کند — معمولاً خطای قالب خروجی،
+نه پاسخ غلط (۲۱ مورد از ۱۰۰ خطای منتشرشدهٔ تسک استدلال). در پایتون:
+`from persianeval import evaluate` و سپس
+`evaluate("reasoning", provider="openrouter", model="...", limit=50)`؛ در نوت‌بوک از `await aevaluate(...)` استفاده کنید.
 
 ### تسک‌ها
 
