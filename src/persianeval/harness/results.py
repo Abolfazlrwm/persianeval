@@ -27,6 +27,9 @@ class ItemResult(BaseModel):
     details: dict[str, Any] = Field(default_factory=dict)
     latency_ms: float = 0.0
     cached: bool = False
+    #: Token usage of the evaluated model's call, when the provider reports it.
+    input_tokens: int | None = None
+    output_tokens: int | None = None
 
 
 class RunResult(BaseModel):
@@ -139,6 +142,8 @@ def save_parquet(result: RunResult, path: Path) -> Path:
                 "details_json": json.dumps(item.details, ensure_ascii=False),
                 "latency_ms": item.latency_ms,
                 "cached": item.cached,
+                "input_tokens": item.input_tokens,
+                "output_tokens": item.output_tokens,
             }
         )
     path.parent.mkdir(parents=True, exist_ok=True)

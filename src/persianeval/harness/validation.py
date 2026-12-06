@@ -175,6 +175,17 @@ def check_result(result: RunResult) -> tuple[list[str], list[str]]:
                 f"metrics.mean_score {result.metrics.get('mean_score', 0.0)} does not match the "
                 f"per-item scores (recomputed {recomputed_mean:.4f})"
             )
+        for key in ("input_tokens", "output_tokens"):
+            if key not in result.metrics:
+                continue
+            values = [getattr(item, key) for item in result.items]
+            if any(value is None for value in values):
+                errors.append(f"metrics.{key} is reported but some items carry no {key}")
+            elif int(result.metrics[key]) != sum(int(value) for value in values):
+                errors.append(
+                    f"metrics.{key} {int(result.metrics[key])} does not match the per-item sum "
+                    f"{sum(int(value) for value in values)}"
+                )
     elif "accuracy" in result.metrics or "mean_score" in result.metrics:
         errors.append("metrics reported without any items")
 

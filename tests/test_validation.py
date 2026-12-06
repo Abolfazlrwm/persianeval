@@ -338,3 +338,18 @@ def test_check_result_caps_item_level_errors() -> None:
     errors, _ = check_result(make_result(items=items))
     assert sum("re-scoring" in error for error in errors) == MAX_ITEM_ERRORS
     assert any("and 5 more item-level integrity error(s)" in error for error in errors)
+
+
+def test_check_result_flags_token_totals_that_do_not_add_up() -> None:
+    items = [item.model_copy(update={"input_tokens": 10, "output_tokens": 2}) for item in make_items(3)]
+    good = make_result(items=items)
+    good.metrics.update({"input_tokens": 30, "output_tokens": 6})
+    assert check_result(good)[0] == []
+
+    bad = make_result(items=items)
+    bad.metrics.update({"input_tokens": 31})
+    assert any("metrics.input_tokens 31 does not match" in error for error in check_result(bad)[0])
+
+    partial = make_result(items=[items[0], make_items(2)[1]])
+    partial.metrics.update({"output_tokens": 2})
+    assert any("some items carry no output_tokens" in error for error in check_result(partial)[0])

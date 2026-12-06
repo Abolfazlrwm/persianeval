@@ -16,11 +16,14 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import sys
 from importlib import metadata
 from pathlib import Path
 from typing import Annotated, Final
 
 import typer
+from rich.console import Console
+from rich.progress import BarColumn, MofNCompleteColumn, Progress, TaskID, TextColumn, TimeElapsedColumn
 
 from persianeval.harness.bootstrap import (
     bootstrap_ci,
@@ -30,8 +33,8 @@ from persianeval.harness.bootstrap import (
     significance_marker,
     stable_seed,
 )
-from persianeval.harness.providers import ProviderError, create_provider
-from persianeval.harness.results import RunResult, load_json, model_slug, save_json, save_parquet
+from persianeval.harness.providers import PROVIDER_NAMES, ProviderError, create_provider
+from persianeval.harness.results import ItemResult, RunResult, load_json, model_slug, save_json, save_parquet
 from persianeval.harness.runner import run_task
 from persianeval.harness.sandbox import SANDBOX_SUPPORTED
 from persianeval.harness.validation import collect_json_files, validate_file
@@ -66,6 +69,59 @@ def tasks() -> None:
         typer.echo(
             f"{instance.name:<28} {instance.min_samples:>11}  {instance.title_en} — {instance.title_fa}"
         )
+
+
+def _configure_logging(verbose: bool) -> None:
+    """INFO-level logs on request; otherwise warnings only.
+
+    httpx logs every request at INFO, which buried the run summary under
+    hundreds of lines on a normal run.
+    """
+    logging.basicConfig(level=logging.INFO if verbose else logging.WARNING, format=_LOGGING_FORMAT)
+    if not verbose:
+        logging.getLogger("httpx").setLevel(logging.WARNING)
+
+
+class _ProgressBar:
+    """Per-task progress on stderr; silent when stderr is not a terminal."""
+
+    def __init__(self, label: str, total: int, *, enabled: bool) -> None:
+        self._progress: Progress | None = None
+        self._task_id: TaskID | None = None
+        self._label = label
+        self._cached = 0
+        if enabled and sys.stderr.isatty():
+            self._progress = Progress(
+                TextColumn("[bold]{task.description}"),
+                BarColumn(),
+                MofNCompleteColumn(),
+                TextColumn("{task.fields[cached]} cached"),
+                TimeElapsedColumn(),
+                console=Console(stderr=True),
+                transient=True,
+            )
+            self._progress.start()
+            self._task_id = self._progress.add_task(label, total=total, cached=0)
+
+    def advance(self, item: ItemResult) -> None:
+        if self._progress is None or self._task_id is None:
+            return
+        self._cached += int(item.cached)
+        self._progress.update(self._task_id, advance=1, cached=self._cached)
+
+    def close(self) -> None:
+        if self._progress is not None:
+            self._progress.stop()
+            self._progress = None
+
+
+def _planned_items(task: AbstractTask, limit: int | None, max_requests: int | None) -> int:
+    """Number of items run_task will evaluate (mirrors its subset rules)."""
+    count = len(task.load_samples())
+    for cap in (limit, max_requests):
+        if cap is not None:
+            count = min(count, cap)
+    return count
 
 
 def _resolve_tasks(values: list[str]) -> list[AbstractTask]:
@@ -126,10 +182,21 @@ def run(
             "used is recorded in every result file as judge_model.",
         ),
     ] = None,
-    provider: Annotated[
-        str, typer.Option(help="openai | anthropic | ollama | vllm | zai | dummy")
-    ] = "openai",
-    base_url: Annotated[str | None, typer.Option(help="Endpoint override (vLLM/self-hosted).")] = None,
+    provider: Annotated[str, typer.Option(help=f"One of: {', '.join(PROVIDER_NAMES)}.")] = "openai",
+    base_url: Annotated[
+        str | None,
+        typer.Option(
+            help="Endpoint override; required for `compatible` (the part before /chat/completions)."
+        ),
+    ] = None,
+    api_key_env: Annotated[
+        str | None,
+        typer.Option(
+            "--api-key-env",
+            help="Environment variable that holds the API key, overriding the provider default "
+            "(e.g. OPENROUTER_API_KEY). The key itself is never passed on the command line.",
+        ),
+    ] = None,
     org: Annotated[str, typer.Option(help="Organization metadata for the leaderboard.")] = "",
     license_id: Annotated[str, typer.Option("--license", help="Model license metadata.")] = "",
     limit: Annotated[int | None, typer.Option(min=1, help="Seeded random subset size.")] = None,
@@ -169,6 +236,13 @@ def run(
     out_dir: Annotated[Path, typer.Option("--out", help="Directory for result files.")] = Path("results"),
     cache_dir: Annotated[Path, typer.Option(help="Response cache directory.")] = Path(".persianeval_cache"),
     no_cache: Annotated[bool, typer.Option(help="Disable the response and judge-verdict caches.")] = False,
+    verbose: Annotated[
+        bool, typer.Option("--verbose", "-v", help="Log every request and cache event.")
+    ] = False,
+    progress: Annotated[
+        bool,
+        typer.Option("--progress/--no-progress", help="Progress bar on stderr (interactive terminals only)."),
+    ] = True,
 ) -> None:
     """Evaluate one or more tasks against a model and write JSON + Parquet results.
 
@@ -178,7 +252,7 @@ def run(
     task failed. Re-running the same command reuses cached responses and
     judge verdicts, so a retry only pays for what is missing.
     """
-    logging.basicConfig(level=logging.INFO, format=_LOGGING_FORMAT)
+    _configure_logging(verbose)
     if sandboxed_code and not SANDBOX_SUPPORTED:
         typer.secho(
             "error: --sandboxed-code requires a POSIX platform (Linux/macOS); it is unavailable here",
@@ -189,7 +263,12 @@ def run(
     try:
         task_objs = _resolve_tasks(task)
         provider_obj = create_provider(
-            provider, model, base_url=base_url, rpm=max_requests_per_minute, timeout_s=request_timeout
+            provider,
+            model,
+            base_url=base_url,
+            api_key_env=api_key_env,
+            rpm=max_requests_per_minute,
+            timeout_s=request_timeout,
         )
         judge_provider_obj = None
         if judge_model is not None and judge_model != model:
@@ -197,9 +276,12 @@ def run(
                 provider,
                 judge_model,
                 base_url=base_url,
+                api_key_env=api_key_env,
                 rpm=max_requests_per_minute,
                 timeout_s=request_timeout,
             )
+            # Same endpoint, same budget: --rpm caps model and judge together.
+            judge_provider_obj.share_rate_limit(provider_obj)
     except (KeyError, ProviderError, ValueError) as exc:
         message = exc.args[0] if isinstance(exc, KeyError) and exc.args else exc
         typer.secho(f"error: {message}", fg=typer.colors.RED, err=True)
@@ -228,6 +310,9 @@ def run(
         """
         try:
             for task_obj in task_objs:
+                bar = _ProgressBar(
+                    task_obj.name, _planned_items(task_obj, limit, max_requests), enabled=progress
+                )
                 try:
                     result = await run_task(
                         task_obj,
@@ -243,11 +328,14 @@ def run(
                         org=org,
                         license_id=license_id,
                         sandbox_code=sandboxed_code,
+                        on_item=bar.advance,
                     )
                 except (ProviderError, RuntimeError) as exc:
+                    bar.close()
                     failed.append((task_obj.name, str(exc)))
                     typer.secho(f"error: task {task_obj.name} failed: {exc}", fg=typer.colors.RED, err=True)
                     continue
+                bar.close()
                 stem = _result_stem(result.task, model)
                 json_path = save_json(result, out_dir / f"{stem}.json")
                 save_parquet(result, out_dir / f"{stem}.parquet")
@@ -286,6 +374,10 @@ def _echo_run_summary(result: RunResult, json_path: Path) -> None:
     typer.echo(f"task     : {result.task}")
     typer.echo(f"accuracy : {accuracy:.2%}   mean score: {mean_score:.3f}")
     typer.echo(f"items    : {result.n_items} ({result.n_cached} served from cache)")
+    if "input_tokens" in result.metrics or "output_tokens" in result.metrics:
+        tokens_in = int(result.metrics.get("input_tokens", 0))
+        tokens_out = int(result.metrics.get("output_tokens", 0))
+        typer.echo(f"tokens   : {tokens_in:,} in / {tokens_out:,} out (evaluated model)")
     typer.echo(f"results  : {json_path}")
     typer.echo(f"results  : {json_path.with_suffix('.parquet')}")
 
