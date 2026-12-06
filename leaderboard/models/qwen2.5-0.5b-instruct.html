@@ -58,6 +58,10 @@
   .radar-box svg { max-width: 340px; width: 100%; height: auto; display: block; margin: 0 auto; }
   .trend-box { margin-top: 1.25rem; }
   .trend-box svg { width: 100%; max-width: 640px; height: auto; display: block; margin: 0 auto; }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 2rem; border-radius: 14px; }
+  .table-wrap table { margin-top: 0; min-width: 720px; }
+  .table-wrap:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (max-width: 640px) { .wrap { padding: 1.5rem .75rem 3rem; } header h1 { font-size: 1.45rem; } }
 </style>
 </head>
 <body>
@@ -101,21 +105,22 @@
   
   <div class="box trend-box">
     <h2>روند امتیاز کل این مدل در طول هفته‌ها · Overall score trend</h2>
-    <svg viewBox="0 0 560 200" role="img" aria-label="Overall score trend for qwen2.5:0.5b-instruct" xmlns="http://www.w3.org/2000/svg"><rect width="560" height="200" fill="transparent"/><line x1="34.0" y1="170.0" x2="548.0" y2="170.0" stroke="currentColor" stroke-opacity="0.12" stroke-width="1"/><text x="28.0" y="170.0" text-anchor="end" dominant-baseline="middle" font-size="10" fill="currentColor" fill-opacity="0.55">0</text><line x1="34.0" y1="131.0" x2="548.0" y2="131.0" stroke="currentColor" stroke-opacity="0.12" stroke-width="1"/><text x="28.0" y="131.0" text-anchor="end" dominant-baseline="middle" font-size="10" fill="currentColor" fill-opacity="0.55">25</text><line x1="34.0" y1="92.0" x2="548.0" y2="92.0" stroke="currentColor" stroke-opacity="0.12" stroke-width="1"/><text x="28.0" y="92.0" text-anchor="end" dominant-baseline="middle" font-size="10" fill="currentColor" fill-opacity="0.55">50</text><line x1="34.0" y1="53.0" x2="548.0" y2="53.0" stroke="currentColor" stroke-opacity="0.12" stroke-width="1"/><text x="28.0" y="53.0" text-anchor="end" dominant-baseline="middle" font-size="10" fill="currentColor" fill-opacity="0.55">75</text><line x1="34.0" y1="14.0" x2="548.0" y2="14.0" stroke="currentColor" stroke-opacity="0.12" stroke-width="1"/><text x="28.0" y="14.0" text-anchor="end" dominant-baseline="middle" font-size="10" fill="currentColor" fill-opacity="0.55">100</text><text x="34.0" y="192" text-anchor="middle" font-size="10" direction="ltr" unicode-bidi="embed" fill="currentColor" fill-opacity="0.55">2026-W48</text><text x="548.0" y="192" text-anchor="middle" font-size="10" direction="ltr" unicode-bidi="embed" fill="currentColor" fill-opacity="0.55">2026-W49</text><polygon points="34.0,170.0 34.0,99.8 548.0,109.2 548.0,170.0" fill="#10b981" fill-opacity="0.12"/><polyline points="34.0,99.8 548.0,109.2" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="34.0" cy="99.8" r="3" fill="#10b981"/><circle cx="548.0" cy="109.2" r="3" fill="#10b981"/></svg>
+    <svg viewBox="0 0 560 200" role="img" aria-label="Overall score trend for qwen2.5:0.5b-instruct" xmlns="http://www.w3.org/2000/svg"><rect width="560" height="200" fill="transparent"/><line x1="34.0" y1="170.0" x2="548.0" y2="170.0" stroke="currentColor" stroke-opacity="0.12" stroke-width="1"/><text x="28.0" y="170.0" text-anchor="end" dominant-baseline="middle" font-size="10" fill="currentColor" fill-opacity="0.55">0</text><line x1="34.0" y1="131.0" x2="548.0" y2="131.0" stroke="currentColor" stroke-opacity="0.12" stroke-width="1"/><text x="28.0" y="131.0" text-anchor="end" dominant-baseline="middle" font-size="10" fill="currentColor" fill-opacity="0.55">25</text><line x1="34.0" y1="92.0" x2="548.0" y2="92.0" stroke="currentColor" stroke-opacity="0.12" stroke-width="1"/><text x="28.0" y="92.0" text-anchor="end" dominant-baseline="middle" font-size="10" fill="currentColor" fill-opacity="0.55">50</text><line x1="34.0" y1="53.0" x2="548.0" y2="53.0" stroke="currentColor" stroke-opacity="0.12" stroke-width="1"/><text x="28.0" y="53.0" text-anchor="end" dominant-baseline="middle" font-size="10" fill="currentColor" fill-opacity="0.55">75</text><line x1="34.0" y1="14.0" x2="548.0" y2="14.0" stroke="currentColor" stroke-opacity="0.12" stroke-width="1"/><text x="28.0" y="14.0" text-anchor="end" dominant-baseline="middle" font-size="10" fill="currentColor" fill-opacity="0.55">100</text><text x="34.0" y="192" text-anchor="start" font-size="10" direction="ltr" unicode-bidi="embed" fill="currentColor" fill-opacity="0.55">2026-W48</text><text x="548.0" y="192" text-anchor="end" font-size="10" direction="ltr" unicode-bidi="embed" fill="currentColor" fill-opacity="0.55">2026-W49</text><polygon points="34.0,170.0 34.0,99.8 548.0,109.2 548.0,170.0" fill="#10b981" fill-opacity="0.12"/><polyline points="34.0,99.8 548.0,109.2" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="34.0" cy="99.8" r="3" fill="#10b981"/><circle cx="548.0" cy="109.2" r="3" fill="#10b981"/></svg>
   </div>
   
 
+  <div class="table-wrap" role="region" aria-label="Per-task results" tabindex="0">
   <table>
     <thead>
       <tr>
-        <th>تسک · Task</th>
-        <th>امتیاز · Score</th>
-        <th>95% CI</th>
-        <th>n</th>
-        <th>cache hits</th>
-        <th>میانگین تأخیر · Latency</th>
-        <th>Scorer</th>
-        <th>Judge</th>
+        <th scope="col">تسک · Task</th>
+        <th scope="col">امتیاز · Score</th>
+        <th scope="col">95% CI</th>
+        <th scope="col">n</th>
+        <th scope="col">cache hits</th>
+        <th scope="col">میانگین تأخیر · Latency</th>
+        <th scope="col">Scorer</th>
+        <th scope="col">Judge</th>
       </tr>
     </thead>
     <tbody>
@@ -126,7 +131,7 @@
         <td class="ci">[0.0, 0.0]</td>
         <td>20</td>
         <td>0</td>
-        <td class="mono">0.0 ms</td>
+        <td class="mono">—</td>
         <td class="mono">exact</td>
         <td class="mono">—</td>
       </tr>
@@ -137,7 +142,7 @@
         <td class="ci">[46.4, 77.4]</td>
         <td>20</td>
         <td>0</td>
-        <td class="mono">0.1 ms</td>
+        <td class="mono">—</td>
         <td class="mono">fuzzy@0.85</td>
         <td class="mono">—</td>
       </tr>
@@ -148,7 +153,7 @@
         <td class="ci">[48.7, 87.4]</td>
         <td>20</td>
         <td>0</td>
-        <td class="mono">0.1 ms</td>
+        <td class="mono">—</td>
         <td class="mono">fuzzy@0.90</td>
         <td class="mono">—</td>
       </tr>
@@ -159,7 +164,7 @@
         <td class="ci">[0.0, 30.0]</td>
         <td>20</td>
         <td>0</td>
-        <td class="mono">0.0 ms</td>
+        <td class="mono">—</td>
         <td class="mono">exact</td>
         <td class="mono">—</td>
       </tr>
@@ -170,7 +175,7 @@
         <td class="ci">[9.0, 40.5]</td>
         <td>20</td>
         <td>0</td>
-        <td class="mono">7687.2 ms</td>
+        <td class="mono">—</td>
         <td class="mono">llm_judge</td>
         <td class="mono">qwen2.5:0.5b-instruct</td>
       </tr>
@@ -181,7 +186,7 @@
         <td class="ci">[25.0, 65.0]</td>
         <td>20</td>
         <td>0</td>
-        <td class="mono">0.0 ms</td>
+        <td class="mono">—</td>
         <td class="mono">exact</td>
         <td class="mono">—</td>
       </tr>
@@ -192,7 +197,7 @@
         <td class="ci">[68.0, 80.0]</td>
         <td>20</td>
         <td>0</td>
-        <td class="mono">8679.3 ms</td>
+        <td class="mono">—</td>
         <td class="mono">llm_judge</td>
         <td class="mono">qwen2.5:0.5b-instruct</td>
       </tr>
@@ -203,7 +208,7 @@
         <td class="ci">[16.5, 42.0]</td>
         <td>20</td>
         <td>0</td>
-        <td class="mono">10456.4 ms</td>
+        <td class="mono">—</td>
         <td class="mono">llm_judge</td>
         <td class="mono">qwen2.5:0.5b-instruct</td>
       </tr>
@@ -214,7 +219,7 @@
         <td class="ci">[25.0, 65.0]</td>
         <td>20</td>
         <td>0</td>
-        <td class="mono">0.0 ms</td>
+        <td class="mono">—</td>
         <td class="mono">exact</td>
         <td class="mono">—</td>
       </tr>
@@ -225,13 +230,16 @@
         <td class="ci">[20.0, 60.0]</td>
         <td>20</td>
         <td>0</td>
-        <td class="mono">0.0 ms</td>
+        <td class="mono">—</td>
         <td class="mono">exact</td>
         <td class="mono">—</td>
       </tr>
       
     </tbody>
   </table>
+  </div>
+  <p class="hint">تأخیر فقط برای نتایجِ هارنس v0.9 به بعد نمایش داده می‌شود (نسخه‌های قبلی زمان امتیازدهی را ثبت می‌کردند) ·
+     Latency is shown only for results from harness v0.9+; earlier versions recorded scoring time instead.</p>
   <p class="hint">«Judge» خالی یعنی امتیازدهی دقیق/فازی بدون مدل داور؛ برای تسک‌های داوری، مدل داورِ واقعی ثبت شده است.</p>
 
   <div class="back"><a href="../index.html">← بازگشت به جدول · Back to the leaderboard</a></div>
@@ -240,7 +248,7 @@
     <a href="https://github.com/Abolfazlrwm/persianeval/blob/main/docs/methodology.md">methodology.md</a>
     · نتایج خام:
     <a href="https://github.com/Abolfazlrwm/persianeval/tree/main/results">results/</a>
-    · ساخته‌شده در <bdi>2026-12-05T16:46:16+00:00</bdi>
+    · ساخته‌شده در <bdi>2026-12-06T07:50:49+00:00</bdi>
   </footer>
 </div>
 </body>
