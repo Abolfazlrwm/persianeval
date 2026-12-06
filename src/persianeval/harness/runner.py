@@ -277,10 +277,14 @@ async def run_task(
         The aggregated :class:`RunResult`.
 
     Raises:
+        ValueError: If ``concurrency`` is below 1.
         RuntimeError: On judge tasks without a judge provider, or when
             ``sandbox_code`` is requested on a platform without the POSIX
             primitives the executor needs.
     """
+    if concurrency < 1:
+        msg = f"concurrency must be >= 1, got {concurrency} (0 would block forever)"
+        raise ValueError(msg)
     if sandbox_code and not SANDBOX_SUPPORTED:
         msg = "sandboxed code execution requires a POSIX platform (Linux/macOS); it is unavailable on Windows"
         raise RuntimeError(msg)

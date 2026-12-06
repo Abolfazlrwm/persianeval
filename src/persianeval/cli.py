@@ -3,6 +3,7 @@
 Examples:
     persianeval tasks
     persianeval run --task reasoning --provider openai --model gpt-4o --rpm 60
+    persianeval run --task all --provider ollama --model qwen2.5:1.5b-instruct --limit 20
     persianeval run --task spelling --provider ollama --model qwen2.5:7b-instruct
     persianeval leaderboard --results-dir results --out leaderboard
     persianeval validate-results results
@@ -29,11 +30,12 @@ from persianeval.harness.bootstrap import (
     stable_seed,
 )
 from persianeval.harness.providers import ProviderError, create_provider
-from persianeval.harness.results import RunResult, save_json, save_parquet
+from persianeval.harness.results import RunResult, model_slug, save_json, save_parquet
 from persianeval.harness.runner import run_task
+from persianeval.harness.sandbox import SANDBOX_SUPPORTED
 from persianeval.harness.validation import collect_json_files, validate_file
 from persianeval.leaderboard.generate import collect_results, current_snapshot, generate_site
-from persianeval.tasks import get_task
+from persianeval.tasks import AbstractTask, get_task
 
 app: Final[typer.Typer] = typer.Typer(
     name="persianeval",
@@ -65,9 +67,54 @@ def tasks() -> None:
         )
 
 
+def _resolve_tasks(values: list[str]) -> list[AbstractTask]:
+    """Expand ``--task`` values (repeatable, comma-separated, ``all``) into tasks.
+
+    Order follows the command line; duplicates are dropped; ``all`` expands
+    to every registered task in canonical order.
+
+    Raises:
+        KeyError: On an unknown task name (message lists the valid names).
+    """
+    from persianeval.tasks import all_task_classes
+
+    registry = all_task_classes()
+    names: list[str] = []
+    for value in values:
+        for raw in value.split(","):
+            name = raw.strip()
+            if not name:
+                continue
+            expanded = list(registry) if name == "all" else [name]
+            for candidate in expanded:
+                if candidate not in names:
+                    names.append(candidate)
+    if not names:
+        msg = "no task given; pass --task <name> (repeatable or comma-separated) or --task all"
+        raise KeyError(msg)
+    return [get_task(name) for name in names]
+
+
+def _result_stem(task_name: str, model: str) -> str:
+    """File stem for a run's outputs: ``<task>__<model-slug>``.
+
+    ``model_slug`` keeps only ``[A-Za-z0-9._-]``, so a model identifier can
+    never introduce a path separator (``/`` or Windows ``\\``) into the
+    output path. Typical identifiers map exactly as before
+    (``qwen2.5:1.5b-instruct`` -> ``qwen2.5-1.5b-instruct``).
+    """
+    return f"{task_name}__{model_slug(model) or 'model'}"
+
+
 @app.command()
 def run(
-    task: Annotated[str, typer.Option(help="Task name (see `persianeval tasks`).")],
+    task: Annotated[
+        list[str],
+        typer.Option(
+            help="Task name(s) (see `persianeval tasks`): repeat the option, comma-separate, "
+            "or pass `all` to run every registered task in sequence."
+        ),
+    ],
     model: Annotated[str, typer.Option(help="Model identifier, e.g. gpt-4o or qwen2.5:7b-instruct.")],
     judge_model: Annotated[
         str | None,
@@ -84,16 +131,17 @@ def run(
     base_url: Annotated[str | None, typer.Option(help="Endpoint override (vLLM/self-hosted).")] = None,
     org: Annotated[str, typer.Option(help="Organization metadata for the leaderboard.")] = "",
     license_id: Annotated[str, typer.Option("--license", help="Model license metadata.")] = "",
-    limit: Annotated[int | None, typer.Option(help="Seeded random subset size.")] = None,
+    limit: Annotated[int | None, typer.Option(min=1, help="Seeded random subset size.")] = None,
     max_requests: Annotated[
-        int | None, typer.Option("--max-requests", help="Hard cap on evaluated items (API budget).")
+        int | None,
+        typer.Option("--max-requests", min=1, help="Hard cap on evaluated items per task (API budget)."),
     ] = None,
     max_requests_per_minute: Annotated[
         int | None,
-        typer.Option("--max-requests-per-minute", help="Per-provider rate limit (RPM)."),
+        typer.Option("--max-requests-per-minute", "--rpm", min=1, help="Per-provider rate limit (RPM)."),
     ] = None,
-    max_tokens: Annotated[int, typer.Option(help="Completion budget per item.")] = 1024,
-    concurrency: Annotated[int, typer.Option(help="Maximum in-flight API requests.")] = 4,
+    max_tokens: Annotated[int, typer.Option(min=1, help="Completion budget per item.")] = 1024,
+    concurrency: Annotated[int, typer.Option(min=1, help="Maximum in-flight API requests.")] = 4,
     sandboxed_code: Annotated[
         bool,
         typer.Option(
@@ -101,27 +149,44 @@ def run(
             help="Experimental trusted-local execution in a resource-limited subprocess, "
             "not a security sandbox. Never use with untrusted model output or on a host "
             "with secrets. Public weekly leaderboard does not enable this. Falls back "
-            "to the task's own scorer for items without executable tests.",
+            "to the task's own scorer for items without executable tests. POSIX only.",
         ),
     ] = False,
     request_timeout: Annotated[
         float,
         typer.Option(
             "--request-timeout",
+            min=1.0,
             help="Per-request HTTP timeout in seconds. CPU-served local models (Ollama on a "
             "runner without a GPU) routinely need more than the 120s default.",
         ),
     ] = 120.0,
     seed: Annotated[int, typer.Option(help="RNG seed for subset selection.")] = 42,
-    temperature: Annotated[float, typer.Option(help="Sampling temperature (default 0.0).")] = 0.0,
+    temperature: Annotated[
+        float, typer.Option(min=0.0, max=2.0, help="Sampling temperature (default 0.0).")
+    ] = 0.0,
     out_dir: Annotated[Path, typer.Option("--out", help="Directory for result files.")] = Path("results"),
     cache_dir: Annotated[Path, typer.Option(help="Response cache directory.")] = Path(".persianeval_cache"),
-    no_cache: Annotated[bool, typer.Option(help="Disable the response cache.")] = False,
+    no_cache: Annotated[bool, typer.Option(help="Disable the response and judge-verdict caches.")] = False,
 ) -> None:
-    """Evaluate a task against a model and write JSON + Parquet results."""
+    """Evaluate one or more tasks against a model and write JSON + Parquet results.
+
+    Tasks run in sequence and share one provider (and therefore one rate
+    limiter). Each task's results are written as soon as it finishes, so a
+    later failure never discards earlier work; the command exits 1 if any
+    task failed. Re-running the same command reuses cached responses and
+    judge verdicts, so a retry only pays for what is missing.
+    """
     logging.basicConfig(level=logging.INFO, format=_LOGGING_FORMAT)
+    if sandboxed_code and not SANDBOX_SUPPORTED:
+        typer.secho(
+            "error: --sandboxed-code requires a POSIX platform (Linux/macOS); it is unavailable here",
+            fg=typer.colors.RED,
+            err=True,
+        )
+        raise typer.Exit(code=2)
     try:
-        task_obj = get_task(task)
+        task_objs = _resolve_tasks(task)
         provider_obj = create_provider(
             provider, model, base_url=base_url, rpm=max_requests_per_minute, timeout_s=request_timeout
         )
@@ -135,18 +200,22 @@ def run(
                 timeout_s=request_timeout,
             )
     except (KeyError, ProviderError, ValueError) as exc:
-        typer.secho(f"error: {exc}", fg=typer.colors.RED, err=True)
+        message = exc.args[0] if isinstance(exc, KeyError) and exc.args else exc
+        typer.secho(f"error: {message}", fg=typer.colors.RED, err=True)
         raise typer.Exit(code=2) from exc
 
     typer.echo(
-        f"task={task_obj.name} provider={provider_obj.provider_name} model={model} "
+        f"tasks={','.join(t.name for t in task_objs)} provider={provider_obj.provider_name} model={model} "
         f"judge={judge_provider_obj.model if judge_provider_obj is not None else model} "
         f"seed={seed} temperature={temperature} concurrency={concurrency} "
         f"sandbox={sandboxed_code}"
     )
 
-    async def _run_and_close() -> RunResult:
-        """Run the task and close the provider inside the same event loop.
+    completed: list[tuple[str, RunResult, Path]] = []
+    failed: list[tuple[str, str]] = []
+
+    async def _run_all_and_close() -> None:
+        """Run every task and close the providers inside the same event loop.
 
         httpx/anyio async primitives are bound to the event loop that created
         them; closing the client from a second ``asyncio.run`` loop raised
@@ -154,42 +223,70 @@ def run(
         made the CLI exit non-zero *before* ``save_json`` and silently
         discarded the finished run's results (leaderboard postmortem
         2026-11-17: every judge-scored task lost its results on all 3 retry
-        attempts because judge calls are never cache hits).
+        attempts because judge calls were never cache hits).
         """
         try:
-            return await run_task(
-                task_obj,
-                provider_obj,
-                judge_provider=judge_provider_obj,
-                limit=limit,
-                max_requests=max_requests,
-                seed=seed,
-                temperature=temperature,
-                max_tokens=max_tokens,
-                concurrency=concurrency,
-                cache_root=None if no_cache else cache_dir,
-                org=org,
-                license_id=license_id,
-                sandbox_code=sandboxed_code,
-            )
+            for task_obj in task_objs:
+                try:
+                    result = await run_task(
+                        task_obj,
+                        provider_obj,
+                        judge_provider=judge_provider_obj,
+                        limit=limit,
+                        max_requests=max_requests,
+                        seed=seed,
+                        temperature=temperature,
+                        max_tokens=max_tokens,
+                        concurrency=concurrency,
+                        cache_root=None if no_cache else cache_dir,
+                        org=org,
+                        license_id=license_id,
+                        sandbox_code=sandboxed_code,
+                    )
+                except (ProviderError, RuntimeError) as exc:
+                    failed.append((task_obj.name, str(exc)))
+                    typer.secho(f"error: task {task_obj.name} failed: {exc}", fg=typer.colors.RED, err=True)
+                    continue
+                stem = _result_stem(result.task, model)
+                json_path = save_json(result, out_dir / f"{stem}.json")
+                save_parquet(result, out_dir / f"{stem}.parquet")
+                completed.append((task_obj.name, result, json_path))
+                _echo_run_summary(result, json_path)
         finally:
             await provider_obj.aclose()
             if judge_provider_obj is not None:
                 await judge_provider_obj.aclose()
 
-    result = asyncio.run(_run_and_close())
+    asyncio.run(_run_all_and_close())
 
-    slug = f"{result.task}__{model}".replace("/", "-").replace(":", "-")
-    json_path = save_json(result, out_dir / f"{slug}.json")
-    parquet_path = save_parquet(result, out_dir / f"{slug}.parquet")
+    if len(task_objs) > 1:
+        typer.echo("=" * 56)
+        typer.echo(f"{'task':<30} {'accuracy':>9} {'items':>6} {'cached':>7}")
+        for name, result, _path in completed:
+            accuracy = result.metrics.get("accuracy", 0.0)
+            typer.echo(f"{name:<30} {accuracy:>9.1%} {result.n_items:>6} {result.n_cached:>7}")
+        for name, _message in failed:
+            typer.echo(f"{name:<30} {'FAILED':>9}")
+    if failed:
+        typer.secho(
+            f"{len(failed)} of {len(task_objs)} task(s) failed; re-run the same command to retry — cached "
+            "responses and judge verdicts are reused.",
+            fg=typer.colors.RED,
+            err=True,
+        )
+        raise typer.Exit(code=1)
 
+
+def _echo_run_summary(result: RunResult, json_path: Path) -> None:
+    """Print the per-task summary block after a successful run."""
     accuracy = result.metrics.get("accuracy", 0.0)
     mean_score = result.metrics.get("mean_score", 0.0)
     typer.echo("-" * 56)
+    typer.echo(f"task     : {result.task}")
     typer.echo(f"accuracy : {accuracy:.2%}   mean score: {mean_score:.3f}")
     typer.echo(f"items    : {result.n_items} ({result.n_cached} served from cache)")
     typer.echo(f"results  : {json_path}")
-    typer.echo(f"results  : {parquet_path}")
+    typer.echo(f"results  : {json_path.with_suffix('.parquet')}")
 
 
 @app.command()

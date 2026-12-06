@@ -684,3 +684,147 @@ def test_non_object_json_body_is_a_provider_error(monkeypatch: pytest.MonkeyPatc
     with pytest.raises(ProviderError, match="expected a JSON object"):
         asyncio.run(provider.complete("x"))
     asyncio.run(provider.aclose())
+
+
+# --------------------------------------------------------- CLI: multi-task run
+def _invoke(args: list[str]) -> Any:
+    from typer.testing import CliRunner
+
+    from persianeval.cli import app
+
+    return CliRunner().invoke(app, args)
+
+
+def test_cli_run_multiple_tasks_dedupes_and_summarizes(tmp_path: Path) -> None:
+    out = tmp_path / "results"
+    outcome = _invoke(
+        [
+            "run",
+            "--task",
+            "reasoning,cultural_knowledge",
+            "--task",
+            "reasoning",
+            "--provider",
+            "dummy",
+            "--model",
+            "demo",
+            "--limit",
+            "2",
+            "--no-cache",
+            "--out",
+            str(out),
+        ]
+    )
+    assert outcome.exit_code == 0, outcome.output
+    assert sorted(path.name for path in out.glob("*.json")) == [
+        "cultural_knowledge__demo.json",
+        "reasoning__demo.json",
+    ]
+    assert "task                            accuracy" in outcome.output
+
+
+def test_cli_run_all_expands_to_every_task(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    from persianeval import cli as cli_module
+    from persianeval.tasks import all_task_classes
+
+    seen: list[str] = []
+
+    async def fake_run_task(task: Any, provider: Any, **kwargs: Any) -> Any:
+        seen.append(task.name)
+        raise ProviderError("offline test")  # short-circuit: no scoring needed
+
+    monkeypatch.setattr(cli_module, "run_task", fake_run_task)
+    outcome = _invoke(
+        ["run", "--task", "all", "--provider", "dummy", "--model", "demo", "--out", str(tmp_path)]
+    )
+    assert seen == list(all_task_classes())
+    assert outcome.exit_code == 1
+    assert f"{len(seen)} of {len(seen)} task(s) failed" in outcome.output
+
+
+def test_cli_run_keeps_finished_tasks_when_a_later_task_fails(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    from persianeval import cli as cli_module
+
+    real_run_task = run_task
+
+    async def flaky_run_task(task: Any, provider: Any, **kwargs: Any) -> Any:
+        if task.name == "spelling":
+            raise ProviderError("ollama:demo failed after 6 attempts: boom")
+        return await real_run_task(task, provider, **kwargs)
+
+    monkeypatch.setattr(cli_module, "run_task", flaky_run_task)
+    out = tmp_path / "results"
+    outcome = _invoke(
+        [
+            "run",
+            "--task",
+            "reasoning,spelling",
+            "--provider",
+            "dummy",
+            "--model",
+            "demo",
+            "--limit",
+            "1",
+            "--no-cache",
+            "--out",
+            str(out),
+        ]
+    )
+    assert outcome.exit_code == 1
+    assert (out / "reasoning__demo.json").exists()  # earlier work is kept
+    assert not (out / "spelling__demo.json").exists()
+    assert "task spelling failed" in outcome.output
+    assert "Traceback" not in outcome.output
+
+
+@pytest.mark.parametrize(
+    "extra",
+    [
+        ["--concurrency", "0"],
+        ["--limit", "0"],
+        ["--max-tokens", "0"],
+        ["--rpm", "0"],
+        ["--temperature", "-1"],
+    ],
+)
+def test_cli_run_rejects_invalid_numbers(extra: list[str]) -> None:
+    outcome = _invoke(["run", "--task", "reasoning", "--provider", "dummy", "--model", "demo", *extra])
+    assert outcome.exit_code == 2
+
+
+def test_cli_run_unknown_task_lists_choices() -> None:
+    outcome = _invoke(["run", "--task", "nope", "--provider", "dummy", "--model", "demo"])
+    assert outcome.exit_code == 2
+    assert "reasoning" in outcome.output
+
+
+def test_cli_run_model_name_cannot_escape_out_dir(tmp_path: Path) -> None:
+    out = tmp_path / "results"
+    outcome = _invoke(
+        [
+            "run",
+            "--task",
+            "reasoning",
+            "--provider",
+            "dummy",
+            "--model",
+            "../../../evil\\..\\x",
+            "--limit",
+            "1",
+            "--no-cache",
+            "--out",
+            str(out),
+        ]
+    )
+    assert outcome.exit_code == 0, outcome.output
+    written = list(out.glob("*.json"))
+    assert len(written) == 1
+    assert written[0].parent == out
+    assert "/" not in written[0].name and "\\" not in written[0].name
+
+
+def test_run_task_rejects_zero_concurrency() -> None:
+    with pytest.raises(ValueError, match="concurrency"):
+        asyncio.run(run_task(get_task("reasoning"), DummyProvider(), concurrency=0))
