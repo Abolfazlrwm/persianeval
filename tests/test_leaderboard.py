@@ -518,3 +518,27 @@ def test_week_axis_edge_labels_are_anchored_inside_the_canvas() -> None:
         assert 'text-anchor="end"' in svg and ">2027-W01</text>" in svg
     small = task_trend_svg(history, "reasoning")
     assert ">W48</text>" in small and ">W01</text>" in small  # year dropped for every year
+
+
+def test_generated_files_use_lf_on_every_platform(tmp_path: Path) -> None:
+    """Regeneration must be byte-identical across OSes (no CRLF on Windows)."""
+    from typer.testing import CliRunner
+
+    from persianeval.cli import app
+
+    write_result(tmp_path, "m-a", "reasoning", 8)
+    site = tmp_path / "site"
+    generate_site(tmp_path, site)
+    outcome = CliRunner().invoke(
+        app, ["history", "--results-dir", str(tmp_path), "--out", str(tmp_path / "hist")]
+    )
+    assert outcome.exit_code == 0, outcome.output
+    written = [
+        *site.rglob("*.html"),
+        site / "data.json",
+        *(tmp_path / "hist").glob("*.json"),
+        *tmp_path.glob("*.json"),
+    ]
+    assert written
+    for path in written:
+        assert b"\r\n" not in path.read_bytes(), path.name

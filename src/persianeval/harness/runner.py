@@ -74,7 +74,7 @@ class Cache:
         # half-written temp file before the atomic rename.
         tmp = path.with_name(f"{path.name}.{uuid.uuid4().hex}.tmp")
         try:
-            tmp.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+            tmp.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8", newline="\n")
             tmp.replace(path)
         finally:
             tmp.unlink(missing_ok=True)

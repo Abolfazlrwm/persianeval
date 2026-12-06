@@ -81,7 +81,7 @@ def save_json(result: RunResult, path: Path) -> Path:
         The written path.
     """
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(result.model_dump_json(indent=2), encoding="utf-8")
+    path.write_text(result.model_dump_json(indent=2), encoding="utf-8", newline="\n")
     return path
 
 

@@ -371,7 +371,7 @@ def history(
         raise typer.Exit(code=2)
     out.mkdir(parents=True, exist_ok=True)
     path = out / f"{snapshot['week']}.json"
-    path.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     typer.echo(f"history snapshot written to {path} (week {snapshot['week']})")
 
 
@@ -545,7 +545,7 @@ def validation_sample(
     written = write_review_sheet(sheet, out_dir)
     manifest_path = out_dir / f"{sheet.task}_seed{sheet.seed}_manifest.json"
     manifest_path.write_text(
-        json.dumps(sheet.to_manifest(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(sheet.to_manifest(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
     for kind, path in written.items():
         typer.echo(f"{kind:<13} {path}")
@@ -595,7 +595,7 @@ def validation_report(
         out.mkdir(parents=True, exist_ok=True)
         report_path = out / "validation_report.json"
         report_path.write_text(
-            json.dumps(report.to_dict(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+            json.dumps(report.to_dict(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
         )
         typer.echo(f"report       {report_path}")
 

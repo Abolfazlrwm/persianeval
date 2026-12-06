@@ -238,10 +238,10 @@ def write_review_sheet(sheet: ReviewSheet, out_dir: Path) -> dict[str, Path]:
                 )
 
     html_path = out_dir / f"{base}_review.html"
-    html_path.write_text(_render_blind_html(sheet), encoding="utf-8")
+    html_path.write_text(_render_blind_html(sheet), encoding="utf-8", newline="\n")
 
     template_path = out_dir / f"{base}_log_template.jsonl"
-    with template_path.open("w", encoding="utf-8") as handle:
+    with template_path.open("w", encoding="utf-8", newline="\n") as handle:
         for row in sheet.rows:
             handle.write(
                 json.dumps(

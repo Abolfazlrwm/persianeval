@@ -408,7 +408,7 @@ def run_code_tests(
     try:
         with tempfile.TemporaryDirectory(prefix="persianeval-sandbox-") as tmp:
             worker_path = Path(tmp) / "worker.py"
-            worker_path.write_text(_WORKER_TEMPLATE, encoding="utf-8")
+            worker_path.write_text(_WORKER_TEMPLATE, encoding="utf-8", newline="\n")
             process = subprocess.Popen(
                 [sys.executable, "-I", str(worker_path)],
                 stdin=subprocess.PIPE,

@@ -826,7 +826,7 @@ def generate_site(
     )
     out_dir.mkdir(parents=True, exist_ok=True)
     index_path = out_dir / "index.html"
-    index_path.write_text(html, encoding="utf-8")
+    index_path.write_text(html, encoding="utf-8", newline="\n")
 
     data_payload: dict[str, Any] = {
         "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
@@ -837,6 +837,7 @@ def generate_site(
     (out_dir / "data.json").write_text(
         json.dumps(data_payload, ensure_ascii=False, indent=2),
         encoding="utf-8",
+        newline="\n",
     )
 
     if rows:
@@ -853,7 +854,9 @@ def generate_site(
                 model_trend=model_trend_svg(history, str(row["model"])),
                 generated_at=datetime.now(UTC).isoformat(timespec="seconds"),
             )
-            (models_dir / f"{model_slug(str(row['model']))}.html").write_text(page_html, encoding="utf-8")
+            (models_dir / f"{model_slug(str(row['model']))}.html").write_text(
+                page_html, encoding="utf-8", newline="\n"
+            )
     return index_path
 
 
