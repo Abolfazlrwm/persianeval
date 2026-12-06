@@ -114,3 +114,61 @@ def test_cli_report_rejects_unknown_task(tmp_path: Path) -> None:
     path = save_json(result, tmp_path / "run.json")
     outcome = runner.invoke(app, ["report", str(path)])
     assert outcome.exit_code == 2
+
+
+def test_answer_present_flags_format_misses_only_in_the_final_line() -> None:
+    from persianeval.harness.report import _contains_answer
+
+    assert _contains_answer("۸", "محاسبه...\nاین سفر **8 ساعت** طول می‌کشد.", keep_zwnj=False)
+    assert _contains_answer("۱۰۰٬۰۰۰", "**بهنام باید ۱۰۰,۰۰۰ تومان بپردازد.**", keep_zwnj=False)
+    # The reference appears only as an intermediate value: not a format miss.
+    assert not _contains_answer("۸", "۴ + ۴ = ۸\nپس پاسخ ۹ است.", keep_zwnj=False)
+    assert not _contains_answer("۸", "", keep_zwnj=False)
+    assert not _contains_answer("علی رضا", "رضا", keep_zwnj=False)
+
+
+def test_report_counts_answer_present_failures() -> None:
+    result = _result("reasoning", 2, wrong_every=1)  # every item wrong
+    sample = sorted(get_task("reasoning").load_samples(), key=lambda s: s.id)[0]
+    result.items[0] = result.items[0].model_copy(
+        update={"response": f"راه‌حل...\nجواب نهایی {sample.expected} است."}
+    )
+    report = build_report(result, get_task("reasoning"))
+    assert report.n_answer_present == 1
+    flagged = [failure for failure in report.failures if failure["answer_present"]]
+    assert [failure["id"] for failure in flagged] == [sample.id]
+    assert "1 of 2 failed items state the reference answer" in format_report(report)
+    assert "[answer present]" in format_report(report)
+
+
+def test_judge_tasks_never_flag_answer_present() -> None:
+    result = _result("translation_fa_en", 2, wrong_every=1)
+    result.items[0] = result.items[0].model_copy(
+        update={"response": result.items[0].expected, "scorer": "llm_judge"}
+    )
+    assert build_report(result, get_task("translation_fa_en")).n_answer_present == 0
+
+
+def test_html_report_is_self_contained_and_escapes_model_output(tmp_path: Path) -> None:
+    from persianeval.harness.report import render_html
+
+    result = _result("reasoning", 4)
+    hostile = '<script>alert("x")</script><img src=x onerror=alert(1)>'
+    result.items[0] = result.items[0].model_copy(update={"response": hostile, "passed": False, "score": 0.0})
+    html = render_html(
+        build_report(result, get_task("reasoning"), max_failures=4), get_task("reasoning"), result=result
+    )
+    assert "<script>" not in html and "<img src=x" not in html  # never rendered as markup
+    assert "&lt;script&gt;alert" in html and "&lt;img src=x" in html  # shown as text
+    assert "استدلال" in html and "by family" in html
+    assert "http://" not in html.replace("http://www.w3.org", "")  # no external assets
+    assert '<link rel="stylesheet"' not in html
+
+
+def test_cli_report_writes_html(tmp_path: Path) -> None:
+    path = save_json(_result("cultural_knowledge", 6), tmp_path / "run.json")
+    target = tmp_path / "out" / "report.html"
+    outcome = runner.invoke(app, ["report", str(path), "--html", str(target)])
+    assert outcome.exit_code == 0, outcome.output
+    assert target.read_text(encoding="utf-8").startswith("<!DOCTYPE html>")
+    assert b"\r\n" not in target.read_bytes()

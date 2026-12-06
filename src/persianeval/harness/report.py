@@ -13,10 +13,13 @@ from collections import defaultdict
 from dataclasses import asdict, dataclass, field
 from typing import Any, Final
 
+from jinja2 import Environment, PackageLoader, select_autoescape
+
 from persianeval.harness.bootstrap import bootstrap_ci, stable_seed
-from persianeval.harness.results import RunResult
+from persianeval.harness.results import RunResult, harness_version
+from persianeval.harness.scorers import normalize_text
 from persianeval.harness.validation_round import STRATA_KEYS, stratum_of
-from persianeval.tasks.base import AbstractTask
+from persianeval.tasks.base import AbstractTask, ScoringKind
 
 #: Group label for result items whose id is not in the frozen corpus.
 UNKNOWN_ITEM: Final[str] = "(not in corpus)"
@@ -56,6 +59,10 @@ class RunReport:
     groups: list[GroupStat] = field(default_factory=list)
     failures: list[dict[str, Any]] = field(default_factory=list)
     n_failures: int = 0
+    #: Failed items whose final response line contains the reference answer
+    #: verbatim (exact/fuzzy tasks only) — usually an output-format problem,
+    #: such as words after the final number, rather than a wrong answer.
+    n_answer_present: int = 0
 
     def to_dict(self) -> dict[str, Any]:
         """JSON-serializable form (group accuracies included)."""
@@ -63,6 +70,24 @@ class RunReport:
         payload["score_ci"] = list(self.score_ci)
         payload["groups"] = [{**asdict(group), "accuracy": round(group.accuracy, 4)} for group in self.groups]
         return payload
+
+
+def _contains_answer(expected: str, response: str, *, keep_zwnj: bool) -> bool:
+    """Whether the reference occurs as whole tokens in the response's final line.
+
+    Only the last non-empty line counts: step-by-step solutions often repeat
+    the reference number as an intermediate value, which is not evidence of
+    a formatting miss.
+    """
+    lines = [line for line in response.splitlines() if line.strip()]
+    if not lines:
+        return False
+    reference = normalize_text(expected, keep_zwnj=keep_zwnj).split()
+    candidate = normalize_text(lines[-1], keep_zwnj=keep_zwnj).split()
+    if not reference or len(reference) > len(candidate):
+        return False
+    width = len(reference)
+    return any(candidate[start : start + width] == reference for start in range(len(candidate) - width + 1))
 
 
 def _snippet(text: str) -> str:
@@ -116,6 +141,15 @@ def build_report(
     )
 
     by_id = {item.id: item for item in result.items}
+    deterministic = task.scoring.kind is not ScoringKind.JUDGE
+    keep_zwnj = task.scoring.normalize_keep_zwnj
+    answer_present = {
+        item_id
+        for _score, item_id, _key in failed
+        if deterministic
+        and by_id[item_id].scorer != "sandbox"
+        and _contains_answer(by_id[item_id].expected, by_id[item_id].response, keep_zwnj=keep_zwnj)
+    }
     failures = [
         {
             "id": item_id,
@@ -123,6 +157,9 @@ def build_report(
             "score": score,
             "expected": _snippet(by_id[item_id].expected),
             "response": _snippet(by_id[item_id].response),
+            "expected_text": by_id[item_id].expected,
+            "response_text": by_id[item_id].response,
+            "answer_present": item_id in answer_present,
         }
         for score, item_id, key in sorted(failed)[: max(0, max_failures)]
     ]
@@ -143,6 +180,7 @@ def build_report(
         groups=groups,
         failures=failures,
         n_failures=len(failed),
+        n_answer_present=len(answer_present),
     )
 
 
@@ -161,15 +199,50 @@ def format_report(report: RunReport) -> str:
             f"  {group.key:<28} {group.n:>4} {group.n_passed:>7} "
             f"{group.accuracy:>9.1%} {group.mean_score:>7.3f}"
         )
+    if report.n_answer_present:
+        lines += [
+            "",
+            f"{report.n_answer_present} of {report.n_failures} failed items state the reference answer "
+            "in their final line (likely output-format misses, e.g. extra words around the answer).",
+        ]
     if report.failures:
         lines += [
             "",
             f"failures (showing {len(report.failures)} of {report.n_failures}, lowest score first):",
         ]
         for failure in report.failures:
-            lines.append(f"  {failure['id']} [{failure['group']}] score={failure['score']:.2f}")
+            marker = "  [answer present]" if failure.get("answer_present") else ""
+            lines.append(f"  {failure['id']} [{failure['group']}] score={failure['score']:.2f}{marker}")
             lines.append(f"    expected: {failure['expected']}")
             lines.append(f"    response: {failure['response']}")
     elif report.n_failures == 0:
         lines += ["", "no failed items."]
     return "\n".join(lines)
+
+
+def render_html(report: RunReport, task: AbstractTask, *, result: RunResult | None = None) -> str:
+    """Render a self-contained, shareable HTML page for a report.
+
+    The page has no external assets or scripts (system fonts, inline CSS),
+    reads right-to-left, and follows the reader's light/dark preference.
+
+    Args:
+        report: Output of :func:`build_report`.
+        task: The report's task (titles).
+        result: The underlying run, for provenance (harness version, time).
+
+    Returns:
+        The HTML document.
+    """
+    environment = Environment(
+        loader=PackageLoader("persianeval", "leaderboard/templates"),
+        autoescape=select_autoescape(["html", "j2"]),
+    )
+    return environment.get_template("report.html.j2").render(
+        report=report,
+        title_fa=task.title_fa,
+        title_en=task.title_en,
+        harness_version=result.harness_version if result is not None else "",
+        finished_at=result.finished_at if result is not None else "",
+        version=harness_version(),
+    )
