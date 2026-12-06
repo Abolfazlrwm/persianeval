@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="persianeval {{ version }}">
+<title>{{ report.task }} · {{ report.model }} — PersianEval report</title>
+<style>
+  :root { --bg: #f8fafc; --surface: #ffffff; --text: #0f172a; --muted: #64748b; --accent: #0ea5a4;
+          --border: #e2e8f0; --bad: #dc2626; --track: #e2e8f0; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0b1220; --surface: #111a2c; --text: #e2e8f0; --muted: #94a3b8; --border: #1e293b;
+            --track: #1e293b; --bad: #f87171; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.7;
+         font-family: Vazirmatn, "Segoe UI", Tahoma, sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 2.25rem 1.25rem 3.5rem; }
+  .eyebrow { color: var(--muted); font-size: .85rem; margin: 0; }
+  h1 { margin: .15rem 0 .2rem; font-size: 1.7rem; }
+  h1 small { color: var(--muted); font-weight: 500; font-size: 1rem; }
+  .model { direction: ltr; display: inline-block; font-weight: 700; color: var(--accent); }
+  .meta { color: var(--muted); font-size: .85rem; margin: 0 0 1.75rem; }
+  .meta bdi { direction: ltr; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .8rem; margin-bottom: 2rem; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: .9rem 1.1rem; }
+  .card .k { color: var(--muted); font-size: .8rem; }
+  .card .v { font-size: 1.45rem; font-weight: 800; direction: ltr; text-align: right; }
+  .card .v.accent { color: var(--accent); }
+  section { background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+            padding: 1.2rem 1.3rem; margin-bottom: 1.5rem; }
+  section h2 { margin: 0 0 .9rem; font-size: 1.05rem; }
+  .group { display: grid; grid-template-columns: minmax(120px, 220px) 1fr 7.5rem; gap: .8rem;
+           align-items: center; padding: .35rem 0; border-bottom: 1px dashed var(--border); }
+  .group:last-child { border-bottom: 0; }
+  .group .name { overflow-wrap: anywhere; }
+  .track { height: .65rem; background: var(--track); border-radius: 999px; overflow: hidden; }
+  .fill { height: 100%; background: var(--accent); border-radius: 999px; }
+  .fill.low { background: var(--bad); }
+  .group .num { direction: ltr; text-align: left; font-variant-numeric: tabular-nums; color: var(--muted); font-size: .85rem; }
+  .group .num b { color: var(--text); }
+  details { border-top: 1px solid var(--border); padding: .6rem 0; }
+  details:first-of-type { border-top: 0; }
+  summary { cursor: pointer; display: flex; gap: .6rem; align-items: baseline; flex-wrap: wrap; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "‹"; color: var(--accent); font-weight: 700; transition: transform .15s; display: inline-block; }
+  details[open] summary::before { transform: rotate(-90deg); }
+  summary:hover code, summary:focus-visible code { color: var(--accent); }
+  summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  @media (prefers-reduced-motion: reduce) { summary::before { transition: none; } }
+  summary code { direction: ltr; color: var(--muted); }
+  .tag { font-size: .75rem; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 0 .55rem; }
+  .tag.warn { color: #b45309; border-color: #f59e0b; }
+  @media (prefers-color-scheme: dark) { .tag.warn { color: #fbbf24; } }
+  .callout { border-inline-start: 3px solid #f59e0b; background: var(--bg); border-radius: 8px;
+             padding: .55rem .85rem; margin: 0 0 1rem; font-size: .9rem; }
+  .callout p { margin: 0; }
+  .callout p[dir="ltr"] { color: var(--muted); font-size: .82rem; text-align: left; margin-top: .25rem; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-top: .6rem; }
+  @media (max-width: 680px) { .pair { grid-template-columns: 1fr; } .group { grid-template-columns: 1fr 5.5rem; }
+                              .group .track { grid-column: 1 / -1; grid-row: 2; } }
+  .pair div { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: .6rem .8rem; }
+  .pair h3 { margin: 0 0 .3rem; font-size: .78rem; color: var(--muted); font-weight: 600; }
+  .pair p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .9rem; }
+  .empty { color: var(--muted); margin: 0; }
+  footer { color: var(--muted); font-size: .8rem; margin-top: 2rem; }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="eyebrow">گزارش ارزیابی PersianEval · Evaluation report</p>
+  <h1>{{ title_fa }} <small>{{ title_en }}</small></h1>
+  <p class="meta">
+    <bdi class="model">{{ report.model }}</bdi>
+    · <bdi>{{ report.provider }}</bdi>
+    · <span>{{ report.n_items }} نمونه</span>
+    · <bdi>seed {{ report.seed }}</bdi>
+    {%- if harness_version %} · <bdi>harness {{ harness_version }}</bdi>{% endif %}
+    {%- if finished_at %} · <bdi>{{ finished_at }}</bdi>{% endif %}
+  </p>
+
+  <div class="cards">
+    <div class="card"><div class="k">دقت · Accuracy</div><div class="v accent">{{ "%.1f" | format(report.accuracy * 100) }}%</div></div>
+    <div class="card"><div class="k">بازهٔ اطمینان ۹۵٪ · 95% CI</div><div class="v">{{ "%.1f" | format(report.score_ci[0] * 100) }}–{{ "%.1f" | format(report.score_ci[1] * 100) }}</div></div>
+    <div class="card"><div class="k">میانگین امتیاز · Mean score</div><div class="v">{{ "%.3f" | format(report.mean_score) }}</div></div>
+    <div class="card"><div class="k">آیتم‌های ناموفق · Failed items</div><div class="v">{{ report.n_failures }} / {{ report.n_items }}</div></div>
+  </div>
+
+  <section>
+    <h2>دقت به تفکیک {{ report.group_by }} · Accuracy by {{ report.group_by }} (weakest first)</h2>
+    {% for group in report.groups %}
+    <div class="group">
+      <div class="name">{{ group.key }}</div>
+      <div class="track" role="img" aria-label="{{ group.key }}: {{ '%.0f' | format(group.accuracy * 100) }}%">
+        <div class="fill{% if group.accuracy < 0.5 %} low{% endif %}" style="width: {{ '%.1f' | format(group.accuracy * 100) }}%"></div>
+      </div>
+      <div class="num"><b>{{ "%.0f" | format(group.accuracy * 100) }}%</b> · {{ group.n_passed }}/{{ group.n }}</div>
+    </div>
+    {% endfor %}
+  </section>
+
+  <section>
+    <h2>نمونهٔ خطاها · Failures ({{ report.failures | length }} of {{ report.n_failures }}, lowest score first)</h2>
+    {% if report.n_answer_present %}
+    <div class="callout">
+      <p>در {{ report.n_answer_present }} مورد از {{ report.n_failures }} خطا، پاسخ مرجع عیناً در خط آخر پاسخ مدل آمده است —
+        معمولاً خطای قالب خروجی (مثلاً کلمه‌های اضافه بعد از عدد نهایی)، نه پاسخ غلط.</p>
+      <p dir="ltr">{{ report.n_answer_present }} of {{ report.n_failures }} failed items state the reference answer in their
+        final line — likely output-format misses rather than wrong answers.</p>
+    </div>
+    {% endif %}
+    {% for failure in report.failures %}
+    <details{% if loop.first %} open{% endif %}>
+      <summary><code>{{ failure.id }}</code><span class="tag">{{ failure.group }}</span><span class="tag">score {{ "%.2f" | format(failure.score) }}</span>{% if failure.answer_present %}<span class="tag warn">پاسخ در متن هست · answer present</span>{% endif %}</summary>
+      <div class="pair">
+        <div><h3>پاسخ مرجع · Expected</h3><p>{{ failure.expected_text }}</p></div>
+        <div><h3>پاسخ مدل · Response</h3><p>{{ failure.response_text }}</p></div>
+      </div>
+    </details>
+    {% else %}
+    <p class="empty">هیچ آیتم ناموفقی وجود ندارد · No failed items.</p>
+    {% endfor %}
+  </section>
+
+  <footer>
+    ساخته‌شده با <a href="https://github.com/Abolfazlrwm/persianeval">PersianEval</a> <bdi>{{ version }}</bdi> ·
+    بازهٔ اطمینان: بوت‌استرپ درصدی با seed ثابت · Percentile bootstrap CI with a fixed seed.
+  </footer>
+</main>
+</body>
+</html>

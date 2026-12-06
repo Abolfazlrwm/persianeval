@@ -4,7 +4,8 @@ Examples:
     persianeval tasks
     persianeval run --task reasoning --provider openai --model gpt-4o --rpm 60
     persianeval run --task all --provider ollama --model qwen2.5:1.5b-instruct --limit 20
-    persianeval report results/reasoning__gpt-4o.json --by family
+    persianeval report results/reasoning__gpt-4o.json --by family --html report.html
+    persianeval scores results --tasks --format markdown
     persianeval run --task spelling --provider ollama --model qwen2.5:7b-instruct
     persianeval leaderboard --results-dir results --out leaderboard
     persianeval validate-results results
@@ -19,7 +20,7 @@ import logging
 import sys
 from importlib import metadata
 from pathlib import Path
-from typing import Annotated, Final
+from typing import Annotated, Final, cast
 
 import typer
 from rich.console import Console
@@ -38,7 +39,8 @@ from persianeval.harness.results import ItemResult, RunResult, load_json, model_
 from persianeval.harness.runner import run_task
 from persianeval.harness.sandbox import SANDBOX_SUPPORTED
 from persianeval.harness.validation import collect_json_files, validate_file
-from persianeval.leaderboard.generate import collect_results, current_snapshot, generate_site
+from persianeval.leaderboard.generate import build_rows, collect_results, current_snapshot, generate_site
+from persianeval.leaderboard.table import SCORES_FORMATS, ScoresFormat
 from persianeval.tasks import AbstractTask, get_task
 
 app: Final[typer.Typer] = typer.Typer(
@@ -397,6 +399,10 @@ def report(
     ] = None,
     failures: Annotated[int, typer.Option(min=0, help="Number of failed items to list.")] = 5,
     as_json: Annotated[bool, typer.Option("--json", help="Print the report as JSON.")] = False,
+    html: Annotated[
+        Path | None,
+        typer.Option("--html", dir_okay=False, help="Also write a self-contained HTML report to this file."),
+    ] = None,
 ) -> None:
     """Error analysis for one run: accuracy per item category plus failed items.
 
@@ -422,6 +428,48 @@ def report(
         typer.echo(json.dumps(run_report.to_dict(), ensure_ascii=False, indent=2))
     else:
         typer.echo(format_report(run_report))
+    if html is not None:
+        from persianeval.harness.report import render_html
+
+        html.parent.mkdir(parents=True, exist_ok=True)
+        html.write_text(render_html(run_report, task_obj, result=result), encoding="utf-8", newline="\n")
+        typer.echo(f"html report written to {html}", err=as_json)
+
+
+@app.command()
+def scores(
+    results_dir: Annotated[
+        Path,
+        typer.Argument(exists=True, file_okay=False, help="Directory of run-result JSON files."),
+    ] = Path("results"),
+    output_format: Annotated[
+        str,
+        typer.Option("--format", "-f", help=f"Output format: {', '.join(SCORES_FORMATS)}."),
+    ] = "table",
+    with_tasks: Annotated[bool, typer.Option("--tasks", help="One column per scored task.")] = False,
+    top: Annotated[int | None, typer.Option(min=1, help="Show only the first N models.")] = None,
+) -> None:
+    """Rank the models in a results directory, as the leaderboard does.
+
+    Overall = mean of per-task accuracies with a stratified 95% bootstrap
+    interval; the latest run per (model, task) wins. Markdown/CSV/JSON
+    output is ready to paste into a report or feed into other tools.
+    """
+    from persianeval.leaderboard.table import render_scores
+
+    if output_format not in SCORES_FORMATS:
+        typer.secho(
+            f"error: unknown format '{output_format}'; expected one of: {', '.join(SCORES_FORMATS)}",
+            fg=typer.colors.RED,
+            err=True,
+        )
+        raise typer.Exit(code=2)
+    rows = build_rows(collect_results(results_dir))
+    if not rows:
+        typer.secho(f"error: no valid run results in {results_dir}", fg=typer.colors.RED, err=True)
+        raise typer.Exit(code=2)
+    fmt = cast(ScoresFormat, output_format)  # validated against SCORES_FORMATS above
+    typer.echo(render_scores(rows[:top] if top else rows, fmt, with_tasks=with_tasks))
 
 
 @app.command()

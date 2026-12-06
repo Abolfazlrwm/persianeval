@@ -13,6 +13,10 @@ jobs:
   build:
     name: Build distributions
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
     steps:
       - uses: actions/checkout@v7
 
@@ -25,6 +29,28 @@ jobs:
         run: |
           python -m pip install build
           python -m build
+
+      # Install the wheel exactly as a user would, in a clean environment, and
+      # exercise the paths that read packaged data and templates.
+      - name: Smoke-test the built wheel
+        run: |
+          python -m venv /tmp/wheel-test
+          /tmp/wheel-test/bin/pip install dist/*.whl
+          /tmp/wheel-test/bin/persianeval --version
+          /tmp/wheel-test/bin/persianeval tasks
+          /tmp/wheel-test/bin/persianeval run --task reasoning,spelling --provider dummy --model smoke \
+            --limit 2 --no-cache --out /tmp/smoke
+          /tmp/wheel-test/bin/persianeval report /tmp/smoke/reasoning__smoke.json --html /tmp/smoke/report.html
+          /tmp/wheel-test/bin/persianeval scores /tmp/smoke
+          /tmp/wheel-test/bin/persianeval leaderboard --results-dir /tmp/smoke --out /tmp/site
+          test -s /tmp/smoke/report.html && test -s /tmp/site/index.html
+
+      # Signed SLSA build provenance for the release files; verify with
+      # `gh attestation verify <file> -R Abolfazlrwm/persianeval`.
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: dist/*
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v7

@@ -10,6 +10,7 @@ from __future__ import annotations
 from importlib import metadata
 from typing import Final
 
+from persianeval.api import aevaluate, evaluate
 from persianeval.harness.results import ItemResult, RunResult
 from persianeval.tasks import (
     AbstractTask,
@@ -36,7 +37,9 @@ __all__ = [
     "ScoringKind",
     "ScoringSpec",
     "__version__",
+    "aevaluate",
     "all_task_classes",
+    "evaluate",
     "get_task",
     "list_task_names",
 ]
