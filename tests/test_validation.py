@@ -277,7 +277,8 @@ def test_cli_validate_results_no_files_found(tmp_path: Path) -> None:
 
 
 # ---------------------------------------------------------------------------
-# Real committed results must validate cleanly (structure, not scores).
+# Real committed results must validate cleanly: structure, frozen-corpus
+# consistency and deterministic re-scoring of every exact/fuzzy verdict.
 # ---------------------------------------------------------------------------
 
 
@@ -337,13 +338,3 @@ def test_check_result_caps_item_level_errors() -> None:
     errors, _ = check_result(make_result(items=items))
     assert sum("re-scoring" in error for error in errors) == MAX_ITEM_ERRORS
     assert any("and 5 more item-level integrity error(s)" in error for error in errors)
-
-
-def test_committed_results_survive_deterministic_rescoring() -> None:
-    """Every published exact/fuzzy verdict must be reproducible from its response."""
-    root = Path(__file__).resolve().parent.parent / "results"
-    files = sorted(root.glob("*.json"))
-    assert files, "expected committed result files"
-    for result_file in files:
-        errors, _ = validate_file(result_file)
-        assert errors == [], f"{result_file.name}: {errors}"
