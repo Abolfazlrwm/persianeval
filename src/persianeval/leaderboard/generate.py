@@ -190,8 +190,7 @@ def coverage_note(rows: list[dict[str, Any]]) -> str:
         return ""
     return (
         "امتیاز کل میانگینِ تسک‌هایی است که هر مدل اجرا کرده؛ ردیف‌های علامت‌دار (⚠) تسک‌های کمتری "
-        "دارند و امتیاز کلشان مستقیماً قابل مقایسه نیست · The overall score averages the tasks each "
-        "model ran; flagged rows (⚠) cover fewer tasks, so their overall is not directly comparable."
+        "دارند و امتیاز کلشان مستقیماً قابل مقایسه نیست."
     )
 
 
@@ -733,6 +732,24 @@ def build_model_details(
             }
         )
     newest_run = max(runs, key=lambda run: run.finished_at)
+    # Strengths and weaknesses: this model's score minus the field average
+    # for each task (only tasks at least two models have scored).
+    relative: list[dict[str, Any]] = []
+    for detail in tasks_detail:
+        field = [float(r["tasks"][detail["task"]]) for r in rows if detail["task"] in r["tasks"]]
+        if len(field) >= 2 and detail["score"] is not None:
+            average = sum(field) / len(field)
+            relative.append(
+                {
+                    "task": detail["task"],
+                    "en": detail["en"],
+                    "fa": detail["fa"],
+                    "score": detail["score"],
+                    "field_avg": round(average, 1),
+                    "delta": round(float(detail["score"]) - average, 1),
+                }
+            )
+    relative.sort(key=lambda entry: entry["delta"], reverse=True)
     partner = next((r for r in rows if r["rank"] < row["rank"]), None)
     if partner is None:
         partner = next((r for r in rows if r["rank"] > row["rank"]), None)
@@ -757,6 +774,9 @@ def build_model_details(
         },
         "radar": radar_svg([r for r in (row, partner) if r is not None]),
         "partner": partner["model"] if partner is not None else "",
+        "strengths": [entry for entry in relative[:3] if entry["delta"] > 0],
+        "weaknesses": [entry for entry in reversed(relative[-3:]) if entry["delta"] < 0],
+        "field_size": len(rows),
     }
 
 
@@ -823,6 +843,13 @@ def generate_site(
         has_results=bool(rows),
         judges_note=judge_note(rows),
         coverage_note=coverage_note(rows),
+        compare_data={
+            "tasks": [list(label) for label in TASK_LABELS],
+            "rows": [
+                {key: row[key] for key in ("model", "overall", "overall_ci", "tasks", "task_cis")}
+                for row in rows
+            ],
+        },
     )
     out_dir.mkdir(parents=True, exist_ok=True)
     index_path = out_dir / "index.html"

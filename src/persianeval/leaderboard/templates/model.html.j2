@@ -51,6 +51,7 @@
   .config span:first-child { color: var(--muted); }
   .config span:last-child { direction: ltr; }
   .hint { color: var(--muted); font-size: .82rem; margin-top: .6rem; }
+  .hint.en { margin-top: .15rem; text-align: left; }
   .back { margin-top: 2.25rem; }
   .back a { color: var(--accent); text-decoration: none; font-weight: 600; }
   footer { margin-top: 2.5rem; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--border); padding-top: 1rem; }
@@ -58,6 +59,14 @@
   .radar-box svg { max-width: 340px; width: 100%; height: auto; display: block; margin: 0 auto; }
   .trend-box { margin-top: 1.25rem; }
   .trend-box svg { width: 100%; max-width: 640px; height: auto; display: block; margin: 0 auto; }
+  .sw { margin-top: 1.25rem; }
+  .sw-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+            padding: .35rem 0; border-bottom: 1px dashed var(--border); }
+  .sw-row:last-child { border-bottom: 0; }
+  .sw-row small { color: var(--muted); direction: ltr; }
+  .sw-row b { direction: ltr; font-variant-numeric: tabular-nums; }
+  .sw-row b.up { color: var(--accent); }
+  .sw-row b.down { color: #f97316; }
   .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 2rem; border-radius: 14px; }
   .table-wrap table { margin-top: 0; min-width: 720px; }
   .table-wrap:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -102,6 +111,26 @@
     </div>
   </div>
 
+  {% if details.strengths or details.weaknesses %}
+  <div class="grid2 sw">
+    <div class="box">
+      <h2>نقاط قوت · Strongest vs the field</h2>
+      {% for entry in details.strengths %}
+      <div class="sw-row"><span>{{ entry.fa }} <small>{{ entry.en }}</small></span><b class="up">+{{ entry.delta }}</b></div>
+      {% else %}<p class="hint">در هیچ تسکی بالاتر از میانگین نیست · Not above the field average on any task.</p>{% endfor %}
+    </div>
+    <div class="box">
+      <h2>نقاط ضعف · Weakest vs the field</h2>
+      {% for entry in details.weaknesses %}
+      <div class="sw-row"><span>{{ entry.fa }} <small>{{ entry.en }}</small></span><b class="down">{{ entry.delta }}</b></div>
+      {% else %}<p class="hint">در هیچ تسکی پایین‌تر از میانگین نیست · Not below the field average on any task.</p>{% endfor %}
+    </div>
+  </div>
+  <p class="hint">اختلاف امتیاز این مدل با میانگین {{ details.field_size }} مدلِ جدول در همان تسک (امتیاز درصدی).</p>
+  <p class="hint en" dir="ltr">Difference from the average of the {{ details.field_size }} models on the board, per task
+     (percentage points).</p>
+  {% endif %}
+
   {% if model_trend %}
   <div class="box trend-box">
     <h2>روند امتیاز کل این مدل در طول هفته‌ها · Overall score trend</h2>
@@ -139,8 +168,9 @@
     </tbody>
   </table>
   </div>
-  <p class="hint">تأخیر فقط برای نتایجِ هارنس v0.9 به بعد نمایش داده می‌شود (نسخه‌های قبلی زمان امتیازدهی را ثبت می‌کردند) ·
-     Latency is shown only for results from harness v0.9+; earlier versions recorded scoring time instead.</p>
+  <p class="hint">تأخیر فقط برای نتایجِ هارنس v0.9 به بعد نمایش داده می‌شود (نسخه‌های قبلی زمان امتیازدهی را ثبت می‌کردند).</p>
+  <p class="hint en" dir="ltr">Latency is shown only for results from harness v0.9+; earlier versions recorded scoring
+     time instead.</p>
   <p class="hint">«Judge» خالی یعنی امتیازدهی دقیق/فازی بدون مدل داور؛ برای تسک‌های داوری، مدل داورِ واقعی ثبت شده است.</p>
 
   <div class="back"><a href="../index.html">← بازگشت به جدول · Back to the leaderboard</a></div>
