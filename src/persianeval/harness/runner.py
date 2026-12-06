@@ -7,15 +7,15 @@ import hashlib
 import json
 import logging
 import random
-import time
 import uuid
 from pathlib import Path
 from typing import Any
 
 from persianeval.harness.providers import BaseProvider, LLMResponse
 from persianeval.harness.results import ItemResult, RunResult, utc_now_iso
-from persianeval.harness.sandbox import sandbox_score
+from persianeval.harness.sandbox import SANDBOX_SUPPORTED, sandbox_score
 from persianeval.harness.scorers import (
+    JUDGE_SYSTEM_PROMPT,
     ExactScorer,
     FuzzyScorer,
     LLMJudgeScorer,
@@ -44,21 +44,8 @@ class Cache:
         digest = hashlib.sha256("\x1f".join(parts).encode("utf-8")).hexdigest()
         return self._root / digest[:2] / f"{digest}.json"
 
-    def get(
-        self,
-        *,
-        provider_name: str,
-        model: str,
-        task_name: str,
-        seed: int,
-        sample_id: str,
-        prompt: str,
-    ) -> LLMResponse | None:
-        """Return the cached response for this key, or ``None``.
-
-        Corrupt or unreadable entries are logged and treated as misses.
-        """
-        path = self._path([provider_name, model, task_name, str(seed), sample_id, prompt])
+    def _read(self, parts: list[str]) -> LLMResponse | None:
+        path = self._path(parts)
         if not path.exists():
             return None
         try:
@@ -73,6 +60,41 @@ class Cache:
             _LOGGER.warning("ignoring corrupt cache entry %s", path)
             return None
 
+    def _write(self, parts: list[str], response: LLMResponse) -> None:
+        path = self._path(parts)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        payload = {
+            "text": response.text,
+            "input_tokens": response.input_tokens,
+            "output_tokens": response.output_tokens,
+            "latency_ms": response.latency_ms,
+        }
+        # A unique temp name per writer: concurrent writers of the same key
+        # (two runs sharing a cache directory) must not clobber each other's
+        # half-written temp file before the atomic rename.
+        tmp = path.with_name(f"{path.name}.{uuid.uuid4().hex}.tmp")
+        try:
+            tmp.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+            tmp.replace(path)
+        finally:
+            tmp.unlink(missing_ok=True)
+
+    def get(
+        self,
+        *,
+        provider_name: str,
+        model: str,
+        task_name: str,
+        seed: int,
+        sample_id: str,
+        prompt: str,
+    ) -> LLMResponse | None:
+        """Return the cached response for this key, or ``None``.
+
+        Corrupt or unreadable entries are logged and treated as misses.
+        """
+        return self._read([provider_name, model, task_name, str(seed), sample_id, prompt])
+
     def put(
         self,
         *,
@@ -85,17 +107,27 @@ class Cache:
         response: LLMResponse,
     ) -> None:
         """Store a response atomically (write to temp file, then rename)."""
-        path = self._path([provider_name, model, task_name, str(seed), sample_id, prompt])
-        path.parent.mkdir(parents=True, exist_ok=True)
-        payload = {
-            "text": response.text,
-            "input_tokens": response.input_tokens,
-            "output_tokens": response.output_tokens,
-            "latency_ms": response.latency_ms,
-        }
-        tmp = path.with_suffix(".tmp")
-        tmp.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
-        tmp.replace(path)
+        self._write([provider_name, model, task_name, str(seed), sample_id, prompt], response)
+
+    @staticmethod
+    def _judge_parts(provider_name: str, model: str, system: str, prompt: str) -> list[str]:
+        # The "judge-v1" namespace keeps verdicts disjoint from model responses.
+        return ["judge-v1", provider_name, model, system, prompt]
+
+    def get_judge(self, *, provider_name: str, model: str, system: str, prompt: str) -> LLMResponse | None:
+        """Return a cached judge verdict for this exact judge prompt, or ``None``.
+
+        The key covers the judge provider, judge model, system prompt and the
+        fully rendered judge prompt (which embeds the evaluated response), so
+        a hit is only possible for a byte-identical judging request.
+        """
+        return self._read(self._judge_parts(provider_name, model, system, prompt))
+
+    def put_judge(
+        self, *, provider_name: str, model: str, system: str, prompt: str, response: LLMResponse
+    ) -> None:
+        """Store a judge verdict atomically."""
+        self._write(self._judge_parts(provider_name, model, system, prompt), response)
 
 
 async def _score_item(
@@ -105,6 +137,7 @@ async def _score_item(
     judge_provider: BaseProvider | None,
     *,
     sandbox_code: bool = False,
+    cache: Cache | None = None,
 ) -> tuple[float, bool, dict[str, Any], str]:
     """Score one response according to the task's scoring spec.
 
@@ -116,12 +149,19 @@ async def _score_item(
         sandbox_code: When ``True``, items carrying frozen executable
             tests (``metadata["tests"]`` + ``metadata["signature"]``) are
             scored by sandboxed execution instead of the LLM judge.
+        cache: Optional response cache; judge verdicts are cached in it so a
+            retried run never re-bills the judge for an identical request.
 
     Returns:
         Tuple ``(score, passed, details, scorer_name)``.
     """
     if sandbox_code:
-        sandboxed = sandbox_score(sample.metadata, response_text, expected=sample.expected)
+        # The executor blocks on a subprocess for up to its timeout; running
+        # it in a worker thread keeps the event loop (and every other
+        # in-flight API request) moving meanwhile.
+        sandboxed = await asyncio.to_thread(
+            sandbox_score, sample.metadata, response_text, expected=sample.expected
+        )
         if sandboxed is not None:
             return sandboxed.score, sandboxed.passed, sandboxed.details, "sandbox"
     spec = task.scoring
@@ -147,14 +187,28 @@ async def _score_item(
         raise RuntimeError(msg)
     judge = LLMJudgeScorer(spec.judge_prompt, spec.score_pass_threshold)
     prompt = judge.build_prompt(task.judge_context(sample), response_text)
-    judge_response = await judge_provider.complete(
-        prompt,
-        system="تو داور دقیق و بی‌طرف هستی و همیشه فقط JSON معتبر برمی‌گردانی.",
-        max_tokens=512,
-        temperature=0.0,
-    )
+    judge_key = {
+        "provider_name": judge_provider.provider_name,
+        "model": judge_provider.model,
+        "system": JUDGE_SYSTEM_PROMPT,
+        "prompt": prompt,
+    }
+    judge_response = cache.get_judge(**judge_key) if cache is not None else None
+    judge_cached = judge_response is not None
+    if judge_response is None:
+        judge_response = await judge_provider.complete(
+            prompt,
+            system=JUDGE_SYSTEM_PROMPT,
+            max_tokens=512,
+            temperature=0.0,
+        )
+        if cache is not None:
+            cache.put_judge(**judge_key, response=judge_response)
     result = judge.score(judge_response.text)
-    return result.score, result.passed, result.details, judge.name
+    details = dict(result.details)
+    if judge_cached:
+        details["judge_cached"] = True
+    return result.score, result.passed, details, judge.name
 
 
 async def run_task(
@@ -201,8 +255,13 @@ async def run_task(
         The aggregated :class:`RunResult`.
 
     Raises:
-        RuntimeError: On judge tasks without a judge provider.
+        RuntimeError: On judge tasks without a judge provider, or when
+            ``sandbox_code`` is requested on a platform without the POSIX
+            primitives the executor needs.
     """
+    if sandbox_code and not SANDBOX_SUPPORTED:
+        msg = "sandboxed code execution requires a POSIX platform (Linux/macOS); it is unavailable on Windows"
+        raise RuntimeError(msg)
     samples = sorted(task.load_samples(), key=lambda s: s.id)
     rng = random.Random(seed)
     if limit is not None and limit < len(samples):
@@ -254,9 +313,8 @@ async def run_task(
                         prompt=prompt,
                         response=response,
                     )
-            item_start = time.perf_counter()
             score, passed, details, scorer_name = await _score_item(
-                task, sample, response.text, effective_judge, sandbox_code=sandbox_code
+                task, sample, response.text, effective_judge, sandbox_code=sandbox_code, cache=cache
             )
             return ItemResult(
                 id=sample.id,
@@ -266,7 +324,9 @@ async def run_task(
                 expected=sample.expected,
                 scorer=scorer_name,
                 details=details,
-                latency_ms=round((time.perf_counter() - item_start) * 1000.0, 2),
+                # Latency of the evaluated model's API call (for cached items:
+                # the latency recorded when the response was first produced).
+                latency_ms=round(response.latency_ms, 2),
                 cached=was_cached,
             )
 

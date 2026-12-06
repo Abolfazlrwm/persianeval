@@ -300,9 +300,9 @@ class LLMJudgeScorer:
         )
 
 
-#: System prompt used for every judge call in the harness.
-JUDGE_SYSTEM_PROMPT: Final[str] = (
-    "تو داور دقیق، بی‌طرف و منصف ارزیابی مدل‌های زبانی هستی. "
-    "پاسخ مدل را صرفاً بر اساس معیارهای اعلام‌شده بسنج و تحت تأثیر لحن یا طول پاسخ قرار نگیر. "
-    'همیشه فقط یک شیء JSON معتبر با کلیدهای "score" و "rationale" برگردان.'
-)
+#: System prompt sent with every judge call by the harness runner.
+#:
+#: This is the exact string every published judge-scored result was produced
+#: with. Changing it changes judge behavior and breaks week-over-week
+#: comparability (ADR 0005), so treat any edit as a protocol change.
+JUDGE_SYSTEM_PROMPT: Final[str] = "تو داور دقیق و بی‌طرف هستی و همیشه فقط JSON معتبر برمی‌گردانی."

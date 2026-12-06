@@ -301,3 +301,10 @@ def test_unsupported_platform_refuses_to_execute(monkeypatch: pytest.MonkeyPatch
     assert result.details["sandbox"] == "unsupported"
     assert not result.passed
 
+
+def test_runner_rejects_sandbox_on_unsupported_platform(monkeypatch: pytest.MonkeyPatch) -> None:
+    from persianeval.harness import runner as runner_module
+
+    monkeypatch.setattr(runner_module, "SANDBOX_SUPPORTED", False)
+    with pytest.raises(RuntimeError, match="POSIX"):
+        asyncio.run(run_task(_SandboxDemoTask(), ScriptedProvider([_CORRECT_SUM_LIST]), sandbox_code=True))
