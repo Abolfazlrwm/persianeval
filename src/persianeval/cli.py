@@ -4,6 +4,7 @@ Examples:
     persianeval tasks
     persianeval run --task reasoning --provider openai --model gpt-4o --rpm 60
     persianeval run --task all --provider ollama --model qwen2.5:1.5b-instruct --limit 20
+    persianeval report results/reasoning__gpt-4o.json --by family
     persianeval run --task spelling --provider ollama --model qwen2.5:7b-instruct
     persianeval leaderboard --results-dir results --out leaderboard
     persianeval validate-results results
@@ -30,7 +31,7 @@ from persianeval.harness.bootstrap import (
     stable_seed,
 )
 from persianeval.harness.providers import ProviderError, create_provider
-from persianeval.harness.results import RunResult, model_slug, save_json, save_parquet
+from persianeval.harness.results import RunResult, load_json, model_slug, save_json, save_parquet
 from persianeval.harness.runner import run_task
 from persianeval.harness.sandbox import SANDBOX_SUPPORTED
 from persianeval.harness.validation import collect_json_files, validate_file
@@ -287,6 +288,48 @@ def _echo_run_summary(result: RunResult, json_path: Path) -> None:
     typer.echo(f"items    : {result.n_items} ({result.n_cached} served from cache)")
     typer.echo(f"results  : {json_path}")
     typer.echo(f"results  : {json_path.with_suffix('.parquet')}")
+
+
+@app.command()
+def report(
+    result_file: Annotated[
+        Path, typer.Argument(exists=True, dir_okay=False, help="A run-result JSON file (results/*.json).")
+    ],
+    by: Annotated[
+        str | None,
+        typer.Option(
+            "--by",
+            help="Item metadata key to group by (e.g. family, category, label, direction, "
+            "register, unfaithful_type). Default: auto-detect.",
+        ),
+    ] = None,
+    failures: Annotated[int, typer.Option(min=0, help="Number of failed items to list.")] = 5,
+    as_json: Annotated[bool, typer.Option("--json", help="Print the report as JSON.")] = False,
+) -> None:
+    """Error analysis for one run: accuracy per item category plus failed items.
+
+    Items are joined with the frozen corpus by id to recover their metadata
+    (family, category, label, ...); groups are listed weakest first, the
+    overall score carries a 95% bootstrap interval.
+    """
+    from persianeval.harness.report import build_report, format_report
+
+    try:
+        result = load_json(result_file)
+    except (OSError, ValueError) as exc:
+        summary = str(exc).split("For more information", maxsplit=1)[0].strip()
+        typer.secho(f"error: not a valid RunResult JSON file: {summary}", fg=typer.colors.RED, err=True)
+        raise typer.Exit(code=2) from exc
+    try:
+        task_obj = get_task(result.task)
+    except KeyError as exc:
+        typer.secho(f"error: {exc.args[0] if exc.args else exc}", fg=typer.colors.RED, err=True)
+        raise typer.Exit(code=2) from exc
+    run_report = build_report(result, task_obj, group_by=by, max_failures=failures)
+    if as_json:
+        typer.echo(json.dumps(run_report.to_dict(), ensure_ascii=False, indent=2))
+    else:
+        typer.echo(format_report(run_report))
 
 
 @app.command()
