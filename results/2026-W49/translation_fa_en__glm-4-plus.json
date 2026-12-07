@@ -1,88 +1,76 @@
 {
   "schema_version": "1.0",
-  "run_id": "8dd361f72360",
+  "run_id": "758284b36f5a",
   "task": "translation_fa_en",
   "model": "glm-4-plus",
   "provider": "zai",
+  "judge_model": "glm-4-plus",
   "org": "Z.ai",
   "license": "Proprietary (hosted API)",
-  "seed": 202648,
+  "seed": 202649,
   "temperature": 0.0,
   "max_tokens": 1024,
   "concurrency": 1,
-  "started_at": "2026-11-25T07:39:01+00:00",
-  "finished_at": "2026-11-25T07:43:06+00:00",
+  "started_at": "2026-12-05T10:40:18+00:00",
+  "finished_at": "2026-12-05T10:40:45+00:00",
   "n_items": 20,
-  "n_cached": 19,
+  "n_cached": 11,
   "metrics": {
-    "accuracy": 0.55,
-    "mean_score": 0.59,
-    "avg_latency_ms": 11214.16
+    "accuracy": 0.8,
+    "mean_score": 0.795,
+    "avg_latency_ms": 1175.73
   },
   "items": [
     {
-      "id": "translation_fa_en-0019",
-      "score": 0.0,
-      "passed": false,
-      "response": "This dress is not suitable for a wedding.",
-      "expected": "These clothes are not suitable for a wedding.",
-      "scorer": "llm_judge",
-      "details": {
-        "rationale": "ترجمهٔ مدل به‌طور کامل وفادار به معنای جملهٔ مرجع نیست. جملهٔ مرجع به لباس‌ها (جمع) اشاره دارد، در حالی که ترجمهٔ مدل به یک لباس خاص (تک) اشاره می‌کند. این تغییر معنایی، امتیاز را به صفر می‌رساند."
-      },
-      "latency_ms": 60910.52,
-      "cached": true
-    },
-    {
-      "id": "translation_fa_en-0026",
+      "id": "translation_fa_en-0003",
       "score": 1.0,
       "passed": true,
-      "response": "I prefer coffee to tea.",
-      "expected": "I prefer coffee to tea.",
+      "response": "Today the weather is very hot.",
+      "expected": "The weather is very hot today.",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "ترجمه دقیقاً با متن مرجع مطابقت دارد و هیچ تغییری در معنا، ساختار یا لحن ایجاد نکرده است."
+        "rationale": "ترجمهٔ مدل از نظر معنایی، ساختاری و لحنی کاملاً با متن مرجع هم‌معنا و هم‌ارزش است. تنها تفاوت، جابجایی کلمهٔ 'Today' است که در فارسی نیز رایج و طبیعی است و هیچ تغییری در معنا یا لحن ایجاد نمی‌کند."
       },
-      "latency_ms": 1757.89,
+      "latency_ms": 1300.42,
       "cached": true
     },
     {
-      "id": "translation_fa_en-0033",
-      "score": 0.0,
-      "passed": false,
-      "response": "He cut her off and left.",
-      "expected": "He cut off his speech and left.",
-      "scorer": "llm_judge",
-      "details": {
-        "rationale": "خطای معنایی شدید: مدل 'her' را به جای 'his speech' ترجمه کرده که معنای جمله را کاملاً تغییر می‌دهد."
-      },
-      "latency_ms": 1161.69,
-      "cached": true
-    },
-    {
-      "id": "translation_fa_en-0039",
+      "id": "translation_fa_en-0023",
       "score": 1.0,
       "passed": true,
-      "response": "I have never taken this path.",
-      "expected": "I have never taken this route.",
+      "response": "My eyes burn with fatigue.",
+      "expected": "My eyes sting from tiredness.",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "ترجمهٔ مدل وفادار به معنای اصلی است، روان و طبیعی است و لحن جمله را حفظ کرده است. تفاوت بین 'route' و 'path' در این زمینه جزئی و سبکی است و تأثیری بر دقت معنایی ندارد."
+        "rationale": "ترجمهٔ مدل وفادار به معنای اصلی (احساس سوزش چشم به‌دلیل خستگی) است، روان و طبیعی است و لحن جمله را حفظ کرده است."
       },
-      "latency_ms": 1484.66,
+      "latency_ms": 1067.3,
       "cached": true
     },
     {
-      "id": "translation_fa_en-0041",
+      "id": "translation_fa_en-0025",
       "score": 1.0,
       "passed": true,
-      "response": "Whatever will be, will be.",
-      "expected": "Come what may.",
+      "response": "They traveled to the north by bus.",
+      "expected": "They traveled to the north by bus.",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "ترجمهٔ مدل وفادار به معنای مرجع است، روان و طبیعی است و لحن مشابهی دارد."
+        "rationale": "ترجمهٔ مدل با ترجمهٔ مرجع کاملاً یکسان است. تمامی معیارها (وفاداری به معنا، روانی و طبیعی‌بودن، و حفظ لحن) به‌طور کامل رعایت شده است."
       },
-      "latency_ms": 1031.44,
+      "latency_ms": 1082.27,
+      "cached": true
+    },
+    {
+      "id": "translation_fa_en-0037",
+      "score": 1.0,
+      "passed": true,
+      "response": "Cafes open late during Ramadan.",
+      "expected": "The cafes open late during Ramadan.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "ترجمهٔ مدل وفادار به معنای جملهٔ مرجع است، روان و طبیعی به نظر می‌رسد و لحن آن حفظ شده است. تفاوت در حرف تعریف 'The' یک تفاوت جزئی سبکی است که بر اساس معیارها، امتیاز را کاهش نمی‌دهد."
+      },
+      "latency_ms": 1184.49,
       "cached": true
     },
     {
@@ -93,36 +81,153 @@
       "expected": "When you see a camel, pretend you did not (mind what is better left unmentioned).",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "ترجمهٔ مدل به‌طور کامل معنای جملهٔ مرجع را از دست داده است. جملهٔ مرجع یک توصیهٔ فرهنگی یا اجتماعی با لحنی کنایه‌آمیز است، در حالی که ترجمهٔ مدل یک جملهٔ ساده و بی‌ربط دربارهٔ دیدن یک شتر است. این ترجمه نه تنها وفادار به معنی نیست، بلکه لحن و مفهوم اصلی جمله را کاملاً نادیده گرفته است."
+        "rationale": "ترجمهٔ مدل کاملاً با معنای جملهٔ مرجف تفاوت دارد. جملهٔ اصلی یک توصیهٔ فرهنگی و کنایه‌آمیز است (پیشنهاد می‌کند چیزهایی را نادیده بگیرید که بهتر است مطرح نشوند)، در حالی که ترجمهٔ مدل یک جملهٔ ساده و بی‌ربط دربارهٔ دیدن یک شتر است. این ترجمه نه تنها وفادار به معنا نیست، بلکه لحن و مفهوم جمله را کاملاً از بین برده است."
       },
-      "latency_ms": 2130.82,
+      "latency_ms": 1690.31,
       "cached": true
     },
     {
-      "id": "translation_fa_en-0049",
-      "score": 0.3,
-      "passed": false,
-      "response": "What you give is what you get.",
-      "expected": "What goes around comes around.",
+      "id": "translation_fa_en-0046",
+      "score": 1.0,
+      "passed": true,
+      "response": "Pounding water in a mortar.",
+      "expected": "Beating water in a mortar (doing pointless work).",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "ترجمهٔ مدل، مفهوم 'بازگشت اعمال' را به‌طور کامل از دست داده و به‌جای آن، یک ایدهٔ متفاوت و مستقیم ('داده‌ای که می‌دهی، همان چیزی است که می‌گیری') را بیان می‌کند. این تغییر معنایی اساسی، وفاداری جمله را از بین می‌برد."
+        "rationale": "ترجمهٔ مدل وفادار به معنای اصلی است، روان و طبیعی است و لحن جمله را حفظ کرده است."
       },
-      "latency_ms": 33265.21,
+      "latency_ms": 838.37,
       "cached": true
     },
     {
-      "id": "translation_fa_en-0095",
+      "id": "translation_fa_en-0047",
       "score": 0.0,
       "passed": false,
-      "response": "خواهرم معماری در دانشگاه می‌خواند.",
-      "expected": "خواهرم در دانشگاه معماری می‌خواند.",
+      "response": "One hand has no sound.",
+      "expected": "One hand alone cannot clap (cooperation is essential).",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "ترجمهٔ مدل خطای معنایی دارد. در ترجمهٔ مرجع، خواهرم در رشتهٔ معماری در دانشگاه تحصیل می‌کند، اما در ترجمهٔ مدل، معنای جمله به این تغییر یافته است که خواهرم معماری (به عنوان یک فعالیت) در دانشگاه انجام می‌دهد. این تغییر معنایی، ترجمه را نامعتبر می‌کند."
+        "rationale": "ترجمهٔ مدل به‌طور کامل معنای جملهٔ مرجع را از دست داده است. 'One hand has no sound' ترجمهٔ تحت‌اللفظی و ناقصی است که مفهوم همکاری و تعامل لازم برای ایجاد یک نتیجه (مانند صدای کف زدن) را منتقل نمی‌کند. این ترجمه از نظر معنایی کاملاً اشتباه است."
       },
-      "latency_ms": 21117.7,
+      "latency_ms": 1504.79,
       "cached": true
+    },
+    {
+      "id": "translation_fa_en-0050",
+      "score": 0.0,
+      "passed": false,
+      "response": "The higher the mountain, the deeper the snow.",
+      "expected": "He who has a bigger roof, gets more snow (with power comes responsibility).",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "ترجمهٔ مدل، مفهوم اصلی جملهٔ مرجع (ارتباط بین قدرت و مسئولیت) را کاملاً از دست داده و به یک حکمت کلی و متفاوت دربارهٔ طبیعت تبدیل شده است. این ترجمه، معنای جملهٔ مرجع را به‌کلی تغییر می‌دهد و از وفاداری معنایی برخوردار نیست."
+      },
+      "latency_ms": 1260.69,
+      "cached": true
+    },
+    {
+      "id": "translation_fa_en-0055",
+      "score": 0.0,
+      "passed": false,
+      "response": "The potter's death.",
+      "expected": "The potter's secret (know-how).",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "ترجمهٔ مدل به‌طور کامل معنای جملهٔ مرجع را تغییر داده است. 'The potter's death' (مرگ سفالگر) هیچ ارتباطی با 'The potter's secret (know-how)' (راز/دانش سفالگر) ندارد و این یک خطای معنایی اساسی است."
+      },
+      "latency_ms": 1240.65,
+      "cached": true
+    },
+    {
+      "id": "translation_fa_en-0056",
+      "score": 1.0,
+      "passed": true,
+      "response": "According to the meteorological organization, rain is forecast in the north of the country.",
+      "expected": "According to the meteorological organization's report, rain is forecast for the north of the country.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "ترجمهٔ مدل وفادار به معنای جملهٔ مرجع است، روان و طبیعی به نظر می‌رسد و لحن آن حفظ شده است. حذف کلمهٔ 'report' که در این زمینه تکراری است، خطای معنایی ایجاد نکرده و ترجمه را بهینه‌تر کرده است."
+      },
+      "latency_ms": 1620.05,
+      "cached": true
+    },
+    {
+      "id": "translation_fa_en-0062",
+      "score": 1.0,
+      "passed": true,
+      "response": "The Tehran Stock Market ended the week with slight gains.",
+      "expected": "The Tehran Stock Exchange ended the week's trading with a slight rise.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "ترجمهٔ مدل وفادار به معنای جملهٔ مرجع است، روان و طبیعی به نظر می‌رسد و لحن آن حفظ شده است. 'Stock Market' جایگزین مناسبی برای 'Stock Exchange' است و 'slight gains' نیز به‌درستی 'a slight rise' را منتقل می‌کند."
+      },
+      "latency_ms": 1346.82,
+      "cached": true
+    },
+    {
+      "id": "translation_fa_en-0066",
+      "score": 1.0,
+      "passed": true,
+      "response": "The new production line was launched with private sector investment.",
+      "expected": "The new production line was launched with private-sector investment.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "ترجمهٔ مدل وفادار به معنای جملهٔ مرجع است، روان و طبیعی به نظر می‌رسد و لحن آن حفظ شده است. تفاوت در وجود یا عدم وجود خط تیره (private-sector در مقابل private sector) یک تفاوت جزئی در سبک است که بر امتیاز تأثیری ندارد."
+      },
+      "latency_ms": 1344.83,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0068",
+      "score": 1.0,
+      "passed": true,
+      "response": "A cooperation agreement between the two companies was signed.",
+      "expected": "A cooperation agreement between the two companies was signed.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "ترجمه دقیقاً با متن مرجع مطابقت دارد و از نظر معنایی، سبکی و ساختاری کاملاً صحیح است."
+      },
+      "latency_ms": 825.04,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0072",
+      "score": 0.9,
+      "passed": true,
+      "response": "Iran's national railway has a development plan for new lines under review.",
+      "expected": "Iran's national railway is considering a plan to develop new lines.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "ترجمهٔ مدل وفادار به معنای اصلی است و لحن رسمی و خبری جمله را حفظ کرده است. تنها تفاوت جزئی در ساختار جمله ('has a plan... under review' در مقابل 'is considering a plan') است که از نظر معنایی بسیار نزدیک است و روانی جمله را تحت تأثیر قرار نداده. امتیاز کامل به دلیل وجود این تفاوت جزئی در ساختار کلامی کسر شده است."
+      },
+      "latency_ms": 1459.25,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0078",
+      "score": 1.0,
+      "passed": true,
+      "response": "The university's faculty issued a joint statement.",
+      "expected": "The university's faculty published a joint statement.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "هر دو ترجمه معنای دقیق و کاملاً یکسانی را منتقل می‌کنند و در فارسی روان و طبیعی هستند. 'منتشر کردند' و 'صادر کردند' هر دو برای 'published' و 'issued' در این زمینه قابل قبول و رایج هستند."
+      },
+      "latency_ms": 1183.37,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0087",
+      "score": 1.0,
+      "passed": true,
+      "response": "Why didn't you call last night?",
+      "expected": "Why didn't you call last night?",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "ترجمه کاملاً دقیق، روان و وفادار به متن اصلی است. معنا، لحن و ساختار جمله به‌طور کامل حفظ شده است."
+      },
+      "latency_ms": 859.34,
+      "cached": false
     },
     {
       "id": "translation_fa_en-0110",
@@ -134,8 +239,8 @@
       "details": {
         "rationale": "ترجمهٔ مدل وفادار به معنای جملهٔ مرجع است، روان و طبیعی به نظر می‌رسد و لحن آن حفظ شده است."
       },
-      "latency_ms": 1225.17,
-      "cached": true
+      "latency_ms": 904.82,
+      "cached": false
     },
     {
       "id": "translation_fa_en-0113",
@@ -145,139 +250,35 @@
       "expected": "I had left my umbrella at home.",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "ترجمه کاملاً دقیق، روان و وفادار به متن اصلی است. هیچ‌گونه اضافه یا حذفی در معنا وجود ندارد و لحن جمله به‌درستی حفظ شده است."
+        "rationale": "ترجمه کاملاً وفادار به معنای اصلی است، روان و طبیعی به نظر می‌رسد و لحن جمله را به درستی حفظ کرده است."
       },
-      "latency_ms": 1216.69,
-      "cached": true
+      "latency_ms": 874.11,
+      "cached": false
     },
     {
-      "id": "translation_fa_en-0125",
+      "id": "translation_fa_en-0129",
       "score": 1.0,
       "passed": true,
-      "response": "You cannot carry two watermelons in one hand.",
-      "expected": "You cannot carry two watermelons with one hand (you cannot do two things at once).",
+      "response": "The number of foreign tourists doubled this year.",
+      "expected": "This year the number of foreign tourists doubled.",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "ترجمهٔ مدل وفادار به معنای جملهٔ مرجع است، روان و طبیعی به نظر می‌رسد و لحن آن حفظ شده است. تفاوت جزئی در حرف اضافه (با/در) بر امتیاز تأثیری ندارد."
+        "rationale": "ترجمهٔ مدل وفادار به معنای جملهٔ مرجع است، ساختار آن در فارسی روان و طبیعی است و هیچ تغییری در لحن ایجاد نکرده است."
       },
-      "latency_ms": 1453.2,
-      "cached": true
+      "latency_ms": 962.23,
+      "cached": false
     },
     {
-      "id": "translation_fa_en-0146",
+      "id": "translation_fa_en-0190",
       "score": 1.0,
       "passed": true,
-      "response": "What time is our appointment?",
-      "expected": "What time is our appointment?",
+      "response": "بورسیه‌ها هر سال به دانشجویان برجسته اعطا می‌شوند.",
+      "expected": "هر سال به دانشجویان ممتاز بورسیهٔ تحصیلی اعطا می‌شود.",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "ترجمه دقیقاً با متن مرجع مطابقت دارد و هیچ تغییری در معنا، لحن یا ساختار ایجاد نکرده است."
+        "rationale": "ترجمهٔ مدل وفادار به معنای اصلی است، ساختار جمله طبیعی و روان است و لحن رسمی و خبری جملهٔ مرجع را حفظ کرده است."
       },
-      "latency_ms": 2400.84,
-      "cached": true
-    },
-    {
-      "id": "translation_fa_en-0162",
-      "score": 1.0,
-      "passed": true,
-      "response": "آشپزخانه بوی نان تازه می‌دهد.",
-      "expected": "آشپزخانه بوی نان تازه می‌دهد.",
-      "scorer": "llm_judge",
-      "details": {
-        "rationale": "ترجمه دقیقاً با متن مرجع مطابقت دارد و از نظر معنایی، سبکی و ساختاری کاملاً صحیح و طبیعی است."
-      },
-      "latency_ms": 31118.55,
-      "cached": true
-    },
-    {
-      "id": "translation_fa_en-0164",
-      "score": 0.0,
-      "passed": false,
-      "response": "پسرعموم راننده تاکسی است.",
-      "expected": "داییم رانندهٔ تاکسی است.",
-      "scorer": "llm_judge",
-      "details": {
-        "rationale": "ترجمه به‌شدت نادرست است. 'پسرعموم' (cousin) به‌جای 'داییم' (driver) ترجمه شده که یک خطای معنایی اساسی و تغییر کامل معناست."
-      },
-      "latency_ms": 22017.12,
-      "cached": true
-    },
-    {
-      "id": "translation_fa_en-0165",
-      "score": 0.5,
-      "passed": false,
-      "response": "ما به خاطر برف خانه ماندیم.",
-      "expected": "به‌خاطر برف در خانه ماندیم.",
-      "scorer": "llm_judge",
-      "details": {
-        "rationale": "ترجمهٔ مدل از نظر معنایی صحیح است اما ساختار آن در فارسی روان و طبیعی نیست. استفاده از حرف اضافهٔ 'به' قبل از 'خاطر' در فارسی رایج و صحیح است و حذف آن باعث می‌شود جمله کمی غیرطبیعی به نظر برسد. با وجود اینکه معنای جمله کاملاً منتقل شده، این ناهماهنگی در ساختار، امتیاز را به‌طور قابل توجهی کاهش می‌دهد."
-      },
-      "latency_ms": 2679.15,
-      "cached": true
-    },
-    {
-      "id": "translation_fa_en-0167",
-      "score": 1.0,
-      "passed": true,
-      "response": "همه تخم‌مرغ‌ها را در یک سبد نگذار.",
-      "expected": "همهٔ تخم‌مرغ‌ها را در یک سبد نگذار.",
-      "scorer": "llm_judge",
-      "details": {
-        "rationale": "ترجمهٔ مدل وفادار به معنای اصلی است، روان و طبیعی به نظر می‌رسد و لحن جمله را حفظ کرده است. تفاوت جزئی در فاصلهٔ قبل از «را» در ترجمهٔ مدل، که در فارسی رایج است، بر امتیاز تأثیری ندارد."
-      },
-      "latency_ms": 1698.03,
-      "cached": true
-    },
-    {
-      "id": "translation_fa_en-0168",
-      "score": 0.0,
-      "passed": false,
-      "response": "ترکی بهتر از نبودن.",
-      "expected": "دیر رسیدن بهتر از نرسیدن است.",
-      "scorer": "llm_judge",
-      "details": {
-        "rationale": "ترجمهٔ مدل به‌طور کامل معنای جملهٔ مرجع را تغییر داده است. 'ترکی' هیچ ارتباطی با مفهوم 'دیر رسیدن' ندارد و این ترجمه به‌طور کلی معنای جمله را از دست داده است."
-      },
-      "latency_ms": 1419.56,
-      "cached": true
-    },
-    {
-      "id": "translation_fa_en-0176",
-      "score": 1.0,
-      "passed": true,
-      "response": "این کنفرانس ماه آینده در دانشگاه برگزار خواهد شد.",
-      "expected": "کنفرانس ماه آینده در دانشگاه برگزار خواهد شد.",
-      "scorer": "llm_judge",
-      "details": {
-        "rationale": "ترجمهٔ مدل وفادار به معنای جملهٔ مرجع است، هیچ اطلاعاتی اضافه یا حذف نشده و از نظر دستوری و واژگانی کاملاً طبیعی و روان است."
-      },
-      "latency_ms": 1330.75,
-      "cached": true
-    },
-    {
-      "id": "translation_fa_en-0178",
-      "score": 1.0,
-      "passed": true,
-      "response": "صادرات محصولات کشاورزی در سال جاری افزایش یافت.",
-      "expected": "صادرات محصولات کشاورزی امسال افزایش یافت.",
-      "scorer": "llm_judge",
-      "details": {
-        "rationale": "ترجمهٔ مدل وفادار به معنای جملهٔ مرجع است، روان و طبیعی به نظر می‌رسد و لحن آن حفظ شده است. تفاوت جزئی در انتخاب کلمه ('امسال' در مقابل 'در سال جاری') تأثیری بر امتیاز ندارد."
-      },
-      "latency_ms": 31444.75,
-      "cached": true
-    },
-    {
-      "id": "translation_fa_en-0181",
-      "score": 0.0,
-      "passed": false,
-      "response": "دانشمندان در مورد تأثیرات تغییرات هشدار می‌دهند.",
-      "expected": "دانشمندان دربارهٔ اثرهای تغییر اقلیم هشدار می‌دهند.",
-      "scorer": "llm_judge",
-      "details": {
-        "rationale": "ترجمهٔ مدل به‌شدار ناقص است. عبارت 'در مورد تأثیرات تغییرات' به‌درستی ترجمهٔ 'effects of climate change' را انجام نمی‌دهد و 'تغییرات' به‌جای 'اقلیم' آمده است. این ترجمهٔ تحت‌اللفظی و ناقص، معنای اصلی جمله را از بین برده است."
-      },
-      "latency_ms": 3419.54,
+      "latency_ms": 965.53,
       "cached": false
     }
   ]

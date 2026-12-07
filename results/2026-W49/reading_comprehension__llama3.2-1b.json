@@ -1,165 +1,75 @@
 {
   "schema_version": "1.0",
-  "run_id": "2172a00cc31a",
+  "run_id": "15dac794d09d",
   "task": "reading_comprehension",
   "model": "llama3.2:1b",
   "provider": "ollama",
   "judge_model": "",
   "org": "Meta",
   "license": "Llama 3.2 Community",
-  "seed": 202649,
+  "seed": 202650,
   "temperature": 0.0,
   "max_tokens": 512,
   "concurrency": 1,
-  "started_at": "2026-11-30T20:18:20+00:00",
-  "finished_at": "2026-11-30T20:18:43+00:00",
+  "started_at": "2026-12-07T12:38:51+00:00",
+  "finished_at": "2026-12-07T12:39:39+00:00",
   "n_items": 20,
   "n_cached": 0,
   "metrics": {
-    "accuracy": 0.8,
-    "mean_score": 0.8741,
-    "avg_latency_ms": 0.1
+    "accuracy": 0.95,
+    "mean_score": 0.9571,
+    "avg_latency_ms": 2412.94,
+    "input_tokens": 3315.0,
+    "output_tokens": 372.0
   },
   "items": [
     {
-      "id": "reading_comprehension-0013",
+      "id": "reading_comprehension-0073",
       "score": 1.0,
       "passed": true,
-      "response": "در برخی مناطق، بافتن یک فرش ظریف گاهی چند سال طول می‌کشد.",
-      "expected": "چند سال",
+      "response": "در اصفهان و همدان.",
+      "expected": "اصفهان و همدان",
       "scorer": "fuzzy@0.85",
       "details": {
-        "similarity": 0.2295,
+        "similarity": 0.9032,
         "contained": true
       },
-      "latency_ms": 0.11,
-      "cached": false
+      "latency_ms": 2282.1,
+      "cached": false,
+      "input_tokens": 159,
+      "output_tokens": 7
     },
     {
-      "id": "reading_comprehension-0063",
-      "score": 0.3158,
-      "passed": false,
-      "response": "قاشق‌زنی رسم در شمال ایران است.",
-      "expected": "شمال کشور",
+      "id": "reading_comprehension-0074",
+      "score": 1.0,
+      "passed": true,
+      "response": "ابوعلی سینا حدود ۴۵۰ اثر علمی و فلسفی را به‌جای خود گذاشته است.",
+      "expected": "۴۵۰ اثر",
       "scorer": "fuzzy@0.85",
       "details": {
-        "similarity": 0.3158,
+        "similarity": 0.2059,
+        "contained": true
+      },
+      "latency_ms": 1745.16,
+      "cached": false,
+      "input_tokens": 161,
+      "output_tokens": 25
+    },
+    {
+      "id": "reading_comprehension-0152",
+      "score": 0.1429,
+      "passed": false,
+      "response": "درخت پسته به ۱ تا ۲ لیتر آب نیاز دارد.",
+      "expected": "آب کم",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.1429,
         "contained": false
       },
-      "latency_ms": 0.13,
-      "cached": false
-    },
-    {
-      "id": "reading_comprehension-0071",
-      "score": 1.0,
-      "passed": true,
-      "response": "قانون در طب",
-      "expected": "قانون در طب",
-      "scorer": "fuzzy@0.85",
-      "details": {
-        "similarity": 1.0,
-        "contained": true
-      },
-      "latency_ms": 0.08,
-      "cached": false
-    },
-    {
-      "id": "reading_comprehension-0101",
-      "score": 1.0,
-      "passed": true,
-      "response": "جنگل‌های حرا در پهنه آب‌های خلیج فارس رشد می‌کنند.",
-      "expected": "خلیج فارس",
-      "scorer": "fuzzy@0.85",
-      "details": {
-        "similarity": 0.3273,
-        "contained": true
-      },
-      "latency_ms": 0.1,
-      "cached": false
-    },
-    {
-      "id": "reading_comprehension-0114",
-      "score": 0.32,
-      "passed": false,
-      "response": "متروی تهران به شبکهٔ مترو متصل است.",
-      "expected": "شبکهٔ اتوبوس تندرو",
-      "scorer": "fuzzy@0.85",
-      "details": {
-        "similarity": 0.32,
-        "contained": false
-      },
-      "latency_ms": 0.1,
-      "cached": false
-    },
-    {
-      "id": "reading_comprehension-0122",
-      "score": 0.5217,
-      "passed": false,
-      "response": "برداشت برگ چای از بهار تا تابستان انجام می‌شود.",
-      "expected": "از بهار تا پایان تابستان",
-      "scorer": "fuzzy@0.85",
-      "details": {
-        "similarity": 0.5217,
-        "contained": false
-      },
-      "latency_ms": 0.13,
-      "cached": false
-    },
-    {
-      "id": "reading_comprehension-0123",
-      "score": 1.0,
-      "passed": true,
-      "response": "پاسخ: مقبرهٔ «چهار پادشاه»",
-      "expected": "مقبرهٔ چهار پادشاه",
-      "scorer": "fuzzy@0.85",
-      "details": {
-        "similarity": 0.8718,
-        "contained": true
-      },
-      "latency_ms": 0.1,
-      "cached": false
-    },
-    {
-      "id": "reading_comprehension-0132",
-      "score": 1.0,
-      "passed": true,
-      "response": "در روش معرق، قطعه‌های رنگی بریده‌شده کنار هم چیده می‌شوند.",
-      "expected": "قطعه‌های رنگی بریده‌شده کنار هم چیده می‌شوند",
-      "scorer": "fuzzy@0.85",
-      "details": {
-        "similarity": 0.8723,
-        "contained": true
-      },
-      "latency_ms": 0.11,
-      "cached": false
-    },
-    {
-      "id": "reading_comprehension-0143",
-      "score": 1.0,
-      "passed": true,
-      "response": "انار در آیین یلدا جایگاه ویژه‌ای دارد.",
-      "expected": "آیین یلدا",
-      "scorer": "fuzzy@0.85",
-      "details": {
-        "similarity": 0.4,
-        "contained": true
-      },
-      "latency_ms": 0.1,
-      "cached": false
-    },
-    {
-      "id": "reading_comprehension-0144",
-      "score": 1.0,
-      "passed": true,
-      "response": "رنگدانهٔ قرمز انار در صنعت خوراکی و رنگ نیز کاربرد دارد.",
-      "expected": "صنعت خوراکی و رنگ",
-      "scorer": "fuzzy@0.85",
-      "details": {
-        "similarity": 0.4789,
-        "contained": true
-      },
-      "latency_ms": 0.1,
-      "cached": false
+      "latency_ms": 2333.77,
+      "cached": false,
+      "input_tokens": 157,
+      "output_tokens": 17
     },
     {
       "id": "reading_comprehension-0162",
@@ -172,50 +82,26 @@
         "similarity": 1.0,
         "contained": true
       },
-      "latency_ms": 0.06,
-      "cached": false
+      "latency_ms": 1520.9,
+      "cached": false,
+      "input_tokens": 146,
+      "output_tokens": 4
     },
     {
-      "id": "reading_comprehension-0172",
+      "id": "reading_comprehension-0201",
       "score": 1.0,
       "passed": true,
-      "response": "تقویم هجری شمسی بر پایهٔ سال خورشیدی است.",
-      "expected": "سال خورشیدی",
+      "response": "دورهٔ قاجار",
+      "expected": "قاجار",
       "scorer": "fuzzy@0.85",
       "details": {
-        "similarity": 0.44,
+        "similarity": 0.6667,
         "contained": true
       },
-      "latency_ms": 0.08,
-      "cached": false
-    },
-    {
-      "id": "reading_comprehension-0174",
-      "score": 1.0,
-      "passed": true,
-      "response": "29 یا 30 روز.",
-      "expected": "۲۹ یا ۳۰ روز",
-      "scorer": "fuzzy@0.85",
-      "details": {
-        "similarity": 1.0,
-        "contained": true
-      },
-      "latency_ms": 0.11,
-      "cached": false
-    },
-    {
-      "id": "reading_comprehension-0184",
-      "score": 0.3243,
-      "passed": false,
-      "response": "بادگیرها در شهرها رایج‌اند.",
-      "expected": "شهرهای کویری",
-      "scorer": "fuzzy@0.85",
-      "details": {
-        "similarity": 0.3243,
-        "contained": false
-      },
-      "latency_ms": 0.11,
-      "cached": false
+      "latency_ms": 1847.59,
+      "cached": false,
+      "input_tokens": 157,
+      "output_tokens": 7
     },
     {
       "id": "reading_comprehension-0202",
@@ -228,36 +114,90 @@
         "similarity": 0.4545,
         "contained": true
       },
-      "latency_ms": 0.09,
-      "cached": false
+      "latency_ms": 929.37,
+      "cached": false,
+      "input_tokens": 157,
+      "output_tokens": 9
     },
     {
-      "id": "reading_comprehension-0223",
+      "id": "reading_comprehension-0224",
       "score": 1.0,
       "passed": true,
-      "response": "بر سردر سازمان ملل متحد",
-      "expected": "سازمان ملل متحد",
+      "response": "بوستان سعدی به نظم و شعر سرود شده است.",
+      "expected": "شعر",
       "scorer": "fuzzy@0.85",
       "details": {
-        "similarity": 0.7895,
+        "similarity": 0.15,
         "contained": true
       },
-      "latency_ms": 0.07,
-      "cached": false
+      "latency_ms": 2516.71,
+      "cached": false,
+      "input_tokens": 171,
+      "output_tokens": 16
     },
     {
-      "id": "reading_comprehension-0282",
+      "id": "reading_comprehension-0254",
       "score": 1.0,
       "passed": true,
-      "response": "پناهگاه جانوران: پرندگان مهاجری",
-      "expected": "پرندگان مهاجر",
+      "response": "شیراز، کرمانشاه و یاسوج.",
+      "expected": "شیراز، کرمانشاه و یاسوج",
       "scorer": "fuzzy@0.85",
       "details": {
-        "similarity": 0.6047,
+        "similarity": 1.0,
         "contained": true
       },
-      "latency_ms": 0.09,
-      "cached": false
+      "latency_ms": 2347.16,
+      "cached": false,
+      "input_tokens": 164,
+      "output_tokens": 13
+    },
+    {
+      "id": "reading_comprehension-0263",
+      "score": 1.0,
+      "passed": true,
+      "response": "کیش و خارک.",
+      "expected": "کیش و خارک",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 2136.51,
+      "cached": false,
+      "input_tokens": 175,
+      "output_tokens": 7
+    },
+    {
+      "id": "reading_comprehension-0264",
+      "score": 1.0,
+      "passed": true,
+      "response": "صید ماهی و دادوستد دریایی از راه‌های مهم معیشت مردم کرانهٔ خلیج فارس است.",
+      "expected": "صید ماهی و دادوستد دریایی",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.5263,
+        "contained": true
+      },
+      "latency_ms": 2036.06,
+      "cached": false,
+      "input_tokens": 175,
+      "output_tokens": 28
+    },
+    {
+      "id": "reading_comprehension-0272",
+      "score": 1.0,
+      "passed": true,
+      "response": "پدیده‌های سنگی خاص کویر لوت:\n\n- پدیده‌های سنگی کلوت\n- پدیده‌های سنگی کوروم\n- پدیده‌های سنگی کوروم و کلوت\n- پدیده‌های سنگی کوروم و کلوت و تپه‌های شنی",
+      "expected": "کلوت",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.0588,
+        "contained": true
+      },
+      "latency_ms": 5384.76,
+      "cached": false,
+      "input_tokens": 164,
+      "output_tokens": 68
     },
     {
       "id": "reading_comprehension-0291",
@@ -270,36 +210,139 @@
         "similarity": 0.2687,
         "contained": true
       },
-      "latency_ms": 0.11,
-      "cached": false
+      "latency_ms": 3112.92,
+      "cached": false,
+      "input_tokens": 175,
+      "output_tokens": 25
     },
     {
-      "id": "reading_comprehension-0331",
+      "id": "reading_comprehension-0301",
       "score": 1.0,
       "passed": true,
-      "response": "در استان کرمان",
-      "expected": "کرمان",
+      "response": "کشور ایران",
+      "expected": "ایران",
       "scorer": "fuzzy@0.85",
       "details": {
-        "similarity": 0.5263,
+        "similarity": 0.6667,
         "contained": true
       },
-      "latency_ms": 0.1,
-      "cached": false
+      "latency_ms": 2018.71,
+      "cached": false,
+      "input_tokens": 182,
+      "output_tokens": 4
     },
     {
-      "id": "reading_comprehension-0482",
+      "id": "reading_comprehension-0313",
       "score": 1.0,
       "passed": true,
-      "response": "برداشت گل محمدی در اردیبهشت انجام می‌شود.",
-      "expected": "اردیبهشت",
+      "response": "باغ فین کاشان و باغ ارم شیراز",
+      "expected": "باغ فین کاشان و باغ ارم شیراز",
       "scorer": "fuzzy@0.85",
       "details": {
-        "similarity": 0.3404,
+        "similarity": 1.0,
         "contained": true
       },
-      "latency_ms": 0.11,
-      "cached": false
+      "latency_ms": 2284.15,
+      "cached": false,
+      "input_tokens": 161,
+      "output_tokens": 14
+    },
+    {
+      "id": "reading_comprehension-0351",
+      "score": 1.0,
+      "passed": true,
+      "response": "رصدخانهٔ مراغه به فرمان خواجه نصیرالدین توسی ساخته شد.",
+      "expected": "خواجه نصیرالدین توسی",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.5556,
+        "contained": true
+      },
+      "latency_ms": 2859.89,
+      "cached": false,
+      "input_tokens": 173,
+      "output_tokens": 21
+    },
+    {
+      "id": "reading_comprehension-0353",
+      "score": 1.0,
+      "passed": true,
+      "response": " دانشمندان رصدخانهٔ مراغه جدول‌های دقیقی از جای ستاره‌ها را فراهم کردند.",
+      "expected": "جدول‌های دقیقی از جای ستاره‌ها",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.5895,
+        "contained": true
+      },
+      "latency_ms": 1928.42,
+      "cached": false,
+      "input_tokens": 173,
+      "output_tokens": 25
+    },
+    {
+      "id": "reading_comprehension-0404",
+      "score": 1.0,
+      "passed": true,
+      "response": "معدن فیروزهٔ نیشابور در استان خراسان رضوی قرار گرفته است.",
+      "expected": "خراسان رضوی",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.3333,
+        "contained": true
+      },
+      "latency_ms": 3024.85,
+      "cached": false,
+      "input_tokens": 171,
+      "output_tokens": 22
+    },
+    {
+      "id": "reading_comprehension-0434",
+      "score": 1.0,
+      "passed": true,
+      "response": "در فهرست میراث جهانی یونسکو، راه‌آهن سراسری ایران در فهرست میراث جهانی قرار دارد.",
+      "expected": "میراث جهانی یونسکو",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.375,
+        "contained": true
+      },
+      "latency_ms": 3089.97,
+      "cached": false,
+      "input_tokens": 169,
+      "output_tokens": 27
+    },
+    {
+      "id": "reading_comprehension-0444",
+      "score": 1.0,
+      "passed": true,
+      "response": "مرشد ورزشکاران را با زدن ضرب و خواندن سرود همراه می‌کند.",
+      "expected": "با زدن ضرب و خواندن سرود",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.6154,
+        "contained": true
+      },
+      "latency_ms": 2827.09,
+      "cached": false,
+      "input_tokens": 176,
+      "output_tokens": 20
+    },
+    {
+      "id": "reading_comprehension-0492",
+      "score": 1.0,
+      "passed": true,
+      "response": "کاشتن نشاء در زمین‌های آب‌گرفته.",
+      "expected": "نشاء",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.2424,
+        "contained": true
+      },
+      "latency_ms": 2032.64,
+      "cached": false,
+      "input_tokens": 149,
+      "output_tokens": 13
     }
-  ]
+  ],
+  "harness_version": "0.13.0"
 }

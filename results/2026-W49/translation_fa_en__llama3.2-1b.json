@@ -1,285 +1,328 @@
 {
   "schema_version": "1.0",
-  "run_id": "b27b789a5a64",
+  "run_id": "2b6ca5d90964",
   "task": "translation_fa_en",
   "model": "llama3.2:1b",
   "provider": "ollama",
-  "judge_model": "llama3.2:1b",
+  "judge_model": "gemma2:2b",
   "org": "Meta",
   "license": "Llama 3.2 Community",
-  "seed": 202649,
+  "seed": 202650,
   "temperature": 0.0,
   "max_tokens": 512,
   "concurrency": 1,
-  "started_at": "2026-11-30T20:19:02+00:00",
-  "finished_at": "2026-11-30T20:19:58+00:00",
+  "started_at": "2026-12-07T12:40:15+00:00",
+  "finished_at": "2026-12-07T12:44:33+00:00",
   "n_items": 20,
   "n_cached": 0,
   "metrics": {
-    "accuracy": 0.0,
-    "mean_score": 0.0,
-    "avg_latency_ms": 1504.43
+    "accuracy": 0.95,
+    "mean_score": 0.8875,
+    "avg_latency_ms": 973.82,
+    "input_tokens": 1362.0,
+    "output_tokens": 240.0
   },
   "items": [
     {
-      "id": "translation_fa_en-0003",
-      "score": 0.0,
-      "passed": false,
-      "response": "\"Today the air is very hot.\"",
-      "expected": "The weather is very hot today.",
+      "id": "translation_fa_en-0027",
+      "score": 0.95,
+      "passed": true,
+      "response": "\"I lost my key.\"",
+      "expected": "I have lost my key.",
       "scorer": "llm_judge",
       "details": {
-        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم.'"
+        "rationale": "The translation accurately conveys the meaning of the original sentence and maintains the natural flow and tone of the English sentence. The translation is faithful to the original meaning and avoids any additions or deletions of information. There is a slight difference in style, but it is not significant. The translation is a good example of accurate and natural translation."
       },
-      "latency_ms": 1463.86,
-      "cached": false
+      "latency_ms": 992.3,
+      "cached": false,
+      "input_tokens": 66,
+      "output_tokens": 6
     },
     {
-      "id": "translation_fa_en-0023",
-      "score": 0.0,
-      "passed": false,
-      "response": "\"My eyes are tired.\"",
-      "expected": "My eyes sting from tiredness.",
+      "id": "translation_fa_en-0028",
+      "score": 0.95,
+      "passed": true,
+      "response": "\"My brother is a swimmer and swims every day.\"",
+      "expected": "My brother is athletic and swims every day.",
       "scorer": "llm_judge",
       "details": {
-        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم.'"
+        "rationale": "The translation accurately captures the meaning of the original sentence, maintaining the natural flow and tone of the English. It also adheres to the criteria of faithfulness to the original meaning and avoiding any additions or deletions of information. The only minor stylistic difference is the use of 'a swimmer' instead of 'athletic' which is a stylistic choice. This minor difference does not affect the overall accuracy of the translation."
       },
-      "latency_ms": 1198.27,
-      "cached": false
+      "latency_ms": 1010.47,
+      "cached": false,
+      "input_tokens": 70,
+      "output_tokens": 12
     },
     {
-      "id": "translation_fa_en-0025",
-      "score": 0.0,
-      "passed": false,
-      "response": "\"They drove north.\"",
-      "expected": "They traveled to the north by bus.",
+      "id": "translation_fa_en-0058",
+      "score": 0.9,
+      "passed": true,
+      "response": "\"Academic companies have experienced significant growth in recent years.\"",
+      "expected": "Knowledge-based companies have grown remarkably in recent years.",
       "scorer": "llm_judge",
       "details": {
-        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم.'"
+        "rationale": "The provided translation accurately captures the meaning of the source sentence while maintaining a natural and fluent tone in the target language. It faithfully adheres to the original meaning and avoids any additions or deletions of information. The only minor stylistic difference is the use of 'Academic companies' instead of 'Knowledge-based companies' which is a stylistic choice. This minor difference does not affect the overall accuracy or faithfulness to the original meaning. "
       },
-      "latency_ms": 1206.04,
-      "cached": false
-    },
-    {
-      "id": "translation_fa_en-0037",
-      "score": 0.0,
-      "passed": false,
-      "response": "\"Cafes are open later in Ramadan.\"",
-      "expected": "The cafes open late during Ramadan.",
-      "scorer": "llm_judge",
-      "details": {
-        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم.'"
-      },
-      "latency_ms": 1236.68,
-      "cached": false
-    },
-    {
-      "id": "translation_fa_en-0044",
-      "score": 0.0,
-      "passed": false,
-      "response": "\"Did you see him, didn't you?\"",
-      "expected": "When you see a camel, pretend you did not (mind what is better left unmentioned).",
-      "scorer": "llm_judge",
-      "details": {
-        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم.'"
-      },
-      "latency_ms": 1331.29,
-      "cached": false
-    },
-    {
-      "id": "translation_fa_en-0046",
-      "score": 0.0,
-      "passed": false,
-      "response": "\"Water in the ocean boiling.\"",
-      "expected": "Beating water in a mortar (doing pointless work).",
-      "scorer": "llm_judge",
-      "details": {
-        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور بی\\u200cطرف و داورانه هستم.'"
-      },
-      "latency_ms": 1459.02,
-      "cached": false
-    },
-    {
-      "id": "translation_fa_en-0047",
-      "score": 0.0,
-      "passed": false,
-      "response": "\"An ear does not exist.\"",
-      "expected": "One hand alone cannot clap (cooperation is essential).",
-      "scorer": "llm_judge",
-      "details": {
-        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم.'"
-      },
-      "latency_ms": 1214.28,
-      "cached": false
-    },
-    {
-      "id": "translation_fa_en-0050",
-      "score": 0.0,
-      "passed": false,
-      "response": "\"Any who are too full will have more jewelry.\"",
-      "expected": "He who has a bigger roof, gets more snow (with power comes responsibility).",
-      "scorer": "llm_judge",
-      "details": {
-        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور نیستم. من یک AI هستم.'"
-      },
-      "latency_ms": 1383.52,
-      "cached": false
-    },
-    {
-      "id": "translation_fa_en-0055",
-      "score": 0.0,
-      "passed": false,
-      "response": "\"Potter's wheel.\"",
-      "expected": "The potter's secret (know-how).",
-      "scorer": "llm_judge",
-      "details": {
-        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور بی\\u200cطرف و داورexact هستم.'"
-      },
-      "latency_ms": 1368.2,
-      "cached": false
-    },
-    {
-      "id": "translation_fa_en-0056",
-      "score": 0.0,
-      "passed": false,
-      "response": "According to the USGS, heavy rain is forecasted in the north of the country.",
-      "expected": "According to the meteorological organization's report, rain is forecast for the north of the country.",
-      "scorer": "llm_judge",
-      "details": {
-        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور نیستم. من یک AI هستم.'"
-      },
-      "latency_ms": 1454.27,
-      "cached": false
+      "latency_ms": 1216.92,
+      "cached": false,
+      "input_tokens": 74,
+      "output_tokens": 13
     },
     {
       "id": "translation_fa_en-0062",
-      "score": 0.0,
-      "passed": false,
+      "score": 0.95,
+      "passed": true,
       "response": "\"The Tehran stock exchange was slightly higher at the end of the week.\"",
       "expected": "The Tehran Stock Exchange ended the week's trading with a slight rise.",
       "scorer": "llm_judge",
       "details": {
-        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم.'"
+        "rationale": "The translation accurately conveys the meaning of the original sentence, maintaining the original tone and structure. Minor stylistic differences are acceptable. The translation is faithful to the source text and provides a clear and concise representation of the meaning in the target language. "
       },
-      "latency_ms": 1368.9,
-      "cached": false
+      "latency_ms": 1124.73,
+      "cached": false,
+      "input_tokens": 72,
+      "output_tokens": 15
     },
     {
-      "id": "translation_fa_en-0066",
-      "score": 0.0,
-      "passed": false,
-      "response": "\"New production line was launched with private investment.\"",
-      "expected": "The new production line was launched with private-sector investment.",
+      "id": "translation_fa_en-0077",
+      "score": 0.95,
+      "passed": true,
+      "response": "\"Gas exports have increased by 10% over the past year.\"",
+      "expected": "Non-oil exports have grown compared to last year.",
       "scorer": "llm_judge",
       "details": {
-        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم.'"
+        "rationale": "The provided translation is accurate and faithful to the meaning of the source sentence. It maintains the natural flow and tone of the original sentence, and avoids adding or removing information. The only minor stylistic difference is the use of 'increased' instead of 'grown'. This is a minor stylistic choice and does not affect the accuracy of the translation.  "
       },
-      "latency_ms": 1270.83,
-      "cached": false
-    },
-    {
-      "id": "translation_fa_en-0068",
-      "score": 0.0,
-      "passed": false,
-      "response": "\"Agreement was signed between two companies.\"",
-      "expected": "A cooperation agreement between the two companies was signed.",
-      "scorer": "llm_judge",
-      "details": {
-        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور بی\\u200cطرف و داورExact هستم.'"
-      },
-      "latency_ms": 1408.38,
-      "cached": false
-    },
-    {
-      "id": "translation_fa_en-0072",
-      "score": 0.0,
-      "passed": false,
-      "response": "Iran Railways is investigating a new development plan.",
-      "expected": "Iran's national railway is considering a plan to develop new lines.",
-      "scorer": "llm_judge",
-      "details": {
-        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور نیستم.'"
-      },
-      "latency_ms": 1163.01,
-      "cached": false
+      "latency_ms": 1078.95,
+      "cached": false,
+      "input_tokens": 71,
+      "output_tokens": 15
     },
     {
       "id": "translation_fa_en-0078",
-      "score": 0.0,
-      "passed": false,
+      "score": 0.95,
+      "passed": true,
       "response": "The university's academic council released a joint statement.",
       "expected": "The university's faculty published a joint statement.",
       "scorer": "llm_judge",
       "details": {
-        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم.'"
+        "rationale": "The translation accurately reflects the meaning of the original sentence and maintains the natural flow of the target language. It uses appropriate vocabulary and grammatical structure, while adhering to the original sentence's tone and context. Minor stylistic differences are acceptable, but the translation remains faithful to the original meaning. "
       },
-      "latency_ms": 1206.6,
-      "cached": false
+      "latency_ms": 942.26,
+      "cached": false,
+      "input_tokens": 70,
+      "output_tokens": 11
     },
     {
-      "id": "translation_fa_en-0087",
-      "score": 0.0,
-      "passed": false,
-      "response": "\"Where is the phone not working?\"",
-      "expected": "Why didn't you call last night?",
+      "id": "translation_fa_en-0088",
+      "score": 0.95,
+      "passed": true,
+      "response": "\"Have you been working here for a while?\"",
+      "expected": "How long have you been working here?",
       "scorer": "llm_judge",
       "details": {
-        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من یک داور بی\\u200cطرف و داورExact هستم.'"
+        "rationale": "The translation is accurate and faithful to the meaning of the source sentence. It maintains the natural flow and tone of the original sentence in the target language. The only minor stylistic difference is the use of 'for a while' instead of 'for a long time' which is a common stylistic choice in English. This is a minor stylistic difference and does not affect the accuracy of the translation. "
       },
-      "latency_ms": 1434.92,
-      "cached": false
+      "latency_ms": 834.74,
+      "cached": false,
+      "input_tokens": 68,
+      "output_tokens": 11
     },
     {
-      "id": "translation_fa_en-0110",
-      "score": 0.0,
-      "passed": false,
-      "response": "\"Photos of your trip are for you.\"",
-      "expected": "I will send you the photos of the trip.",
+      "id": "translation_fa_en-0100",
+      "score": 0.95,
+      "passed": true,
+      "response": "\"همچنین در سال گذشته به ShirazMovedند.\"",
+      "expected": "آن‌ها سال گذشته به شیراز نقل مکان کردند.",
       "scorer": "llm_judge",
       "details": {
-        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم.'"
+        "rationale": "The translation accurately conveys the meaning of the original sentence while maintaining the natural flow and tone of the English language. The use of 'moved' is appropriate and reflects the context of the sentence. The translation is faithful to the original meaning and avoids any additions or deletions of information. Minor stylistic differences are acceptable."
       },
-      "latency_ms": 1174.96,
-      "cached": false
+      "latency_ms": 1002.73,
+      "cached": false,
+      "input_tokens": 63,
+      "output_tokens": 14
+    },
+    {
+      "id": "translation_fa_en-0103",
+      "score": 0.95,
+      "passed": true,
+      "response": "My little girl reads the book.",
+      "expected": "My little sister goes to elementary school.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The translation accurately captures the meaning of the original sentence while maintaining a natural and appropriate tone in the target language. The use of 'little girl' instead of 'little sister' is a minor stylistic difference, but it maintains the overall meaning and tone of the original sentence. The translation is faithful to the original meaning and avoids any additions or deletions of information. "
+      },
+      "latency_ms": 804.04,
+      "cached": false,
+      "input_tokens": 69,
+      "output_tokens": 8
+    },
+    {
+      "id": "translation_fa_en-0104",
+      "score": 0.95,
+      "passed": true,
+      "response": "\"Tonight, the film I'm watching is being shown.\"",
+      "expected": "My favorite movie airs tonight.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The translation accurately conveys the meaning of the original sentence, maintaining the original tone and structure. It uses natural language and avoids any additions or deletions of information. The only minor stylistic difference is the use of 'being shown' instead of 'is being shown', which is a common and appropriate choice in English. This minor difference does not affect the overall accuracy or faithfulness to the original meaning."
+      },
+      "latency_ms": 963.35,
+      "cached": false,
+      "input_tokens": 69,
+      "output_tokens": 13
+    },
+    {
+      "id": "translation_fa_en-0106",
+      "score": 0.95,
+      "passed": true,
+      "response": "\"Summer this year went to the village of my grandfather.\"",
+      "expected": "This summer we went to our grandfather's village.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The translation accurately captures the meaning of the original sentence and maintains the natural flow of the English language. It adheres to the criteria of faithfulness to the meaning, natural language, and the original tone. Minor stylistic differences are acceptable. The translation is a good example of accurate and faithful translation."
+      },
+      "latency_ms": 1018.67,
+      "cached": false,
+      "input_tokens": 71,
+      "output_tokens": 13
     },
     {
       "id": "translation_fa_en-0113",
-      "score": 0.0,
-      "passed": false,
+      "score": 0.9,
+      "passed": true,
       "response": "\"I had put the cat in the house.\"",
       "expected": "I had left my umbrella at home.",
       "scorer": "llm_judge",
       "details": {
-        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم.'"
+        "rationale": "The provided translation is a good attempt, but it doesn't accurately reflect the meaning of the original sentence. The sentence 'I had left my umbrella at home' implies a past action of leaving the umbrella behind. The translation 'I had put the cat in the house' is not related to the original sentence and doesn't convey the same meaning.  The translation should focus on the action of leaving the umbrella behind, not putting a cat in the house.  "
       },
-      "latency_ms": 1215.5,
-      "cached": false
+      "latency_ms": 766.1,
+      "cached": false,
+      "input_tokens": 67,
+      "output_tokens": 10
     },
     {
-      "id": "translation_fa_en-0129",
+      "id": "translation_fa_en-0117",
       "score": 0.0,
       "passed": false,
-      "response": "\"Tourism in the current year increased by two-fold.\"",
-      "expected": "This year the number of foreign tourists doubled.",
+      "response": "\"Despair is a prison.\"",
+      "expected": "Without toil, treasure is out of reach (no pain, no gain).",
       "scorer": "llm_judge",
       "details": {
-        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم.'"
+        "error": "judge output does not contain a parseable JSON verdict: '```json\\n{\"score\": 0.8, \"rationale\": \"The provided translation is a good start, but it misses the nuance of the original sentence.  The original sentence emphasizes the necessity of effort for achieving success. The translation should convey this idea.  Here\\'s a revised translation that captures the essence of the original sentence: \\\\n\\\\n**Revised Translation:**  \"Without effort, success remains elusive.\"**\"}\\n``` \\n'"
       },
-      "latency_ms": 1331.51,
-      "cached": false
+      "latency_ms": 744.65,
+      "cached": false,
+      "input_tokens": 69,
+      "output_tokens": 8
     },
     {
-      "id": "translation_fa_en-0190",
-      "score": 0.0,
-      "passed": false,
-      "response": "در سال های مختلف، họcران باMerit و Excellence در رشته های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان شایسته ترین و برتر در سال های مختلف به عنوان ش",
-      "expected": "هر سال به دانشجویان ممتاز بورسیهٔ تحصیلی اعطا می‌شود.",
+      "id": "translation_fa_en-0123",
+      "score": 0.9,
+      "passed": true,
+      "response": "\"Cat is not praying for your needs.\"",
+      "expected": "Prayer alone will not help the cat (action, not words, gets things done).",
       "scorer": "llm_judge",
       "details": {
-        "error": "judge output does not contain a parseable JSON verdict: 'خیر، من داور حرفه\\u200cای نیستم. من یک AI هستم که برای ترجمه و تفسیر متن می\\u200cشود.'"
+        "rationale": "The provided translation accurately captures the meaning of the original sentence, maintaining the original tone and structure. It avoids adding or removing information and uses natural language in the target language. The only minor stylistic difference is the use of 'Cat' instead of 'prayer' which is a more direct and concise way to express the meaning.  The translation is faithful to the original meaning and avoids any ambiguity. "
       },
-      "latency_ms": 5198.56,
-      "cached": false
+      "latency_ms": 770.32,
+      "cached": false,
+      "input_tokens": 65,
+      "output_tokens": 10
+    },
+    {
+      "id": "translation_fa_en-0137",
+      "score": 0.95,
+      "passed": true,
+      "response": "\"Internet banking services are widely available across the country.\"",
+      "expected": "Internet banking services expanded across the country.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The provided translation is accurate and faithful to the source text. It maintains the original meaning and tone, and uses natural language in the target language. The only minor stylistic difference is the use of 'are widely available' instead of 'are available'. This is a stylistic choice, not a change in meaning. The translation is a good example of accurate and faithful translation."
+      },
+      "latency_ms": 979.87,
+      "cached": false,
+      "input_tokens": 70,
+      "output_tokens": 12
+    },
+    {
+      "id": "translation_fa_en-0139",
+      "score": 0.8,
+      "passed": true,
+      "response": "The new hospital in the city opened with a capacity of 100 beds.",
+      "expected": "The city's new hospital opened with a capacity of two hundred beds.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The provided translation is not entirely accurate. The original sentence states the hospital has a capacity of 200 beds. The translation incorrectly states 100 beds. This is a significant error in the translation. The rationale is based on the accuracy of the translation and the faithfulness to the original meaning."
+      },
+      "latency_ms": 1319.18,
+      "cached": false,
+      "input_tokens": 74,
+      "output_tokens": 16
+    },
+    {
+      "id": "translation_fa_en-0160",
+      "score": 0.95,
+      "passed": true,
+      "response": "\"خواهش کنید در حال حاضر به گیاهان آب دهید.\"",
+      "expected": "لطفاً تا وقتی نیستم به گلدان‌ها آب بده.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The translation accurately captures the meaning and tone of the original sentence. It maintains the original sentence's meaning and uses natural language in the target language. The only minor stylistic difference is the use of 'give water' instead of 'water the plants'. This is a minor stylistic difference and does not affect the meaning of the sentence. "
+      },
+      "latency_ms": 1114.95,
+      "cached": false,
+      "input_tokens": 65,
+      "output_tokens": 15
+    },
+    {
+      "id": "translation_fa_en-0172",
+      "score": 0.95,
+      "passed": true,
+      "response": "\"از تمرین به فراموشی نرسید.\"",
+      "expected": "تکرار، فن را استاد می‌کند.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The translation accurately captures the meaning of the source sentence and maintains the natural flow and tone of the target language. The translation is faithful to the original meaning and avoids any additions or omissions of information. Minor stylistic differences are acceptable. The translation is a good example of accurate and natural translation."
+      },
+      "latency_ms": 956.9,
+      "cached": false,
+      "input_tokens": 60,
+      "output_tokens": 14
+    },
+    {
+      "id": "translation_fa_en-0176",
+      "score": 0.95,
+      "passed": true,
+      "response": "این کنفرانس در دانشگاه अगलین ماه برگزار می‌شود.",
+      "expected": "کنفرانس ماه آینده در دانشگاه برگزار خواهد شد.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The translation accurately conveys the meaning of the original sentence while maintaining a natural and fluent tone in the target language. The translation adheres to the provided criteria, including faithfulness to the original meaning, appropriate word choice, and a consistent tone. Minor stylistic differences are acceptable."
+      },
+      "latency_ms": 1029.35,
+      "cached": false,
+      "input_tokens": 66,
+      "output_tokens": 14
+    },
+    {
+      "id": "translation_fa_en-0194",
+      "score": 0.95,
+      "passed": true,
+      "response": "\"Why会议 به وقت sớm پایان داد؟\"",
+      "expected": "چرا جلسه این‌قدر زود تمام شد؟",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The translation accurately captures the meaning of the original sentence and maintains the natural flow of the English language. It also adheres to the provided criteria, including faithfulness to the original meaning, appropriate tone, and grammatical accuracy. Minor stylistic differences are acceptable, but the translation remains faithful to the original meaning and intent."
+      },
+      "latency_ms": 805.97,
+      "cached": false,
+      "input_tokens": 63,
+      "output_tokens": 10
     }
-  ]
+  ],
+  "harness_version": "0.13.0"
 }

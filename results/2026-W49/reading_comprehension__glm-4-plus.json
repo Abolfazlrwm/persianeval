@@ -1,94 +1,81 @@
 {
   "schema_version": "1.0",
-  "run_id": "41198ba8fbd9",
+  "run_id": "d417de0d6d59",
   "task": "reading_comprehension",
   "model": "glm-4-plus",
   "provider": "zai",
+  "judge_model": "",
   "org": "Z.ai",
   "license": "Proprietary (hosted API)",
-  "seed": 202648,
+  "seed": 202649,
   "temperature": 0.0,
   "max_tokens": 1024,
-  "concurrency": 1,
-  "started_at": "2026-11-25T07:14:56+00:00",
-  "finished_at": "2026-11-25T07:14:56+00:00",
+  "concurrency": 2,
+  "started_at": "2026-12-05T10:05:54+00:00",
+  "finished_at": "2026-12-05T10:10:20+00:00",
   "n_items": 20,
-  "n_cached": 20,
+  "n_cached": 0,
   "metrics": {
-    "accuracy": 0.9,
-    "mean_score": 0.9622,
-    "avg_latency_ms": 0.03
+    "accuracy": 0.95,
+    "mean_score": 0.9808,
+    "avg_latency_ms": 0.09
   },
   "items": [
     {
-      "id": "reading_comprehension-0053",
+      "id": "reading_comprehension-0013",
       "score": 1.0,
       "passed": true,
-      "response": "ضحاک",
-      "expected": "ضحاک",
+      "response": "چند سال",
+      "expected": "چند سال",
       "scorer": "fuzzy@0.85",
       "details": {
         "similarity": 1.0,
         "contained": true
       },
-      "latency_ms": 0.07,
-      "cached": true
+      "latency_ms": 0.12,
+      "cached": false
     },
     {
-      "id": "reading_comprehension-0072",
+      "id": "reading_comprehension-0063",
       "score": 1.0,
       "passed": true,
-      "response": "بوخارا",
-      "expected": "بوخارا",
+      "response": "شمال کشور",
+      "expected": "شمال کشور",
       "scorer": "fuzzy@0.85",
       "details": {
         "similarity": 1.0,
         "contained": true
       },
-      "latency_ms": 0.03,
-      "cached": true
+      "latency_ms": 0.08,
+      "cached": false
     },
     {
-      "id": "reading_comprehension-0091",
+      "id": "reading_comprehension-0071",
       "score": 1.0,
       "passed": true,
-      "response": "بازار تهران",
-      "expected": "بازار تهران",
+      "response": "قانون در طب",
+      "expected": "قانون در طب",
       "scorer": "fuzzy@0.85",
       "details": {
         "similarity": 1.0,
         "contained": true
       },
-      "latency_ms": 0.03,
-      "cached": true
+      "latency_ms": 0.09,
+      "cached": false
     },
     {
-      "id": "reading_comprehension-0103",
+      "id": "reading_comprehension-0101",
       "score": 1.0,
       "passed": true,
-      "response": "پرندگان مهاجر",
-      "expected": "پرندگان مهاجر",
+      "response": "خلیج فارس",
+      "expected": "خلیج فارس",
       "scorer": "fuzzy@0.85",
       "details": {
         "similarity": 1.0,
         "contained": true
       },
-      "latency_ms": 0.04,
-      "cached": true
-    },
-    {
-      "id": "reading_comprehension-0111",
-      "score": 1.0,
-      "passed": true,
-      "response": "۱۳۷۸",
-      "expected": "۱۳۷۸",
-      "scorer": "fuzzy@0.85",
-      "details": {
-        "similarity": 1.0,
-        "contained": true
-      },
-      "latency_ms": 0.04,
-      "cached": true
+      "latency_ms": 0.08,
+      "cached": false
     },
     {
       "id": "reading_comprehension-0114",
@@ -101,36 +88,162 @@
         "similarity": 1.0,
         "contained": true
       },
-      "latency_ms": 0.05,
-      "cached": true
+      "latency_ms": 0.08,
+      "cached": false
     },
     {
-      "id": "reading_comprehension-0131",
-      "score": 0.8333,
-      "passed": false,
-      "response": "مربع و معقلی",
-      "expected": "معرق و معقلی",
-      "scorer": "fuzzy@0.85",
-      "details": {
-        "similarity": 0.8333,
-        "contained": false
-      },
-      "latency_ms": 0.04,
-      "cached": true
-    },
-    {
-      "id": "reading_comprehension-0243",
+      "id": "reading_comprehension-0122",
       "score": 1.0,
       "passed": true,
-      "response": "شمس تبریزی",
-      "expected": "شمس تبریزی",
+      "response": "از بهار تا پایان تابستان",
+      "expected": "از بهار تا پایان تابستان",
       "scorer": "fuzzy@0.85",
       "details": {
         "similarity": 1.0,
         "contained": true
       },
-      "latency_ms": 0.02,
-      "cached": true
+      "latency_ms": 0.09,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0123",
+      "score": 1.0,
+      "passed": true,
+      "response": "مقبرهٔ «چهار پادشاه»",
+      "expected": "مقبرهٔ چهار پادشاه",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.08,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0132",
+      "score": 1.0,
+      "passed": true,
+      "response": "قطعه‌های رنگی بریده‌شده کنار هم چیده می‌شوند.",
+      "expected": "قطعه‌های رنگی بریده‌شده کنار هم چیده می‌شوند",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.15,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0143",
+      "score": 0.6154,
+      "passed": false,
+      "response": "یلدا",
+      "expected": "آیین یلدا",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.6154,
+        "contained": false
+      },
+      "latency_ms": 0.11,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0144",
+      "score": 1.0,
+      "passed": true,
+      "response": "صنعت خوراکی و رنگ",
+      "expected": "صنعت خوراکی و رنگ",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.09,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0162",
+      "score": 1.0,
+      "passed": true,
+      "response": "خوزستان",
+      "expected": "خوزستان",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.08,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0172",
+      "score": 1.0,
+      "passed": true,
+      "response": "سال خورشیدی",
+      "expected": "سال خورشیدی",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.09,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0174",
+      "score": 1.0,
+      "passed": true,
+      "response": "۲۹ یا ۳۰ روز",
+      "expected": "۲۹ یا ۳۰ روز",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.09,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0184",
+      "score": 1.0,
+      "passed": true,
+      "response": "شهرهای کویری ایران",
+      "expected": "شهرهای کویری",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.8,
+        "contained": true
+      },
+      "latency_ms": 0.08,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0202",
+      "score": 1.0,
+      "passed": true,
+      "response": "تبریز",
+      "expected": "تبریز",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.1,
+      "cached": false
+    },
+    {
+      "id": "reading_comprehension-0223",
+      "score": 1.0,
+      "passed": true,
+      "response": "سازمان ملل متحد",
+      "expected": "سازمان ملل متحد",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.09,
+      "cached": false
     },
     {
       "id": "reading_comprehension-0282",
@@ -143,8 +256,8 @@
         "similarity": 1.0,
         "contained": true
       },
-      "latency_ms": 0.03,
-      "cached": true
+      "latency_ms": 0.09,
+      "cached": false
     },
     {
       "id": "reading_comprehension-0291",
@@ -157,148 +270,36 @@
         "similarity": 1.0,
         "contained": true
       },
-      "latency_ms": 0.03,
-      "cached": true
+      "latency_ms": 0.08,
+      "cached": false
     },
     {
-      "id": "reading_comprehension-0321",
+      "id": "reading_comprehension-0331",
       "score": 1.0,
       "passed": true,
-      "response": "خوزستان",
-      "expected": "خوزستان",
+      "response": "کرمان",
+      "expected": "کرمان",
       "scorer": "fuzzy@0.85",
       "details": {
         "similarity": 1.0,
         "contained": true
       },
-      "latency_ms": 0.02,
-      "cached": true
+      "latency_ms": 0.08,
+      "cached": false
     },
     {
-      "id": "reading_comprehension-0372",
-      "score": 0.4103,
-      "passed": false,
-      "response": "در یخچال سنتی.",
-      "expected": "گودال عمیق و سایه‌دار یخچال",
-      "scorer": "fuzzy@0.85",
-      "details": {
-        "similarity": 0.4103,
-        "contained": false
-      },
-      "latency_ms": 0.05,
-      "cached": true
-    },
-    {
-      "id": "reading_comprehension-0412",
+      "id": "reading_comprehension-0482",
       "score": 1.0,
       "passed": true,
-      "response": "چرخ سفالگری",
-      "expected": "چرخ سفالگری",
+      "response": "اردیبهشت",
+      "expected": "اردیبهشت",
       "scorer": "fuzzy@0.85",
       "details": {
         "similarity": 1.0,
         "contained": true
       },
-      "latency_ms": 0.03,
-      "cached": true
-    },
-    {
-      "id": "reading_comprehension-0414",
-      "score": 1.0,
-      "passed": true,
-      "response": "فیروزه‌ای و لاجوردی",
-      "expected": "فیروزه‌ای و لاجوردی",
-      "scorer": "fuzzy@0.85",
-      "details": {
-        "similarity": 1.0,
-        "contained": true
-      },
-      "latency_ms": 0.03,
-      "cached": true
-    },
-    {
-      "id": "reading_comprehension-0421",
-      "score": 1.0,
-      "passed": true,
-      "response": "چوب",
-      "expected": "چوب",
-      "scorer": "fuzzy@0.85",
-      "details": {
-        "similarity": 1.0,
-        "contained": true
-      },
-      "latency_ms": 0.02,
-      "cached": true
-    },
-    {
-      "id": "reading_comprehension-0423",
-      "score": 1.0,
-      "passed": true,
-      "response": "نجاتران بندری",
-      "expected": "نجاتران بندری",
-      "scorer": "fuzzy@0.85",
-      "details": {
-        "similarity": 1.0,
-        "contained": true
-      },
-      "latency_ms": 0.03,
-      "cached": true
-    },
-    {
-      "id": "reading_comprehension-0424",
-      "score": 1.0,
-      "passed": true,
-      "response": "فهرست میراث جهانی یونسکو",
-      "expected": "میراث جهانی یونسکو",
-      "scorer": "fuzzy@0.85",
-      "details": {
-        "similarity": 0.8571,
-        "contained": true
-      },
-      "latency_ms": 0.03,
-      "cached": true
-    },
-    {
-      "id": "reading_comprehension-0444",
-      "score": 1.0,
-      "passed": true,
-      "response": "با زدن ضرب و خواندن سرود.",
-      "expected": "با زدن ضرب و خواندن سرود",
-      "scorer": "fuzzy@0.85",
-      "details": {
-        "similarity": 1.0,
-        "contained": true
-      },
-      "latency_ms": 0.04,
-      "cached": true
-    },
-    {
-      "id": "reading_comprehension-0452",
-      "score": 1.0,
-      "passed": true,
-      "response": "جام جهانی",
-      "expected": "جام جهانی",
-      "scorer": "fuzzy@0.85",
-      "details": {
-        "similarity": 1.0,
-        "contained": true
-      },
-      "latency_ms": 0.02,
-      "cached": true
-    },
-    {
-      "id": "reading_comprehension-0461",
-      "score": 1.0,
-      "passed": true,
-      "response": "گوشت کبابی و برنج سفید",
-      "expected": "گوشت کبابی و برنج سفید",
-      "scorer": "fuzzy@0.85",
-      "details": {
-        "similarity": 1.0,
-        "contained": true
-      },
-      "latency_ms": 0.04,
-      "cached": true
+      "latency_ms": 0.08,
+      "cached": false
     }
   ]
 }

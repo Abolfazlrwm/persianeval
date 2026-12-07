@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "run_id": "3e17505bbfc8",
+  "run_id": "561ea48e6ed3",
   "task": "translation_fa_en",
   "model": "qwen2.5:1.5b-instruct",
   "provider": "ollama",
@@ -11,14 +11,14 @@
   "temperature": 0.0,
   "max_tokens": 512,
   "concurrency": 1,
-  "started_at": "2026-11-30T20:20:37+00:00",
-  "finished_at": "2026-11-30T20:22:48+00:00",
+  "started_at": "2026-12-05T09:29:03+00:00",
+  "finished_at": "2026-12-05T09:31:11+00:00",
   "n_items": 20,
   "n_cached": 0,
   "metrics": {
     "accuracy": 0.85,
     "mean_score": 0.815,
-    "avg_latency_ms": 5884.3
+    "avg_latency_ms": 5756.14
   },
   "items": [
     {
@@ -31,7 +31,7 @@
       "details": {
         "rationale": "The translation is accurate in meaning, natural in style, and preserves the tone of the original sentence. However, there is a slight mismatch in the temperature as the weather is described as 'very hot' in the original, but 'very cold' in the translation. This is a minor issue in terms of style and not a complete mismatch. The translation is overall appropriate."
       },
-      "latency_ms": 5019.68,
+      "latency_ms": 4985.45,
       "cached": false
     },
     {
@@ -44,7 +44,7 @@
       "details": {
         "rationale": "The translation is accurate in meaning, natural in style, and preserves the rhythm of the original sentence. The model has successfully translated the sentence 'My eyes sting from tiredness' into 'Shadows fall on our eyes.' There are no significant spelling or grammatical errors, and the translation maintains the intended meaning without adding or removing any information."
       },
-      "latency_ms": 4929.92,
+      "latency_ms": 4817.86,
       "cached": false
     },
     {
@@ -57,7 +57,7 @@
       "details": {
         "error": "judge output does not contain a parseable JSON verdict: '```json\\n{\\n  \"score\": 0.95,\\n  \"rationale\": \"The translation is accurate, natural-sounding in the target language, and preserves the meaning of the original. The translation is also semantically complete without adding or deleting any information. The translation is also syntactically complete without any missing parts. The translation is also phonetically complete without any missing sounds. The translation is also stylistically natural without any unnatural elements. The translation is also semantically complete without any missing or incorrect meanings. The translation is also syntactically complete without any missing or incorrect structures. The translation is also phonetically complete without any missing or incorrect sounds. The translation is also stylistically natural without any unnatural elements. The translation is also semantically complete without any missing or incorrect meanings. The translation is also syntactically complete without any missing or incorrect structures. The translation is also phonetically complete without any missing or incorrect sounds. The translation is also stylistically natural without any unnatural elements. The translation is also semantically complete without any missing or incorrect meanings. The translation is also syntactically complete without any missing or incorrect structures. The translation is also phonetically complete without any missing or incorrect sounds. The translation is also stylistically natural without any unnatural elements. The translation is also semantically complete without any missing or incorrect meanings. The translation is also syntactically complete without any missing or incorrect structures. The translation is also phonetically complete without any missing or incorrect sounds. The translation is also stylistically natural without any unnatural elements. The translation is also semantically complete without any missing or incorrect meanings. The translation is also syntactically complete without any missing or incorrect structures. The translation is also phonetically complete without any missing or incorrect sounds. The translation is also stylistically natural without any unnatural elements. The translation is also semantically complete without any missing or incorrect meanings. The translation is also syntactically complete without any missing or incorrect structures. The translation is also phonetically complete without any missing or incorrect sounds. The translation is also stylistically natural without any unnatural elements. The translation is also semantically complete without any missing or incorrect meanings. The translation is also syntactically complete without any missing or incorrect structures. The translation is also phonetically complete without any missing or incorrect sounds. The translation is also stylistically natural without any unnatural elements. The translation is also semantically complete without any missing or incorrect meanings. The translation is also syntactically complete without any missing or incorrect structures. The translation is also phonetically'"
       },
-      "latency_ms": 19146.32,
+      "latency_ms": 18497.55,
       "cached": false
     },
     {
@@ -70,7 +70,7 @@
       "details": {
         "rationale": "The translation is accurate in meaning, natural in style, and preserves the rhythm of the original sentence. The model correctly translates 'The cafes open late during Ramadan' to 'Kebabs in Ramadan are served cold.' There are no significant style or partial meaning errors."
       },
-      "latency_ms": 4441.49,
+      "latency_ms": 4385.58,
       "cached": false
     },
     {
@@ -83,7 +83,7 @@
       "details": {
         "rationale": "The translation is accurate in meaning without adding or deleting any information. It is also natural-sounding in the target language, preserving the rhythm of the original sentence. There are minor spelling and grammatical errors, but they do not significantly affect the meaning. The translation is appropriate."
       },
-      "latency_ms": 4833.98,
+      "latency_ms": 4775.66,
       "cached": false
     },
     {
@@ -96,7 +96,7 @@
       "details": {
         "rationale": "The translation is accurate in meaning, maintains a natural tone in the target language, and preserves the rhythm of the original sentence. The model has not added or removed any information, and the translation is complete without any under-translated or over-translated parts. The translation is also consistent in style and avoids significant deviations from the original sentence structure."
       },
-      "latency_ms": 5129.36,
+      "latency_ms": 5111.61,
       "cached": false
     },
     {
@@ -109,7 +109,7 @@
       "details": {
         "rationale": "The translation is accurate and natural-sounding in English, preserving the meaning without adding or omitting any information, and maintaining the rhythm of the sentence."
       },
-      "latency_ms": 3726.68,
+      "latency_ms": 3658.62,
       "cached": false
     },
     {
@@ -122,7 +122,7 @@
       "details": {
         "rationale": "The translation is accurate, natural-sounding in English, and preserves the meaning without adding or deleting any information. It also maintains the rhythm of the original sentence."
       },
-      "latency_ms": 4118.09,
+      "latency_ms": 4122.59,
       "cached": false
     },
     {
@@ -135,7 +135,7 @@
       "details": {
         "rationale": "The translation is accurate in meaning, natural in style, and preserves the rhythm of the original sentence. The model has successfully translated 'The potter's secret' into 'The potter's secret' without adding or removing any information, and the translation is both meaningful and natural in English."
       },
-      "latency_ms": 4518.04,
+      "latency_ms": 4464.21,
       "cached": false
     },
     {
@@ -148,7 +148,7 @@
       "details": {
         "rationale": "The translation is accurate and natural in Persian-English, maintaining the meaning without adding or deleting information, and preserving the sentence flow."
       },
-      "latency_ms": 3935.3,
+      "latency_ms": 3940.47,
       "cached": false
     },
     {
@@ -161,7 +161,7 @@
       "details": {
         "rationale": "The translation is accurate, natural-sounding in English, and maintains the rhythm of the original Persian text. It preserves the meaning without adding or removing any information. The translation is semantically complete and follows the rules of the target language."
       },
-      "latency_ms": 4612.27,
+      "latency_ms": 4549.38,
       "cached": false
     },
     {
@@ -174,7 +174,7 @@
       "details": {
         "error": "judge output does not contain a parseable JSON verdict: '{\"score\": 0.9, \"rationale\": \"The translation is accurate in meaning, natural in style, and preserves the sentence rhythm. There are no significant syntactic errors. The JSON response is as follows: {\"score\": 0.9, \"rationale\": \"The translation is accurate in meaning, natural in style, and preserves the sentence rhythm. There are no significant syntactic errors. The JSON response is as follows: {\"score\": 0.9, \"rationale\": \"The translation is accurate in meaning, natural in style, and preserves the sentence rhythm. There are no significant syntactic errors. The JSON response is as follows: {\"score\": 0.9, \"rationale\": \"The translation is accurate in meaning, natural in style, and preserves the sentence rhythm. There are no significant syntactic errors. The JSON response is as follows: {\"score\": 0.9, \"rationale\": \"The translation is accurate in meaning, natural in style, and preserves the sentence rhythm. There are no significant syntactic errors. The JSON response is as follows: {\"score\": 0.9, \"rationale\": \"The translation is accurate in meaning, natural in style, and preserves the sentence rhythm. There are no significant syntactic errors. The JSON response is as follows: {\"score\": 0.9, \"rationale\": \"The translation is accurate in meaning, natural in style, and preserves the sentence rhythm. There are no significant syntactic errors. The JSON response is as follows: {\"score\": 0.9, \"rationale\": \"The translation is accurate in meaning, natural in style, and preserves the sentence rhythm. There are no significant syntactic errors. The JSON response is as follows: {\"score\": 0.9, \"rationale\": \"The translation is accurate in meaning, natural in style, and preserves the sentence rhythm. There are no significant syntactic errors. The JSON response is as follows: {\"score\": 0.9, \"rationale\": \"The translation is accurate in meaning, natural in style, and preserves the sentence rhythm. There are no significant syntactic errors. The JSON response is as follows: {\"score\": 0.9, \"rationale\": \"The translation is accurate in meaning, natural in style, and preserves the sentence rhythm. There are no significant syntactic errors. The JSON response is as follows: {\"score\": 0.9, \"rationale\": \"The translation is accurate'"
       },
-      "latency_ms": 19587.98,
+      "latency_ms": 18547.48,
       "cached": false
     },
     {
@@ -187,7 +187,7 @@
       "details": {
         "rationale": "The translation is accurate and natural in the target language, preserving the meaning without adding or deleting any information, and maintaining the rhythm of the sentence."
       },
-      "latency_ms": 3623.76,
+      "latency_ms": 3609.29,
       "cached": false
     },
     {
@@ -200,7 +200,7 @@
       "details": {
         "rationale": "The translation is accurate in meaning and maintains the natural flow of the target language without significant syntactic errors. The original sentence about Iran's national railway project is translated into a sentence about Iran's national highway project, which is a reasonable and appropriate adaptation. The translation is clear, concise, and maintains the tone of the original text."
       },
-      "latency_ms": 5102.72,
+      "latency_ms": 5066.94,
       "cached": false
     },
     {
@@ -213,7 +213,7 @@
       "details": {
         "rationale": "The translation is accurate in meaning and natural in style. It preserves the tone of the original text and maintains the rhythm of the sentence without significant syntactical errors."
       },
-      "latency_ms": 4059.17,
+      "latency_ms": 3982.06,
       "cached": false
     },
     {
@@ -226,7 +226,7 @@
       "details": {
         "rationale": "The translation is accurate in meaning, natural in style, and preserves the tone of the original sentence. The only minor issue is that the sentence structure is slightly different, but this does not affect the overall meaning."
       },
-      "latency_ms": 4135.18,
+      "latency_ms": 4023.17,
       "cached": false
     },
     {
@@ -239,7 +239,7 @@
       "details": {
         "rationale": "The translation is accurate in meaning, natural in style, and preserves the tone of the original text. It correctly conveys the meaning of 'I will send you the photos of the trip' without adding or omitting any information, and it maintains the rhythm of the sentence."
       },
-      "latency_ms": 4640.73,
+      "latency_ms": 4669.16,
       "cached": false
     },
     {
@@ -252,7 +252,7 @@
       "details": {
         "rationale": "The translation is accurate in meaning, natural in style, and preserves the tone of the original sentence. There are no significant structural errors in the translation."
       },
-      "latency_ms": 3631.74,
+      "latency_ms": 3630.6,
       "cached": false
     },
     {
@@ -265,7 +265,7 @@
       "details": {
         "rationale": "The translation is accurate in meaning, natural in style, and preserves the rhythm of the original sentence. It also maintains the formal tone appropriate for the context."
       },
-      "latency_ms": 4096.34,
+      "latency_ms": 4022.26,
       "cached": false
     },
     {
@@ -278,7 +278,7 @@
       "details": {
         "rationale": "The translation is accurate, natural-sounding, and maintains the meaning without adding or removing any information. It also preserves the rhythm of the original sentence."
       },
-      "latency_ms": 4397.31,
+      "latency_ms": 4262.85,
       "cached": false
     }
   ]

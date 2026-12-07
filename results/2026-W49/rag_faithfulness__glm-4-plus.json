@@ -1,17 +1,18 @@
 {
   "schema_version": "1.0",
-  "run_id": "883ced4259ac",
+  "run_id": "cc0409a8eb9d",
   "task": "rag_faithfulness",
   "model": "glm-4-plus",
   "provider": "zai",
+  "judge_model": "",
   "org": "Z.ai",
   "license": "Proprietary (hosted API)",
-  "seed": 202648,
+  "seed": 202649,
   "temperature": 0.0,
   "max_tokens": 1024,
   "concurrency": 1,
-  "started_at": "2026-11-25T07:48:50+00:00",
-  "finished_at": "2026-11-25T07:51:18+00:00",
+  "started_at": "2026-12-05T10:50:57+00:00",
+  "finished_at": "2026-12-05T10:51:17+00:00",
   "n_items": 20,
   "n_cached": 8,
   "metrics": {
@@ -21,29 +22,18 @@
   },
   "items": [
     {
-      "id": "rag_faithfulness-0019",
+      "id": "rag_faithfulness-0003",
       "score": 1.0,
       "passed": true,
       "response": "بله",
       "expected": "بله",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 0.03,
+      "latency_ms": 0.04,
       "cached": true
     },
     {
-      "id": "rag_faithfulness-0026",
-      "score": 1.0,
-      "passed": true,
-      "response": "خیر",
-      "expected": "خیر",
-      "scorer": "exact",
-      "details": {},
-      "latency_ms": 0.01,
-      "cached": true
-    },
-    {
-      "id": "rag_faithfulness-0033",
+      "id": "rag_faithfulness-0023",
       "score": 1.0,
       "passed": true,
       "response": "بله",
@@ -54,7 +44,7 @@
       "cached": true
     },
     {
-      "id": "rag_faithfulness-0039",
+      "id": "rag_faithfulness-0025",
       "score": 1.0,
       "passed": true,
       "response": "بله",
@@ -65,7 +55,7 @@
       "cached": true
     },
     {
-      "id": "rag_faithfulness-0041",
+      "id": "rag_faithfulness-0037",
       "score": 1.0,
       "passed": true,
       "response": "بله",
@@ -87,7 +77,18 @@
       "cached": true
     },
     {
-      "id": "rag_faithfulness-0049",
+      "id": "rag_faithfulness-0046",
+      "score": 1.0,
+      "passed": true,
+      "response": "خیر",
+      "expected": "خیر",
+      "scorer": "exact",
+      "details": {},
+      "latency_ms": 0.01,
+      "cached": true
+    },
+    {
+      "id": "rag_faithfulness-0047",
       "score": 1.0,
       "passed": true,
       "response": "بله",
@@ -98,73 +99,29 @@
       "cached": true
     },
     {
-      "id": "rag_faithfulness-0095",
+      "id": "rag_faithfulness-0050",
       "score": 1.0,
       "passed": true,
-      "response": "بله",
-      "expected": "بله",
+      "response": "خیر",
+      "expected": "خیر",
       "scorer": "exact",
       "details": {},
       "latency_ms": 0.01,
       "cached": true
     },
     {
-      "id": "rag_faithfulness-0110",
-      "score": 1.0,
-      "passed": true,
-      "response": "خیر",
-      "expected": "خیر",
-      "scorer": "exact",
-      "details": {},
-      "latency_ms": 0.04,
-      "cached": false
-    },
-    {
-      "id": "rag_faithfulness-0113",
+      "id": "rag_faithfulness-0055",
       "score": 1.0,
       "passed": true,
       "response": "بله",
       "expected": "بله",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 0.04,
+      "latency_ms": 0.03,
       "cached": false
     },
     {
-      "id": "rag_faithfulness-0125",
-      "score": 1.0,
-      "passed": true,
-      "response": "بله",
-      "expected": "بله",
-      "scorer": "exact",
-      "details": {},
-      "latency_ms": 0.04,
-      "cached": false
-    },
-    {
-      "id": "rag_faithfulness-0146",
-      "score": 1.0,
-      "passed": true,
-      "response": "خیر",
-      "expected": "خیر",
-      "scorer": "exact",
-      "details": {},
-      "latency_ms": 0.04,
-      "cached": false
-    },
-    {
-      "id": "rag_faithfulness-0162",
-      "score": 1.0,
-      "passed": true,
-      "response": "خیر",
-      "expected": "خیر",
-      "scorer": "exact",
-      "details": {},
-      "latency_ms": 0.04,
-      "cached": false
-    },
-    {
-      "id": "rag_faithfulness-0164",
+      "id": "rag_faithfulness-0056",
       "score": 1.0,
       "passed": true,
       "response": "خیر",
@@ -175,29 +132,7 @@
       "cached": false
     },
     {
-      "id": "rag_faithfulness-0165",
-      "score": 1.0,
-      "passed": true,
-      "response": "بله",
-      "expected": "بله",
-      "scorer": "exact",
-      "details": {},
-      "latency_ms": 0.04,
-      "cached": false
-    },
-    {
-      "id": "rag_faithfulness-0167",
-      "score": 1.0,
-      "passed": true,
-      "response": "بله",
-      "expected": "بله",
-      "scorer": "exact",
-      "details": {},
-      "latency_ms": 0.04,
-      "cached": false
-    },
-    {
-      "id": "rag_faithfulness-0168",
+      "id": "rag_faithfulness-0062",
       "score": 1.0,
       "passed": true,
       "response": "خیر",
@@ -208,7 +143,18 @@
       "cached": false
     },
     {
-      "id": "rag_faithfulness-0176",
+      "id": "rag_faithfulness-0066",
+      "score": 1.0,
+      "passed": true,
+      "response": "خیر",
+      "expected": "خیر",
+      "scorer": "exact",
+      "details": {},
+      "latency_ms": 0.03,
+      "cached": false
+    },
+    {
+      "id": "rag_faithfulness-0068",
       "score": 1.0,
       "passed": true,
       "response": "خیر",
@@ -219,7 +165,7 @@
       "cached": false
     },
     {
-      "id": "rag_faithfulness-0178",
+      "id": "rag_faithfulness-0072",
       "score": 1.0,
       "passed": true,
       "response": "خیر",
@@ -230,7 +176,51 @@
       "cached": false
     },
     {
-      "id": "rag_faithfulness-0181",
+      "id": "rag_faithfulness-0078",
+      "score": 1.0,
+      "passed": true,
+      "response": "خیر",
+      "expected": "خیر",
+      "scorer": "exact",
+      "details": {},
+      "latency_ms": 0.04,
+      "cached": false
+    },
+    {
+      "id": "rag_faithfulness-0087",
+      "score": 1.0,
+      "passed": true,
+      "response": "بله",
+      "expected": "بله",
+      "scorer": "exact",
+      "details": {},
+      "latency_ms": 0.06,
+      "cached": false
+    },
+    {
+      "id": "rag_faithfulness-0110",
+      "score": 1.0,
+      "passed": true,
+      "response": "خیر",
+      "expected": "خیر",
+      "scorer": "exact",
+      "details": {},
+      "latency_ms": 0.03,
+      "cached": false
+    },
+    {
+      "id": "rag_faithfulness-0113",
+      "score": 1.0,
+      "passed": true,
+      "response": "بله",
+      "expected": "بله",
+      "scorer": "exact",
+      "details": {},
+      "latency_ms": 0.03,
+      "cached": false
+    },
+    {
+      "id": "rag_faithfulness-0129",
       "score": 1.0,
       "passed": true,
       "response": "بله",
@@ -238,6 +228,17 @@
       "scorer": "exact",
       "details": {},
       "latency_ms": 0.04,
+      "cached": false
+    },
+    {
+      "id": "rag_faithfulness-0190",
+      "score": 1.0,
+      "passed": true,
+      "response": "خیر",
+      "expected": "خیر",
+      "scorer": "exact",
+      "details": {},
+      "latency_ms": 0.03,
       "cached": false
     }
   ]

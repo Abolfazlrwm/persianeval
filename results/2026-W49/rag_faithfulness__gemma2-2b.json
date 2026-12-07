@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "run_id": "a9064432478a",
+  "run_id": "a6b11db86591",
   "task": "rag_faithfulness",
   "model": "gemma2:2b",
   "provider": "ollama",
@@ -11,13 +11,13 @@
   "temperature": 0.0,
   "max_tokens": 512,
   "concurrency": 1,
-  "started_at": "2026-11-30T20:28:51+00:00",
-  "finished_at": "2026-11-30T20:30:08+00:00",
+  "started_at": "2026-12-05T09:32:16+00:00",
+  "finished_at": "2026-12-05T09:33:01+00:00",
   "n_items": 20,
   "n_cached": 0,
   "metrics": {
-    "accuracy": 0.8,
-    "mean_score": 0.8,
+    "accuracy": 0.75,
+    "mean_score": 0.75,
     "avg_latency_ms": 0.03
   },
   "items": [
@@ -128,7 +128,7 @@
       "expected": "خیر",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 0.04,
+      "latency_ms": 0.03,
       "cached": false
     },
     {
@@ -139,7 +139,7 @@
       "expected": "خیر",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 0.06,
+      "latency_ms": 0.03,
       "cached": false
     },
     {
@@ -161,7 +161,7 @@
       "expected": "خیر",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 0.04,
+      "latency_ms": 0.03,
       "cached": false
     },
     {
@@ -205,7 +205,7 @@
       "expected": "خیر",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 0.04,
+      "latency_ms": 0.03,
       "cached": false
     },
     {
@@ -216,7 +216,7 @@
       "expected": "بله",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 0.04,
+      "latency_ms": 0.03,
       "cached": false
     },
     {
@@ -227,18 +227,18 @@
       "expected": "بله",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 0.04,
+      "latency_ms": 0.03,
       "cached": false
     },
     {
       "id": "rag_faithfulness-0190",
-      "score": 1.0,
-      "passed": true,
-      "response": "خیر \n",
+      "score": 0.0,
+      "passed": false,
+      "response": "بله \n",
       "expected": "خیر",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 0.04,
+      "latency_ms": 0.03,
       "cached": false
     }
   ]
