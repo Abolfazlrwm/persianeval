@@ -6,6 +6,23 @@ and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-07
+
+### Fixed
+
+- Leaderboard task and overall confidence intervals now estimate the proportion of
+  passed items, the statistic displayed and ranked. Previously they estimated mean
+  fractional scores. This corrects 24 of the 60 per-task intervals in the committed
+  week-49 matrix without changing any point estimate, rank or archived verdict.
+  Pages show both endpoints; model detail pages reuse the table interval.
+- Result validation derives the allowed scorer from the frozen task and sample.
+  Judge and execution verdicts remain structural checks, not independent verification.
+
+### Added
+
+- `persianeval compare A B --metric accuracy` compares pass rates on matched items.
+  The default remains `mean-score`. The selected metric is identified in the output.
+
 ## [0.12.0] - 2026-12-06
 
 ### Added
@@ -526,7 +543,8 @@ Initial public release.
 - **Docs**: bilingual README/methodology/CONTRIBUTING, task-authoring guide,
   three ADRs, CITATION.cff, Code of Conduct.
 
-[Unreleased]: https://github.com/Abolfazlrwm/persianeval/compare/v0.12.0...HEAD
+[Unreleased]: https://github.com/Abolfazlrwm/persianeval/compare/v0.13.0...HEAD
+[0.13.0]: https://github.com/Abolfazlrwm/persianeval/releases/tag/v0.13.0
 [0.12.0]: https://github.com/Abolfazlrwm/persianeval/releases/tag/v0.12.0
 [0.11.0]: https://github.com/Abolfazlrwm/persianeval/releases/tag/v0.11.0
 [0.10.0]: https://github.com/Abolfazlrwm/persianeval/releases/tag/v0.10.0

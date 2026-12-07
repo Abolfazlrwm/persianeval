@@ -41,14 +41,14 @@ Code, data, prompts, judge prompts and every published per-item result are Apach
 Week 2026-W49 · seeded 20-item subsample per task · 10 of 13 tasks scored · 95% bootstrap CI
 ([live board](https://abolfazlrwm.github.io/persianeval/), [raw results](results/)):
 
-| # | Model | Provider | Overall | 95% CI |
+| # | Model | Organization | Accuracy (%) | Accuracy 95% CI |
 |--:|---|---|--:|:-:|
-| 1 | GLM-4-Plus | Z.ai (hosted API) | **86.0** | 82.0 – 89.8 |
-| 2 | gemma2:2b | Google | **67.5** | 60.5 – 70.8 |
-| 3 | gemma3:1b | Google | **67.0** | 61.5 – 71.8 |
-| 4 | qwen2.5:1.5b-instruct | Qwen | **58.5** | 53.0 – 63.8 |
-| 5 | qwen2.5:0.5b-instruct | Qwen | **39.0** | 35.0 – 45.6 |
-| 6 | llama3.2:1b | Meta | **35.0** | 30.9 – 40.5 |
+| 1 | GLM-4-Plus | Z.ai (hosted API) | **86.0** | 81.5 – 90.0 |
+| 2 | gemma2:2b | Google | **67.5** | 61.5 – 73.0 |
+| 3 | gemma3:1b | Google | **67.0** | 61.5 – 72.5 |
+| 4 | qwen2.5:1.5b-instruct | Qwen | **58.5** | 52.5 – 64.5 |
+| 5 | qwen2.5:0.5b-instruct | Qwen | **39.0** | 33.5 – 44.5 |
+| 6 | llama3.2:1b | Meta | **35.0** | 30.0 – 40.0 |
 
 The live board adds a head-to-head view (pick two models, see per-task gaps and whether their
 intervals separate) and a strengths/weaknesses summary on each model page.
@@ -201,10 +201,11 @@ trusted output on a disposable machine. The public leaderboard keeps judge scori
 - **Scoring.** Exact and fuzzy scorers normalize Persian text first (Arabic → Persian letters,
   digits, diacritics; نیم‌فاصله kept where the task tests it). Judge tasks use published
   rubrics; the judge model is recorded per result.
-- **Statistics.** Every score carries a 95% percentile-bootstrap interval, stratified across
-  tasks for the overall number and seeded deterministically, so regenerating the site
-  reproduces the published intervals exactly. `persianeval compare` adds a paired sign-flip
-  permutation test:
+- **Statistics.** The leaderboard ranks by accuracy: the fraction of items that passed,
+  averaged with equal weight per task. Its 95% bootstrap intervals resample the same pass/fail
+  outcomes. `persianeval compare A B --metric accuracy` compares pass rates on shared item IDs;
+  totals can differ from the board when models ran different subsets. Without `--metric`,
+  `compare` retains its original behavior and compares **mean item scores**, as below:
 
   ```text
   task                              n      A%      B%   delta%   95% CI of delta     p(perm)  sig
@@ -265,7 +266,7 @@ Apache-2.0, including the data. If you use PersianEval, please cite it
   author  = {PersianEval Contributors},
   year    = {2026},
   url     = {https://github.com/Abolfazlrwm/persianeval},
-  version = {v0.12.0}
+  version = {v0.13.0}
 }
 ```
 
@@ -346,7 +347,8 @@ persianeval scores results --tasks
 ### روش‌شناسی
 
 امتیازدهی exact و fuzzy پس از نرمال‌سازی فارسی انجام می‌شود؛ تسک‌های داوری روبریک منتشرشده دارند.
-هر امتیاز بازهٔ اطمینان ۹۵٪ بوت‌استرپ با seed ثابت دارد و `compare` آزمون جایگشت جفتی اضافه می‌کند.
+بازهٔ ۹۵٪ لیدربورد از قبولی یا رد هر نمونه محاسبه می‌شود. دستور `compare` به‌طور پیش‌فرض میانگین نمرهٔ خام را می‌سنجد؛
+برای مقایسهٔ نرخ قبولی روی نمونه‌های مشترک، از `compare A B --metric accuracy` استفاده کنید.
 فایل‌های نتیجهٔ ارسالی با کورپوس فریزشده مقایسه و آیتم‌های قطعی دوباره امتیازدهی می‌شوند.
 شرح کامل: [روش‌شناسی](docs/methodology.md).
 

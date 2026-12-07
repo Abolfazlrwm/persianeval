@@ -812,6 +812,7 @@ def generate_site(
 
     environment = Environment(
         loader=PackageLoader("persianeval", "leaderboard/templates"),
+        lstrip_blocks=True,
         autoescape=select_autoescape(["html", "j2"]),
     )
     task_names = [cls().name for cls in builtin_task_classes()]
