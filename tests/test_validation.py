@@ -325,12 +325,30 @@ def test_check_result_flags_scorer_mismatch() -> None:
     assert any("but the task scores with 'exact'" in error for error in errors)
 
 
-def test_check_result_skips_rescoring_for_judge_verdicts() -> None:
-    items = [
-        item.model_copy(update={"scorer": "llm_judge", "response": "anything"}) for item in make_items(2)
-    ]
-    errors, _ = check_result(make_result(items=items))
-    assert errors == []
+@pytest.mark.parametrize("scorer", ["llm_judge", "sandbox", "unknown"])
+def test_deterministic_task_requires_its_declared_scorer(scorer: str) -> None:
+    item = make_items(1)[0].model_copy(update={"scorer": scorer})
+    errors, _ = check_result(make_result(items=[item]))
+    assert any("but the task scores with 'exact'" in error for error in errors)
+
+
+@pytest.mark.parametrize(
+    ("task", "scorer", "valid"),
+    [
+        ("translation_fa_en", "llm_judge", True),
+        ("translation_fa_en", "sandbox", False),
+        ("translation_fa_en", "unknown", False),
+        ("code_with_persian_comments", "llm_judge", True),
+        ("code_with_persian_comments", "sandbox", True),
+    ],
+)
+def test_structural_checks_accept_only_applicable_scorers(task: str, scorer: str, valid: bool) -> None:
+    sample = get_task(task).load_samples()[0]
+    item = make_items(1)[0].model_copy(
+        update={"id": sample.id, "expected": sample.expected, "scorer": scorer}
+    )
+    errors, _ = check_result(make_result(task=task, items=[item]))
+    assert (not errors) == valid, errors
 
 
 def test_check_result_caps_item_level_errors() -> None:

@@ -49,6 +49,20 @@ typed distractors (five corruption classes each), balanced answer letters
 (الف/ب/ج/د = 50/50/50/50) and balanced directions make them fully reproducible with no
 judge in the loop.
 
+### Reading a confidence interval
+
+The leaderboard measures the **pass rate**, not the mean fractional judge or fuzzy score.
+For each task it resamples the recorded pass/fail flags with replacement. For the overall
+interval it resamples within each task and takes an equally weighted average of the task
+accuracies. The lower and upper percentiles need not be symmetric. If every sampled item
+passed, every bootstrap sample also passes: an interval of 100–100 describes this sample,
+not certainty that the next item will pass. It does not measure judge bias or corpus quality.
+
+For a paired comparison of pass rates use `persianeval compare A B --metric accuracy`.
+`--metric mean-score` (the default) instead compares the recorded fractional scores. Both
+modes pair on item ID, omit unpaired items, and give equal weight to each shared task.
+The `score_ci` field of a single-run error report describes its **mean score**.
+
 ### Reproducing the leaderboard pipeline
 
 ```bash
@@ -117,6 +131,14 @@ ASCII؛ حذف جداکنندهٔ هزارگان بین ارقام؛ حذف اع
   مشخص‌اند (در NER: نوع غلط، جابه‌جایی برچسب، نهاد جاافتاده، استخراج اضافه، مرز غلط؛ در
   نگاشت رجیستر: ریزش رجیستر، ضمیر/توافق غلط، صرف غلط، جایگزینی واژگانی، افت محتوا)،
   حروف پاسخ ۵۰/۵۰/۵۰/۵۰ و جهت‌ها ۱۰۰/۱۰۰ متوازن‌اند.
+
+### خواندن بازهٔ اطمینان
+
+دقتِ لیدربورد، سهم نمونه‌های قبول‌شده است. بازهٔ هر تسک از بازنمونه‌گیری قبولی و رد به دست می‌آید؛
+در بازهٔ کل، بازنمونه‌گیری در هر تسک جداگانه انجام می‌شود و وزن تسک‌ها برابر است. اگر همهٔ نمونه‌های
+آزموده‌شده قبول شده باشند، هر بازنمونه هم دقت صددرصدی دارد؛ این به معنی تضمین قبولی نمونهٔ بعدی نیست.
+برای مقایسهٔ نرخ قبولیِ مدل‌ها روی شناسه‌های مشترک از `compare A B --metric accuracy` استفاده کنید.
+بدون این گزینه، `compare` میانگین نمرهٔ خام را مقایسه می‌کند.
 
 ### بازتولید خط لولهٔ لیدربورد
 

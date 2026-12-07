@@ -471,6 +471,18 @@ def run_code_tests(
     return SandboxResult(n_passed / total, passed_all, details)
 
 
+def frozen_code_tests(metadata: dict[str, Any]) -> tuple[str, list[Any]] | None:
+    """Identify executable-test metadata without loading or running a submission."""
+    signature = metadata.get("signature")
+    tests = metadata.get("tests")
+    if not isinstance(signature, str) or not isinstance(tests, list) or not tests:
+        return None
+    match = _FUNCTION_NAME_RE.search(signature)
+    if match is None:
+        return None
+    return match.group(1), tests
+
+
 def sandbox_score(
     metadata: dict[str, Any], response_text: str, *, expected: str = "", timeout_s: float = 5.0
 ) -> SandboxResult | None:
@@ -490,20 +502,17 @@ def sandbox_score(
         executable test data or the frozen reference cannot be verified
         (the caller falls back to the task's own scorer).
     """
-    signature = metadata.get("signature")
-    tests = metadata.get("tests")
-    if not isinstance(signature, str) or not isinstance(tests, list) or not tests:
+    spec = frozen_code_tests(metadata)
+    if spec is None:
         return None
-    match = _FUNCTION_NAME_RE.search(signature)
-    if match is None:
-        return None
+    function_name, tests = spec
     normalized_tests = [
         [args if isinstance(args, list) else [args], expected_out] for args, expected_out in tests
     ]
     result = run_code_tests(
         extract_code(response_text),
         normalized_tests,
-        function_name=match.group(1),
+        function_name=function_name,
         timeout_s=timeout_s,
         reference_code=extract_code(expected) if expected else "",
     )

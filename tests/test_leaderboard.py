@@ -582,3 +582,28 @@ def test_model_details_list_strengths_and_weaknesses(tmp_path: Path) -> None:
     solo_results = collect_results(solo_dir)
     solo = build_model_details("only", {(r.model, r.task): r for r in solo_results}, build_rows(solo_results))
     assert solo is not None and solo["strengths"] == [] and solo["weaknesses"] == []
+
+
+def test_accuracy_intervals_resample_pass_flags_not_fractional_scores(tmp_path: Path) -> None:
+    # Unequal sample sizes also distinguish the macro average from a pooled interval.
+    write_result(tmp_path, "model", "translation_fa_en", 10)
+    write_result(tmp_path, "model", "spelling", 0)
+    runs = collect_results(tmp_path)
+    for run in runs:
+        passed = run.task == "translation_fa_en"
+        if not passed:
+            run.items = run.items[:2]
+            run.n_items = len(run.items)
+        for item in run.items:
+            item.score = 0.8 if passed else 0.4
+        run.metrics["mean_score"] = run.items[0].score
+
+    rows = build_rows(runs)
+    row = rows[0]
+    assert row["tasks"] == {"translation_fa_en": 100.0, "spelling": 0.0}
+    assert row["task_cis"] == {"translation_fa_en": [100.0, 100.0], "spelling": [0.0, 0.0]}
+    assert row["overall"] == 50.0
+    assert row["overall_ci"] == [50.0, 50.0]
+    details = build_model_details("model", {(r.model, r.task): r for r in runs}, rows)
+    assert details is not None
+    assert all(cell["ci"] == row["task_cis"][cell["task"]] for cell in details["tasks_detail"])

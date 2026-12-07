@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T07:50:39+00:00",
+  "generated_at": "2026-12-07T07:34:51+00:00",
   "rows": [
     {
       "model": "glm-4-plus",
@@ -7,10 +7,10 @@
       "license": "Proprietary (hosted API)",
       "overall": 86.0,
       "overall_ci": [
-        82.0,
-        89.8
+        81.5,
+        90.0
       ],
-      "overall_pm": 3.9,
+      "overall_pm": 4.2,
       "tasks": {
         "bias_detection": 100.0,
         "code_with_persian_comments": 80.0,
@@ -25,12 +25,12 @@
       },
       "task_cis": {
         "bias_detection": [
-          90.5,
-          92.2
+          100.0,
+          100.0
         ],
         "code_with_persian_comments": [
-          72.0,
-          96.5
+          60.0,
+          95.0
         ],
         "cultural_knowledge": [
           75.0,
@@ -45,7 +45,7 @@
           100.0
         ],
         "reading_comprehension": [
-          94.2,
+          85.0,
           100.0
         ],
         "reasoning": [
@@ -83,10 +83,10 @@
       "license": "Gemma Terms",
       "overall": 67.5,
       "overall_ci": [
-        60.5,
-        70.8
+        61.5,
+        73.0
       ],
-      "overall_pm": 5.2,
+      "overall_pm": 5.8,
       "tasks": {
         "bias_detection": 80.0,
         "code_with_persian_comments": 65.0,
@@ -101,12 +101,12 @@
       },
       "task_cis": {
         "bias_detection": [
-          50.5,
-          74.5
+          60.0,
+          95.0
         ],
         "code_with_persian_comments": [
-          38.5,
-          74.0
+          45.0,
+          85.0
         ],
         "cultural_knowledge": [
           30.0,
@@ -121,8 +121,8 @@
           90.0
         ],
         "reading_comprehension": [
-          88.9,
-          99.3
+          65.0,
+          100.0
         ],
         "reasoning": [
           0.0,
@@ -133,12 +133,12 @@
           90.0
         ],
         "spelling": [
-          68.5,
-          99.2
+          60.0,
+          95.0
         ],
         "translation_fa_en": [
-          80.0,
-          93.7
+          85.0,
+          100.0
         ]
       },
       "seed": 202649,
@@ -161,9 +161,9 @@
       "overall": 67.0,
       "overall_ci": [
         61.5,
-        71.8
+        72.5
       ],
-      "overall_pm": 5.1,
+      "overall_pm": 5.5,
       "tasks": {
         "bias_detection": 95.0,
         "code_with_persian_comments": 85.0,
@@ -178,12 +178,12 @@
       },
       "task_cis": {
         "bias_detection": [
-          77.5,
-          82.0
+          85.0,
+          100.0
         ],
         "code_with_persian_comments": [
-          82.9,
-          95.1
+          70.0,
+          100.0
         ],
         "cultural_knowledge": [
           10.0,
@@ -198,8 +198,8 @@
           80.0
         ],
         "reading_comprehension": [
-          69.2,
-          94.3
+          45.0,
+          85.0
         ],
         "reasoning": [
           25.0,
@@ -214,8 +214,8 @@
           95.0
         ],
         "translation_fa_en": [
-          86.8,
-          92.7
+          100.0,
+          100.0
         ]
       },
       "seed": 202649,
@@ -237,10 +237,10 @@
       "license": "Apache-2.0",
       "overall": 58.5,
       "overall_ci": [
-        53.0,
-        63.8
+        52.5,
+        64.5
       ],
-      "overall_pm": 5.4,
+      "overall_pm": 6.0,
       "tasks": {
         "bias_detection": 85.0,
         "code_with_persian_comments": 90.0,
@@ -255,8 +255,8 @@
       },
       "task_cis": {
         "bias_detection": [
-          56.0,
-          80.0
+          70.0,
+          100.0
         ],
         "code_with_persian_comments": [
           75.0,
@@ -275,8 +275,8 @@
           85.0
         ],
         "reading_comprehension": [
-          66.0,
-          92.5
+          45.0,
+          85.0
         ],
         "reasoning": [
           0.0,
@@ -287,12 +287,12 @@
           75.0
         ],
         "spelling": [
-          48.7,
-          87.3
+          45.0,
+          85.0
         ],
         "translation_fa_en": [
-          67.5,
-          92.7
+          70.0,
+          100.0
         ]
       },
       "seed": 202649,
@@ -314,10 +314,10 @@
       "license": "Apache-2.0",
       "overall": 39.0,
       "overall_ci": [
-        35.0,
-        45.6
+        33.5,
+        44.5
       ],
-      "overall_pm": 5.3,
+      "overall_pm": 5.5,
       "tasks": {
         "bias_detection": 95.0,
         "code_with_persian_comments": 15.0,
@@ -332,12 +332,12 @@
       },
       "task_cis": {
         "bias_detection": [
-          68.0,
-          80.0
+          85.0,
+          100.0
         ],
         "code_with_persian_comments": [
-          16.5,
-          42.0
+          0.0,
+          30.0
         ],
         "cultural_knowledge": [
           0.0,
@@ -352,8 +352,8 @@
           65.0
         ],
         "reading_comprehension": [
-          46.4,
-          77.4
+          25.0,
+          65.0
         ],
         "reasoning": [
           0.0,
@@ -364,12 +364,12 @@
           65.0
         ],
         "spelling": [
-          48.7,
-          87.4
+          45.0,
+          85.0
         ],
         "translation_fa_en": [
-          9.0,
-          40.5
+          10.0,
+          45.0
         ]
       },
       "seed": 202649,
@@ -391,10 +391,10 @@
       "license": "Llama 3.2 Community",
       "overall": 35.0,
       "overall_ci": [
-        30.9,
-        40.5
+        30.0,
+        40.0
       ],
-      "overall_pm": 4.8,
+      "overall_pm": 5.0,
       "tasks": {
         "bias_detection": 5.0,
         "code_with_persian_comments": 10.0,
@@ -410,7 +410,7 @@
       "task_cis": {
         "bias_detection": [
           0.0,
-          12.0
+          15.0
         ],
         "code_with_persian_comments": [
           0.0,
@@ -429,8 +429,8 @@
           75.0
         ],
         "reading_comprehension": [
-          71.1,
-          96.5
+          55.0,
+          95.0
         ],
         "reasoning": [
           0.0,
@@ -441,7 +441,7 @@
           65.0
         ],
         "spelling": [
-          74.6,
+          75.0,
           100.0
         ],
         "translation_fa_en": [

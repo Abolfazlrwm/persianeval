@@ -93,7 +93,7 @@ def build_rows(results: list[RunResult]) -> list[dict[str, Any]]:
     For every (model, task) pair the latest run by ``finished_at`` wins;
     the overall score is the mean of that model's per-task accuracies.
     Each score ships with a 95% percentile-bootstrap confidence interval
-    computed from its per-item scores (stratified across tasks for the
+    computed from its per-item pass flags (stratified across tasks for the
     overall number), seeded deterministically from the model/task pair so
     regenerating the page reproduces the published intervals exactly.
 
@@ -118,12 +118,12 @@ def build_rows(results: list[RunResult]) -> list[dict[str, Any]]:
             latest[key] = result
 
     per_model: dict[str, dict[str, float]] = defaultdict(dict)
-    item_scores: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
+    pass_flags: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
     judge_by_model: dict[str, dict[str, str]] = defaultdict(dict)
     meta: dict[str, tuple[str, str]] = {}
     for (model, task), result in latest.items():
         per_model[model][task] = float(result.metrics.get("accuracy", 0.0))
-        item_scores[model][task] = [float(item.score) for item in result.items]
+        pass_flags[model][task] = [float(item.passed) for item in result.items]
         if result.judge_model:
             judge_by_model[model][task] = result.judge_model
         meta[model] = (result.org, result.license)
@@ -134,11 +134,11 @@ def build_rows(results: list[RunResult]) -> list[dict[str, Any]]:
         overall = sum(task_scores.values()) / len(task_scores) if task_scores else 0.0
         org, license_id = meta.get(model, ("", ""))
         overall_low, overall_high = bootstrap_ci_stratified(
-            dict(item_scores[model]), seed=stable_seed(f"{model}|overall")
+            dict(pass_flags[model]), seed=stable_seed(f"{model}|overall")
         )
         task_cis = {
             task: list(bootstrap_ci(scores, seed=stable_seed(f"{model}|{task}")))
-            for task, scores in item_scores[model].items()
+            for task, scores in pass_flags[model].items()
         }
         seeds = Counter(latest[(model, task)].seed for task in task_scores)
         rows.append(
@@ -708,9 +708,6 @@ def build_model_details(
             continue
         runs.append(result)
         scorers = Counter(item.scorer for item in result.items)
-        low, high = bootstrap_ci(
-            [float(item.score) for item in result.items], seed=stable_seed(f"{model}|{task_name}")
-        )
         en, fa = TASK_META.get(task_name, (task_name, task_name))
         tasks_detail.append(
             {
@@ -718,7 +715,7 @@ def build_model_details(
                 "en": en,
                 "fa": fa,
                 "score": row["tasks"].get(task_name),
-                "ci": [round(low * 100.0, 1), round(high * 100.0, 1)],
+                "ci": row["task_cis"][task_name],
                 "n_items": result.n_items,
                 "n_cached": result.n_cached,
                 # Before v0.9.0 item latency timed the scorer, not the model
@@ -815,6 +812,7 @@ def generate_site(
 
     environment = Environment(
         loader=PackageLoader("persianeval", "leaderboard/templates"),
+        lstrip_blocks=True,
         autoescape=select_autoescape(["html", "j2"]),
     )
     task_names = [cls().name for cls in builtin_task_classes()]

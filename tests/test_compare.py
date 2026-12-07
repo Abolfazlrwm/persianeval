@@ -19,6 +19,7 @@ def write_run(
     scores: list[float],
     *,
     item_ids: list[str] | None = None,
+    pass_threshold: float = 1.0,
 ) -> Path:
     """Persist one run result with explicit per-item scores."""
     ids = item_ids or [f"{task}-{i:04d}" for i in range(len(scores))]
@@ -26,14 +27,14 @@ def write_run(
         ItemResult(
             id=item_id,
             score=score,
-            passed=score >= 1.0,
+            passed=score >= pass_threshold,
             response="r",
             expected="e",
             scorer="exact",
         )
         for item_id, score in zip(ids, scores, strict=True)
     ]
-    accuracy = sum(scores) / len(scores)
+    accuracy = sum(item.passed for item in items) / len(items)
     result = RunResult(
         run_id="abc123",
         task=task,
@@ -46,7 +47,7 @@ def write_run(
         started_at=utc_now_iso(),
         finished_at=utc_now_iso(),
         n_items=len(items),
-        metrics={"accuracy": accuracy, "mean_score": accuracy},
+        metrics={"accuracy": accuracy, "mean_score": sum(scores) / len(scores)},
         items=items,
     )
     return save_json(result, tmp_path / f"{task}__{model.replace(':', '-')}.json")
@@ -102,3 +103,28 @@ def test_compare_pairs_by_item_id_and_skips_disjoint_ids(tmp_path: Path) -> None
     result = runner.invoke(app, ["compare", "model-a", "model-b", "--results-dir", str(tmp_path)])
     assert result.exit_code == 2
     assert "no task with shared item ids" in result.output
+
+
+def test_compare_metric_changes_the_statistic_not_the_pairing(tmp_path: Path) -> None:
+    # b overlaps on only the first two IDs. The unpaired item of a must not count.
+    write_run(tmp_path, "a", "translation_fa_en", [0.9, 0.6, 0.0], pass_threshold=0.75)
+    write_run(tmp_path, "b", "translation_fa_en", [0.6, 0.5], pass_threshold=0.75)
+    args = ["compare", "a", "b", "--results-dir", str(tmp_path), "--resamples", "200"]
+    for options, metric, delta in [
+        ([], "mean-score", "+20.0"),
+        (["--metric", "mean-score"], "mean-score", "+20.0"),
+        (["--metric", "accuracy"], "accuracy", "+50.0"),
+    ]:
+        outcome = runner.invoke(app, args + options)
+        assert outcome.exit_code == 0, outcome.output
+        assert f"metric: {metric}" in outcome.output
+        task_line = next(line for line in outcome.output.splitlines() if line.startswith("translation_fa_en"))
+        overall_line = next(line for line in outcome.output.splitlines() if line.startswith("OVERALL"))
+        assert task_line.split()[1] == "2"
+        assert delta in task_line and delta in overall_line
+
+
+def test_compare_rejects_unknown_metric(tmp_path: Path) -> None:
+    outcome = runner.invoke(app, ["compare", "a", "b", "--results-dir", str(tmp_path), "--metric", "median"])
+    assert outcome.exit_code == 2
+    assert "accuracy" in outcome.output and "mean-score" in outcome.output

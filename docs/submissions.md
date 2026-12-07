@@ -94,8 +94,11 @@ the frozen corpus: each item id must exist in the task's dataset and its
 recorded `expected` must equal the frozen reference. Items scored by a
 deterministic scorer (`exact`, `fuzzy@…`) are re-scored offline from the
 recorded `response`; any verdict that does not reproduce is a `FAIL`.
-Judge- and sandbox-scored items cannot be re-derived offline and are
-checked structurally only.
+The scorer must match the registered task. Judge verdicts are checked
+structurally on judge tasks; execution-based verdicts are accepted only for
+frozen items that supply a function signature and tests. The validator does
+not call a judge or execute submitted code. These checks verify internal
+consistency, not that the named provider generated the recorded response.
 
 ### 4. What to commit
 

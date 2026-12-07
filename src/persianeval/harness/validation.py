@@ -31,6 +31,7 @@ from pydantic import ValidationError
 
 from persianeval.harness.results import SCHEMA_VERSION, RunResult, load_json
 from persianeval.harness.runner import score_deterministic
+from persianeval.harness.sandbox import frozen_code_tests
 from persianeval.tasks import AbstractTask, SampleValidationError, all_task_classes
 
 #: Max drift between reported and recomputed metrics caused by the runner
@@ -70,10 +71,14 @@ def _check_against_corpus(result: RunResult, task: AbstractTask) -> list[str]:
         if item.expected != sample.expected:
             problems.append(f"item {item.id!r}: recorded expected answer differs from the frozen reference")
             continue
-        if item.scorer != "exact" and not item.scorer.startswith("fuzzy@"):
-            continue  # judge / sandbox verdicts cannot be re-derived offline
+        # Only the frozen sample can opt into execution-based scoring. Validation
+        # checks eligibility; it must never execute code from a submitted result.
+        if item.scorer == "sandbox" and frozen_code_tests(sample.metadata) is not None:
+            continue
         rescored = score_deterministic(task, sample.expected, item.response)
         if rescored is None:
+            if item.scorer == "llm_judge":
+                continue  # Judge verdicts cannot be independently re-derived here.
             problems.append(
                 f"item {item.id!r}: scorer {item.scorer!r} does not match the task's judge-based scoring"
             )
