@@ -268,9 +268,9 @@
       </table>
     </div>
     <p class="ci-note">«جدا» یعنی بازه‌های ۹۵٪ دو مدل هم‌پوشانی ندارند (معیاری محتاطانه)؛ برای آزمون جفتی آیتم‌به‌آیتم
-      از <code>persianeval compare</code> استفاده کنید.</p>
+      از <code>persianeval compare</code> با گزینهٔ <code>--metric accuracy</code> استفاده کنید.</p>
     <p class="ci-note en" dir="ltr">“Separate” means the two 95% intervals do not overlap (a conservative criterion);
-      run <code>persianeval compare</code> for the paired accuracy test.</p>
+      run <code>persianeval compare</code> with <code>--metric accuracy</code> for the paired accuracy test.</p>
   </section>
   <script type="application/json" id="board-data">{{ compare_data | tojson }}</script>
   {% endif %}

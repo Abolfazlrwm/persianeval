@@ -18,6 +18,7 @@ import asyncio
 import json
 import logging
 import sys
+from enum import StrEnum
 from importlib import metadata
 from pathlib import Path
 from typing import Annotated, Final, cast
@@ -564,6 +565,16 @@ def _fmt_ci(bounds: tuple[float, float]) -> str:
     return f"[{bounds[0] * 100:+.1f}, {bounds[1] * 100:+.1f}]"
 
 
+class ComparisonMetric(StrEnum):
+    """Choose what each matched item contributes to the paired test."""
+
+    MEAN_SCORE = "mean-score"
+    ACCURACY = "accuracy"
+
+    def value_for(self, item: ItemResult) -> float:
+        return float(item.passed) if self is ComparisonMetric.ACCURACY else item.score
+
+
 @app.command()
 def compare(
     model_a: Annotated[str, typer.Argument(help="First model identifier, e.g. glm-4-plus.")],
@@ -574,6 +585,10 @@ def compare(
     resamples: Annotated[
         int, typer.Option(min=200, help="Bootstrap resamples / permutations per comparison.")
     ] = 10_000,
+    metric: Annotated[
+        ComparisonMetric,
+        typer.Option(help="Compare per-item scores (default) or the pass/fail accuracy shown on the board."),
+    ] = ComparisonMetric.MEAN_SCORE,
 ) -> None:
     """Head-to-head comparison of two models with paired statistics.
 
@@ -610,17 +625,19 @@ def compare(
         raise typer.Exit(code=2)
 
     diffs_by_task: dict[str, list[float]] = {}
+    means_a: list[float] = []
+    means_b: list[float] = []
     header = (
         f"{'task':<30} {'n':>4} {'A%':>7} {'B%':>7} {'delta%':>8}   "
         f"{'95% CI of delta':<18} {'p(perm)':>8}  sig"
     )
-    typer.echo(f"{model_a} (A)  vs  {model_b} (B)   —   results: {results_dir}")
+    typer.echo(f"{model_a} (A)  vs  {model_b} (B)   —   metric: {metric.value}   —   results: {results_dir}")
     typer.echo("-" * len(header))
     typer.echo(header)
     typer.echo("-" * len(header))
     for task in shared:
-        scores_a = {item.id: float(item.score) for item in runs_a[task].items}
-        scores_b = {item.id: float(item.score) for item in runs_b[task].items}
+        scores_a = {item.id: metric.value_for(item) for item in runs_a[task].items}
+        scores_b = {item.id: metric.value_for(item) for item in runs_b[task].items}
         common = sorted(set(scores_a) & set(scores_b))
         if not common:
             typer.secho(f"WARN {task}: no shared item ids — skipped", fg=typer.colors.YELLOW)
@@ -631,6 +648,8 @@ def compare(
         diffs_by_task[task] = diffs
         acc_a = sum(vector_a) / len(vector_a) * 100.0
         acc_b = sum(vector_b) / len(vector_b) * 100.0
+        means_a.append(acc_a)
+        means_b.append(acc_b)
         delta = sum(diffs) / len(diffs) * 100.0
         bounds = bootstrap_ci(diffs, n_resamples=resamples, seed=stable_seed(f"{model_a}|{model_b}|{task}"))
         p_value = permutation_paired_p(
@@ -651,21 +670,9 @@ def compare(
     overall_p = permutation_paired_p_stratified(
         diffs_by_task, n_permutations=resamples, seed=stable_seed(f"{model_a}|{model_b}|overall|p")
     )
-    # Overalls follow the leaderboard definition — the unweighted mean of
-    # per-task accuracies — computed on the same paired item subsets as the
-    # per-task rows so the three columns stay mutually consistent.
-    task_acc_a: list[float] = []
-    task_acc_b: list[float] = []
-    for task, diffs in diffs_by_task.items():
-        scores_a = {item.id: float(item.score) for item in runs_a[task].items}
-        scores_b = {item.id: float(item.score) for item in runs_b[task].items}
-        common = sorted(set(scores_a) & set(scores_b))
-        acc_b = sum(scores_b[item_id] for item_id in common) / len(common)
-        acc_a = acc_b + sum(diffs) / len(diffs)
-        task_acc_a.append(acc_a)
-        task_acc_b.append(acc_b)
-    overall_a_pct = sum(task_acc_a) / len(task_acc_a) * 100.0
-    overall_b_pct = sum(task_acc_b) / len(task_acc_b) * 100.0
+    # Equal task weights, using only the paired observations summarized above.
+    overall_a_pct = sum(means_a) / len(means_a)
+    overall_b_pct = sum(means_b) / len(means_b)
     overall_delta_pct = overall_a_pct - overall_b_pct
     typer.echo("-" * len(header))
     typer.echo(
