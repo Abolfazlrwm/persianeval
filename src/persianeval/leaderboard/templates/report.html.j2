@@ -82,7 +82,7 @@
 
   <div class="cards">
     <div class="card"><div class="k">دقت · Accuracy</div><div class="v accent">{{ "%.1f" | format(report.accuracy * 100) }}%</div></div>
-    <div class="card"><div class="k">بازهٔ اطمینان ۹۵٪ · 95% CI</div><div class="v">{{ "%.1f" | format(report.score_ci[0] * 100) }}–{{ "%.1f" | format(report.score_ci[1] * 100) }}</div></div>
+    <div class="card"><div class="k">بازهٔ ۹۵٪ میانگین نمره · Mean score 95% CI</div><div class="v">{{ "%.1f" | format(report.score_ci[0] * 100) }}–{{ "%.1f" | format(report.score_ci[1] * 100) }}</div></div>
     <div class="card"><div class="k">میانگین امتیاز · Mean score</div><div class="v">{{ "%.3f" | format(report.mean_score) }}</div></div>
     <div class="card"><div class="k">آیتم‌های ناموفق · Failed items</div><div class="v">{{ report.n_failures }} / {{ report.n_items }}</div></div>
   </div>

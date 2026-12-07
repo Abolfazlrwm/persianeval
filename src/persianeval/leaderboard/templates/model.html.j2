@@ -85,7 +85,7 @@
     <div class="card"><div class="k">رتبه · Rank</div><div class="v">#{{ details.rank }}</div></div>
     <div class="card">
       <div class="k">امتیاز کل · Overall</div>
-      <div class="v">{{ "%.1f" | format(details.overall) }} <small>± {{ details.overall_pm }}</small></div>
+      <div class="v">{{ "%.1f" | format(details.overall) }}</div>
       <div class="k">95% CI: <bdi>{{ details.overall_ci[0] }}–{{ details.overall_ci[1] }}</bdi></div>
     </div>
     <div class="card"><div class="k">تسک‌های ارزیابی‌شده · Tasks run</div><div class="v">{{ details.tasks_detail | length }} <small>/ {{ details.task_count }}</small></div></div>
@@ -106,7 +106,7 @@
       <div><span>Concurrency</span><span>{{ details.config.concurrency }}</span></div>
       <div><span>Started</span><span><bdi>{{ details.config.started_at }}</bdi></span></div>
       <div><span>Finished</span><span><bdi>{{ details.config.finished_at }}</bdi></span></div>
-      <p class="hint">فاصلهٔ اطمینان ۹۵٪ با بوت‌استپ درصدی از امتیازهای آیتم‌به‌آیتم و با seed ثابت محاسبه می‌شود —
+      <p class="hint">فاصلهٔ اطمینان ۹۵٪ با بوت‌استپ درصدی از قبولی یا رد هر نمونه و با seed ثابت محاسبه می‌شود —
          بازتولید صفحه، همان بازه‌ها را می‌دهد.</p>
     </div>
   </div>
