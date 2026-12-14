@@ -1,263 +1,155 @@
 {
   "schema_version": "1.0",
-  "run_id": "988e31d35c67",
+  "run_id": "6ddec19dd0a6",
   "task": "reading_comprehension",
   "model": "gemma3:1b",
   "provider": "ollama",
   "judge_model": "",
   "org": "Google",
   "license": "Gemma Terms",
-  "seed": 202649,
+  "seed": 202651,
   "temperature": 0.0,
   "max_tokens": 512,
   "concurrency": 1,
-  "started_at": "2026-12-05T09:26:34+00:00",
-  "finished_at": "2026-12-05T09:27:00+00:00",
+  "started_at": "2026-12-14T18:25:00+00:00",
+  "finished_at": "2026-12-14T18:25:27+00:00",
   "n_items": 20,
   "n_cached": 0,
   "metrics": {
-    "accuracy": 0.65,
-    "mean_score": 0.8297,
-    "avg_latency_ms": 0.08
+    "accuracy": 0.75,
+    "mean_score": 0.868,
+    "avg_latency_ms": 1362.89,
+    "input_tokens": 3159.0,
+    "output_tokens": 165.0
   },
   "items": [
     {
-      "id": "reading_comprehension-0013",
+      "id": "reading_comprehension-0011",
       "score": 1.0,
       "passed": true,
-      "response": "چند سال.",
-      "expected": "چند سال",
+      "response": "تبریز، کاشان، اصفهان و کرمان.",
+      "expected": "تبریز، کاشان",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.5946,
+        "contained": true
+      },
+      "latency_ms": 1670.32,
+      "cached": false,
+      "input_tokens": 177,
+      "output_tokens": 13
+    },
+    {
+      "id": "reading_comprehension-0012",
+      "score": 1.0,
+      "passed": true,
+      "response": "گل‌وگیاه، بته‌جقه و طرح‌های هندسی.",
+      "expected": "گل‌وگیاه، بته‌جقه و طرح‌های هندسی",
       "scorer": "fuzzy@0.85",
       "details": {
         "similarity": 1.0,
         "contained": true
       },
-      "latency_ms": 0.09,
-      "cached": false
+      "latency_ms": 1750.02,
+      "cached": false,
+      "input_tokens": 175,
+      "output_tokens": 17
     },
     {
-      "id": "reading_comprehension-0063",
-      "score": 0.1429,
-      "passed": false,
-      "response": "تهران",
-      "expected": "شمال کشور",
-      "scorer": "fuzzy@0.85",
-      "details": {
-        "similarity": 0.1429,
-        "contained": false
-      },
-      "latency_ms": 0.08,
-      "cached": false
-    },
-    {
-      "id": "reading_comprehension-0071",
+      "id": "reading_comprehension-0033",
       "score": 1.0,
       "passed": true,
-      "response": "قانون در طب",
-      "expected": "قانون در طب",
+      "response": "در دامنهٔ کوه رحمت در استان فارس.",
+      "expected": "کوه رحمت",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.4103,
+        "contained": true
+      },
+      "latency_ms": 1556.88,
+      "cached": false,
+      "input_tokens": 169,
+      "output_tokens": 12
+    },
+    {
+      "id": "reading_comprehension-0111",
+      "score": 1.0,
+      "passed": true,
+      "response": "۱۳۷۸",
+      "expected": "۱۳۷۸",
       "scorer": "fuzzy@0.85",
       "details": {
         "similarity": 1.0,
         "contained": true
       },
-      "latency_ms": 0.07,
-      "cached": false
+      "latency_ms": 1136.69,
+      "cached": false,
+      "input_tokens": 144,
+      "output_tokens": 4
     },
     {
-      "id": "reading_comprehension-0101",
-      "score": 0.1818,
+      "id": "reading_comprehension-0124",
+      "score": 0.4242,
       "passed": false,
-      "response": "در جنوب ایران.",
-      "expected": "خلیج فارس",
+      "response": "در مرکز مقبره «چهار پادشاه».",
+      "expected": "مرکز شهر",
       "scorer": "fuzzy@0.85",
       "details": {
-        "similarity": 0.1818,
+        "similarity": 0.4242,
         "contained": false
       },
-      "latency_ms": 0.1,
-      "cached": false
+      "latency_ms": 1439.56,
+      "cached": false,
+      "input_tokens": 148,
+      "output_tokens": 13
     },
     {
-      "id": "reading_comprehension-0114",
-      "score": 0.8276,
+      "id": "reading_comprehension-0234",
+      "score": 0.5,
       "passed": false,
-      "response": "اتوبوس تندرو.",
-      "expected": "شبکهٔ اتوبوس تندرو",
+      "response": "دانشمندان و شاعر.",
+      "expected": "ریاضی‌دان و ستاره‌شناس",
       "scorer": "fuzzy@0.85",
       "details": {
-        "similarity": 0.8276,
+        "similarity": 0.5,
         "contained": false
       },
-      "latency_ms": 0.09,
-      "cached": false
+      "latency_ms": 1303.23,
+      "cached": false,
+      "input_tokens": 156,
+      "output_tokens": 7
     },
     {
-      "id": "reading_comprehension-0122",
-      "score": 0.8,
-      "passed": false,
-      "response": "تا پایان تابستان.",
-      "expected": "از بهار تا پایان تابستان",
-      "scorer": "fuzzy@0.85",
-      "details": {
-        "similarity": 0.8,
-        "contained": false
-      },
-      "latency_ms": 0.08,
-      "cached": false
-    },
-    {
-      "id": "reading_comprehension-0123",
-      "score": 0.7857,
-      "passed": false,
-      "response": "چهار پادشاه.",
-      "expected": "مقبرهٔ چهار پادشاه",
-      "scorer": "fuzzy@0.85",
-      "details": {
-        "similarity": 0.7857,
-        "contained": false
-      },
-      "latency_ms": 0.07,
-      "cached": false
-    },
-    {
-      "id": "reading_comprehension-0132",
+      "id": "reading_comprehension-0243",
       "score": 1.0,
       "passed": true,
-      "response": "قطعه‌های رنگی بریده‌شده کنار هم چیده می‌شوند.",
-      "expected": "قطعه‌های رنگی بریده‌شده کنار هم چیده می‌شوند",
+      "response": "شمس تبریزی",
+      "expected": "شمس تبریزی",
       "scorer": "fuzzy@0.85",
       "details": {
         "similarity": 1.0,
         "contained": true
       },
-      "latency_ms": 0.11,
-      "cached": false
+      "latency_ms": 1273.17,
+      "cached": false,
+      "input_tokens": 156,
+      "output_tokens": 6
     },
     {
-      "id": "reading_comprehension-0143",
-      "score": 0.25,
-      "passed": false,
-      "response": "نیم‌بوده",
-      "expected": "آیین یلدا",
-      "scorer": "fuzzy@0.85",
-      "details": {
-        "similarity": 0.25,
-        "contained": false
-      },
-      "latency_ms": 0.08,
-      "cached": false
-    },
-    {
-      "id": "reading_comprehension-0144",
+      "id": "reading_comprehension-0264",
       "score": 1.0,
       "passed": true,
-      "response": "صنعت خوراکی و رنگ.",
-      "expected": "صنعت خوراکی و رنگ",
+      "response": "صید ماهی و دادوستد دریایی.",
+      "expected": "صید ماهی و دادوستد دریایی",
       "scorer": "fuzzy@0.85",
       "details": {
         "similarity": 1.0,
         "contained": true
       },
-      "latency_ms": 0.09,
-      "cached": false
-    },
-    {
-      "id": "reading_comprehension-0162",
-      "score": 1.0,
-      "passed": true,
-      "response": "خوزستان",
-      "expected": "خوزستان",
-      "scorer": "fuzzy@0.85",
-      "details": {
-        "similarity": 1.0,
-        "contained": true
-      },
-      "latency_ms": 0.07,
-      "cached": false
-    },
-    {
-      "id": "reading_comprehension-0172",
-      "score": 1.0,
-      "passed": true,
-      "response": "بر پایهٔ سال خورشیدی.",
-      "expected": "سال خورشیدی",
-      "scorer": "fuzzy@0.85",
-      "details": {
-        "similarity": 0.7333,
-        "contained": true
-      },
-      "latency_ms": 0.09,
-      "cached": false
-    },
-    {
-      "id": "reading_comprehension-0174",
-      "score": 1.0,
-      "passed": true,
-      "response": "۲۹ یا ۳۰ روز.",
-      "expected": "۲۹ یا ۳۰ روز",
-      "scorer": "fuzzy@0.85",
-      "details": {
-        "similarity": 1.0,
-        "contained": true
-      },
-      "latency_ms": 0.07,
-      "cached": false
-    },
-    {
-      "id": "reading_comprehension-0184",
-      "score": 1.0,
-      "passed": true,
-      "response": "در شهرهای کویری ایران.",
-      "expected": "شهرهای کویری",
-      "scorer": "fuzzy@0.85",
-      "details": {
-        "similarity": 0.7273,
-        "contained": true
-      },
-      "latency_ms": 0.07,
-      "cached": false
-    },
-    {
-      "id": "reading_comprehension-0202",
-      "score": 1.0,
-      "passed": true,
-      "response": "تبریز.",
-      "expected": "تبریز",
-      "scorer": "fuzzy@0.85",
-      "details": {
-        "similarity": 1.0,
-        "contained": true
-      },
-      "latency_ms": 0.06,
-      "cached": false
-    },
-    {
-      "id": "reading_comprehension-0223",
-      "score": 0.6061,
-      "passed": false,
-      "response": "بر سردر سازمان ملل.",
-      "expected": "سازمان ملل متحد",
-      "scorer": "fuzzy@0.85",
-      "details": {
-        "similarity": 0.6061,
-        "contained": false
-      },
-      "latency_ms": 0.07,
-      "cached": false
-    },
-    {
-      "id": "reading_comprehension-0282",
-      "score": 1.0,
-      "passed": true,
-      "response": "پرندگان مهاجری",
-      "expected": "پرندگان مهاجر",
-      "scorer": "fuzzy@0.85",
-      "details": {
-        "similarity": 0.963,
-        "contained": true
-      },
-      "latency_ms": 0.07,
-      "cached": false
+      "latency_ms": 1473.35,
+      "cached": false,
+      "input_tokens": 164,
+      "output_tokens": 11
     },
     {
       "id": "reading_comprehension-0291",
@@ -270,36 +162,187 @@
         "similarity": 1.0,
         "contained": true
       },
-      "latency_ms": 0.06,
-      "cached": false
+      "latency_ms": 1318.23,
+      "cached": false,
+      "input_tokens": 161,
+      "output_tokens": 6
     },
     {
-      "id": "reading_comprehension-0331",
+      "id": "reading_comprehension-0322",
+      "score": 0.6957,
+      "passed": false,
+      "response": "عئیلامیان.",
+      "expected": "دوران عیلامیان",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.6957,
+        "contained": false
+      },
+      "latency_ms": 1317.67,
+      "cached": false,
+      "input_tokens": 161,
+      "output_tokens": 6
+    },
+    {
+      "id": "reading_comprehension-0341",
       "score": 1.0,
       "passed": true,
-      "response": "کرمان",
-      "expected": "کرمان",
+      "response": "رود کارون.",
+      "expected": "کارون",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.7143,
+        "contained": true
+      },
+      "latency_ms": 1259.69,
+      "cached": false,
+      "input_tokens": 157,
+      "output_tokens": 5
+    },
+    {
+      "id": "reading_comprehension-0342",
+      "score": 1.0,
+      "passed": true,
+      "response": "دوران ساسانیان.",
+      "expected": "دوران ساسانیان",
       "scorer": "fuzzy@0.85",
       "details": {
         "similarity": 1.0,
         "contained": true
       },
-      "latency_ms": 0.06,
-      "cached": false
+      "latency_ms": 1308.92,
+      "cached": false,
+      "input_tokens": 152,
+      "output_tokens": 8
     },
     {
-      "id": "reading_comprehension-0482",
+      "id": "reading_comprehension-0354",
       "score": 1.0,
       "passed": true,
-      "response": "اردیبهشت",
-      "expected": "اردیبهشت",
+      "response": "تپه‌ای در نزدیکی شهر مراغه.",
+      "expected": "تپه‌ای در نزدیکی شهر مراغه",
       "scorer": "fuzzy@0.85",
       "details": {
         "similarity": 1.0,
         "contained": true
       },
-      "latency_ms": 0.06,
-      "cached": false
+      "latency_ms": 1430.62,
+      "cached": false,
+      "input_tokens": 155,
+      "output_tokens": 11
+    },
+    {
+      "id": "reading_comprehension-0373",
+      "score": 0.6341,
+      "passed": false,
+      "response": "پنهان می‌کردند.",
+      "expected": "یخ را از آفتاب پنهان می‌کردند",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.6341,
+        "contained": false
+      },
+      "latency_ms": 1413.72,
+      "cached": false,
+      "input_tokens": 168,
+      "output_tokens": 8
+    },
+    {
+      "id": "reading_comprehension-0401",
+      "score": 1.0,
+      "passed": true,
+      "response": "نیشابور",
+      "expected": "نیشابور",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 1246.78,
+      "cached": false,
+      "input_tokens": 156,
+      "output_tokens": 5
+    },
+    {
+      "id": "reading_comprehension-0414",
+      "score": 1.0,
+      "passed": true,
+      "response": "فیروزه‌ای و لاجوردی.",
+      "expected": "فیروزه‌ای و لاجوردی",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 1373.11,
+      "cached": false,
+      "input_tokens": 152,
+      "output_tokens": 10
+    },
+    {
+      "id": "reading_comprehension-0433",
+      "score": 1.0,
+      "passed": true,
+      "response": "پل‌ها و تونل‌ها",
+      "expected": "پل‌ها و تونل‌ها",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 1331.19,
+      "cached": false,
+      "input_tokens": 160,
+      "output_tokens": 7
+    },
+    {
+      "id": "reading_comprehension-0441",
+      "score": 0.1053,
+      "passed": false,
+      "response": "پهلوانان ایرانی",
+      "expected": "کشتی",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.1053,
+        "contained": false
+      },
+      "latency_ms": 1243.51,
+      "cached": false,
+      "input_tokens": 156,
+      "output_tokens": 5
+    },
+    {
+      "id": "reading_comprehension-0442",
+      "score": 1.0,
+      "passed": true,
+      "response": "در زورخانه.",
+      "expected": "زورخانه",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.8235,
+        "contained": true
+      },
+      "latency_ms": 1259.63,
+      "cached": false,
+      "input_tokens": 158,
+      "output_tokens": 5
+    },
+    {
+      "id": "reading_comprehension-0492",
+      "score": 1.0,
+      "passed": true,
+      "response": "کاشتن نشاء",
+      "expected": "نشاء",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.5714,
+        "contained": true
+      },
+      "latency_ms": 1151.6,
+      "cached": false,
+      "input_tokens": 134,
+      "output_tokens": 6
     }
-  ]
+  ],
+  "harness_version": "0.13.0"
 }
