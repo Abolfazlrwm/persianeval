@@ -59,6 +59,43 @@ class RunResult(BaseModel):
     harness_version: str = ""
 
 
+def parse_timestamp(raw: str) -> datetime:
+    """Parse an ISO-8601 timestamp, assuming UTC for naive values.
+
+    Args:
+        raw: Timestamp string from a result file.
+
+    Returns:
+        A timezone-aware datetime.
+
+    Raises:
+        ValueError: If the string is not valid ISO-8601.
+    """
+    parsed = datetime.fromisoformat(raw)
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=UTC)
+    return parsed
+
+
+def finish_key(result: RunResult) -> tuple[bool, datetime]:
+    """Order valid runs by instant; never let a malformed legacy date outrank one."""
+    try:
+        return True, parse_timestamp(result.finished_at)
+    except ValueError:
+        return False, datetime.min.replace(tzinfo=UTC)
+
+
+def latest_runs(results: list[RunResult]) -> dict[tuple[str, str], RunResult]:
+    """Latest run per (model, task), keeping the last input on an exact tie."""
+    latest: dict[tuple[str, str], RunResult] = {}
+    for result in results:
+        key = (result.model, result.task)
+        current = latest.get(key)
+        if current is None or finish_key(result) >= finish_key(current):
+            latest[key] = result
+    return latest
+
+
 @cache
 def harness_version() -> str:
     """Return the installed persianeval version (``0.0.0.dev0`` from a bare checkout)."""

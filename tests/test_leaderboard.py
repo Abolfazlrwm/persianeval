@@ -129,6 +129,40 @@ def test_build_rows_latest_run_wins_per_model_task(tmp_path: Path) -> None:
     assert rows[0]["tasks"]["reasoning"] == 80.0
 
 
+def test_latest_run_compares_instants_across_offsets(tmp_path: Path) -> None:
+    """An earlier wall-clock time can be a later run in UTC."""
+    earlier = _dir_with(tmp_path, "tehran", "reasoning", "model-a", 4, "2026-11-02T01:00:00+03:30")
+    later = _dir_with(tmp_path, "utc", "reasoning", "model-a", 8, "2026-11-01T22:00:00Z")
+    results = collect_results(earlier) + collect_results(later)
+
+    for runs in (results, results[::-1]):
+        assert build_rows(runs)[0]["tasks"]["reasoning"] == 80.0
+        assert current_snapshot(runs)["captured_at"] == "2026-11-01T22:00:00Z"
+
+
+def test_latest_run_handles_naive_and_invalid_legacy_timestamps(tmp_path: Path) -> None:
+    earlier = _dir_with(tmp_path, "tehran", "reasoning", "model-a", 4, "2026-11-02T01:00:00+03:30")
+    later = _dir_with(tmp_path, "naive", "reasoning", "model-a", 8, "2026-11-01T22:00:00")
+    legacy = _dir_with(tmp_path, "legacy", "reasoning", "model-a", 1, "unknown")
+    results = collect_results(earlier) + collect_results(later) + collect_results(legacy)
+
+    assert build_rows(results)[0]["tasks"]["reasoning"] == 80.0
+    assert current_snapshot(results)["captured_at"] == "2026-11-01T22:00:00"
+
+
+def test_model_config_and_history_use_the_same_latest_instant(tmp_path: Path) -> None:
+    earlier = _dir_with(tmp_path, "tehran", "spelling", "model-a", 4, "2026-11-02T01:00:00+03:30")
+    later = _dir_with(tmp_path, "utc", "reasoning", "model-a", 8, "2026-11-01T22:00:00Z")
+    results = collect_results(earlier) + collect_results(later)
+    latest = {(run.model, run.task): run for run in results}
+    details = build_model_details("model-a", latest, build_rows(results))
+
+    assert details is not None
+    assert (
+        details["config"]["finished_at"] == current_snapshot(results)["captured_at"] == "2026-11-01T22:00:00Z"
+    )
+
+
 def _dir_with(tmp_path: Path, subdir: str, task: str, model: str, passed: int, finished: str) -> Path:
     path = write_result(tmp_path / subdir, model, task, passed)
     text = json.loads(path.read_text(encoding="utf-8"))

@@ -22,7 +22,7 @@ from jinja2 import Environment, PackageLoader, select_autoescape
 from pydantic import ValidationError
 
 from persianeval.harness.bootstrap import bootstrap_ci, bootstrap_ci_stratified, stable_seed
-from persianeval.harness.results import RunResult, model_slug
+from persianeval.harness.results import RunResult, finish_key, latest_runs, model_slug
 from persianeval.tasks import builtin_task_classes
 
 #: Table column labels: (task name, English, Persian). The task name is the
@@ -110,12 +110,7 @@ def build_rows(results: list[RunResult]) -> list[dict[str, Any]]:
         task coverage ``n_tasks`` / ``total_tasks`` and ``partial`` (fewer
         tasks than the best-covered row, so the overall is not comparable).
     """
-    latest: dict[tuple[str, str], RunResult] = {}
-    for result in results:
-        key = (result.model, result.task)
-        current = latest.get(key)
-        if current is None or result.finished_at >= current.finished_at:
-            latest[key] = result
+    latest = latest_runs(results)
 
     per_model: dict[str, dict[str, float]] = defaultdict(dict)
     pass_flags: dict[str, dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
@@ -363,7 +358,7 @@ def current_snapshot(results: list[RunResult]) -> dict[str, Any]:
     if not results:
         return {}
     rows = build_rows(results)
-    captured_at = max(result.finished_at for result in results)
+    captured_at = max(results, key=finish_key).finished_at
     return history_snapshot(rows, seed=_mode_seed(results), captured_at=captured_at)
 
 
@@ -729,7 +724,7 @@ def build_model_details(
                 "seed": result.seed,
             }
         )
-    newest_run = max(runs, key=lambda run: run.finished_at)
+    newest_run = max(runs, key=finish_key)
     # Strengths and weaknesses: this model's score minus the field average
     # for each task (only tasks at least two models have scored).
     relative: list[dict[str, Any]] = []
@@ -820,12 +815,7 @@ def generate_site(
         autoescape=select_autoescape(["html", "j2"]),
     )
     task_names = [cls().name for cls in builtin_task_classes()]
-    latest: dict[tuple[str, str], RunResult] = {}
-    for result in results:
-        key = (result.model, result.task)
-        current = latest.get(key)
-        if current is None or result.finished_at >= current.finished_at:
-            latest[key] = result
+    latest = latest_runs(results)
 
     template = environment.get_template("index.html.j2")
     html = template.render(

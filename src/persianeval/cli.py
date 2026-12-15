@@ -36,7 +36,15 @@ from persianeval.harness.bootstrap import (
     stable_seed,
 )
 from persianeval.harness.providers import PROVIDER_NAMES, ProviderError, create_provider
-from persianeval.harness.results import ItemResult, RunResult, load_json, model_slug, save_json, save_parquet
+from persianeval.harness.results import (
+    ItemResult,
+    RunResult,
+    latest_runs,
+    load_json,
+    model_slug,
+    save_json,
+    save_parquet,
+)
 from persianeval.harness.runner import run_task
 from persianeval.harness.sandbox import SANDBOX_SUPPORTED
 from persianeval.harness.validation import collect_json_files, validate_file
@@ -549,17 +557,6 @@ def history(
     typer.echo(f"history snapshot written to {path} (week {snapshot['week']})")
 
 
-def _latest_runs(results: list[RunResult]) -> dict[tuple[str, str], RunResult]:
-    """Keep the latest run per (model, task) pair by ``finished_at``."""
-    latest: dict[tuple[str, str], RunResult] = {}
-    for result in results:
-        key = (result.model, result.task)
-        current = latest.get(key)
-        if current is None or result.finished_at >= current.finished_at:
-            latest[key] = result
-    return latest
-
-
 def _fmt_ci(bounds: tuple[float, float]) -> str:
     """Format CI bounds in percent as ``[lo, hi]``."""
     return f"[{bounds[0] * 100:+.1f}, {bounds[1] * 100:+.1f}]"
@@ -602,7 +599,7 @@ def compare(
         typer.secho("error: pick two different models", fg=typer.colors.RED, err=True)
         raise typer.Exit(code=2)
 
-    latest = _latest_runs(collect_results(results_dir))
+    latest = latest_runs(collect_results(results_dir))
     available = sorted({model for model, _task in latest})
     for model in (model_a, model_b):
         if model not in available:
