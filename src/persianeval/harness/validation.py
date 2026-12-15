@@ -23,13 +23,12 @@ an error: warnings do not fail CI.
 
 from __future__ import annotations
 
-from datetime import UTC, datetime
 from pathlib import Path
 from typing import Final
 
 from pydantic import ValidationError
 
-from persianeval.harness.results import SCHEMA_VERSION, RunResult, load_json
+from persianeval.harness.results import SCHEMA_VERSION, RunResult, load_json, parse_timestamp
 from persianeval.harness.runner import score_deterministic
 from persianeval.harness.sandbox import frozen_code_tests
 from persianeval.tasks import AbstractTask, SampleValidationError, all_task_classes
@@ -98,24 +97,6 @@ def _check_against_corpus(result: RunResult, task: AbstractTask) -> list[str]:
         hidden = len(problems) - MAX_ITEM_ERRORS
         problems = [*problems[:MAX_ITEM_ERRORS], f"... and {hidden} more item-level integrity error(s)"]
     return problems
-
-
-def _parse_timestamp(raw: str) -> datetime:
-    """Parse an ISO-8601 timestamp, assuming UTC for naive values.
-
-    Args:
-        raw: Timestamp string from a result file.
-
-    Returns:
-        A timezone-aware datetime.
-
-    Raises:
-        ValueError: If the string is not valid ISO-8601.
-    """
-    parsed = datetime.fromisoformat(raw)
-    if parsed.tzinfo is None:
-        parsed = parsed.replace(tzinfo=UTC)
-    return parsed
 
 
 def check_result(result: RunResult) -> tuple[list[str], list[str]]:
@@ -195,8 +176,8 @@ def check_result(result: RunResult) -> tuple[list[str], list[str]]:
         errors.append("metrics reported without any items")
 
     try:
-        started = _parse_timestamp(result.started_at)
-        finished = _parse_timestamp(result.finished_at)
+        started = parse_timestamp(result.started_at)
+        finished = parse_timestamp(result.finished_at)
     except ValueError:
         errors.append("started_at/finished_at are not valid ISO-8601 timestamps")
     else:

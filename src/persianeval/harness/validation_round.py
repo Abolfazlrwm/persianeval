@@ -138,7 +138,7 @@ class ReviewSheet:
 
 def _latest_runs(results_dir: Path, task_name: str) -> dict[str, Any]:
     """Latest run result per model for one task, by ``finished_at``."""
-    from persianeval.harness.results import RunResult
+    from persianeval.harness.results import RunResult, finish_key
 
     latest: dict[str, RunResult] = {}
     for path in sorted(results_dir.glob(f"{task_name}__*.json")):
@@ -149,7 +149,7 @@ def _latest_runs(results_dir: Path, task_name: str) -> dict[str, Any]:
         if result.task != task_name:
             continue
         current = latest.get(result.model)
-        if current is None or result.finished_at >= current.finished_at:
+        if current is None or finish_key(result) >= finish_key(current):
             latest[result.model] = result
     return latest
 
