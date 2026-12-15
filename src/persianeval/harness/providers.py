@@ -8,6 +8,7 @@ with exponential backoff on 429/5xx and transport errors, and are built on
 from __future__ import annotations
 
 import asyncio
+import logging
 import os
 import random
 import time
@@ -175,6 +176,21 @@ class BaseProvider(ABC):
                 self.stats["retries"] += 1
                 if attempt >= self._max_retries:
                     break
+                # Ollama aborts a looping prediction without returning any text.
+                # Retrying the same deterministic input with the same ceiling
+                # reproduces the abort. Reduce only this request's upper bound.
+                if (
+                    self.provider_name == "ollama"
+                    and isinstance(exc, _RetryableStatusError)
+                    and str(exc).startswith("HTTP 500:")
+                    and "prediction aborted, token repeat limit reached" in str(exc)
+                    and max_tokens is not None
+                    and max_tokens > 32
+                ):
+                    max_tokens = max(32, max_tokens // 4)
+                    logging.getLogger(__name__).warning(
+                        "Ollama repeat abort for %s: retrying with num_predict=%d", self.model, max_tokens
+                    )
                 delay = 0.5 * (2**attempt) + random.uniform(0.0, 0.25)
                 if isinstance(exc, _RetryableStatusError) and exc.retry_after is not None:
                     delay = max(delay, exc.retry_after)

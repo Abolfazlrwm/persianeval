@@ -155,6 +155,7 @@ def build_rows(results: list[RunResult]) -> list[dict[str, Any]]:
                     for task, (low, high) in task_cis.items()
                 },
                 "seed": seeds.most_common(1)[0][0],
+                "sample_labels": [seed_label(seed) for seed in sorted(seeds)],
                 "n_tasks": len(task_scores),
                 "total_tasks": total_tasks,
                 "judges": {
@@ -807,7 +808,10 @@ def generate_site(
     if results and history_dir is not None:
         live_week = seed_label(_mode_seed(results))
         if all(snapshot["week"] != live_week for snapshot in history):
-            history.append(current_snapshot(results))
+            # A partially successful weekly matrix can leave old fallback
+            # results in the table. Do not re-file them in the newer week.
+            weekly = [result for result in results if seed_label(result.seed) == live_week]
+            history.append(current_snapshot(weekly))
             history.sort(key=lambda snapshot: snapshot["week"])
 
     environment = Environment(

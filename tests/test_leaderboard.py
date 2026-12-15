@@ -607,3 +607,26 @@ def test_accuracy_intervals_resample_pass_flags_not_fractional_scores(tmp_path: 
     details = build_model_details("model", {(r.model, r.task): r for r in runs}, rows)
     assert details is not None
     assert all(cell["ci"] == row["task_cis"][cell["task"]] for cell in details["tasks_detail"])
+
+
+def test_mixed_week_labels_do_not_promote_fallbacks_to_the_current_snapshot(tmp_path: Path) -> None:
+    results = tmp_path / "results"
+    results.mkdir()
+    write_result(results, "fresh", "reasoning", 0.7, name="a.json", seed=202651)
+    write_result(results, "fresh", "spelling", 0.8, name="b.json", seed=202651)
+    write_result(results, "mixed", "reasoning", 0.6, name="c.json", seed=202651)
+    write_result(results, "mixed", "spelling", 0.5, name="d.json", seed=202650)
+    write_result(results, "older", "reasoning", 0.9, name="e.json", seed=202650)
+    out = tmp_path / "site"
+    generate_site(results, out, history_dir=tmp_path / "history")
+    page = (out / "index.html").read_text(encoding="utf-8")
+    assert "2026-W50, 2026-W51" in page
+    assert "mixed samples" in page
+    data = json.loads((out / "data.json").read_text(encoding="utf-8"))
+    labels = {row["model"]: row["sample_labels"] for row in data["rows"]}
+    assert labels["older"] == ["2026-W50"]
+    snapshot = data["history"][-1]
+    assert snapshot["week"] == "2026-W51"
+    tasks = {row["model"]: row["tasks"] for row in snapshot["rows"]}
+    assert "older" not in tasks
+    assert set(tasks["mixed"]) == {"reasoning"}
