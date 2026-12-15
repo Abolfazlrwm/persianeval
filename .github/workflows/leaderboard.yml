@@ -86,6 +86,7 @@ jobs:
             sudo systemctl stop ollama 2>/dev/null || true
             sudo systemctl disable ollama 2>/dev/null || true
             nohup ollama serve > /tmp/ollama.log 2>&1 &
+            echo "$!" > "$RUNNER_TEMP/ollama.pid"
             for i in $(seq 1 30); do
               if curl -fsS http://127.0.0.1:11434/api/tags; then
                 echo "ollama is ready (attempt $ATTEMPT, poll $i)"
@@ -147,37 +148,37 @@ jobs:
 
       - name: Run all 13 tasks (seeded weekly subsample)
         run: |
+          # The installer service is disabled above. Use just the process
+          # owned by this job; never race systemd for the same listener.
+          ensure_ollama() {
+            if curl -fsS --max-time 5 http://127.0.0.1:11434/api/tags >/dev/null 2>&1; then
+              return 0
+            fi
+            if [[ -s "$RUNNER_TEMP/ollama.pid" ]]; then
+              kill "$(cat "$RUNNER_TEMP/ollama.pid")" 2>/dev/null || true
+              sleep 2
+            fi
+            nohup ollama serve >> /tmp/ollama.log 2>&1 &
+            echo "$!" > "$RUNNER_TEMP/ollama.pid"
+            for i in $(seq 1 30); do
+              if curl -fsS --max-time 5 http://127.0.0.1:11434/api/tags >/dev/null 2>&1; then
+                echo "Ollama ready (poll $i)"
+                return 0
+              fi
+              sleep 2
+            done
+            echo "Ollama did not recover" >&2
+            return 1
+          }
           SEED="$(date -u +%G%V)"   # deterministic per ISO week (ADR 0003)
           for TASK in reasoning reading_comprehension spelling cultural_knowledge \
                       translation_fa_en rag_faithfulness bias_detection code_with_persian_comments \
                       sentiment_analysis persian_idioms summarization_faithfulness \
                       persian_ner persian_dialects; do
-            # 2026-11-16 postmortem: the Ollama server died mid-run under the
-            # memory pressure of concurrent CPU inference (all four matrix
-            # jobs failed with ProviderError after 6 attempts). Mitigation:
-            # serial in-flight requests, a tighter completion budget, and a
-            # liveness check with auto-restart before each task.
-            if ! curl -fsS http://127.0.0.1:11434/api/tags >/dev/null 2>&1; then
-              echo "ollama is not responding - restarting"
-              sudo systemctl restart ollama || true
-              for i in $(seq 1 30); do
-                if curl -fsS http://127.0.0.1:11434/api/tags; then
-                  echo "ollama is back (attempt $i)"
-                  break
-                fi
-                sleep 2
-              done
-              ollama pull "${{ matrix.model }}"  # no-op if cached; reloads weights
-            fi
-            # The ollama process can still die mid-task (qwen2.5 7B died
-            # ~10 minutes into serial inference on 2026-11-16). Retry each
-            # task up to three times; restarting ollama resets whatever
-            # memory state accumulated, and a task rerun is deterministic
-            # (fixed seed) so a partial attempt is simply overwritten.
-            # 2026-11-17 postmortem: when all three attempts failed, the loop
-            # fell through and the step still exited 0 (the last `ollama pull`
-            # set the exit code), so broken runs looked green. Track success
-            # explicitly and fail the step honestly.
+            # Provider retries first handle repetition per prediction. A
+            # task retry reuses valid cached responses; only a failed health
+            # check triggers a process restart. Persistent failures stay red.
+            ensure_ollama
             TASK_OK=0
             for ATTEMPT in 1 2 3; do
               # Never execute model-generated code on hosted runners: the optional
@@ -200,19 +201,10 @@ jobs:
                 TASK_OK=1
                 break
               fi
-              echo "task $TASK attempt $ATTEMPT failed - restarting ollama"
-              sudo systemctl restart ollama 2>/dev/null || true
-              pkill -f 'ollama serve' 2>/dev/null || true
-              sleep 5
-              nohup ollama serve >> /tmp/ollama.log 2>&1 &
-              for i in $(seq 1 30); do
-                if curl -fsS http://127.0.0.1:11434/api/tags; then
-                  echo "ollama is back (poll $i)"
-                  break
-                fi
-                sleep 2
-              done
-              ollama pull "${{ matrix.model }}"  # no-op if cached
+              echo "task $TASK attempt $ATTEMPT failed"
+              if [[ "$ATTEMPT" != 3 ]]; then
+                ensure_ollama
+              fi
             done
             if [ "$TASK_OK" -ne 1 ]; then
               echo "task $TASK failed after 3 attempts" >&2

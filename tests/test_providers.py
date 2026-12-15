@@ -11,6 +11,7 @@ import pytest
 from persianeval.harness.providers import (
     OPENAI_COMPATIBLE_PRESETS,
     PROVIDER_NAMES,
+    OllamaProvider,
     OpenAICompatibleProvider,
     ProviderError,
     RateLimiter,
@@ -122,3 +123,50 @@ def test_request_counter_counts_attempts() -> None:
     for _ in range(3):
         asyncio.run(provider.complete("q"))
     assert provider.stats["requests"] == 3
+
+
+@pytest.mark.parametrize(
+    ("message", "expected"),
+    [
+        ("prediction aborted, token repeat limit reached", [512, 128, 32, 512]),
+        ("temporary server failure", [512, 512, 512, 512]),
+    ],
+)
+def test_ollama_retry_budget_is_local_to_one_completion(message: str, expected: list[int]) -> None:
+    budgets: list[int] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        budgets.append(json.loads(request.content)["options"]["num_predict"])
+        if len(budgets) < 3:
+            return httpx.Response(500, json={"error": message})
+        return httpx.Response(200, json={"message": {"content": "ok"}})
+
+    async def scenario() -> None:
+        provider = OllamaProvider("local", max_retries=2)
+        provider._client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
+        try:
+            for prompt in ("first", "second"):
+                result = await provider.complete(prompt, max_tokens=512)
+                assert result.text == "ok"
+        finally:
+            await provider.aclose()
+
+    asyncio.run(scenario())
+    assert budgets == expected
+
+
+def test_ollama_persistent_repeat_abort_still_fails() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        assert json.loads(request.content)["options"]["num_predict"] == 16
+        return httpx.Response(500, json={"error": "prediction aborted, token repeat limit reached"})
+
+    async def scenario() -> None:
+        provider = OllamaProvider("local", max_retries=1)
+        provider._client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
+        try:
+            with pytest.raises(ProviderError, match="failed after 2 attempts"):
+                await provider.complete("hello", max_tokens=16)
+        finally:
+            await provider.aclose()
+
+    asyncio.run(scenario())

@@ -38,6 +38,17 @@ Code, data, prompts, judge prompts and every published per-item result are Apach
 
 ## Leaderboard
 
+**Reading a row:** the label below each model is the sample week (or a
+non-weekly seed), not the page build date. When a weekly job fails, older
+results may remain visible. Compare matching weeks and task sets. A mixed
+row lists every seed; earlier samples are not counted as new history.
+
+Ollama may abort a prediction that repeats indefinitely. On that specific
+HTTP 500, the next attempt uses a smaller completion ceiling for that item
+only (512 → 128 → 32 for the weekly job). This is logged, not scored as an
+answer. A persistent failure still fails the task; the next item starts
+with the original ceiling. The nominal run budget is not a token count.
+
 Week 2026-W49 · seeded 20-item subsample per task · 10 of 13 tasks scored · 95% bootstrap CI
 ([live board](https://abolfazlrwm.github.io/persianeval/), [raw results](results/)):
 

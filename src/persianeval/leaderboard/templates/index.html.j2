@@ -223,7 +223,10 @@
       {% for row in rows %}
       <tr class="{% if row.rank == 1 %}top top1{% elif row.rank == 2 %}top top2{% elif row.rank == 3 %}top top3{% endif %}{% if row.partial %} partial{% endif %}">
         <td class="rank" data-v="{{ row.rank }}"><span class="medal">{{ row.rank }}</span></td>
-        <td class="model" data-v="{{ row.model }}"><a href="{{ row.page }}">{{ row.model }}</a></td>
+        <td class="model" data-v="{{ row.model }}"><a href="{{ row.page }}">{{ row.model }}</a>
+          <br><small dir="ltr">{{ row.sample_labels | join(", ") }}</small>
+          {% if row.sample_labels | length > 1 %}<small> · چند نمونه / mixed samples</small>{% endif %}
+        </td>
         <td data-v="{{ row.org }}">{{ row.org or "—" }}</td>
         <td data-v="{{ row.license }}">{{ row.license or "—" }}</td>
         <td class="overall" data-v="{{ row.overall }}">{{ "%.1f" | format(row.overall) }}<span class="citip"><bdi>[{{ row.overall_ci[0] }}, {{ row.overall_ci[1] }}]</bdi></span>
@@ -241,7 +244,9 @@
     </tbody>
   </table>
   </div>
-  {% if coverage_note %}<p class="ci-note">{{ coverage_note }}</p>
+  <p class="ci-note" dir="rtl">برچسب زیر نام مدل، هفتهٔ نمونه یا بذر ارزیابی است. ردیف‌های دوره‌های مختلف لزوماً قابل مقایسه نیستند.</p>
+    <p class="ci-note" dir="ltr">Labels below each model identify its ISO sample week or seed. A previous week is not a fresh evaluation; mixed samples are not directly comparable.</p>
+    {% if coverage_note %}<p class="ci-note">{{ coverage_note }}</p>
   <p class="ci-note en" dir="ltr">The overall score averages the tasks each model ran; flagged rows (⚠) cover fewer
      tasks, so their overall is not directly comparable.</p>{% endif %}
   <p class="ci-note">زیر هر درصد، کران پایین و بالای بازهٔ ۹۵٪ بوت‌استرپِ دقت آمده است. این بازه از قبولی یا رد هر نمونه به دست می‌آید، نه از نمرهٔ خام آن.</p>
