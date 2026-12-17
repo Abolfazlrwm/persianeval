@@ -1,147 +1,246 @@
 {
   "schema_version": "1.0",
-  "run_id": "bfcfd7281254",
+  "run_id": "dbfd5892370a",
   "task": "translation_fa_en",
   "model": "gemma3:1b",
   "provider": "ollama",
-  "judge_model": "gemma2:2b",
+  "judge_model": "gemma3:1b",
   "org": "Google",
   "license": "Gemma Terms",
-  "seed": 202651,
+  "seed": 202649,
   "temperature": 0.0,
   "max_tokens": 512,
   "concurrency": 1,
-  "started_at": "2026-12-14T18:26:01+00:00",
-  "finished_at": "2026-12-14T18:28:46+00:00",
+  "started_at": "2026-12-05T09:27:32+00:00",
+  "finished_at": "2026-12-05T09:29:06+00:00",
   "n_items": 20,
   "n_cached": 0,
   "metrics": {
-    "accuracy": 0.95,
-    "mean_score": 0.88,
-    "avg_latency_ms": 818.39,
-    "input_tokens": 1136.0,
-    "output_tokens": 216.0
+    "accuracy": 1.0,
+    "mean_score": 0.8975,
+    "avg_latency_ms": 3847.03
   },
   "items": [
     {
-      "id": "translation_fa_en-0001",
+      "id": "translation_fa_en-0003",
       "score": 0.95,
       "passed": true,
-      "response": "I’m going to the market tomorrow.",
-      "expected": "I will go to the bazaar tomorrow.",
+      "response": "It’s hot today.",
+      "expected": "The weather is very hot today.",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The translation accurately conveys the meaning of the original sentence while maintaining the natural flow and tone of the target language. The use of 'I'm going to' is a common and natural way to express this idea in English. The translation is faithful to the original meaning and avoids any additions or deletions of information. Minor stylistic differences are acceptable."
+        "rationale": "The translation is accurate and faithful to the original Persian sentence. It maintains the meaning and natural flow of the English. The translation is concise and avoids any unnecessary changes."
       },
-      "latency_ms": 742.17,
-      "cached": false,
-      "input_tokens": 55,
-      "output_tokens": 10
+      "latency_ms": 3282.01,
+      "cached": false
     },
     {
-      "id": "translation_fa_en-0002",
-      "score": 0.9,
-      "passed": true,
-      "response": "Do you like tea with sugar or without sugar?",
-      "expected": "Do you drink your tea with sugar or without sugar?",
-      "scorer": "llm_judge",
-      "details": {
-        "rationale": "The translation accurately captures the meaning of the original sentence and maintains the natural flow of the target language. It avoids any additions or deletions of information and uses a consistent tone. The only minor stylistic difference is the use of 'like' instead of 'drink' in the translation. This is a minor stylistic difference that does not affect the meaning of the sentence. "
-      },
-      "latency_ms": 907.68,
-      "cached": false,
-      "input_tokens": 62,
-      "output_tokens": 11
-    },
-    {
-      "id": "translation_fa_en-0011",
+      "id": "translation_fa_en-0023",
       "score": 0.95,
       "passed": true,
-      "response": "Children play in the sandbox.",
-      "expected": "The children are playing in the yard.",
+      "response": "My eyes are getting warm.",
+      "expected": "My eyes sting from tiredness.",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The translation accurately captures the meaning of the original sentence, 'The children are playing in the yard.'  It uses a natural and appropriate phrasing in the target language, 'Children play in the sandbox.'  The translation is faithful to the original meaning and maintains the tone of the original sentence. Minor stylistic differences are acceptable, but the core meaning is preserved. "
+        "rationale": "The original sentence expresses physical discomfort. 'My eyes are getting warm' is a less natural and less precise translation. The original sentence conveys a sense of pain and fatigue, which is better reflected in a more nuanced translation.  The translation aims to maintain the original meaning and tone while sounding more natural in English."
       },
-      "latency_ms": 685.47,
-      "cached": false,
-      "input_tokens": 56,
-      "output_tokens": 7
+      "latency_ms": 4298.67,
+      "cached": false
     },
     {
-      "id": "translation_fa_en-0041",
-      "score": 0.9,
-      "passed": true,
-      "response": "“What a breeze!”",
-      "expected": "Come what may.",
-      "scorer": "llm_judge",
-      "details": {
-        "rationale": "The translation 'What a breeze!' captures the meaning and tone of 'Come what may' accurately. It maintains the natural flow and conveys the same sentiment as the original phrase. While there might be slight variations in style, the translation remains faithful to the meaning and avoids any additions or omissions. "
-      },
-      "latency_ms": 635.35,
-      "cached": false,
-      "input_tokens": 54,
-      "output_tokens": 6
-    },
-    {
-      "id": "translation_fa_en-0048",
-      "score": 0.9,
-      "passed": true,
-      "response": "“The devil is in the details.”",
-      "expected": "Haste is the devil's work (make haste slowly).",
-      "scorer": "llm_judge",
-      "details": {
-        "rationale": "The provided translation accurately captures the meaning of the original sentence, 'The devil is in the details.'  It maintains the original tone and structure while conveying the same meaning in English.  The rationale is based on the provided criteria, which emphasizes faithfulness to the original meaning and natural language flow in the target language.  The slight difference in style is acceptable, as long as the core meaning is preserved. "
-      },
-      "latency_ms": 761.48,
-      "cached": false,
-      "input_tokens": 54,
-      "output_tokens": 9
-    },
-    {
-      "id": "translation_fa_en-0092",
+      "id": "translation_fa_en-0025",
       "score": 0.95,
       "passed": true,
-      "response": "کتابخانه ساعت هشت شب می‌بندد.\n",
-      "expected": "کتابخانه ساعت هشت شب بسته می‌شود.",
+      "response": "They traveled by bus to the north.",
+      "expected": "They traveled to the north by bus.",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The translation accurately captures the meaning and tone of the source sentence. It uses a natural and concise language in the target language, while maintaining the original sentence's structure and flow. Minor stylistic differences are acceptable, but the translation remains faithful to the original meaning. "
+        "rationale": "The original sentence is straightforward and clear. The translation accurately conveys the meaning of the original sentence while maintaining a natural and fluent flow in English. No changes are needed to improve the translation."
       },
-      "latency_ms": 908.58,
-      "cached": false,
-      "input_tokens": 56,
-      "output_tokens": 14
+      "latency_ms": 3429.45,
+      "cached": false
     },
     {
-      "id": "translation_fa_en-0095",
+      "id": "translation_fa_en-0037",
+      "score": 0.8,
+      "passed": true,
+      "response": "“Coffee shops tend to be less busy during Ramadan.”",
+      "expected": "The cafes open late during Ramadan.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The original sentence is straightforward and conveys the meaning accurately. 'Coffee shops tend to be less busy' is a natural and idiomatic translation.  The provided translation maintains the original meaning and avoids any interpretation or embellishment."
+      },
+      "latency_ms": 3633.07,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0044",
       "score": 0.95,
       "passed": true,
-      "response": "خواهر من در دانشگاه طراحی تحصیل می‌کند.\n",
-      "expected": "خواهرم در دانشگاه معماری می‌خواند.",
+      "response": "You saw me, but you didn’t see me.",
+      "expected": "When you see a camel, pretend you did not (mind what is better left unmentioned).",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The translation accurately reflects the meaning of the original sentence and maintains the natural flow of the language in the target language. The sentence is faithful to the original meaning and the tone of the original sentence is preserved. Minor stylistic differences are acceptable. "
+        "rationale": "The original translation is a direct and accurate representation of the original Persian phrase. The model's translation, while understandable, lacks the nuance and flow of the original. It's a literal translation and doesn't capture the implied meaning of the Persian.  The model needs to be more fluid and natural in conveying the same idea."
       },
-      "latency_ms": 797.89,
-      "cached": false,
-      "input_tokens": 55,
-      "output_tokens": 11
+      "latency_ms": 4541.16,
+      "cached": false
     },
     {
-      "id": "translation_fa_en-0104",
-      "score": 0.9,
+      "id": "translation_fa_en-0046",
+      "score": 0.8,
       "passed": true,
-      "response": "“It’s a great movie tonight.”",
-      "expected": "My favorite movie airs tonight.",
+      "response": "“Water hitting the pipe.”",
+      "expected": "Beating water in a mortar (doing pointless work).",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The translation accurately conveys the meaning of the original sentence while maintaining the natural flow and tone of the English language. It faithfully reflects the original meaning and avoids any additions or deletions. The only minor stylistic difference is the use of 'It's a great movie tonight' instead of 'My favorite movie airs tonight'. This choice maintains the natural flow and tone of the English language.  "
+        "rationale": "The original sentence conveys a sense of futile effort. 'Beating water in a mortar' implies a pointless action. Translating to English requires conveying this meaning accurately and naturally, avoiding literal translations that might sound awkward or unnatural. The provided translation, 'Water hitting the pipe,' is a direct and simple translation, which is appropriate given the context."
       },
-      "latency_ms": 780.49,
-      "cached": false,
-      "input_tokens": 57,
-      "output_tokens": 10
+      "latency_ms": 4519.74,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0047",
+      "score": 0.8,
+      "passed": true,
+      "response": "“One hand has no voice.”",
+      "expected": "One hand alone cannot clap (cooperation is essential).",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The original sentence conveys a nuanced meaning about the necessity of collaboration. 'One hand has no voice' is a literal and somewhat awkward translation.  The revised translation, 'One hand alone cannot clap' is more natural and accurately reflects the original meaning, maintaining the original intent while sounding more fluent in English."
+      },
+      "latency_ms": 4192.05,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0050",
+      "score": 0.95,
+      "passed": true,
+      "response": "“Whoever has more, the snow is more.”",
+      "expected": "He who has a bigger roof, gets more snow (with power comes responsibility).",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The original sentence conveys a nuanced meaning about responsibility and consequences. Translating directly to 'Whoever has more, the snow is more' loses this subtle implication. The revised translation, 'He who has a bigger roof, gets more snow (with power comes responsibility)' more accurately reflects the original intent, maintaining the original sentiment while sounding more natural and idiomatic in English."
+      },
+      "latency_ms": 4723.87,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0055",
+      "score": 0.8,
+      "passed": true,
+      "response": "“The end”",
+      "expected": "The potter's secret (know-how).",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The translation is too literal and lacks flow. It directly translates 'know-how' without considering the nuances of the Persian phrase. The translation needs to sound natural and idiomatic in English, which this version does not achieve. It also misses the subtle connection between the concept and the English word."
+      },
+      "latency_ms": 4095.73,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0056",
+      "score": 0.95,
+      "passed": true,
+      "response": "“According to the Meteorological Agency report, rainfall is expected in the north of the country.”",
+      "expected": "According to the meteorological organization's report, rain is forecast for the north of the country.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The translation accurately conveys the meaning of the original sentence while maintaining a natural and fluent flow in English. It avoids any unnecessary changes and focuses on preserving the original intent. The use of 'expected' is appropriate for the context of a forecast."
+      },
+      "latency_ms": 3921.12,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0062",
+      "score": 0.8,
+      "passed": true,
+      "response": "“The Tehran Stock Exchange rose slightly at the end of the week.”",
+      "expected": "The Tehran Stock Exchange ended the week's trading with a slight rise.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The translation is accurate and faithful to the original meaning. It maintains the original sentence structure and tone effectively. It avoids unnecessary wordiness while being natural-sounding in English.  The translation is concise and directly reflects the information in the Persian text."
+      },
+      "latency_ms": 3880.98,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0066",
+      "score": 0.95,
+      "passed": true,
+      "response": "New production line was launched with private investment.",
+      "expected": "The new production line was launched with private-sector investment.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The translation accurately reflects the original meaning and maintains the original tone of the sentence. It uses natural-sounding English and avoids any interpretation. The translation is concise and directly conveys the information."
+      },
+      "latency_ms": 3442.59,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0068",
+      "score": 0.95,
+      "passed": true,
+      "response": "“The agreement of cooperation between two companies was signed.”",
+      "expected": "A cooperation agreement between the two companies was signed.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The translation accurately conveys the meaning of the original sentence while maintaining a natural and fluent flow in English. It avoids literal translations and focuses on conveying the core information accurately. The sentence structure is appropriate for the context."
+      },
+      "latency_ms": 3607.74,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0072",
+      "score": 0.8,
+      "passed": true,
+      "response": "“The national railway of Iran is reviewing the possibility of establishing new lines.”",
+      "expected": "Iran's national railway is considering a plan to develop new lines.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The translation is accurate and conveys the meaning of the original sentence. It maintains a natural and fluent tone. There are no significant changes or additions, and the translation is concise and appropriate."
+      },
+      "latency_ms": 3436.58,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0078",
+      "score": 0.8,
+      "passed": true,
+      "response": "“The joint scientific council of the University of Beacon released it.”",
+      "expected": "The university's faculty published a joint statement.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The translation is accurate and faithful to the original meaning. It maintains the original tone and avoids unnecessary wordiness. It's a direct and concise translation."
+      },
+      "latency_ms": 3247.28,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0087",
+      "score": 0.95,
+      "passed": true,
+      "response": "Why didn’t you take the call last night?",
+      "expected": "Why didn't you call last night?",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The original sentence is a direct question asking for a reason for not calling. The translation accurately reflects this by using 'take the call' which is a natural and common way to express this in English. It maintains the original meaning and avoids any interpretation or embellishment."
+      },
+      "latency_ms": 3964.4,
+      "cached": false
+    },
+    {
+      "id": "translation_fa_en-0110",
+      "score": 0.95,
+      "passed": true,
+      "response": "Photos of your trip are for you.",
+      "expected": "I will send you the photos of the trip.",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "The original sentence is directly translated to the target language. No changes are needed. The translation accurately reflects the meaning of the original sentence while maintaining a natural and fluent flow in the target language."
+      },
+      "latency_ms": 3488.2,
+      "cached": false
     },
     {
       "id": "translation_fa_en-0113",
@@ -151,178 +250,36 @@
       "expected": "I had left my umbrella at home.",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The provided translation accurately captures the meaning of the original sentence while maintaining the natural flow and tone of the English translation. The rationale is based on the provided criteria: faithfulness to the meaning, natural language, and the preservation of the original sentence's tone. The only minor stylistic difference is acceptable. "
+        "rationale": "The original sentence expresses a fact – the speaker left their umbrella. The translation accurately conveys this meaning while maintaining a natural and fluent flow in English. It avoids any interpretation or embellishment. The focus is solely on the core meaning of the original sentence."
       },
-      "latency_ms": 810.16,
-      "cached": false,
-      "input_tokens": 56,
-      "output_tokens": 10
+      "latency_ms": 3833.04,
+      "cached": false
     },
     {
-      "id": "translation_fa_en-0126",
+      "id": "translation_fa_en-0129",
       "score": 0.95,
       "passed": true,
-      "response": "“The Ministry of Transportation began the reconstruction of the old city bridge.”",
-      "expected": "The Ministry of Roads began the reconstruction of the city's old bridge.",
+      "response": "“The number of foreign tourists will double this year.”",
+      "expected": "This year the number of foreign tourists doubled.",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The translation is accurate and faithful to the meaning of the source text. It maintains the natural flow and tone of the original sentence. The only minor stylistic difference is the use of 'Transportation' instead of 'Roads' in the translation. This is a minor stylistic choice and does not affect the accuracy of the translation. "
+        "rationale": "The original sentence is clear and concise. The translation accurately conveys the meaning of the original text while maintaining a natural and fluent flow in English. No changes are necessary. It's a direct and faithful translation."
       },
-      "latency_ms": 986.95,
-      "cached": false,
-      "input_tokens": 59,
-      "output_tokens": 15
+      "latency_ms": 3593.96,
+      "cached": false
     },
     {
-      "id": "translation_fa_en-0133",
+      "id": "translation_fa_en-0190",
       "score": 0.95,
       "passed": true,
-      "response": "“A new gas pipeline will connect to several cities.”",
-      "expected": "The new gas pipeline will be connected to several cities.",
+      "response": "تحصیلات به دانش‌آموزان برجسته هر سال به دست می‌آید.\n",
+      "expected": "هر سال به دانشجویان ممتاز بورسیهٔ تحصیلی اعطا می‌شود.",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The translation accurately captures the meaning of the original sentence and maintains the natural flow of the English language. It adheres to the provided criteria by providing a faithful translation without any additions or deletions, and it maintains the original sentence's tone and structure. Minor stylistic differences are acceptable, but the translation's accuracy and faithfulness to the original meaning are prioritized. "
+        "rationale": "The original sentence conveys a clear meaning. The translation accurately reflects this meaning while maintaining a natural and fluent tone in English. There are no significant semantic shifts or interpretations required. The translation is concise and directly addresses the core message."
       },
-      "latency_ms": 872.52,
-      "cached": false,
-      "input_tokens": 61,
-      "output_tokens": 12
-    },
-    {
-      "id": "translation_fa_en-0134",
-      "score": 0.95,
-      "passed": true,
-      "response": "“Universities in countries increased the number of student admissions.”",
-      "expected": "The country's universities increased their student admission capacity.",
-      "scorer": "llm_judge",
-      "details": {
-        "rationale": "The provided translation is accurate and faithful to the meaning of the source text. It maintains the natural flow and tone of the English translation while adhering to the original meaning. The only minor stylistic difference is the use of 'number' instead of 'capacity' in the English translation. This is a stylistic choice and does not affect the accuracy of the translation. "
-      },
-      "latency_ms": 927.36,
-      "cached": false,
-      "input_tokens": 63,
-      "output_tokens": 13
-    },
-    {
-      "id": "translation_fa_en-0140",
-      "score": 0.0,
-      "passed": false,
-      "response": "“Emergency response unit reported on the crisis.”",
-      "expected": "Crisis management announced the readiness of the rescue units.",
-      "scorer": "llm_judge",
-      "details": {
-        "error": "judge output does not contain a parseable JSON verdict: '```json\\n{\"score\": 0.9, \"rationale\": \"The provided translation is a good start, but it misses a crucial detail. The original sentence mentions \\'Crisis management\\' which is a key element in the context. The translation should include this information to accurately reflect the meaning of the original sentence.  Here\\'s a revised version: \\\\n\\\\n**Revised Translation:** Crisis management announced the readiness of the rescue units. \\\\n\\\\n**JSON:** {\"score\": 0.9, \"rationale\": \"The revised translation accurately reflects the meaning of the original sentence by including the key element \\'Crisis management\\'. It maintains the original sentence\\'s tone and structure, and the language is natural and fluent.  \"}\\n``` \\n'"
-      },
-      "latency_ms": 833.49,
-      "cached": false,
-      "input_tokens": 63,
-      "output_tokens": 10
-    },
-    {
-      "id": "translation_fa_en-0147",
-      "score": 1.0,
-      "passed": true,
-      "response": "Why is the store closed today?\n",
-      "expected": "Why is the store closed today?",
-      "scorer": "llm_judge",
-      "details": {
-        "rationale": "The translation accurately reflects the meaning of the source sentence and maintains the natural flow and tone of the target language. It adheres to the provided criteria by providing a faithful and complete translation without any additions or deletions. There are no errors in the translation's meaning or word choice. The translation is concise and accurate."
-      },
-      "latency_ms": 742.19,
-      "cached": false,
-      "input_tokens": 56,
-      "output_tokens": 9
-    },
-    {
-      "id": "translation_fa_en-0157",
-      "score": 0.8,
-      "passed": true,
-      "response": "او به پوزخشه موسیقی بسیار خوب می‌کند.\n",
-      "expected": "او پیانو را خیلی زیبا می‌نوازد.",
-      "scorer": "llm_judge",
-      "details": {
-        "rationale": "The provided translation is a good attempt, but it misses the nuance of the original sentence. 'He plays the piano very beautifully' conveys a sense of artistry and skill that is not fully captured in the translated version. The phrase 'to play the piano very well' is a more literal translation, but it lacks the emotional depth and artistic expression of the original. A better translation would be 'He plays the piano beautifully, with a lot of feeling and skill.'"
-      },
-      "latency_ms": 921.29,
-      "cached": false,
-      "input_tokens": 54,
-      "output_tokens": 15
-    },
-    {
-      "id": "translation_fa_en-0164",
-      "score": 0.95,
-      "passed": true,
-      "response": "درباره‌ی برادر بزرگم کار می‌کند.\n",
-      "expected": "داییم رانندهٔ تاکسی است.",
-      "scorer": "llm_judge",
-      "details": {
-        "rationale": "The translation accurately captures the meaning and tone of the original sentence. It maintains the original sentence's structure and uses appropriate vocabulary for the target language. The only minor stylistic difference is the use of 'brother' instead of 'brother-in-law' which is a stylistic choice. The translation is faithful to the original meaning and avoids any additions or deletions of information. "
-      },
-      "latency_ms": 868.79,
-      "cached": false,
-      "input_tokens": 55,
-      "output_tokens": 13
-    },
-    {
-      "id": "translation_fa_en-0171",
-      "score": 0.9,
-      "passed": true,
-      "response": "قبل از اقدام، فکر کنید.\n",
-      "expected": "اول فکر کن، بعد تصمیم بگیر.",
-      "scorer": "llm_judge",
-      "details": {
-        "rationale": "I am a professional translator with expertise in Persian-English. I prioritize accuracy and faithfulness to the original meaning. I strive to maintain the natural flow and tone of the source text in the target language. I will provide a concise rationale explaining my score."
-      },
-      "latency_ms": 708.3,
-      "cached": false,
-      "input_tokens": 52,
-      "output_tokens": 9
-    },
-    {
-      "id": "translation_fa_en-0173",
-      "score": 0.9,
-      "passed": true,
-      "response": "بدون کتاب به ظاهرش نگذار.\n",
-      "expected": "ظاهر را ملاک قضاوت قرار نده.",
-      "scorer": "llm_judge",
-      "details": {
-        "rationale": "The provided translations are accurate and faithful to the source text. However, the translations should focus on the meaning and avoid relying on the appearance of the text. The provided translations are a good start, but they could be improved by focusing on the meaning and avoiding any unnecessary embellishments. "
-      },
-      "latency_ms": 812.65,
-      "cached": false,
-      "input_tokens": 57,
-      "output_tokens": 11
-    },
-    {
-      "id": "translation_fa_en-0174",
-      "score": 0.95,
-      "passed": true,
-      "response": "روما bukan dibangun dalam satu hari.",
-      "expected": "رم یک روزه ساخته نشد.",
-      "scorer": "llm_judge",
-      "details": {
-        "rationale": "The translation accurately conveys the meaning of the original sentence while maintaining the natural flow and tone of the target language. The translation is faithful to the original meaning and avoids any additions or omissions of information. Minor stylistic differences are acceptable. The only error is a slight change in the word order, which is a minor stylistic difference. "
-      },
-      "latency_ms": 780.37,
-      "cached": false,
-      "input_tokens": 56,
-      "output_tokens": 9
-    },
-    {
-      "id": "translation_fa_en-0194",
-      "score": 0.9,
-      "passed": true,
-      "response": "چرا جلسه به موقع زودتر بسته شد؟\n",
-      "expected": "چرا جلسه این‌قدر زود تمام شد؟",
-      "scorer": "llm_judge",
-      "details": {
-        "rationale": "The translation accurately captures the meaning and tone of the original sentence. It uses a natural and concise language in the target language, while maintaining the original sentence's structure and flow. The only minor stylistic difference is the use of 'to the point' instead of 'sooner' in the translated sentence. This is a minor stylistic difference that does not affect the meaning of the sentence. "
-      },
-      "latency_ms": 884.63,
-      "cached": false,
-      "input_tokens": 55,
-      "output_tokens": 12
+      "latency_ms": 3808.99,
+      "cached": false
     }
-  ],
-  "harness_version": "0.13.0"
+  ]
 }

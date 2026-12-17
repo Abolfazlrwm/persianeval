@@ -1,7 +1,7 @@
 {
   "week": "2026-W49",
   "seed": 202649,
-  "captured_at": "2026-12-14T19:08:44+00:00",
+  "captured_at": "2026-12-17T21:20:40+00:00",
   "rows": [
     {
       "model": "glm-4-plus",
@@ -23,66 +23,70 @@
     {
       "model": "gemma2:2b",
       "rank": 2,
-      "overall": 67.5,
+      "overall": 63.5,
       "tasks": {
         "bias_detection": 80.0,
         "code_with_persian_comments": 65.0,
         "cultural_knowledge": 50.0,
+        "persian_dialects": 40.0,
         "persian_idioms": 65.0,
+        "persian_ner": 15.0,
         "rag_faithfulness": 75.0,
         "reading_comprehension": 85.0,
         "reasoning": 10.0,
         "sentiment_analysis": 70.0,
         "spelling": 80.0,
+        "summarization_faithfulness": 95.0,
         "translation_fa_en": 95.0
       }
     },
     {
-      "model": "qwen2.5:1.5b-instruct",
+      "model": "gemma3:1b",
       "rank": 3,
-      "overall": 56.2,
+      "overall": 62.7,
       "tasks": {
-        "bias_detection": 85.0,
-        "code_with_persian_comments": 90.0,
-        "cultural_knowledge": 35.0,
-        "persian_dialects": 40.0,
+        "bias_detection": 95.0,
+        "code_with_persian_comments": 85.0,
+        "cultural_knowledge": 30.0,
+        "persian_dialects": 60.0,
         "persian_idioms": 35.0,
         "persian_ner": 30.0,
-        "rag_faithfulness": 65.0,
+        "rag_faithfulness": 60.0,
+        "reading_comprehension": 65.0,
+        "reasoning": 45.0,
+        "sentiment_analysis": 75.0,
+        "spelling": 80.0,
+        "summarization_faithfulness": 55.0,
+        "translation_fa_en": 100.0
+      }
+    },
+    {
+      "model": "qwen2.5:1.5b-instruct",
+      "rank": 4,
+      "overall": 51.2,
+      "tasks": {
+        "bias_detection": 20.0,
+        "code_with_persian_comments": 60.0,
+        "cultural_knowledge": 25.0,
+        "persian_dialects": 40.0,
+        "persian_idioms": 40.0,
+        "persian_ner": 30.0,
+        "rag_faithfulness": 85.0,
         "reading_comprehension": 65.0,
         "reasoning": 5.0,
         "sentiment_analysis": 55.0,
         "spelling": 65.0,
         "summarization_faithfulness": 75.0,
-        "translation_fa_en": 85.0
-      }
-    },
-    {
-      "model": "gemma3:1b",
-      "rank": 4,
-      "overall": 53.1,
-      "tasks": {
-        "bias_detection": 70.0,
-        "code_with_persian_comments": 45.0,
-        "cultural_knowledge": 25.0,
-        "persian_dialects": 60.0,
-        "persian_idioms": 35.0,
-        "persian_ner": 30.0,
-        "rag_faithfulness": 65.0,
-        "reading_comprehension": 75.0,
-        "reasoning": 15.0,
-        "sentiment_analysis": 60.0,
-        "spelling": 60.0,
-        "summarization_faithfulness": 55.0,
-        "translation_fa_en": 95.0
+        "translation_fa_en": 100.0
       }
     },
     {
       "model": "qwen2.5:0.5b-instruct",
       "rank": 5,
-      "overall": 38.8,
+      "overall": 36.9,
       "tasks": {
         "bias_detection": 95.0,
+        "code_with_persian_comments": 15.0,
         "cultural_knowledge": 15.0,
         "persian_dialects": 15.0,
         "persian_idioms": 40.0,
@@ -99,7 +103,7 @@
     {
       "model": "llama3.2:1b",
       "rank": 6,
-      "overall": 36.5,
+      "overall": 32.7,
       "tasks": {
         "bias_detection": 5.0,
         "code_with_persian_comments": 10.0,
@@ -110,8 +114,8 @@
         "rag_faithfulness": 55.0,
         "reading_comprehension": 75.0,
         "reasoning": 0.0,
-        "sentiment_analysis": 45.0,
-        "spelling": 90.0,
+        "sentiment_analysis": 30.0,
+        "spelling": 55.0,
         "summarization_faithfulness": 55.0,
         "translation_fa_en": 0.0
       }

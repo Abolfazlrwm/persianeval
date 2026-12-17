@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "run_id": "d8289d9b4fda",
+  "run_id": "87a7ffb4d0b9",
   "task": "persian_dialects",
   "model": "llama3.2:1b",
   "provider": "ollama",
@@ -11,16 +11,16 @@
   "temperature": 0.0,
   "max_tokens": 512,
   "concurrency": 1,
-  "started_at": "2026-12-14T18:55:59+00:00",
-  "finished_at": "2026-12-14T18:56:14+00:00",
+  "started_at": "2026-12-17T20:27:56+00:00",
+  "finished_at": "2026-12-17T20:28:13+00:00",
   "n_items": 20,
   "n_cached": 0,
   "metrics": {
     "accuracy": 0.45,
     "mean_score": 0.45,
-    "avg_latency_ms": 740.11,
+    "avg_latency_ms": 875.79,
     "input_tokens": 3659.0,
-    "output_tokens": 70.0
+    "output_tokens": 90.0
   },
   "items": [
     {
@@ -31,7 +31,7 @@
       "expected": "د",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 859.08,
+      "latency_ms": 1066.04,
       "cached": false,
       "input_tokens": 204,
       "output_tokens": 2
@@ -44,7 +44,7 @@
       "expected": "ج",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 1241.73,
+      "latency_ms": 1284.87,
       "cached": false,
       "input_tokens": 180,
       "output_tokens": 14
@@ -57,7 +57,7 @@
       "expected": "الف",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 672.99,
+      "latency_ms": 775.52,
       "cached": false,
       "input_tokens": 173,
       "output_tokens": 2
@@ -66,14 +66,14 @@
       "id": "persian_dialects-0041",
       "score": 0.0,
       "passed": false,
-      "response": "د",
+      "response": "د) مامان گفت شام حاضره و بچه‌ها رو صدا کنه.",
       "expected": "ب",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 701.73,
+      "latency_ms": 1526.99,
       "cached": false,
       "input_tokens": 191,
-      "output_tokens": 2
+      "output_tokens": 22
     },
     {
       "id": "persian_dialects-0048",
@@ -83,7 +83,7 @@
       "expected": "الف",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 749.94,
+      "latency_ms": 913.83,
       "cached": false,
       "input_tokens": 188,
       "output_tokens": 3
@@ -96,7 +96,7 @@
       "expected": "الف",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 872.49,
+      "latency_ms": 1060.19,
       "cached": false,
       "input_tokens": 223,
       "output_tokens": 2
@@ -109,7 +109,7 @@
       "expected": "ج",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 602.68,
+      "latency_ms": 680.76,
       "cached": false,
       "input_tokens": 163,
       "output_tokens": 2
@@ -122,7 +122,7 @@
       "expected": "ب",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 578.17,
+      "latency_ms": 683.42,
       "cached": false,
       "input_tokens": 164,
       "output_tokens": 2
@@ -135,7 +135,7 @@
       "expected": "ب",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 576.96,
+      "latency_ms": 661.8,
       "cached": false,
       "input_tokens": 200,
       "output_tokens": 2
@@ -148,7 +148,7 @@
       "expected": "ب",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 675.29,
+      "latency_ms": 783.5,
       "cached": false,
       "input_tokens": 183,
       "output_tokens": 2
@@ -161,7 +161,7 @@
       "expected": "ج",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 676.85,
+      "latency_ms": 705.47,
       "cached": false,
       "input_tokens": 166,
       "output_tokens": 2
@@ -170,11 +170,11 @@
       "id": "persian_dialects-0134",
       "score": 0.0,
       "passed": false,
-      "response": "ج",
+      "response": "ب",
       "expected": "د",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 678.34,
+      "latency_ms": 778.28,
       "cached": false,
       "input_tokens": 179,
       "output_tokens": 2
@@ -187,7 +187,7 @@
       "expected": "د",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 1430.47,
+      "latency_ms": 1414.24,
       "cached": false,
       "input_tokens": 191,
       "output_tokens": 19
@@ -200,7 +200,7 @@
       "expected": "ب",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 392.91,
+      "latency_ms": 398.89,
       "cached": false,
       "input_tokens": 157,
       "output_tokens": 2
@@ -213,7 +213,7 @@
       "expected": "الف",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 668.29,
+      "latency_ms": 829.13,
       "cached": false,
       "input_tokens": 185,
       "output_tokens": 2
@@ -226,7 +226,7 @@
       "expected": "د",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 682.61,
+      "latency_ms": 716.4,
       "cached": false,
       "input_tokens": 174,
       "output_tokens": 2
@@ -239,7 +239,7 @@
       "expected": "ب",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 689.13,
+      "latency_ms": 822.51,
       "cached": false,
       "input_tokens": 189,
       "output_tokens": 2
@@ -252,7 +252,7 @@
       "expected": "د",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 677.96,
+      "latency_ms": 775.77,
       "cached": false,
       "input_tokens": 178,
       "output_tokens": 2
@@ -265,7 +265,7 @@
       "expected": "ج",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 693.89,
+      "latency_ms": 787.36,
       "cached": false,
       "input_tokens": 181,
       "output_tokens": 2
@@ -278,7 +278,7 @@
       "expected": "ج",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 680.76,
+      "latency_ms": 850.84,
       "cached": false,
       "input_tokens": 190,
       "output_tokens": 2

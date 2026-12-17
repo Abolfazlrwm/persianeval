@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "run_id": "8085e3df7cbe",
+  "run_id": "ddb819d1d539",
   "task": "persian_ner",
   "model": "qwen2.5:1.5b-instruct",
   "provider": "ollama",
@@ -11,14 +11,14 @@
   "temperature": 0.0,
   "max_tokens": 512,
   "concurrency": 1,
-  "started_at": "2026-12-14T19:06:12+00:00",
-  "finished_at": "2026-12-14T19:07:31+00:00",
+  "started_at": "2026-12-17T20:46:26+00:00",
+  "finished_at": "2026-12-17T20:47:43+00:00",
   "n_items": 20,
   "n_cached": 0,
   "metrics": {
     "accuracy": 0.3,
     "mean_score": 0.3,
-    "avg_latency_ms": 3959.04,
+    "avg_latency_ms": 3880.28,
     "input_tokens": 6329.0,
     "output_tokens": 385.0
   },
@@ -31,7 +31,7 @@
       "expected": "د",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 5332.41,
+      "latency_ms": 5283.86,
       "cached": false,
       "input_tokens": 349,
       "output_tokens": 3
@@ -44,7 +44,7 @@
       "expected": "ج",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 5624.89,
+      "latency_ms": 5174.6,
       "cached": false,
       "input_tokens": 407,
       "output_tokens": 2
@@ -57,7 +57,7 @@
       "expected": "الف",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 3835.69,
+      "latency_ms": 3762.82,
       "cached": false,
       "input_tokens": 273,
       "output_tokens": 16
@@ -70,7 +70,7 @@
       "expected": "ب",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 2568.74,
+      "latency_ms": 2513.03,
       "cached": false,
       "input_tokens": 362,
       "output_tokens": 3
@@ -83,7 +83,7 @@
       "expected": "الف",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 3970.18,
+      "latency_ms": 4257.09,
       "cached": false,
       "input_tokens": 323,
       "output_tokens": 3
@@ -96,7 +96,7 @@
       "expected": "الف",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 4975.22,
+      "latency_ms": 4841.08,
       "cached": false,
       "input_tokens": 309,
       "output_tokens": 29
@@ -109,7 +109,7 @@
       "expected": "ج",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 4792.45,
+      "latency_ms": 4703.75,
       "cached": false,
       "input_tokens": 293,
       "output_tokens": 31
@@ -122,7 +122,7 @@
       "expected": "ب",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 4266.9,
+      "latency_ms": 4200.14,
       "cached": false,
       "input_tokens": 296,
       "output_tokens": 18
@@ -135,7 +135,7 @@
       "expected": "ب",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 4380.75,
+      "latency_ms": 4297.57,
       "cached": false,
       "input_tokens": 354,
       "output_tokens": 46
@@ -148,7 +148,7 @@
       "expected": "ب",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 3681.57,
+      "latency_ms": 3653.4,
       "cached": false,
       "input_tokens": 280,
       "output_tokens": 10
@@ -161,7 +161,7 @@
       "expected": "ج",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 2498.24,
+      "latency_ms": 2493.22,
       "cached": false,
       "input_tokens": 296,
       "output_tokens": 25
@@ -174,7 +174,7 @@
       "expected": "د",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 3762.05,
+      "latency_ms": 3747.68,
       "cached": false,
       "input_tokens": 267,
       "output_tokens": 17
@@ -187,7 +187,7 @@
       "expected": "د",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 4086.77,
+      "latency_ms": 3970.76,
       "cached": false,
       "input_tokens": 276,
       "output_tokens": 20
@@ -200,7 +200,7 @@
       "expected": "ب",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 2692.24,
+      "latency_ms": 2670.54,
       "cached": false,
       "input_tokens": 294,
       "output_tokens": 21
@@ -213,7 +213,7 @@
       "expected": "الف",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 3335.63,
+      "latency_ms": 3302.7,
       "cached": false,
       "input_tokens": 282,
       "output_tokens": 3
@@ -226,7 +226,7 @@
       "expected": "د",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 2657.35,
+      "latency_ms": 2520.85,
       "cached": false,
       "input_tokens": 288,
       "output_tokens": 25
@@ -239,7 +239,7 @@
       "expected": "ب",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 2285.25,
+      "latency_ms": 2240.63,
       "cached": false,
       "input_tokens": 323,
       "output_tokens": 3
@@ -252,7 +252,7 @@
       "expected": "د",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 3649.87,
+      "latency_ms": 3633.6,
       "cached": false,
       "input_tokens": 407,
       "output_tokens": 49
@@ -265,7 +265,7 @@
       "expected": "ج",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 5207.48,
+      "latency_ms": 4824.65,
       "cached": false,
       "input_tokens": 313,
       "output_tokens": 28
@@ -278,7 +278,7 @@
       "expected": "ج",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 5577.18,
+      "latency_ms": 5513.55,
       "cached": false,
       "input_tokens": 337,
       "output_tokens": 33

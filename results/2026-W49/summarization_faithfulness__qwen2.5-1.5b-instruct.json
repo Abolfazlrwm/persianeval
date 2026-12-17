@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "run_id": "3c372f26d996",
+  "run_id": "0c76888d2812",
   "task": "summarization_faithfulness",
   "model": "qwen2.5:1.5b-instruct",
   "provider": "ollama",
@@ -11,14 +11,14 @@
   "temperature": 0.0,
   "max_tokens": 512,
   "concurrency": 1,
-  "started_at": "2026-12-14T19:04:55+00:00",
-  "finished_at": "2026-12-14T19:06:12+00:00",
+  "started_at": "2026-12-17T20:45:10+00:00",
+  "finished_at": "2026-12-17T20:46:25+00:00",
   "n_items": 20,
   "n_cached": 0,
   "metrics": {
     "accuracy": 0.75,
     "mean_score": 0.75,
-    "avg_latency_ms": 3824.04,
+    "avg_latency_ms": 3757.12,
     "input_tokens": 7000.0,
     "output_tokens": 40.0
   },
@@ -31,7 +31,7 @@
       "expected": "A",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 5219.03,
+      "latency_ms": 5169.18,
       "cached": false,
       "input_tokens": 341,
       "output_tokens": 2
@@ -44,7 +44,7 @@
       "expected": "A",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 1618.92,
+      "latency_ms": 1552.96,
       "cached": false,
       "input_tokens": 350,
       "output_tokens": 2
@@ -57,7 +57,7 @@
       "expected": "A",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 4729.66,
+      "latency_ms": 4658.57,
       "cached": false,
       "input_tokens": 357,
       "output_tokens": 2
@@ -70,7 +70,7 @@
       "expected": "A",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 4196.45,
+      "latency_ms": 4132.53,
       "cached": false,
       "input_tokens": 322,
       "output_tokens": 2
@@ -83,7 +83,7 @@
       "expected": "A",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 1414.07,
+      "latency_ms": 1416.09,
       "cached": false,
       "input_tokens": 319,
       "output_tokens": 2
@@ -96,7 +96,7 @@
       "expected": "A",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 4718.47,
+      "latency_ms": 4603.62,
       "cached": false,
       "input_tokens": 355,
       "output_tokens": 2
@@ -109,7 +109,7 @@
       "expected": "B",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 2351.18,
+      "latency_ms": 2308.9,
       "cached": false,
       "input_tokens": 356,
       "output_tokens": 2
@@ -122,7 +122,7 @@
       "expected": "A",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 4746.3,
+      "latency_ms": 4377.32,
       "cached": false,
       "input_tokens": 336,
       "output_tokens": 2
@@ -135,7 +135,7 @@
       "expected": "A",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 4404.77,
+      "latency_ms": 4413.76,
       "cached": false,
       "input_tokens": 333,
       "output_tokens": 2
@@ -148,7 +148,7 @@
       "expected": "B",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 4720.68,
+      "latency_ms": 4853.06,
       "cached": false,
       "input_tokens": 355,
       "output_tokens": 2
@@ -161,7 +161,7 @@
       "expected": "B",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 4505.74,
+      "latency_ms": 4432.29,
       "cached": false,
       "input_tokens": 342,
       "output_tokens": 2
@@ -174,7 +174,7 @@
       "expected": "A",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 2306.59,
+      "latency_ms": 2282.28,
       "cached": false,
       "input_tokens": 328,
       "output_tokens": 2
@@ -187,7 +187,7 @@
       "expected": "A",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 1295.93,
+      "latency_ms": 1281.05,
       "cached": false,
       "input_tokens": 332,
       "output_tokens": 2
@@ -200,7 +200,7 @@
       "expected": "A",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 5210.78,
+      "latency_ms": 5119.89,
       "cached": false,
       "input_tokens": 388,
       "output_tokens": 2
@@ -213,7 +213,7 @@
       "expected": "B",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 4750.49,
+      "latency_ms": 4672.68,
       "cached": false,
       "input_tokens": 362,
       "output_tokens": 2
@@ -226,7 +226,7 @@
       "expected": "B",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 5688.14,
+      "latency_ms": 5580.84,
       "cached": false,
       "input_tokens": 418,
       "output_tokens": 2
@@ -239,7 +239,7 @@
       "expected": "B",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 4702.49,
+      "latency_ms": 4649.45,
       "cached": false,
       "input_tokens": 354,
       "output_tokens": 2
@@ -252,7 +252,7 @@
       "expected": "B",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 2519.59,
+      "latency_ms": 2449.89,
       "cached": false,
       "input_tokens": 343,
       "output_tokens": 2
@@ -265,7 +265,7 @@
       "expected": "B",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 2450.78,
+      "latency_ms": 2374.94,
       "cached": false,
       "input_tokens": 339,
       "output_tokens": 2
@@ -278,7 +278,7 @@
       "expected": "B",
       "scorer": "exact",
       "details": {},
-      "latency_ms": 4930.79,
+      "latency_ms": 4813.19,
       "cached": false,
       "input_tokens": 370,
       "output_tokens": 2
