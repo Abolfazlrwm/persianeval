@@ -1,110 +1,252 @@
 {
   "schema_version": "1.0",
-  "run_id": "b6188fe56339",
+  "run_id": "4f1ee560e4ed",
   "task": "spelling",
   "model": "llama3.2:1b",
   "provider": "ollama",
   "judge_model": "",
   "org": "Meta",
   "license": "Llama 3.2 Community",
-  "seed": 202651,
+  "seed": 202649,
   "temperature": 0.0,
   "max_tokens": 512,
   "concurrency": 1,
-  "started_at": "2026-12-17T20:08:42+00:00",
-  "finished_at": "2026-12-17T20:08:52+00:00",
+  "started_at": "2026-12-05T09:28:04+00:00",
+  "finished_at": "2026-12-05T09:28:15+00:00",
   "n_items": 20,
   "n_cached": 0,
   "metrics": {
-    "accuracy": 0.55,
-    "mean_score": 0.6735,
-    "avg_latency_ms": 474.92,
-    "input_tokens": 2175.0,
-    "output_tokens": 167.0
+    "accuracy": 0.9,
+    "mean_score": 0.8957,
+    "avg_latency_ms": 0.07
   },
   "items": [
     {
-      "id": "spelling-0001",
+      "id": "spelling-0003",
       "score": 1.0,
       "passed": true,
-      "response": "ب) يك",
-      "expected": "یک",
-      "scorer": "fuzzy@0.90",
-      "details": {
-        "similarity": 0.6667,
-        "contained": true
-      },
-      "latency_ms": 676.73,
-      "cached": false,
-      "input_tokens": 96,
-      "output_tokens": 4
-    },
-    {
-      "id": "spelling-0002",
-      "score": 1.0,
-      "passed": true,
-      "response": "ب) کتاب",
-      "expected": "کتاب",
+      "response": "ب) كليد",
+      "expected": "کلید",
       "scorer": "fuzzy@0.90",
       "details": {
         "similarity": 0.8,
         "contained": true
       },
-      "latency_ms": 232.18,
-      "cached": false,
-      "input_tokens": 96,
-      "output_tokens": 4
+      "latency_ms": 0.1,
+      "cached": false
     },
     {
-      "id": "spelling-0011",
+      "id": "spelling-0023",
       "score": 1.0,
       "passed": true,
-      "response": "ب) كامل",
-      "expected": "کامل",
+      "response": "ب) كنار",
+      "expected": "کنار",
       "scorer": "fuzzy@0.90",
       "details": {
         "similarity": 0.8,
         "contained": true
       },
-      "latency_ms": 227.5,
-      "cached": false,
-      "input_tokens": 96,
-      "output_tokens": 4
+      "latency_ms": 0.1,
+      "cached": false
     },
     {
-      "id": "spelling-0041",
+      "id": "spelling-0025",
       "score": 1.0,
       "passed": true,
-      "response": "ب) كيلومتر",
-      "expected": "کیلومتر",
-      "scorer": "fuzzy@0.90",
-      "details": {
-        "similarity": 0.875,
-        "contained": true
-      },
-      "latency_ms": 335.32,
-      "cached": false,
-      "input_tokens": 97,
-      "output_tokens": 5
-    },
-    {
-      "id": "spelling-0048",
-      "score": 1.0,
-      "passed": true,
-      "response": "ب) کویر",
-      "expected": "کویر",
+      "response": "ب) یلدا",
+      "expected": "یلدا",
       "scorer": "fuzzy@0.90",
       "details": {
         "similarity": 0.8,
         "contained": true
       },
-      "latency_ms": 252.75,
-      "cached": false,
-      "input_tokens": 98,
-      "output_tokens": 5
+      "latency_ms": 0.07,
+      "cached": false
     },
     {
-      "id": "spelling-0092",
+      "id": "spelling-0037",
+      "score": 1.0,
+      "passed": true,
+      "response": "ب) كالبد",
+      "expected": "کالبد",
+      "scorer": "fuzzy@0.90",
+      "details": {
+        "similarity": 0.8333,
+        "contained": true
+      },
+      "latency_ms": 0.07,
+      "cached": false
+    },
+    {
+      "id": "spelling-0044",
+      "score": 1.0,
+      "passed": true,
+      "response": "ب) کانون",
+      "expected": "کانون",
+      "scorer": "fuzzy@0.90",
+      "details": {
+        "similarity": 0.8333,
+        "contained": true
+      },
+      "latency_ms": 0.08,
+      "cached": false
+    },
+    {
+      "id": "spelling-0046",
+      "score": 1.0,
+      "passed": true,
+      "response": "ب) کاسه",
+      "expected": "کاسه",
+      "scorer": "fuzzy@0.90",
+      "details": {
+        "similarity": 0.8,
+        "contained": true
+      },
+      "latency_ms": 0.06,
+      "cached": false
+    },
+    {
+      "id": "spelling-0047",
+      "score": 1.0,
+      "passed": true,
+      "response": "ب) یخچال",
+      "expected": "یخچال",
+      "scorer": "fuzzy@0.90",
+      "details": {
+        "similarity": 0.8333,
+        "contained": true
+      },
+      "latency_ms": 0.06,
+      "cached": false
+    },
+    {
+      "id": "spelling-0050",
+      "score": 1.0,
+      "passed": true,
+      "response": "ب) یغما",
+      "expected": "یغما",
+      "scorer": "fuzzy@0.90",
+      "details": {
+        "similarity": 0.8,
+        "contained": true
+      },
+      "latency_ms": 0.06,
+      "cached": false
+    },
+    {
+      "id": "spelling-0055",
+      "score": 1.0,
+      "passed": true,
+      "response": "ب) كاكتوس",
+      "expected": "کاکتوس",
+      "scorer": "fuzzy@0.90",
+      "details": {
+        "similarity": 0.8571,
+        "contained": true
+      },
+      "latency_ms": 0.07,
+      "cached": false
+    },
+    {
+      "id": "spelling-0056",
+      "score": 1.0,
+      "passed": true,
+      "response": "ب) یکدست",
+      "expected": "یکدست",
+      "scorer": "fuzzy@0.90",
+      "details": {
+        "similarity": 0.8333,
+        "contained": true
+      },
+      "latency_ms": 0.06,
+      "cached": false
+    },
+    {
+      "id": "spelling-0062",
+      "score": 1.0,
+      "passed": true,
+      "response": "خیر",
+      "expected": "خیر",
+      "scorer": "fuzzy@0.90",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.07,
+      "cached": false
+    },
+    {
+      "id": "spelling-0066",
+      "score": 1.0,
+      "passed": true,
+      "response": "خیر",
+      "expected": "خیر",
+      "scorer": "fuzzy@0.90",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.07,
+      "cached": false
+    },
+    {
+      "id": "spelling-0068",
+      "score": 1.0,
+      "passed": true,
+      "response": "خیر",
+      "expected": "خیر",
+      "scorer": "fuzzy@0.90",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.07,
+      "cached": false
+    },
+    {
+      "id": "spelling-0072",
+      "score": 1.0,
+      "passed": true,
+      "response": "خیر",
+      "expected": "خیر",
+      "scorer": "fuzzy@0.90",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.07,
+      "cached": false
+    },
+    {
+      "id": "spelling-0078",
+      "score": 1.0,
+      "passed": true,
+      "response": "خیر",
+      "expected": "خیر",
+      "scorer": "fuzzy@0.90",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.07,
+      "cached": false
+    },
+    {
+      "id": "spelling-0087",
+      "score": 1.0,
+      "passed": true,
+      "response": "خیر",
+      "expected": "خیر",
+      "scorer": "fuzzy@0.90",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 0.06,
+      "cached": false
+    },
+    {
+      "id": "spelling-0110",
       "score": 0.0,
       "passed": false,
       "response": "خیر",
@@ -114,42 +256,8 @@
         "similarity": 0.0,
         "contained": false
       },
-      "latency_ms": 577.22,
-      "cached": false,
-      "input_tokens": 130,
-      "output_tokens": 3
-    },
-    {
-      "id": "spelling-0095",
-      "score": 0.0,
-      "passed": false,
-      "response": "خیر",
-      "expected": "بله",
-      "scorer": "fuzzy@0.90",
-      "details": {
-        "similarity": 0.0,
-        "contained": false
-      },
-      "latency_ms": 212.13,
-      "cached": false,
-      "input_tokens": 128,
-      "output_tokens": 3
-    },
-    {
-      "id": "spelling-0104",
-      "score": 0.0,
-      "passed": false,
-      "response": "خیر",
-      "expected": "بله",
-      "scorer": "fuzzy@0.90",
-      "details": {
-        "similarity": 0.0,
-        "contained": false
-      },
-      "latency_ms": 303.11,
-      "cached": false,
-      "input_tokens": 137,
-      "output_tokens": 3
+      "latency_ms": 0.06,
+      "cached": false
     },
     {
       "id": "spelling-0113",
@@ -162,187 +270,36 @@
         "similarity": 0.0,
         "contained": false
       },
-      "latency_ms": 262.75,
-      "cached": false,
-      "input_tokens": 130,
-      "output_tokens": 3
+      "latency_ms": 0.06,
+      "cached": false
     },
     {
-      "id": "spelling-0126",
-      "score": 0.2812,
-      "passed": false,
-      "response": "در جملهٔ زیر خطای هم‌گردانی وجود ندارد.",
-      "expected": "دیروز من یک یغما جدید خریدم.",
-      "scorer": "fuzzy@0.90",
-      "details": {
-        "similarity": 0.2812,
-        "contained": false
-      },
-      "latency_ms": 818.58,
-      "cached": false,
-      "input_tokens": 106,
-      "output_tokens": 14
-    },
-    {
-      "id": "spelling-0133",
-      "score": 0.9508,
+      "id": "spelling-0129",
+      "score": 0.913,
       "passed": true,
-      "response": "او یک كيلومتر خود را گم کرده است.",
-      "expected": "او کیلومتر خود را گم کرده است.",
+      "response": "او خود را گم کرده است.",
+      "expected": "او کیف خود را گم کرده است.",
       "scorer": "fuzzy@0.90",
       "details": {
-        "similarity": 0.9508,
+        "similarity": 0.913,
         "contained": false
       },
-      "latency_ms": 555.68,
-      "cached": false,
-      "input_tokens": 105,
-      "output_tokens": 12
+      "latency_ms": 0.09,
+      "cached": false
     },
     {
-      "id": "spelling-0134",
+      "id": "spelling-0190",
       "score": 1.0,
       "passed": true,
-      "response": "او کوير خود را گم کرده است.",
-      "expected": "او کویر خود را گم کرده است.",
+      "response": "ب) هم‌کلاسی",
+      "expected": "هم‌کلاسی",
       "scorer": "fuzzy@0.90",
       "details": {
-        "similarity": 1.0,
+        "similarity": 0.8889,
         "contained": true
       },
-      "latency_ms": 502.77,
-      "cached": false,
-      "input_tokens": 105,
-      "output_tokens": 11
-    },
-    {
-      "id": "spelling-0140",
-      "score": 1.0,
-      "passed": true,
-      "response": "در جملهٔ زیر خطای هم‌گردانی وجود دارد. آن را اصلاح می‌کنم:\n\n\"این کارخانه را از بازار تهیه کنید.\"",
-      "expected": "این کارخانه را از بازار تهیه کن.",
-      "scorer": "fuzzy@0.90",
-      "details": {
-        "similarity": 0.5167,
-        "contained": true
-      },
-      "latency_ms": 1202.4,
-      "cached": false,
-      "input_tokens": 104,
-      "output_tokens": 31
-    },
-    {
-      "id": "spelling-0147",
-      "score": 0.3125,
-      "passed": false,
-      "response": "در جملهٔ زیر خطای هم‌گردانی وجود ندارد.",
-      "expected": "دیروز من یک کنار جدید خریدم.",
-      "scorer": "fuzzy@0.90",
-      "details": {
-        "similarity": 0.3125,
-        "contained": false
-      },
-      "latency_ms": 605.34,
-      "cached": false,
-      "input_tokens": 105,
-      "output_tokens": 14
-    },
-    {
-      "id": "spelling-0157",
-      "score": 1.0,
-      "passed": true,
-      "response": "او کاردانی خود را گم کرده است.",
-      "expected": "او کاردانی خود را گم کرده است.",
-      "scorer": "fuzzy@0.90",
-      "details": {
-        "similarity": 1.0,
-        "contained": true
-      },
-      "latency_ms": 518.14,
-      "cached": false,
-      "input_tokens": 106,
-      "output_tokens": 12
-    },
-    {
-      "id": "spelling-0164",
-      "score": 0.2687,
-      "passed": false,
-      "response": "در جملهٔ زیر خطای هم‌گردانی وجود ندارد.",
-      "expected": "این کاشانه را از بازار تهیه کن.",
-      "scorer": "fuzzy@0.90",
-      "details": {
-        "similarity": 0.2687,
-        "contained": false
-      },
-      "latency_ms": 601.52,
-      "cached": false,
-      "input_tokens": 105,
-      "output_tokens": 14
-    },
-    {
-      "id": "spelling-0171",
-      "score": 0.8571,
-      "passed": false,
-      "response": "ب) بینالمللی",
-      "expected": "بین‌المللی",
-      "scorer": "fuzzy@0.90",
-      "details": {
-        "similarity": 0.8571,
-        "contained": false
-      },
-      "latency_ms": 631.47,
-      "cached": false,
-      "input_tokens": 108,
-      "output_tokens": 7
-    },
-    {
-      "id": "spelling-0173",
-      "score": 0.8,
-      "passed": false,
-      "response": "ب) همسایه",
-      "expected": "هم‌سایه",
-      "scorer": "fuzzy@0.90",
-      "details": {
-        "similarity": 0.8,
-        "contained": false
-      },
-      "latency_ms": 338.77,
-      "cached": false,
-      "input_tokens": 108,
-      "output_tokens": 6
-    },
-    {
-      "id": "spelling-0174",
-      "score": 1.0,
-      "passed": true,
-      "response": "ب) می‌آید",
-      "expected": "می‌آید",
-      "scorer": "fuzzy@0.90",
-      "details": {
-        "similarity": 0.8571,
-        "contained": true
-      },
-      "latency_ms": 328.5,
-      "cached": false,
-      "input_tokens": 108,
-      "output_tokens": 6
-    },
-    {
-      "id": "spelling-0194",
-      "score": 1.0,
-      "passed": true,
-      "response": "ب) هم‌کار",
-      "expected": "هم‌کار",
-      "scorer": "fuzzy@0.90",
-      "details": {
-        "similarity": 0.8571,
-        "contained": true
-      },
-      "latency_ms": 315.63,
-      "cached": false,
-      "input_tokens": 107,
-      "output_tokens": 6
+      "latency_ms": 0.07,
+      "cached": false
     }
-  ],
-  "harness_version": "0.13.0"
+  ]
 }

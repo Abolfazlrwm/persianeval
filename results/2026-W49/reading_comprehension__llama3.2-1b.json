@@ -1,123 +1,91 @@
 {
   "schema_version": "1.0",
-  "run_id": "8dcf9730c34d",
+  "run_id": "24a8066e395e",
   "task": "reading_comprehension",
   "model": "llama3.2:1b",
   "provider": "ollama",
   "judge_model": "",
   "org": "Meta",
   "license": "Llama 3.2 Community",
-  "seed": 202649,
+  "seed": 202652,
   "temperature": 0.0,
   "max_tokens": 512,
   "concurrency": 1,
-  "started_at": "2026-12-05T09:27:23+00:00",
-  "finished_at": "2026-12-05T09:28:04+00:00",
+  "started_at": "2026-12-21T10:03:03+00:00",
+  "finished_at": "2026-12-21T10:03:26+00:00",
   "n_items": 20,
   "n_cached": 0,
   "metrics": {
-    "accuracy": 0.75,
-    "mean_score": 0.8387,
-    "avg_latency_ms": 0.11
+    "accuracy": 0.85,
+    "mean_score": 0.8941,
+    "avg_latency_ms": 1139.67,
+    "input_tokens": 3282.0,
+    "output_tokens": 253.0
   },
   "items": [
     {
-      "id": "reading_comprehension-0013",
+      "id": "reading_comprehension-0023",
       "score": 1.0,
       "passed": true,
-      "response": "در برخی مناطق، بافتن یک فرش ظریف گاهی چند سال طول می‌کشد.",
-      "expected": "چند سال",
+      "response": "هر گل زعفران سه کلالهٔ قرمز دارد.",
+      "expected": "سه",
       "scorer": "fuzzy@0.85",
       "details": {
-        "similarity": 0.2295,
+        "similarity": 0.1212,
         "contained": true
       },
-      "latency_ms": 0.16,
-      "cached": false
+      "latency_ms": 1440.37,
+      "cached": false,
+      "input_tokens": 168,
+      "output_tokens": 15
     },
     {
-      "id": "reading_comprehension-0063",
-      "score": 0.3158,
-      "passed": false,
-      "response": "قاشق‌زنی رسم در شمال ایران است.",
-      "expected": "شمال کشور",
-      "scorer": "fuzzy@0.85",
-      "details": {
-        "similarity": 0.3158,
-        "contained": false
-      },
-      "latency_ms": 0.13,
-      "cached": false
-    },
-    {
-      "id": "reading_comprehension-0071",
+      "id": "reading_comprehension-0053",
       "score": 1.0,
       "passed": true,
-      "response": "قانون در طب",
-      "expected": "قانون در طب",
+      "response": "در شاهنامه، ضحاک به دماوند بسته شده است.",
+      "expected": "ضحاک",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.1905,
+        "contained": true
+      },
+      "latency_ms": 1265.32,
+      "cached": false,
+      "input_tokens": 162,
+      "output_tokens": 15
+    },
+    {
+      "id": "reading_comprehension-0092",
+      "score": 1.0,
+      "passed": true,
+      "response": "تیمچهٔ حاجب‌الدوله",
+      "expected": "تیمچهٔ حاجب‌الدوله",
       "scorer": "fuzzy@0.85",
       "details": {
         "similarity": 1.0,
         "contained": true
       },
-      "latency_ms": 0.07,
-      "cached": false
+      "latency_ms": 1048.02,
+      "cached": false,
+      "input_tokens": 160,
+      "output_tokens": 10
     },
     {
-      "id": "reading_comprehension-0101",
+      "id": "reading_comprehension-0112",
       "score": 1.0,
       "passed": true,
-      "response": "جنگل‌های حرا در پهنه آب‌های خلیج فارس رشد می‌کنند.",
-      "expected": "خلیج فارس",
+      "response": "خطوط ۱ تا ۷",
+      "expected": "خطوط ۱ تا ۷",
       "scorer": "fuzzy@0.85",
       "details": {
-        "similarity": 0.3273,
+        "similarity": 1.0,
         "contained": true
       },
-      "latency_ms": 0.13,
-      "cached": false
-    },
-    {
-      "id": "reading_comprehension-0114",
-      "score": 0.32,
-      "passed": false,
-      "response": "متروی تهران به شبکهٔ مترو متصل است.",
-      "expected": "شبکهٔ اتوبوس تندرو",
-      "scorer": "fuzzy@0.85",
-      "details": {
-        "similarity": 0.32,
-        "contained": false
-      },
-      "latency_ms": 0.11,
-      "cached": false
-    },
-    {
-      "id": "reading_comprehension-0122",
-      "score": 0.5217,
-      "passed": false,
-      "response": "برداشت برگ چای از بهار تا تابستان انجام می‌شود.",
-      "expected": "از بهار تا پایان تابستان",
-      "scorer": "fuzzy@0.85",
-      "details": {
-        "similarity": 0.5217,
-        "contained": false
-      },
-      "latency_ms": 0.17,
-      "cached": false
-    },
-    {
-      "id": "reading_comprehension-0123",
-      "score": 0.2917,
-      "passed": false,
-      "response": "بنای تاریخی معروف لاهیجان استخر",
-      "expected": "مقبرهٔ چهار پادشاه",
-      "scorer": "fuzzy@0.85",
-      "details": {
-        "similarity": 0.2917,
-        "contained": false
-      },
-      "latency_ms": 0.12,
-      "cached": false
+      "latency_ms": 950.08,
+      "cached": false,
+      "input_tokens": 153,
+      "output_tokens": 8
     },
     {
       "id": "reading_comprehension-0132",
@@ -130,8 +98,10 @@
         "similarity": 0.8723,
         "contained": true
       },
-      "latency_ms": 0.13,
-      "cached": false
+      "latency_ms": 1679.32,
+      "cached": false,
+      "input_tokens": 180,
+      "output_tokens": 21
     },
     {
       "id": "reading_comprehension-0143",
@@ -144,50 +114,26 @@
         "similarity": 0.4,
         "contained": true
       },
-      "latency_ms": 0.11,
-      "cached": false
+      "latency_ms": 1263.01,
+      "cached": false,
+      "input_tokens": 169,
+      "output_tokens": 15
     },
     {
-      "id": "reading_comprehension-0144",
+      "id": "reading_comprehension-0171",
       "score": 1.0,
       "passed": true,
-      "response": "رنگدانهٔ قرمز انار در صنعت خوراکی و رنگ نیز کاربرد دارد.",
-      "expected": "صنعت خوراکی و رنگ",
+      "response": "تقویم هجری شمسی از سال ۱۳۰۴ رسمی شد.",
+      "expected": "۱۳۰۴",
       "scorer": "fuzzy@0.85",
       "details": {
-        "similarity": 0.4789,
+        "similarity": 0.2051,
         "contained": true
       },
-      "latency_ms": 0.15,
-      "cached": false
-    },
-    {
-      "id": "reading_comprehension-0162",
-      "score": 1.0,
-      "passed": true,
-      "response": "خوزستان",
-      "expected": "خوزستان",
-      "scorer": "fuzzy@0.85",
-      "details": {
-        "similarity": 1.0,
-        "contained": true
-      },
-      "latency_ms": 0.08,
-      "cached": false
-    },
-    {
-      "id": "reading_comprehension-0172",
-      "score": 1.0,
-      "passed": true,
-      "response": "تقویم هجری شمسی بر پایهٔ سال خورشیدی است.",
-      "expected": "سال خورشیدی",
-      "scorer": "fuzzy@0.85",
-      "details": {
-        "similarity": 0.44,
-        "contained": true
-      },
-      "latency_ms": 0.12,
-      "cached": false
+      "latency_ms": 1339.83,
+      "cached": false,
+      "input_tokens": 150,
+      "output_tokens": 17
     },
     {
       "id": "reading_comprehension-0174",
@@ -200,106 +146,203 @@
         "similarity": 1.0,
         "contained": true
       },
-      "latency_ms": 0.09,
-      "cached": false
+      "latency_ms": 418.16,
+      "cached": false,
+      "input_tokens": 145,
+      "output_tokens": 7
     },
     {
-      "id": "reading_comprehension-0184",
-      "score": 0.3243,
+      "id": "reading_comprehension-0183",
+      "score": 0.3478,
       "passed": false,
-      "response": "بادگیرها در شهرها رایج‌اند.",
-      "expected": "شهرهای کویری",
+      "response": "از معماری سنتی ایران الهام گرفته‌اند.",
+      "expected": "معماری بومی",
       "scorer": "fuzzy@0.85",
       "details": {
-        "similarity": 0.3243,
+        "similarity": 0.3478,
         "contained": false
       },
-      "latency_ms": 0.09,
-      "cached": false
+      "latency_ms": 1075.63,
+      "cached": false,
+      "input_tokens": 156,
+      "output_tokens": 11
     },
     {
-      "id": "reading_comprehension-0202",
+      "id": "reading_comprehension-0221",
       "score": 1.0,
       "passed": true,
-      "response": "در تبریز چاپ می‌شد.",
-      "expected": "تبریز",
+      "response": "شیراز.",
+      "expected": "شیراز",
       "scorer": "fuzzy@0.85",
       "details": {
-        "similarity": 0.4545,
+        "similarity": 1.0,
         "contained": true
       },
-      "latency_ms": 0.09,
-      "cached": false
+      "latency_ms": 829.14,
+      "cached": false,
+      "input_tokens": 169,
+      "output_tokens": 5
     },
     {
-      "id": "reading_comprehension-0223",
+      "id": "reading_comprehension-0231",
       "score": 1.0,
       "passed": true,
-      "response": "بر سردر سازمان ملل متحد",
-      "expected": "سازمان ملل متحد",
+      "response": "نیشابور",
+      "expected": "نیشابور",
       "scorer": "fuzzy@0.85",
       "details": {
-        "similarity": 0.7895,
+        "similarity": 1.0,
         "contained": true
       },
-      "latency_ms": 0.08,
-      "cached": false
+      "latency_ms": 815.14,
+      "cached": false,
+      "input_tokens": 157,
+      "output_tokens": 5
     },
     {
-      "id": "reading_comprehension-0282",
+      "id": "reading_comprehension-0243",
       "score": 1.0,
       "passed": true,
-      "response": "پناهگاه جانوران: پرندگان مهاجری",
-      "expected": "پرندگان مهاجر",
+      "response": "دیدار با شمس تبریزی.",
+      "expected": "شمس تبریزی",
       "scorer": "fuzzy@0.85",
       "details": {
-        "similarity": 0.6047,
+        "similarity": 0.6897,
         "contained": true
       },
-      "latency_ms": 0.09,
-      "cached": false
+      "latency_ms": 1090.14,
+      "cached": false,
+      "input_tokens": 170,
+      "output_tokens": 11
     },
     {
-      "id": "reading_comprehension-0291",
+      "id": "reading_comprehension-0263",
       "score": 1.0,
       "passed": true,
-      "response": "جنگل‌های هیرکانی در دریای خزر و بر دامنه‌های البرز گسترده‌اند.",
-      "expected": "دریای خزر",
+      "response": "کیش و خارک.",
+      "expected": "کیش و خارک",
       "scorer": "fuzzy@0.85",
       "details": {
-        "similarity": 0.2687,
+        "similarity": 1.0,
         "contained": true
       },
-      "latency_ms": 0.1,
-      "cached": false
+      "latency_ms": 1057.81,
+      "cached": false,
+      "input_tokens": 175,
+      "output_tokens": 7
     },
     {
-      "id": "reading_comprehension-0331",
+      "id": "reading_comprehension-0312",
       "score": 1.0,
       "passed": true,
-      "response": "در استان کرمان",
-      "expected": "کرمان",
+      "response": "باغ‌های ایرانی: جوی‌های آب، حوض‌ها و کوشک‌های میانی",
+      "expected": "جوی‌های آب، حوض‌ها و کوشک‌های میانی",
       "scorer": "fuzzy@0.85",
       "details": {
-        "similarity": 0.5263,
+        "similarity": 0.8158,
         "contained": true
       },
-      "latency_ms": 0.09,
-      "cached": false
+      "latency_ms": 1500.48,
+      "cached": false,
+      "input_tokens": 161,
+      "output_tokens": 21
     },
     {
-      "id": "reading_comprehension-0482",
+      "id": "reading_comprehension-0371",
       "score": 1.0,
       "passed": true,
-      "response": "برداشت گل محمدی در اردیبهشت انجام می‌شود.",
-      "expected": "اردیبهشت",
+      "response": "در شب‌های سرد زمستان.",
+      "expected": "شب‌های سرد زمستان",
       "scorer": "fuzzy@0.85",
       "details": {
-        "similarity": 0.3404,
+        "similarity": 0.9143,
         "contained": true
       },
-      "latency_ms": 0.09,
-      "cached": false
+      "latency_ms": 1115.59,
+      "cached": false,
+      "input_tokens": 191,
+      "output_tokens": 8
+    },
+    {
+      "id": "reading_comprehension-0394",
+      "score": 1.0,
+      "passed": true,
+      "response": "آثار خوشنویسان در کتاب‌ها به تذهیب و کursive viết می‌شد.",
+      "expected": "تذهیب",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.1724,
+        "contained": true
+      },
+      "latency_ms": 1565.29,
+      "cached": false,
+      "input_tokens": 164,
+      "output_tokens": 22
+    },
+    {
+      "id": "reading_comprehension-0402",
+      "score": 0.4,
+      "passed": false,
+      "response": "فیروزهٔ نیشابور به رنگ آبی است.",
+      "expected": "رنگ آبی فیروزه‌ای",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.4,
+        "contained": false
+      },
+      "latency_ms": 1218.08,
+      "cached": false,
+      "input_tokens": 169,
+      "output_tokens": 14
+    },
+    {
+      "id": "reading_comprehension-0452",
+      "score": 1.0,
+      "passed": true,
+      "response": "تیم ملی ایران به جام جهانی ۲۰۱۰ و جام جهانی ۲۰۱۴ راه یافته است.",
+      "expected": "جام جهانی",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.2535,
+        "contained": true
+      },
+      "latency_ms": 1511.38,
+      "cached": false,
+      "input_tokens": 151,
+      "output_tokens": 21
+    },
+    {
+      "id": "reading_comprehension-0501",
+      "score": 1.0,
+      "passed": true,
+      "response": "گیلان",
+      "expected": "گیلان",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 1.0,
+        "contained": true
+      },
+      "latency_ms": 779.06,
+      "cached": false,
+      "input_tokens": 164,
+      "output_tokens": 4
+    },
+    {
+      "id": "reading_comprehension-0503",
+      "score": 0.1333,
+      "passed": false,
+      "response": "کوئچه‌های ماسوله برای عبور از آن بسته است.",
+      "expected": "خودرو",
+      "scorer": "fuzzy@0.85",
+      "details": {
+        "similarity": 0.1333,
+        "contained": false
+      },
+      "latency_ms": 831.54,
+      "cached": false,
+      "input_tokens": 168,
+      "output_tokens": 16
     }
-  ]
+  ],
+  "harness_version": "0.13.0"
 }

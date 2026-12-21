@@ -1,285 +1,328 @@
 {
   "schema_version": "1.0",
-  "run_id": "bad7c2f7d8eb",
+  "run_id": "63c368148e1b",
   "task": "code_with_persian_comments",
   "model": "gemma3:1b",
   "provider": "ollama",
-  "judge_model": "gemma3:1b",
+  "judge_model": "gemma2:2b",
   "org": "Google",
   "license": "Gemma Terms",
-  "seed": 202649,
+  "seed": 202652,
   "temperature": 0.0,
   "max_tokens": 512,
   "concurrency": 1,
-  "started_at": "2026-12-05T09:38:17+00:00",
-  "finished_at": "2026-12-05T09:42:06+00:00",
+  "started_at": "2026-12-21T10:19:26+00:00",
+  "finished_at": "2026-12-21T10:28:07+00:00",
   "n_items": 20,
   "n_cached": 0,
   "metrics": {
-    "accuracy": 0.85,
-    "mean_score": 0.894,
-    "avg_latency_ms": 7114.4
+    "accuracy": 0.55,
+    "mean_score": 0.485,
+    "avg_latency_ms": 4306.32,
+    "input_tokens": 4419.0,
+    "output_tokens": 1572.0
   },
   "items": [
     {
-      "id": "code_with_persian_comments-0003",
-      "score": 0.8,
+      "id": "code_with_persian_comments-0007",
+      "score": 0.9,
       "passed": true,
       "response": "```python\ndef sum_list(numbers: list[int]) -> int:\n    \"\"\"مجموع همهٔ عددهای لیست را برمی‌گرداند. برای لیست خالی صفر برمی‌گرداند.\"\"\"\n    total = 0\n    for number in numbers:\n        total += number\n    return total\n```",
       "expected": "def sum_list(numbers: list[int]) -> int:\n    total = 0\n    for value in numbers:\n        total += value\n    return total",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The code correctly implements the sum of a list of integers. It initializes a variable to store the sum, iterates through the list, and adds each number to the total. It then returns the total sum. The code also includes a comment explaining the function's purpose. The code is well-formatted and follows the specified requirements. The code passes all test cases provided."
+        "rationale": "کد شما کاملاً درست و با رعایت دقیق الگوریتم و کامنت‌های فارسی، امضا و شرایط تست‌ها را برآورده می‌کند. تنها نکته ای که باید به آن توجه کنید این است که در تست‌های مورد انتظار، اگر لیست خالی باشد، باید صفر را به عنوان جواب برگردانید. در غیر این صورت، جواب صحیح برای تست‌های خالی است. "
       },
-      "latency_ms": 7087.84,
-      "cached": false
+      "latency_ms": 4062.13,
+      "cached": false,
+      "input_tokens": 225,
+      "output_tokens": 69
     },
     {
-      "id": "code_with_persian_comments-0023",
-      "score": 0.95,
+      "id": "code_with_persian_comments-0019",
+      "score": 0.9,
       "passed": true,
       "response": "```python\ndef reverse_string(text: str) -> str:\n    \"\"\"معکوس رشتهٔ ورودی را برمی‌گرداند.\"\"\"\n    reversed_text = text[::-1]\n    return reversed_text\n```",
       "expected": "def reverse_string(text: str) -> str:\n    result = ''\n    for char in text:\n        result = char + result\n    return result",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The code correctly reverses the input string using slicing. It also maintains the original function signature and comments. The code is well-formatted and easy to understand. The test cases provided are all passed. The code is concise and efficient."
+        "rationale": "کد شما کاملاً درست و با رعایت all the rules و کامنت‌های فارسی دقیق و خوانا است. فقط یک مورد کمی تغییر در کد وجود دارد.  در تست 'v4x'  در کد شما 'x4v'  را به جای 'v4x'  در خروجی قرار داده اید.  در تست 'ر'  در کد شما 'ر' را به جای 'ر'  در خروجی قرار داده اید.  در کل کد شما کاملاً درست و با رعایت all the rules و کامنت‌های فارسی دقیق و خوانا است. "
       },
-      "latency_ms": 6114.91,
-      "cached": false
+      "latency_ms": 3364.19,
+      "cached": false,
+      "input_tokens": 222,
+      "output_tokens": 51
     },
     {
-      "id": "code_with_persian_comments-0025",
-      "score": 0.95,
+      "id": "code_with_persian_comments-0034",
+      "score": 0.8,
       "passed": true,
-      "response": "```python\ndef reverse_string(text: str) -> str:\n    \"\"\"معکوس رشتهٔ ورودی را برمی‌گرداند.\"\"\"\n    reversed_text = text[::-1]\n    return reversed_text\n```",
-      "expected": "def reverse_string(text: str) -> str:\n    result = ''\n    for char in text:\n        result = char + result\n    return result",
-      "scorer": "llm_judge",
-      "details": {
-        "rationale": "The function correctly reverses the input string using slicing. It handles empty strings and strings with single characters correctly. The code is well-commented and adheres to the specified format. The function is tested against all the expected test cases."
-      },
-      "latency_ms": 6122.9,
-      "cached": false
-    },
-    {
-      "id": "code_with_persian_comments-0037",
-      "score": 0.99,
-      "passed": true,
-      "response": "```python\ndef count_char(text: str, target: str) -> int:\n    \"\"\"تعداد تکرار کاراکتر target در متن را می‌شمارد (حساس به بزرگی و کوچکی).\"\"\"\n    text = text.lower()\n    target = target.lower()\n    count = 0\n    if target in text:\n        count += text.count(target)\n    return count\n```",
+      "response": "```python\ndef count_char(text: str, target: str) -> int:\n    \"\"\"تعداد تکرار کاراکتر target در متن را می‌شمارد (حساس به بزرگی و کوچکی).\"\"\"\n    text = text.lower()\n    target = target.lower()\n    if target in text:\n        return text.count(target)\n    else:\n        return 0\n```",
       "expected": "def count_char(text: str, target: str) -> int:\n    count = 0\n    for char in text:\n        if char == target:\n            count += 1\n    return count",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The code correctly counts the occurrences of the target character in the text, handling case-insensitive comparisons and ensuring the count is accurate. The code is well-commented and adheres to the specified signature. The code also correctly handles edge cases like empty strings and target character not present in the text. The code is concise and efficient."
+        "rationale": "کد شما در مورد کامنت‌ها و امضا دقیق عمل می‌کند، اما در مورد مدیریت حالت‌های مرزی و رعایت کامنت‌گذاری فارسی خوانا کمی دقت لازم را ندارد. برای مثال، در تست‌های 'دریا', 'ا' باید دقت بیشتری داشته باشید. همچنین، در تست‌های 'دریا', 'ا' باید دقت بیشتری داشته باشید. "
       },
-      "latency_ms": 7015.83,
-      "cached": false
+      "latency_ms": 4778.89,
+      "cached": false,
+      "input_tokens": 217,
+      "output_tokens": 92
     },
     {
-      "id": "code_with_persian_comments-0044",
-      "score": 1.0,
+      "id": "code_with_persian_comments-0042",
+      "score": 0.9,
       "passed": true,
-      "response": "```python\ndef max_without_builtin(numbers: list[int]) -> int:\n    \"\"\"بزرگ‌ترین عدد لیست را بدون استفاده از تابع max برمی‌گرداند. لیست همیشه ناخالی است.\"\"\"\n    if not numbers:\n        return None  # یا یک مقدار پیش‌فرض مناسب دیگر\n\n    max_num = numbers[0]\n    for num in numbers:\n        if num > max_num:\n            max_num = num\n    return max_num\n```",
+      "response": "```python\ndef max_without_builtin(numbers: list[int]) -> int:\n    \"\"\"بزرگ‌ترین عدد لیست را بدون استفاده از تابع max برمی‌گرداند. لیست همیشه ناخالی است.\"\"\"\n    max_num = numbers[0]\n    for num in numbers:\n        if num > max_num:\n            max_num = num\n    return max_num\n```",
       "expected": "def max_without_builtin(numbers: list[int]) -> int:\n    largest = numbers[0]\n    for value in numbers[1:]:\n        if value > largest:\n            largest = value\n    return largest",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The code implements the `max_without_builtin` function as specified in the prompt, correctly handling the edge case of an empty input list by returning `None`. It iterates through the list, updating `max_num` whenever a larger number is found. The function correctly returns the maximum number found in the list. The code also includes a check for an empty list, returning `None` in that case, which is a reasonable default behavior. The code is well-commented and adheres to the prompt's requirements."
+        "rationale": "کد شما کاملاً درست و با رعایت all the rules و کامنت‌های فارسی دقیق است. فقط یک مورد کمی تغییر در کد وجود دارد.  در کد شما، `max_num` در هر بار بررسی از لیست `numbers` به عنوان بزرگترین عدد لیست استفاده می شود.  در این مورد، بهتر است از `max_num` در هر بار بررسی از لیست `numbers` استفاده شود.  در نهایت، کد شما کاملاً درست و با رعایت all the rules و کامنت‌های فارسی دقیق است. "
       },
-      "latency_ms": 8560.36,
-      "cached": false
-    },
-    {
-      "id": "code_with_persian_comments-0046",
-      "score": 1.0,
-      "passed": true,
-      "response": "```python\ndef max_without_builtin(numbers: list[int]) -> int:\n    \"\"\"بزرگ‌ترین عدد لیست را بدون استفاده از تابع max برمی‌گرداند. لیست همیشه ناخالی است.\"\"\"\n    if not numbers:\n        return None  # یا یک مقدار مناسب دیگر\n\n    max_num = numbers[0]\n    for num in numbers:\n        if num > max_num:\n            max_num = num\n    return max_num\n```",
-      "expected": "def max_without_builtin(numbers: list[int]) -> int:\n    largest = numbers[0]\n    for value in numbers[1:]:\n        if value > largest:\n            largest = value\n    return largest",
-      "scorer": "llm_judge",
-      "details": {
-        "rationale": "The function correctly implements the max without using the max function. It initializes the maximum number to the first element of the list and iterates through the rest of the list, updating the maximum number if a larger number is found. The code handles the edge case of an empty list by returning None. The function is well-commented and adheres to the specified format. The code is concise and efficient."
-      },
-      "latency_ms": 7650.8,
-      "cached": false
-    },
-    {
-      "id": "code_with_persian_comments-0047",
-      "score": 0.8,
-      "passed": true,
-      "response": "```python\ndef max_without_builtin(numbers: list[int]) -> int:\n    \"\"\"بزرگ‌ترین عدد لیست را بدون استفاده از تابع max برمی‌گرداند. لیست همیشه ناخالی است.\"\"\"\n    if not numbers:\n        return None  # یا یک مقدار مناسب دیگر\n\n    max_num = numbers[0]\n    for num in numbers:\n        if num > max_num:\n            max_num = num\n    return max_num\n```",
-      "expected": "def max_without_builtin(numbers: list[int]) -> int:\n    largest = numbers[0]\n    for value in numbers[1:]:\n        if value > largest:\n            largest = value\n    return largest",
-      "scorer": "llm_judge",
-      "details": {
-        "rationale": "The function correctly finds the maximum number in a list without using the max function. It handles the edge case of an empty list by returning None. The code iterates through the list, updating the maximum number found so far. The logic is sound and the function returns the correct maximum value. The code is well-commented and easy to understand. The function adheres to the specified requirements and the test cases are correctly handled."
-      },
-      "latency_ms": 7834.25,
-      "cached": false
+      "latency_ms": 4699.95,
+      "cached": false,
+      "input_tokens": 222,
+      "output_tokens": 89
     },
     {
       "id": "code_with_persian_comments-0050",
-      "score": 0.8,
+      "score": 0.9,
       "passed": true,
       "response": "```python\ndef max_without_builtin(numbers: list[int]) -> int:\n    \"\"\"بزرگ‌ترین عدد لیست را بدون استفاده از تابع max برمی‌گرداند. لیست همیشه ناخالی است.\"\"\"\n    if not numbers:\n        return None  # یا یک مقدار مناسب دیگر\n\n    max_num = numbers[0]\n    for num in numbers:\n        if num > max_num:\n            max_num = num\n    return max_num\n```",
       "expected": "def max_without_builtin(numbers: list[int]) -> int:\n    largest = numbers[0]\n    for value in numbers[1:]:\n        if value > largest:\n            largest = value\n    return largest",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The function correctly finds the maximum number in a list without using the max function. It handles the edge case of an empty list by returning None. The code iterates through the list, updating the maximum number found so far. The logic is sound and the function returns the maximum number in the list. The code is well-commented and follows the specified format. The code is concise and efficient."
+        "rationale": "کد شما کاملاً درست است و کامنت‌های فارسی و امضا را رعایت می‌کند. تنها نکته ای که باید به آن توجه کنید این است که در تست‌های مورد انتظار، باید از `None` برای حالت خالی لیست استفاده کنید. اگر این مورد را رعایت کنید، کد شما کاملاً درست است."
       },
-      "latency_ms": 7607.84,
-      "cached": false
+      "latency_ms": 5322.88,
+      "cached": false,
+      "input_tokens": 232,
+      "output_tokens": 106
     },
     {
       "id": "code_with_persian_comments-0055",
-      "score": 1.0,
-      "passed": true,
+      "score": 0.0,
+      "passed": false,
       "response": "```python\ndef fibonacci(n: int) -> int:\n    \"\"\"عدد nاُم دنبالهٔ فیبوناچی را با شروع از ۱ و ۱ برمی‌گرداند. n همیشه حداقل ۱ است.\"\"\"\n    if n <= 1:\n        return 1\n    else:\n        return fibonacci(n-1) + fibonacci(n-2)\n```",
       "expected": "def fibonacci(n: int) -> int:\n    a, b = 1, 1\n    for _ in range(n - 1):\n        a, b = b, a + b\n    return a",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The code correctly implements the Fibonacci sequence function with a clear and concise implementation, including comments in Persian and maintaining the signature of the function. It also passes all the test cases provided. The code is well-formatted and easy to understand."
+        "error": "judge output does not contain a parseable JSON verdict: '```json\\n{\"score\": 0.8, \"rationale\": \"کد شما کاملاً درست است و الگوریتم آن دقیقاً به دنبالهٔ فیبوناچی عمل می\\u200cکند. اما در تست\\u200cهای مورد انتظار،  در تست\\u200cهای 16 و 987،  در تست 1 و 1، و تست 7 و 13،  در تست\\u200cهای 16 و 987،  در تست 1 و 1، و تست 7 و 13،  در تست\\u200cهای 16 و 987،  در تست 1 و 1، و تست 7 و 13،  در تست\\u200cهای 16 و 987،  در تست 1 و 1، و تست 7 و 13،  در تست\\u200cهای 16 و 987،  در تست 1 و 1، و تست 7 و 13،  در تست\\u200cهای 16 و 987،  در تست 1 و 1، و تست 7 و 13،  در تست\\u200cهای 16 و 987،  در تست 1 و 1، و تست 7 و 13،  در تست\\u200cهای 16 و 987،  در تست 1 و 1، و تست 7 و 13،  در تست\\u200cهای 16 و 987،  در تست 1 و 1، و تست 7 و 13،  در تست\\u200cهای 16 و 987،  در تست 1 و 1، و تست 7 و 13،  در تست\\u200cهای 16 و 987،  در تست 1 و 1، و تست 7 و 13،  در تست\\u200cهای 16 و 987،  در تست 1 و 1، و تست 7 و 13،  در تست\\u200cهای 16 و 987،  در تست 1 و 1، و تست 7 و 13،  در تست\\u200cهای 16 و 987،  در تست 1 و 1، و تست 7 و 13،  در تست\\u200cهای 16 و 987،  در تست 1 و 1، و تست 7 و 1'"
       },
-      "latency_ms": 5905.5,
-      "cached": false
+      "latency_ms": 4409.55,
+      "cached": false,
+      "input_tokens": 202,
+      "output_tokens": 85
     },
     {
-      "id": "code_with_persian_comments-0056",
-      "score": 0.95,
-      "passed": true,
+      "id": "code_with_persian_comments-0065",
+      "score": 0.0,
+      "passed": false,
       "response": "```python\ndef fibonacci(n: int) -> int:\n    \"\"\"عدد nاُم دنبالهٔ فیبوناچی را با شروع از ۱ و ۱ برمی‌گرداند. n همیشه حداقل ۱ است.\"\"\"\n    if n <= 1:\n        return 1\n    else:\n        return fibonacci(n-1) + fibonacci(n-2)\n```",
       "expected": "def fibonacci(n: int) -> int:\n    a, b = 1, 1\n    for _ in range(n - 1):\n        a, b = b, a + b\n    return a",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The code correctly implements the Fibonacci sequence function with a clear and concise implementation. It handles the base cases of n <= 1 and recursively calculates the Fibonacci number. The code also adheres to the specified signature and maintains the comments in a readable format. The code passes all the test cases provided. The code is well-formatted and easy to understand. The function correctly calculates the Fibonacci number for the given input. The code is complete and functional."
+        "error": "judge output does not contain a parseable JSON verdict: '```json\\n{\"score\": 0.9, \"rationale\": \"کد شما کاملاً درست است و الگوریتم به تمام تست\\u200cها جواب می\\u200cدهد.  فقط یک نکته:  در کامنت فارسی،  \"n>=1\"  را به \"n>=0\"  تبدیل کنید.  همچنین،  \"n>=1\"  را در کامنت فارسی به \"n>=0\"  تبدیل کنید.  در کل،  کد شما به خوبی نوشته شده است و کامنت فارسی نیز خوانا است. \"}\\n``` \\n'"
       },
-      "latency_ms": 7384.73,
-      "cached": false
-    },
-    {
-      "id": "code_with_persian_comments-0062",
-      "score": 0.95,
-      "passed": true,
-      "response": "```python\ndef fibonacci(n: int) -> int:\n    \"\"\"عدد nاُم دنبالهٔ فیبوناچی را با شروع از ۱ و ۱ برمی‌گرداند. n همیشه حداقل ۱ است.\"\"\"\n    if n <= 1:\n        return 1\n    else:\n        return fibonacci(n-1) + fibonacci(n-2)\n```",
-      "expected": "def fibonacci(n: int) -> int:\n    a, b = 1, 1\n    for _ in range(n - 1):\n        a, b = b, a + b\n    return a",
-      "scorer": "llm_judge",
-      "details": {
-        "rationale": "The code correctly implements the Fibonacci sequence function with a clear and concise implementation. It handles the base cases of n <= 1 and recursively calculates the Fibonacci number. The code also adheres to the specified signature and maintains the comments in a readable format. The code passes all the test cases provided. The code is well-formatted and easy to understand. No changes are needed."
-      },
-      "latency_ms": 7028.17,
-      "cached": false
-    },
-    {
-      "id": "code_with_persian_comments-0066",
-      "score": 1.0,
-      "passed": true,
-      "response": "```python\ndef fibonacci(n: int) -> int:\n    \"\"\"عدد nاُم دنبالهٔ فیبوناچی را با شروع از ۱ و ۱ برمی‌گرداند. n همیشه حداقل ۱ است.\"\"\"\n    if n <= 1:\n        return 1\n    else:\n        return fibonacci(n-1) + fibonacci(n-2)\n```",
-      "expected": "def fibonacci(n: int) -> int:\n    a, b = 1, 1\n    for _ in range(n - 1):\n        a, b = b, a + b\n    return a",
-      "scorer": "llm_judge",
-      "details": {
-        "rationale": "The code implements the Fibonacci sequence calculation using recursion. It handles the base cases (n <= 1) and the recursive step (fibonacci(n-1) + fibonacci(n-2)). The function correctly returns the Fibonacci number for n <= 1 and the Fibonacci number for n > 1. The code also includes comments in Persian to explain the logic. The code is well-formatted and follows the specified requirements."
-      },
-      "latency_ms": 7325.7,
-      "cached": false
+      "latency_ms": 4367.92,
+      "cached": false,
+      "input_tokens": 204,
+      "output_tokens": 85
     },
     {
       "id": "code_with_persian_comments-0068",
-      "score": 0.95,
+      "score": 0.9,
       "passed": true,
       "response": "```python\ndef is_palindrome(text: str) -> bool:\n    \"\"\"بررسی می‌کند که آیا متن، قلب‌القول (پالیندروم) است یا نه.\"\"\"\n    # پیاده‌سازی شما\n    text = text.lower()\n    if not text:\n        return True\n    return text == text[::-1]\n```",
       "expected": "def is_palindrome(text: str) -> bool:\n    return text == text[::-1]",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "کد به درستی عمل می‌کند و تمام تست‌ها را برآورده می‌کند. امضا به درستی حفظ شده است.  کد به درستی با استفاده از `lower()` و `[::-1]` عمل می‌کند.  مدیریت حالت مرزی به درستی انجام شده است.  کد به درستی با استفاده از کامنت‌ها و امضا، به درستی کد را شرح داده است."
+        "rationale": "کد شما کاملاً درست و دقیق است. الگوریتم به خوبی عمل می‌کند و تست‌های مورد انتظار را کامل و دقیقاً انجام می‌دهد. کامنت‌های فارسی و امضای تابع در کد به خوبی رعایت شده است. تنها نکته ای که می توان به آن اشاره کرد این است که در تست‌های مورد انتظار، اگر متن خالی باشد، تابع به طور صحیح پاسخ می‌دهد. به عنوان مثال، تست ' '' ' -> True. در این مورد، می‌توانیم به عنوان یک پیشنهاد، به جای اینکه به طور مستقیم پاسخ 'True' را بدهد، به جای آن پاسخ 'True' را به طور مستقیم بدهد. "
       },
-      "latency_ms": 7389.58,
-      "cached": false
+      "latency_ms": 4231.89,
+      "cached": false,
+      "input_tokens": 211,
+      "output_tokens": 78
     },
     {
-      "id": "code_with_persian_comments-0072",
-      "score": 1.0,
-      "passed": true,
-      "response": "```python\ndef is_palindrome(text: str) -> bool:\n    \"\"\"بررسی می‌کند که آیا متن، قلب‌القول (پالیندروم) است یا نه.\"\"\"\n    text = text.lower()\n    left = 0\n    right = len(text) - 1\n\n    while left < right:\n        if text[left] != text[right]:\n            return False\n        left += 1\n        right -= 1\n\n    return True\n```",
-      "expected": "def is_palindrome(text: str) -> bool:\n    return text == text[::-1]",
-      "scorer": "llm_judge",
-      "details": {
-        "rationale": "The code correctly implements the palindrome check by converting the input text to lowercase, then comparing characters from both ends. It handles edge cases like empty strings and single-character strings correctly. The code also maintains the specified signature and test cases. The code is well-commented and readable."
-      },
-      "latency_ms": 6676.92,
-      "cached": false
-    },
-    {
-      "id": "code_with_persian_comments-0078",
-      "score": 0.6,
+      "id": "code_with_persian_comments-0071",
+      "score": 0.0,
       "passed": false,
       "response": "```python\ndef is_palindrome(text: str) -> bool:\n    \"\"\"بررسی می‌کند که آیا متن، قلب‌القول (پالیندروم) است یا نه.\"\"\"\n    if not text:\n        return True\n    processed_text = ''.join(filter(str.isalnum, text)).lower()\n    return processed_text == processed_text[::-1]\n```",
       "expected": "def is_palindrome(text: str) -> bool:\n    return text == text[::-1]",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "کد به درستی عمل می‌کند و تمام تست‌ها را برآورده می‌کند. امضا به درستی حفظ شده است. مدیریت حالت‌های مرزی به درستی انجام شده است. کد به طور کامل و خوانا است. هیچ تغییری در کد ایجاد نشده است."
+        "error": "judge output does not contain a parseable JSON verdict: '```json\\n{\"score\": 0.9, \"rationale\": \"کد شما کاملاً درست و با رعایت دقیق معیارها و کامنت\\u200cهای فارسی، به خوبی عمل می\\u200cکند. تنها نکته ای که می توان به آن اشاره کرد این است که در تست های مختلف، دقت کافی در بررسی متن برای بررسی پالیندروم را نشان می دهد. برای مثال در تست \\'حباب\\' که متن شامل حروف غیر فارسی است، دقت کافی در بررسی متن برای بررسی پالیندروم را نشان می دهد. برای مثال در تست \\'حباب\\' که متن شامل حروف غیر فارسی است، دقت کافی در بررسی متن برای بررسی پالیندروم را نشان می دهد. برای مثال در تست \\'حباب\\' که متن شامل حروف غیر فارسی است، دقت کافی در بررسی متن برای بررسی پالیندروم را نشان می دهد. برای مثال در تست \\'حباب\\' که متن شامل حروف غیر فارسی است، دقت کافی در بررسی متن برای بررسی پالیندروم را نشان می دهد. برای مثال در تست \\'حباب\\' که متن شامل حروف غیر فارسی است، دقت کافی در بررسی متن برای بررسی پالیندروم را نشان می دهد. برای مثال در تست \\'حباب\\' که متن شامل حروف غیر فارسی است، دقت کافی در بررسی متن برای بررسی پالیندروم را نشان می دهد. برای مثال در تست \\'حباب\\' که متن شامل حروف غیر فارسی است، دقت کافی در بررسی متن برای بررسی پالیندروم را نشان می دهد. برای مثال در تست \\'حباب\\' که متن شامل حروف غیر فارسی است، دقت کافی در بررسی متن برای بررسی پالیندروم را نشان می دهد. برای مثال در تست \\'حباب\\' که متن شامل حروف غیر فارسی است، دقت کافی در بررسی متن برای بررسی پالیندروم را نشان می دهد. برای مثال در تست \\'حباب\\' که متن شامل حروف غیر فارسی است، دقت کافی در بررسی متن برای بررسی پالیندروم را نشان می دهد. برای مثال در تست \\'حباب\\' که متن شامل حروف غیر فارسی است، دقت کافی در بررسی متن برای بررسی پالیندروم را نشان می دهد. برای مثال در تست \\'حباب\\' که متن شامل حروف غیر فارسی است، دقت کافی در بررسی متن برای بررسی پالیندروم را نشان می دهد. برای مثال در تست \\'حباب\\' که متن شامل حروف غیر فارسی است، دقت کافی در بررسی متن برای بررسی پالیندروم را نشان می دهد. برای مثال در تست \\'حباب\\' که'"
       },
-      "latency_ms": 6550.66,
-      "cached": false
+      "latency_ms": 4480.61,
+      "cached": false,
+      "input_tokens": 212,
+      "output_tokens": 86
     },
     {
-      "id": "code_with_persian_comments-0087",
-      "score": 0.6,
+      "id": "code_with_persian_comments-0085",
+      "score": 0.0,
       "passed": false,
       "response": "```python\ndef celsius_to_fahrenheit(celsius: float) -> float:\n    \"\"\"دما را از سلسیوس به فارنهایت تبدیل می‌کند.\"\"\"\n    # پیاده‌سازی شما\n    fahrenheit = (celsius * 9/5) + 32\n    return fahrenheit\n```",
       "expected": "def celsius_to_fahrenheit(celsius: float) -> float:\n    return celsius * 9 / 5 + 32",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "تابع به درستی تعریف شده و از الگوریتم صحیح استفاده می‌کند. امضا به درستی حفظ شده است. در نهایت، تابع به درستی خروجی را برمی‌گرداند. با این حال، در حالی که کد به درستی کار می‌کند، درک و مدیریت حالت‌های مرزی در کد وجود ندارد. درک و مدیریت حالت‌های مرزی در کد وجود ندارد."
+        "error": "judge output does not contain a parseable JSON verdict: '```json\\n{\"score\": 0.9, \"rationale\": \"کد شما کاملاً درست است و کامنت\\u200cهای فارسی و امضا را حفظ کرده است. تنها نکته ای که باید به آن توجه کنید این است که در توضیحات تابع، از عبارت \"دما را از سلسیوس به فارنهایت تبدیل می\\u200cکند\" استفاده کنید. این جمله در توضیحات تابع به خوبی به کار رفته است. \"}\\n``` \\n'"
       },
-      "latency_ms": 7479.58,
-      "cached": false
+      "latency_ms": 4057.07,
+      "cached": false,
+      "input_tokens": 226,
+      "output_tokens": 70
     },
     {
-      "id": "code_with_persian_comments-0110",
-      "score": 0.99,
-      "passed": true,
-      "response": "```python\ndef count_words(sentence: str) -> int:\n    \"\"\"تعداد کلمه‌های جمله را برمی‌گرداند (کلمه‌ها با فاصله جدا شده‌اند).\"\"\"\n    words = sentence.split()\n    count = 0\n    for word in words:\n        count += 1\n    return count\n```",
-      "expected": "def count_words(sentence: str) -> int:\n    return len(sentence.split())",
+      "id": "code_with_persian_comments-0089",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef celsius_to_fahrenheit(celsius: float) -> float:\n    \"\"\"دما را از سلسیوس به فارنهایت تبدیل می‌کند.\"\"\"\n    # پیاده‌سازی شما\n    fahrenheit = (celsius * 9/5) + 32\n    return fahrenheit\n```",
+      "expected": "def celsius_to_fahrenheit(celsius: float) -> float:\n    return celsius * 9 / 5 + 32",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The code correctly splits the input sentence into words, counts them, and returns the total count. It also maintains the signature and tests as specified. The code is well-commented and readable, adhering to best practices. The code is functionally correct and passes all test cases."
+        "error": "judge output does not contain a parseable JSON verdict: '```json\\n{\"score\": 0.9, \"rationale\": \"کد شما کاملاً درست است و کامنت\\u200cهای فارسی و امضا را حفظ کرده است. تنها نکته ای که باید به آن توجه کنید این است که در توضیحات تابع، از \"دما را از سلسیوس به فارنهایت تبدیل می\\u200cکند\" استفاده کنید. این توضیحات به خواندن و فهم کد کمک می\\u200cکند. \" }\\n``` \\n'"
       },
-      "latency_ms": 6352.23,
-      "cached": false
+      "latency_ms": 4082.65,
+      "cached": false,
+      "input_tokens": 226,
+      "output_tokens": 70
     },
     {
-      "id": "code_with_persian_comments-0113",
-      "score": 0.95,
+      "id": "code_with_persian_comments-0095",
+      "score": 0.9,
       "passed": true,
-      "response": "```python\ndef count_words(sentence: str) -> int:\n    \"\"\"تعداد کلمه‌های جمله را برمی‌گرداند (کلمه‌ها با فاصله جدا شده‌اند).\"\"\"\n    words = sentence.split()\n    count = 0\n    for word in words:\n        count += 1\n    return count\n```",
-      "expected": "def count_words(sentence: str) -> int:\n    return len(sentence.split())",
+      "response": "```python\ndef gcd(a: int, b: int) -> int:\n    \"\"\"بزرگ‌ترین مقسوم‌علیه مشترک دو عدد را با الگوریتم اقلیدسی برمی‌گرداند.\"\"\"\n    while b:\n        a, b = b, a % b\n    return a\n```",
+      "expected": "def gcd(a: int, b: int) -> int:\n    while b:\n        a, b = b, a % b\n    return a",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The code correctly splits the input sentence into words, counts them, and returns the total count. It also includes comments explaining the function's purpose. The code adheres to the specified signature and test cases. The code is well-formatted and readable, and the logic is straightforward. The code is correct and meets all the requirements of the problem."
+        "rationale": "کد شما کاملاً درست و با امضا و کامنت‌های فارسی صحیح است. تنها نکته ای که باید به آن توجه کنید این است که در تست‌های مورد انتظار، باید از `while` استفاده کنید. اگر این مورد را رعایت کنید، کد شما کاملاً درست خواهد بود. "
       },
-      "latency_ms": 6919.56,
-      "cached": false
+      "latency_ms": 4078.68,
+      "cached": false,
+      "input_tokens": 231,
+      "output_tokens": 71
     },
     {
-      "id": "code_with_persian_comments-0129",
-      "score": 1.0,
-      "passed": true,
-      "response": "```python\ndef flatten_one_level(nested: list[list[int]]) -> list[int]:\n    \"\"\"لیستی از لیست‌ها را فقط یک سطح صاف می‌کند.\"\"\"\n    result = []\n    for sublist in nested:\n        if sublist:\n            result.extend(sublist)\n    return result\n```",
+      "id": "code_with_persian_comments-0103",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef gcd(a: int, b: int) -> int:\n    \"\"\"بزرگ‌ترین مقسوم‌علیه مشترک دو عدد را با الگوریتم اقلیدسی برمی‌گرداند.\"\"\"\n    while b:\n        a, b = b, a % b\n    return a\n```",
+      "expected": "def gcd(a: int, b: int) -> int:\n    while b:\n        a, b = b, a % b\n    return a",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: '```json\\n{\"score\": 0.9, \"rationale\": \"کد شما کاملاً درست است و الگوریتم اقلیدسی را به خوبی پیاده\\u200cسازی کرده است.  فقط یک مورد کمی تغییر در کامنت فارسی و امضا تابع وجود دارد.  در مورد کامنت فارسی، بهتر است از  \"بزرگ\\u200cترین مقسوم\\u200cعلیه مشترک دو عدد را با الگوریتم اقلیدسی برمی\\u200cگرداند\" به جای \"بزرگ\\u200cترین مقسوم\\u200cعلیه مشترک دو عدد را با الگوریتم اقلیدسی برمی\\u200cگرداند\" استفاده کنید. در مورد امضا،  \"def gcd(a: int, b: int) -> int:\"  در کامنت فارسی به جای \"def gcd(a: int, b: int) -> int:\"  استفاده کنید. \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  \"  '"
+      },
+      "latency_ms": 4076.89,
+      "cached": false,
+      "input_tokens": 232,
+      "output_tokens": 71
+    },
+    {
+      "id": "code_with_persian_comments-0122",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef flatten_one_level(nested: list[list[int]]) -> list[int]:\n    \"\"\"لیستی از لیست‌ها را فقط یک سطح صاف می‌کند.\"\"\"\n    result = []\n    for sublist in nested:\n        result.extend(sublist)\n    return result\n```",
       "expected": "def flatten_one_level(nested: list[list[int]]) -> list[int]:\n    result = []\n    for inner in nested:\n        result.extend(inner)\n    return result",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The code implements the requested functionality to flatten a nested list of lists into a single-level list of integers. It iterates through the input list, extending the result list with each sublist if it's not empty. The code correctly handles empty sublists and the initial empty list case. The code also adheres to the specified function signature and comments. The code is well-commented and easy to understand. The code is correctly formatted and follows best practices for Python coding."
+        "error": "judge output does not contain a parseable JSON verdict: '```json\\n{\"score\": 0.8, \"rationale\": \"کد شما کاملاً درست است و کامنت\\u200cهای فارسی و امضا را حفظ کرده است. تنها نکته ای که باید به آن توجه کنید این است که در تست\\u200cهای مورد انتظار، باید از `extend` استفاده کنید.  در تست\\u200cهای مورد انتظار، `flatten_one_level` تابع باید لیست\\u200cهای داخل لیست را به یک لیست یک سطح صاف تبدیل کند.  در تست\\u200cهای مورد انتظار، `flatten_one_level` تابع باید لیست\\u200cهای داخل لیست را به یک لیست یک سطح صاف تبدیل کند.  در تست\\u200cهای مورد انتظار، `flatten_one_level` تابع باید لیست\\u200cهای داخل لیست را به یک لیست یک سطح صاف تبدیل کند.  در تست\\u200cهای مورد انتظار، `flatten_one_level` تابع باید لیست\\u200cهای داخل لیست را به یک لیست یک سطح صاف تبدیل کند.  در تست\\u200cهای مورد انتظار، `flatten_one_level` تابع باید لیست\\u200cهای داخل لیست را به یک لیست یک سطح صاف تبدیل کند.  در تست\\u200cهای مورد انتظار، `flatten_one_level` تابع باید لیست\\u200cهای داخل لیست را به یک لیست یک سطح صاف تبدیل کند.  در تست\\u200cهای مورد انتظار، `flatten_one_level` تابع باید لیست\\u200cهای داخل لیست را به یک لیست یک سطح صاف تبدیل کند.  در تست\\u200cهای مورد انتظار، `flatten_one_level` تابع باید لیست\\u200cهای داخل لیست را به یک لیست یک سطح صاف تبدیل کند.  در تست\\u200cهای مورد انتظار، `flatten_one_level` تابع باید لیست\\u200cهای داخل لیست را به یک لیست یک سطح صاف تبدیل کند.  در تست\\u200cهای مورد انتظار، `flatten_one_level` تابع باید لیست\\u200cهای داخل لیست را به یک لیست یک سطح صاف تبدیل کند.  در تست\\u200cهای مورد انتظار، `flatten_one_level` تابع باید لیست\\u200cهای داخل لیست را به یک لیست یک سطح صاف تبدیل کند.  در تست\\u200cهای مورد انتظار، `flatten_one_level` تابع باید لیست\\u200cهای داخل لیست را به یک لیست یک سطح صاف تبدیل کند.  در تست\\u200cهای مورد انتظار، `flatten_one_level` تابع باید لیست\\u200cهای داخل لیست را به یک لیست یک سطح صاف تبدیل کند.  در تست\\u200cهای مورد انتظار، `flatten'"
       },
-      "latency_ms": 7867.48,
-      "cached": false
+      "latency_ms": 3761.08,
+      "cached": false,
+      "input_tokens": 206,
+      "output_tokens": 67
     },
     {
-      "id": "code_with_persian_comments-0190",
-      "score": 0.6,
+      "id": "code_with_persian_comments-0145",
+      "score": 0.0,
+      "passed": false,
+      "response": "```python\ndef unique_sorted(values: list[int]) -> list[int]:\n    \"\"\"تکرارها را حذف و نتیجه را به‌صورت صعودی مرتب برمی‌گرداند.\"\"\"\n    sorted_values = sorted(values)\n    result = []\n    for value in sorted_values:\n        if not result or value != result[-1]:\n            result.append(value)\n    return result\n```",
+      "expected": "def unique_sorted(values: list[int]) -> list[int]:\n    return sorted(set(values))",
+      "scorer": "llm_judge",
+      "details": {
+        "error": "judge output does not contain a parseable JSON verdict: '```json\\n{\"score\": 0.9, \"rationale\": \"کد شما کاملاً درست و با رعایت all the rules و کامنت فارسی دقیق عمل می\\u200cکند.  فقط یک مورد کمی تغییر در کد وجود دارد.  در تست 11, -11, 11  در کد شما 11 و -11 به عنوان ورودی در نظر گرفته شده است.  در تست 11, -11, 11  در کد شما 11 و -11 به عنوان ورودی در نظر گرفته شده است.  در تست 11, -11, 11  در کد شما 11 و -11 به عنوان ورودی در نظر گرفته شده است.  در تست 11, -11, 11  در کد شما 11 و -11 به عنوان ورودی در نظر گرفته شده است.  در تست 11, -11, 11  در کد شما 11 و -11 به عنوان ورودی در نظر گرفته شده است.  در تست 11, -11, 11  در کد شما 11 و -11 به عنوان ورودی در نظر گرفته شده است.  در تست 11, -11, 11  در کد شما 11 و -11 به عنوان ورودی در نظر گرفته شده است.  در تست 11, -11, 11  در کد شما 11 و -11 به عنوان ورودی در نظر گرفته شده است.  در تست 11, -11, 11  در کد شما 11 و -11 به عنوان ورودی در نظر گرفته شده است.  در تست 11, -11, 11  در کد شما 11 و -11 به عنوان ورودی در نظر گرفته شده است.  در تست 11, -11, 11  در کد شما 11 و -11 به عنوان ورودی در نظر گرفته شده است.  در تست 11, -11, 11  در کد شما 11 و -11 به عنوان ورودی در نظر گرفته شده است.  در تست 11, -11, 11  در کد شما 11 و -11 به عنوان ورودی در نظر گرفته شده است.  در تست 11, -11,'"
+      },
+      "latency_ms": 5025.27,
+      "cached": false,
+      "input_tokens": 255,
+      "output_tokens": 94
+    },
+    {
+      "id": "code_with_persian_comments-0156",
+      "score": 0.9,
+      "passed": true,
+      "response": "```python\ndef factorial(n: int) -> int:\n    \"\"\"فاکتوریل n را به‌صورت حلقه‌ای حساب می‌کند (n >= 0).\"\"\"\n    result = 1\n    for i in range(1, n + 1):\n        result *= i\n    return result\n```",
+      "expected": "def factorial(n: int) -> int:\n    result = 1\n    for i in range(2, n + 1):\n        result *= i\n    return result",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "کد شما کاملاً درست است و کامنت‌های فارسی و امضا را حفظ کرده است. تنها نکته ای که باید به آن توجه کنید این است که در تست‌های مورد انتظار، عددهای ورودی را به صورت صحیح وارد کنید. مثلاً در تست 19، عدد 19 را به جای 19.9 وارد کنید. "
+      },
+      "latency_ms": 3849.55,
+      "cached": false,
+      "input_tokens": 210,
+      "output_tokens": 68
+    },
+    {
+      "id": "code_with_persian_comments-0158",
+      "score": 0.9,
+      "passed": true,
+      "response": "```python\ndef factorial(n: int) -> int:\n    \"\"\"فاکتوریل n را به‌صورت حلقه‌ای حساب می‌کند (n >= 0).\"\"\"\n    result = 1\n    for i in range(1, n + 1):\n        result *= i\n    return result\n```",
+      "expected": "def factorial(n: int) -> int:\n    result = 1\n    for i in range(2, n + 1):\n        result *= i\n    return result",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "کد شما کاملاً درست است و کامنت‌های فارسی و امضا را رعایت کرده است. تنها نکته ای که باید به آن توجه کنید این است که در تست‌های مورد انتظار، ورودی 0 را با 1 تست کنید. اگر تست 0 را با 1 تست کنید، کد شما کاملاً درست است. "
+      },
+      "latency_ms": 3887.38,
+      "cached": false,
+      "input_tokens": 208,
+      "output_tokens": 68
+    },
+    {
+      "id": "code_with_persian_comments-0178",
+      "score": 0.8,
+      "passed": true,
+      "response": "```python\ndef second_largest(values: list[int]) -> int | None:\n    \"\"\"دومین عدد بزرگِ متمایز لیست را برمی‌گرداند؛ اگر وجود نداشت None برمی‌گرداند.\"\"\"\n    if len(values) < 2:\n        return None\n\n    largest = max(values)\n    second_largest = min(values)\n\n    if largest == second_largest:\n        return None\n\n    return second_largest\n```",
+      "expected": "def second_largest(values: list[int]) -> int | None:\n    distinct = sorted(set(values), reverse=True)\n    if len(distinct) < 2:\n        return None\n    return distinct[1]",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "کد شما کاملاً درست است و کامنت‌های فارسی و امضا را رعایت می‌کند. تنها نکته ای که باید به آن توجه کنید این است که در تست‌های مورد انتظار،  `None`  در صورت عدم وجود دومین عدد بزرگ در لیست، باید به طور مستقیم برمی‌گرداند. در این مورد،  `return None`  در تست‌های مورد انتظار به جای `return second_largest`  باید استفاده شود. "
+      },
+      "latency_ms": 5198.1,
+      "cached": false,
+      "input_tokens": 228,
+      "output_tokens": 104
+    },
+    {
+      "id": "code_with_persian_comments-0197",
+      "score": 0.9,
+      "passed": true,
+      "response": "```python\ndef power_without_operator(base: int, exponent: int) -> int:\n    \"\"\"توان عدد صحیح را بدون استفاده از عملگر ** حساب می‌کند. توان همیشه بزرگ‌تر یا مساوی صفر است.\"\"\"\n    result = 1\n    for _ in range(exponent):\n        result *= base\n    return result\n```",
+      "expected": "def power_without_operator(base: int, exponent: int) -> int:\n    result = 1\n    for _ in range(exponent):\n        result *= base\n    return result",
+      "scorer": "llm_judge",
+      "details": {
+        "rationale": "کد شما کاملاً درست و کامل است. الگوریتم شما با دقت و صحت عمل می‌کند. کامنت‌های فارسی و امضا تابع به خوبی رعایت شده است. تنها نکته ای که می توان به آن اشاره کرد این است که در تست های مورد انتظار، دقت در نوشتن کامنت ها و رعایت دقیق امضا و شرح وظیفه تابع به خوبی رعایت شده است. "
+      },
+      "latency_ms": 4233.83,
+      "cached": false,
+      "input_tokens": 227,
+      "output_tokens": 74
+    },
+    {
+      "id": "code_with_persian_comments-0199",
+      "score": 0.0,
       "passed": false,
       "response": "```python\ndef power_without_operator(base: int, exponent: int) -> int:\n    \"\"\"توان عدد صحیح را بدون استفاده از عملگر ** حساب می‌کند. توان همیشه بزرگ‌تر یا مساوی صفر است.\"\"\"\n    result = 1\n    for _ in range(exponent):\n        result *= base\n    return result\n```",
       "expected": "def power_without_operator(base: int, exponent: int) -> int:\n    result = 1\n    for _ in range(exponent):\n        result *= base\n    return result",
       "scorer": "llm_judge",
       "details": {
-        "rationale": "The code correctly implements the power function without using the ** operator. It calculates the power of the base to the exponent. The code handles the base case of exponent = 0 correctly. The code also correctly handles the case when the exponent is 0. The code includes comments in فارسی. The code is well-formatted and follows the specified format. The code is correct and passes all test cases."
+        "error": "judge output does not contain a parseable JSON verdict: '```json\\n{\"score\": 0.9, \"rationale\": \"کد شما کاملاً درست و با رعایت all the rules و کامنت فارسی دقیق است. فقط یک مورد کمی تغییر در کد وجود دارد. در کد شما، `result` در هر مرحله از for loop به `result`  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  ب razu  '"
       },
-      "latency_ms": 7413.07,
-      "cached": false
+      "latency_ms": 4157.79,
+      "cached": false,
+      "input_tokens": 223,
+      "output_tokens": 74
     }
-  ]
+  ],
+  "harness_version": "0.13.0"
 }
