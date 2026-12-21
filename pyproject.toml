@@ -49,7 +49,7 @@ dev = [
     # Pinned exactly: `ruff format` output is version-sensitive, so CI, the
     # dev venv and pre-commit must run the same release or check jobs flap.
     # Upgrade deliberately, together with .pre-commit-config.yaml.
-    "ruff==0.17.7",
+    "ruff==0.17.8",
     "mypy>=1.10",
 ]
 
